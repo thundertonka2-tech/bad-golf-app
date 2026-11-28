@@ -47,12 +47,13 @@ console.log('\n== 1. the builder ==');
   d = B({ kind: 'nassau', names: ['Tyler OConnor', 'Steve Miller', 'Gregory Jackson'], value: 5, net: true, mode: 'group' });
   check('nassau 3 players, one group Nassau: ONE bet with all three, stroke format', d.bets.length === 1 && d.bets[0].names.length === 3 && d.bets[0].format === 'stroke' && d.bets[0].net === true && d.bets[0].value === 5, JSON.stringify(d));
   check('group Nassau needs three different people', typeof B({ kind: 'nassau', names: ['A B', 'a b', 'C D'], value: 5, mode: 'group' }) === 'string');
-  check('group mode is Nassau-only: match with 3 still pairs', B({ kind: 'match', names: ['A B', 'C D', 'E F'], value: 5, mode: 'group' }).bets.length === 3);
+  check('v2097: match with 3 ticked is a message, never three pair matches', typeof B({ kind: 'match', names: ['A B', 'C D', 'E F'], value: 5, mode: 'group' }) === 'string');
+  check('group mode is Nassau-only: stroke with 3 still pairs', B({ kind: 'stroke', names: ['A B', 'C D', 'E F'], value: 5, mode: 'group' }).bets.length === 3);
   d = B({ kind: 'quota', names: ['A B', 'C D'], value: 2, net: false, per: true });
   check('quota: always net, per point kept', d.bets[0].net === true && d.bets[0].per === true && d.bets[0].segments === 'o');
   d = B({ kind: 'stroke', names: ['A B', 'C D'], value: 2, net: false, per: false, segments: 'fb' });
   check('stroke: gross kept, flat, no nassau sides', d.bets[0].net === false && d.bets[0].per === false && d.bets[0].segments === 'o' && d.bets[0].format === 'stroke');
-  check('savedAt ascends inside one save', (() => { const x = B({ kind: 'match', names: ['A B', 'C D', 'E F'], value: 1 }); return x.bets[0].savedAt < x.bets[1].savedAt && x.bets[1].savedAt < x.bets[2].savedAt; })());
+  check('savedAt ascends inside one save', (() => { const x = B({ kind: 'stroke', names: ['A B', 'C D', 'E F'], value: 1 }); return x.bets[0].savedAt < x.bets[1].savedAt && x.bets[1].savedAt < x.bets[2].savedAt; })());
   const t = ev({ a: bet('match'), b: bet('nassau', { off: true }), c: bet('stroke', { savedAt: 500 }) });
   const list = FOR(t, 1);
   check('bgT2CrossBetsFor: live bets only, oldest first, ids carried', list.length === 2 && list[0].id === 'c' && list[1].id === 'a', JSON.stringify(list));
@@ -153,13 +154,13 @@ console.log('\n== 5. launch: a same-cart Match / Nassau becomes the cart’s own
 console.log('\n== 6. v2054: a player only builds bets he is in ==');
 {
   const me = 'tommy hall';
-  let d = B({ kind: 'match', names: ['Tyler OConnor', 'Tommy Hall', 'Chris Curry'], value: 5, mustInclude: me });
+  let d = B({ kind: 'stroke', names: ['Tyler OConnor', 'Tommy Hall', 'Chris Curry'], value: 5, mustInclude: me });
   check('3 ticked incl. me: 2 bets (mine), 1 skipped (Tyler v Chris)', d.bets.length === 2 && d.bets.every(b => b.names.some(n => n === 'Tommy Hall')) && d.skipped.length === 1 && d.skipped[0].join('|') === 'Tyler OConnor|Chris Curry', JSON.stringify(d));
   check('2 ticked without me -> message', typeof B({ kind: 'stroke', names: ['Tyler OConnor', 'Chris Curry'], value: 5, mustInclude: me }) === 'string');
   check('group Nassau without me -> message', typeof B({ kind: 'nassau', names: ['Tyler OConnor', 'Chris Curry', 'Britt Hall'], value: 5, mode: 'group', mustInclude: me }) === 'string');
   d = B({ kind: 'nassau', names: ['Tyler OConnor', 'Tommy Hall', 'Britt Hall'], value: 5, mode: 'group', mustInclude: me });
   check('group Nassau with me -> one 3-way bet', d.bets.length === 1 && d.bets[0].names.length === 3);
-  d = B({ kind: 'match', names: ['Tyler OConnor', 'Tommy Hall', 'Chris Curry'], value: 5 });
+  d = B({ kind: 'stroke', names: ['Tyler OConnor', 'Tommy Hall', 'Chris Curry'], value: 5 });
   check('manager (no mustInclude): all 3 pairs, nothing skipped', d.bets.length === 3 && d.skipped.length === 0);
   check('entry helper exists', typeof F('bgT2GroupCrossBetsEntry') === 'function' && typeof F('bgT2OpenCrossBetsFor') === 'function');
 }

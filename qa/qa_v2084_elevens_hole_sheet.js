@@ -47,9 +47,9 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
   let S = await sheet();
   ok(S && /Hole 1/.test(S.title) && S.rows.length === 4, 'ONE sheet for the hole, a row for every player', S);
   ok(S && S.rows[0].sel === 'k' && S.rows[1].sel === 'k' && S.rows[2].sel === 'k' && S.rows[3].sel === 'x', 'pars start on Keep, the bogey starts on Toss', S && S.rows.map(r => r.who + ':' + r.val + ':' + r.sel));
-  ok(S && S.rows[0].val === 'E' && S.rows[3].val === '+1' && /made bogey/.test(S.rows[3].text) && /made par/.test(S.rows[0].text) && /0\/11 kept/.test(S.rows[0].text) && /keep or toss\?/.test(S.title), 'each row says what he made (par, bogey), to par, and holes kept; the buttons read Keep / Toss', S && S.rows.map(r => r.text));
+  ok(S && S.rows[0].val === 'E' && S.rows[3].val === '+1' && /made bogey/.test(S.rows[3].text) && /made par/.test(S.rows[0].text) && /1\/11 kept/.test(S.rows[0].text) && /0\/11 kept/.test(S.rows[3].text) /* v2097: the count follows the lit button */ && /keep or toss\?/.test(S.title), 'each row says what he made (par, bogey), to par, and holes kept; the buttons read Keep / Toss', S && S.rows.map(r => r.text));
   ok(S && S.btnH >= 44 && !S.inline, 'big tap targets, no inline button styles', S && { h: S.btnH, inline: S.inline });
-  ok(S && !S.done && /Next hole . GPS/.test(S.gps) && /Next hole . Scorecard/.test(S.sc) && !/Done|Not now/.test(S.foot) && S.x && S.fits, 'the sheet\'s buttons are Next hole -> GPS and Next hole -> Scorecard (no Done / Not now), with an X to close, and they fit a phone', S && { gps: S.gps, sc: S.sc, foot: S.foot, x: S.x, fits: S.fits });
+  ok(S && !S.done && /^. GPS$/.test(S.gps.trim()) && /^. Scorecard$/.test(S.sc.trim()) /* v2097: the words 'Next hole' are gone */ && !/Done|Not now/.test(S.foot) && S.x && S.fits, 'the sheet\'s buttons are Next hole -> GPS and Next hole -> Scorecard (no Done / Not now), with an X to close, and they fit a phone', S && { gps: S.gps, sc: S.sc, foot: S.foot, x: S.x, fits: S.fits });
   const pre = await p.evaluate(() => document.getElementById('game-banners').innerText);
   ok(/11's/.test(pre) && !/Keep or toss before the next hole/.test(pre), 'behind the sheet the card carries no orange reminder (the sheet is doing the asking)', pre.slice(0, 160));
   await p.screenshot({ path: '/tmp/el_sheet.png' });

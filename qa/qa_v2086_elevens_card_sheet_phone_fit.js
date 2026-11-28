@@ -48,7 +48,7 @@ const { chromium } = require('playwright'), path = require('path');
       const ft = ov.querySelector('.bg-el-sh-foot'); ft.scrollIntoView({ block: 'end' }); const fr = ft.getBoundingClientRect(); if (fr.bottom > innerHeight + 1 || fr.top < 0) bad += 'next-buttons-unreachable ';
       const xb = ov.querySelector('#bg-el-sh-later').getBoundingClientRect(), h2 = ov.querySelector('h2'); const rng = document.createRange(); rng.selectNodeContents(h2); if ([...rng.getClientRects()].some(q => q.right > xb.left + 1 && q.bottom > xb.top + 1 && q.top < xb.bottom - 1)) bad += 'title-under-X ';
       return { bad, foot: ft.innerText.replace(/\s+/g, ' '), rows: ov.querySelectorAll('.bg-el-sh-row').length }; });
-    ok(S && S.bad === '' && S.rows === 6 && /Next hole . GPS/.test(S.foot) && /Next hole . Scorecard/.test(S.foot), theme + ' ' + W + ': the keep-or-toss sheet fits (6 rows, both Next buttons reachable)', S);
+    ok(S && S.bad === '' && S.rows === 6 && /. GPS/.test(S.foot) && /. Scorecard/.test(S.foot) && !/Next hole/.test(S.foot), theme + ' ' + W + ': the keep-or-toss sheet fits (6 rows, both Next buttons reachable)', S);
     await p.locator('#bg-el-sheet .bg-el-sh-x').tap(); await p.waitForTimeout(250);
     C = await card();
     ok(C.bad === '' && /Keep or toss before the next hole/.test(C.txt), theme + ' ' + W + ': card with the reminder and Keep / Toss buttons fits', C);
