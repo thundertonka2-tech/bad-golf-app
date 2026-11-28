@@ -1,5 +1,5 @@
 # Bad Golf App — Complete User Documentation
-**Build Version:** v2026.11.2097
+**Build Version:** v2026.11.2098
 **Documentation Date:** November 2026
 **Audience:** Non-technical users, Kevin, and support staff
 
@@ -1579,7 +1579,7 @@ The **fewest total putts over 18** takes the prize pool. **Turning this on switc
 Everyone puts in the same entry, but **only your best 11 holes count** (6 on a nine-hole round). The catch: you have to decide **right after each hole** whether that hole is one of your 11.
 
 - **One sheet per hole.** Enter everyone's score as usual. When the last score for the hole is in, a sheet pops up: **"Hole 5 — keep or toss?"** with every player listed, what they made in plain words (*made par*, *made bogey*, *made double*, *made triple*, then *+4* and up), their score to par, and two big buttons each — **Keep** and **Toss**.
-- **Everyone's score on the sheet.** Under each player's name is a row of four boxes: **this hole** (to par), **11's total** (their kept holes so far), **kept** (how many of the 11 they have used) and **round thru N** (their total strokes and to-par for the round). The 11's total and the kept count follow whichever button is lit — tap **Keep** or **Toss** and you see what the total becomes before you move on. Team 11's shows the first three boxes. The sheet's two buttons read **→ GPS** and **→ Scorecard**: each saves the answers and goes to the next hole on that screen.
+- **Everyone's score on the sheet.** Under each player's name is a row of four boxes: **this hole** (to par), **11's total** (their kept holes so far), **kept** (how many of the 11 they have used) and **tosses left** (how many holes they can still throw out). All of them follow whichever button is lit — tap **Keep** or **Toss** and you see the result before you move on. The sheet's two buttons read **→ GPS** and **→ Scorecard**: each saves the answers and goes to the next hole on that screen.
   - **When putts (or fairways, a greenie, closest to the pin) are tracked,** the sheet waits for them: it opens once the rest of the hole is entered, not on the last score. Tapping **Next hole** always asks first, whatever is still missing.
 - **The app suggests, you confirm.** Par or better starts on **Keep**; anything worse starts on **Toss**. Flip any player with one tap, then tap **→ GPS** or **→ Scorecard**. That one tap saves the whole group's answers and takes you to the next hole. (On the last hole, or on a sheet for a hole you have already left, the button is a plain **Done**.)
 - **Nothing is asked until every score is in.** While the group is still entering scores the 11's card just says *"Score first"* or *"Waiting on scores"*. The sheet then pops up **once**.
@@ -2269,6 +2269,8 @@ Pick **11's** or **Team 11's** on **Configure games** and a row appears: **"Who 
 A **Cross bets** step in tournament setup takes **Match play, Nassau, Stroke play** and **Quota** between players who are not in the same group, all in one place.
 
 The screen goes in the order you set a bet: **Game** first, then **Players**, then **Units**, then the game's other details. **Match play is a two-player game** — with three or more players ticked it is greyed out (*two players only*) and the screen will not turn it into a set of pair matches; pick Nassau, Stroke play or Quota for three or more, or untick down to two. Removing a bet takes it off the list at once. The bottom-left button is **Done**.
+
+**Stroke play or Quota with three or more players is one game.** Tick three to eight players and it is a single game: the low total (Stroke play) or the most points over quota (Quota) wins the units from **every other player** in it. Players who tie for first split what the others pay; if everyone ties, nobody pays. It is always a flat amount (the *Pays* choice only applies to a two-player bet). It is scored on the holes every player has finished and shows as in progress until those are all in. The same applies to the **Cross bet with other groups** sheet inside a round. *Everyone in the game needs build 2098 or later for their totals to include it.*
 
 - Tick two players for a head-to-head. Tick three or more for everyone against everyone, or one 3-way Nassau.
 - **Net or gross**, any units — including **0 units**, just for bragging rights.

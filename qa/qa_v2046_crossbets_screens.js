@@ -52,9 +52,9 @@ const count = () => ov.querySelector('#xb-count').textContent;
 tick('Tyler OConnor'); tick('Britt Hogland'); fire();
 ok('2 players: 1 bet', /^1 bet: Tyler v Britt/.test(count()), count());
 tick('Kevin Wells'); fire();
-ok('3 players on 3 cards: 3 bets', /^3 bets: /.test(count()) && /Tyler v Britt/.test(count()) && /Tyler v Kevin/.test(count()) && /Britt v Kevin/.test(count()), count());
+ok('v2098: 3 players on 3 cards: ONE game of three', /^One Stroke play game, winner takes: Tyler v Britt v Kevin/.test(count()) || /^One Quota game, winner takes: Tyler v Britt v Kevin/.test(count()), count());
 tick('Steve Miller'); fire();
-ok('add my cart-mate: 5 bets, Tyler v Steve left out and said so', /^5 bets: /.test(count()) && /Not included \(same card\): Tyler v Steve/.test(count()), count());
+ok('v2098: add my cart-mate: still one game, and he is in it', /^One (Stroke play|Quota) game, winner takes: /.test(count()) && /Steve/.test(count()) && !/Not included/.test(count()), count());
 tick('Steve Miller', false); tick('Kevin Wells', false);
 ov.querySelector('#xb-kind').value = 'quota'; fire();
 ok('Quota hides net/gross and says "per point"', ov.querySelector('#xb-net-wrap').style.display === 'none' && /Per point/.test(ov.querySelector('#xb-pay option[value="per"]').textContent));
@@ -88,7 +88,7 @@ ok('builder buttons carry no inline style (commit guard)', [...ov.querySelectorA
   bn = banners(); reseed(); fn('bgXbetOpen')(A); ov = doc.getElementById('bg-xbet-ov');
   boxes().forEach(b => { b.checked = false; }); tick('Tyler OConnor'); tick('Kevin Wells'); tick('Chris Curry'); ov.querySelector('#xb-val').value = '10'; fire();
   await ov.querySelector('#xb-save').onclick();
-  ok('3 players incl. one not started: 3 more bets saved', Object.keys(A.xbets).length === 5, JSON.stringify(Object.values(A.xbets).map(b => b.names)));
+  ok('v2098: 3 players incl. one not started: ONE more bet saved, with all three names', Object.keys(A.xbets).length === 3 && Object.values(A.xbets).some(b => b.names.length === 3), JSON.stringify(Object.values(A.xbets).map(b => b.names)));
 
   // 4. the banners on both carts (engine result of what was just saved)
   reseed();
@@ -97,7 +97,7 @@ ok('builder buttons carry no inline style (commit guard)', [...ov.querySelectorA
   ok('my card: Stroke play banner, per stroke, gross, with the live status', /Stroke play \(cross-group\): Tyler vs Britt/.test(txt) && /5 per stroke/.test(txt) && /gross/.test(txt) && /Tyler leads \(by 12\) thru 12/.test(txt), txt.slice(0, 500));
   ok('my card: Quota banner, flat', /Quota \(cross-group\): Tyler vs Britt/.test(txt) && /20 flat/.test(txt), txt.slice(0, 700));
   ok('my card: the bet against the not-started player says it is waiting', /waiting for Chris/.test(txt), txt.slice(-500));
-  ok('my card: each of my bets has a remove link', bn.querySelectorAll('.bg-xbet-rm').length >= 3, String(bn.querySelectorAll('.bg-xbet-rm').length));
+  ok('my card: each of my bets has a remove link', bn.querySelectorAll('.bg-xbet-rm').length >= 2, String(bn.querySelectorAll('.bg-xbet-rm').length));
   { const d = doc.createElement('div'); doc.body.appendChild(d); w.__setGame(B); fn('_t2RenderCrossBanners')(B, d); fn('bgXbetButton')(B, d);
     ok('the OTHER card draws the same two bets with the same status', /Stroke play \(cross-group\): Tyler vs Britt/.test(d.textContent) && /Quota \(cross-group\)/.test(d.textContent) && /Tyler leads \(by 12\) thru 12/.test(d.textContent), d.textContent.slice(0, 500));
     ok('the OTHER card cannot remove a bet it did not set', d.querySelectorAll('.bg-xbet-rm').length === 0);

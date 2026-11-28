@@ -34,26 +34,26 @@ const { chromium } = require('playwright'), path = require('path');
     const read = () => p.evaluate(() => { const ov = document.getElementById('bg-el-sheet'); if (!ov) return null; const m = ov.querySelector('.modal').getBoundingClientRect();
       const rows = [...ov.querySelectorAll('.bg-el-sh-row')].map(r => { const st = c => { const e = r.querySelector('.' + c); return e ? e.innerText.replace(/\s+/g, ' ').trim() : null; };
         const boxes = [...r.querySelectorAll('.bg-el-sh-st')].map(x => x.getBoundingClientRect()); const rr = r.getBoundingClientRect();
-        return { who: r.querySelector('strong').innerText, hole: st('bg-el-sh-st-hole'), tot: st('bg-el-sh-st-tot'), kept: st('bg-el-sh-st-kept'), rnd: st('bg-el-sh-st-rnd'), sel: (r.querySelector('.bg-el-sh-btn.wolf-sel') || { dataset: {} }).dataset.elV,
+        return { who: r.querySelector('strong').innerText, hole: st('bg-el-sh-st-hole'), tot: st('bg-el-sh-st-tot'), kept: st('bg-el-sh-st-kept'), toss: st('bg-el-sh-st-toss'), sel: (r.querySelector('.bg-el-sh-btn.wolf-sel') || { dataset: {} }).dataset.elV,
           inside: boxes.every(x => x.left >= rr.left - 0.5 && x.right <= rr.right + 0.5 && x.width > 40), clip: [...r.querySelectorAll('.bg-el-sh-st b, .bg-el-sh-st > span')].some(x => x.scrollWidth > x.clientWidth + 1) }; });
       return { rows, over: document.documentElement.scrollWidth > innerWidth, left: m.left >= 0, right: m.right <= innerWidth + 0.5, tall: m.height <= innerHeight, scroll: ov.querySelector('.modal').scrollHeight > ov.querySelector('.modal').clientHeight + 1 }; });
     let S = await read();
     ok(S && S.rows.length === 4, 'A1 ' + tag + ' a row for every player', S);
     const R = k => S.rows.find(r => r.who.indexOf(k) === 0);
-    ok(R('Tyler').hole === 'E this hole' && R('Tyler').tot === 'E 11’s total' && R('Tyler').kept === '3/11 kept' && R('Tyler').rnd === '13 E round thru 3' && R('Tyler').sel === 'k', 'A2 ' + tag + ' Tyler (par, Keep lit): E this hole, total E, 3/11, round 13 E thru 3', R('Tyler'));
-    ok(R('Larry').hole === '+1 this hole' && R('Larry').tot === 'E 11’s total' && R('Larry').kept === '1/11 kept' && R('Larry').rnd === '15 +2 round thru 3' && R('Larry').sel === 'x', 'A3 ' + tag + ' Larry (bogey, Toss lit): the total and kept do not move; round 15 +2', R('Larry'));
-    ok(R('Steve').hole === '−1 this hole' && R('Steve').tot === '−1 11’s total' && R('Steve').kept === '3/11 kept' && R('Steve').rnd === '12 −1 round thru 3', 'A4 ' + tag + ' Steve (birdie kept on E): total −1, 3/11, round 12 −1', R('Steve'));
-    ok(R('Gregory').tot === 'E 11’s total' && R('Gregory').kept === '1/11 kept' && R('Gregory').rnd === '17 +4 round thru 3', 'A5 ' + tag + ' Gregory (two tossed, par kept): total E, 1/11, round 17 +4', R('Gregory'));
+    ok(R('Tyler').hole === 'E this hole' && R('Tyler').tot === 'E 11’s total' && R('Tyler').kept === '3/11 kept' && R('Tyler').toss === '7 tosses left' && R('Tyler').sel === 'k', 'A2 ' + tag + ' Tyler (par, Keep lit): E this hole, total E, 3/11, round 13 E thru 3', R('Tyler'));
+    ok(R('Larry').hole === '+1 this hole' && R('Larry').tot === 'E 11’s total' && R('Larry').kept === '1/11 kept' && R('Larry').toss === '5 tosses left' && R('Larry').sel === 'x', 'A3 ' + tag + ' Larry (bogey, Toss lit): the total and kept do not move; round 15 +2', R('Larry'));
+    ok(R('Steve').hole === '−1 this hole' && R('Steve').tot === '−1 11’s total' && R('Steve').kept === '3/11 kept' && R('Steve').toss === '7 tosses left', 'A4 ' + tag + ' Steve (birdie kept on E): total −1, 3/11, round 12 −1', R('Steve'));
+    ok(R('Gregory').tot === 'E 11’s total' && R('Gregory').kept === '1/11 kept' && R('Gregory').toss === '5 tosses left', 'A5 ' + tag + ' Gregory (two tossed, par kept): total E, 1/11, round 17 +4', R('Gregory'));
     ok(!S.over && S.left && S.right && S.rows.every(r => r.inside && !r.clip), 'A6 ' + tag + ' nothing runs off the side, every box inside its row, no clipped text', S);
     ok(S.tall, 'A7 ' + tag + ' the sheet fits the screen height (scrolls inside if it must)', S);
     // flip Larry to Keep with a real tap: his total and kept move, nobody else's
     await p.locator('#bg-el-sheet .bg-el-sh-row').nth(1).locator('.bg-el-sh-btn[data-el-v="k"]').scrollIntoViewIfNeeded(); await p.locator('#bg-el-sheet .bg-el-sh-row').nth(1).locator('.bg-el-sh-btn[data-el-v="k"]').tap(); await p.waitForTimeout(200);
     S = await read();
-    ok(R('Larry').tot === '+1 11’s total' && R('Larry').kept === '2/11 kept' && R('Larry').sel === 'k' && R('Tyler').tot === 'E 11’s total' && R('Steve').tot === '−1 11’s total', 'A8 ' + tag + ' tap Keep on Larry: his total goes to +1 and 2/11; the others stay', S.rows);
+    ok(R('Larry').tot === '+1 11’s total' && R('Larry').kept === '2/11 kept' && R('Larry').toss === '6 tosses left' && R('Larry').sel === 'k' && R('Tyler').tot === 'E 11’s total' && R('Steve').tot === '−1 11’s total', 'A8 ' + tag + ' tap Keep on Larry: his total goes to +1 and 2/11; the others stay', S.rows);
     await p.waitForTimeout(400);
     await p.locator('#bg-el-sheet .bg-el-sh-row').nth(1).locator('.bg-el-sh-btn[data-el-v="x"]').tap(); await p.waitForTimeout(200);
     S = await read();
-    ok(R('Larry').tot === 'E 11’s total' && R('Larry').kept === '1/11 kept', 'A9 ' + tag + ' tap Toss again: back to E and 1/11', R('Larry'));
+    ok(R('Larry').tot === 'E 11’s total' && R('Larry').kept === '1/11 kept' && R('Larry').toss === '5 tosses left', 'A9 ' + tag + ' tap Toss again: back to E and 1/11', R('Larry'));
     // the footer buttons are reachable with a real tap
     const foot = p.locator('#bg-el-sheet .bg-el-sh-foot .bg-btn').first(); await foot.scrollIntoViewIfNeeded(); const fb = await foot.boundingBox();
     ok(fb && fb.y >= 0 && fb.y + fb.height <= H + 0.5 && fb.height >= 44, 'A10 ' + tag + ' the bottom button can be scrolled into view and is a full tap target', fb);
@@ -105,9 +105,9 @@ const { chromium } = require('playwright'), path = require('path');
     // pick Stroke play: three pairs offered; Match play is now greyed and a tap on it does nothing
     const optTap = async v => { const o = p.locator('#t2-xbets-ov .bg-xb-opts[data-xb-for="t2xb-kind"] .bg-xb-opt[data-v="' + v + '"]'); await o.scrollIntoViewIfNeeded(); await o.tap(); await p.waitForTimeout(450); };
     await optTap('stroke'); S = await st();
-    ok(S.kind === 'stroke' && /^3 bets/.test(S.sum) && S.matchOff, 'B6 ' + tag + ' Stroke play with three ticked: three bets; Match play is greyed out', S);
+    ok(S.kind === 'stroke' && /^One Stroke play game, winner takes: Tyler v Bo v Kevin/.test(S.sum) && /^Add 1 bet/.test(S.btn) && S.matchOff, 'B6 ' + tag + ' Stroke play with three ticked: ONE game (v2098); Match play is greyed out', S);
     await p.evaluate(() => { const o = document.querySelector('#t2-xbets-ov .bg-xb-opts[data-xb-for="t2xb-kind"] .bg-xb-opt[data-v="match"]'); const r = o.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); (e || o).click(); }); await p.waitForTimeout(300); S = await st();
-    ok(S.kind === 'stroke' && /^3 bets/.test(S.sum), 'B7 ' + tag + ' tapping the greyed Match play changes nothing', S);
+    ok(S.kind === 'stroke' && /^One Stroke play game/.test(S.sum), 'B7 ' + tag + ' tapping the greyed Match play changes nothing', S);
     await tick('Bo Peterson'); S = await st();
     ok(!S.matchOff && /holes up and down/i.test(S.matchTxt), 'B8 ' + tag + ' back to two players: Match play is offered again', S);
     await optTap('match'); S = await st();

@@ -200,16 +200,16 @@ console.log('\n== 8. v2046: 3+ players = everyone against everyone; a group that
   const b = grp('M2', 'm2', [{ name: 'Britt Hall', hcp: 20, scores: flat(18, 5) }, { name: 'Brian Myers', hcp: 12, scores: flat(18, 6) }], { group: 2 });
   const others = [{ name: 'Britt Hall', card: 'M2' }, { name: 'Brian Myers', card: 'M2' }, { name: 'Tommy Hall', card: 'u:tommy hall' }];
   let d = many(a, { kind: 'stroke', names: ['Tyler OConnor', 'Britt Hall', 'Brian Myers'], others: others, value: 5, net: false });
-  check('3 players, two on one card: 2 bets, the same-card pair left out', d && d.bets.length === 2 && d.same.length === 1 && d.same[0].join('|') === 'Britt Hall|Brian Myers', JSON.stringify(d));
+  check('v2098: 3 players, two on one card: ONE game of three', d && d.bets.length === 1 && d.bets[0].names.length === 3 && d.same.length === 0, JSON.stringify(d));
   d = many(a, { kind: 'stroke', names: ['Tyler OConnor', 'Steve Miller', 'Britt Hall', 'Brian Myers'], others: others, value: 5, net: false });
-  check('2 v 2 across cards: 4 bets', d.bets.length === 4 && d.same.length === 2);
+  check('v2098: 2 v 2 across cards: ONE game of four', d.bets.length === 1 && d.bets[0].names.length === 4);
   check('all on one card: refused', typeof many(a, { kind: 'stroke', names: ['Tyler OConnor', 'Steve Miller'], others: others, value: 5 }) === 'string');
   check('one player: refused', typeof many(a, { kind: 'quota', names: ['Tyler OConnor'], others: others, value: 5 }) === 'string');
   a.xbets = {}; d.bets.forEach((x, i) => { a.xbets['k' + i] = x; });
   let r = run(a, b);
-  // gross: Tyler 72, Steve 90, Britt 90, Brian 108. T v Britt +5, T v Brian +5, Steve v Britt tie 0, Steve v Brian +5
-  const by = {}; r.nassaus.forEach(n => { by[n.aKey] = (by[n.aKey] || 0) + n.aNet; by[n.bKey] = (by[n.bKey] || 0) + n.bNet; });
-  check('4 bets settle: Tyler +10, Steve +5, Britt -5, Brian -10', r.nassaus.length === 4 && by['tyler oconnor'] === 10 && by['steve miller'] === 5 && by['britt hall'] === -5 && by['brian myers'] === -10, JSON.stringify(by));
+  // v2098: one game. gross: Tyler 72, Steve 90, Britt 90, Brian 108 -> Tyler takes 5 from each of the three
+  const by = {}; r.nassaus.forEach(n => { by[n.aKey] = (by[n.aKey] || 0) + n.aNet; by[n.bKey] = (by[n.bKey] || 0) + n.bNet; }); (r.nassauGroups || []).forEach(G => Object.keys(G.money).forEach(k => { by[k] = (by[k] || 0) + G.money[k]; }));
+  check('one game of four settles: Tyler +15, the other three -5', r.nassaus.length === 0 && r.nassauGroups.length === 1 && by['tyler oconnor'] === 15 && by['steve miller'] === -5 && by['britt hall'] === -5 && by['brian myers'] === -5, JSON.stringify(by));
   check('zero-sum', zs(r) === 0);
   // Tommy's group has not started: the bet waits while anything is open, and is reported once all are finished
   const live = grp('M3', 'm3', [{ name: 'Tyler OConnor', hcp: 2, scores: flat(9, 4).concat(flat(9, null)) }, { name: 'Steve Miller', hcp: 6, scores: flat(9, 5).concat(flat(9, null)) }], { group: 1, unfinished: true });
