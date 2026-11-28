@@ -1578,6 +1578,7 @@ The **fewest total putts over 18** takes the prize pool. **Turning this on switc
 Everyone puts in the same entry, but **only your best 11 holes count** (6 on a nine-hole round). The catch: you have to decide **right after each hole** whether that hole is one of your 11.
 
 - **One sheet per hole.** Enter everyone's score as usual. When the last score for the hole is in, a sheet pops up: **"Hole 5 — keep or toss?"** with every player listed, what they made in plain words (*made par*, *made bogey*, *made double*, *made triple*, then *+4* and up), their score to par, and two big buttons each — **Keep** and **Toss**.
+  - **When putts (or fairways, a greenie, closest to the pin) are tracked,** the sheet waits for them: it opens once the rest of the hole is entered, not on the last score. Tapping **Next hole** always asks first, whatever is still missing.
 - **The app suggests, you confirm.** Par or better starts on **Keep**; anything worse starts on **Toss**. Flip any player with one tap, then tap **Next hole → GPS** or **Next hole → Scorecard**. That one tap saves the whole group's answers and takes you to the next hole. (On the last hole, or on a sheet for a hole you have already left, the button is a plain **Done**.)
 - **Nothing is asked until every score is in.** While the group is still entering scores the 11's card just says *"Score first"* or *"Waiting on scores"*. The sheet then pops up **once**.
 - **The ✕ in the corner** closes the sheet without saving if you need to fix a score first. The 11's card then shows *"Keep or toss before the next hole"* with a **Keep** / **Toss** pair for each player, and the Board has a **"Keep or toss — hole N"** button that reopens the sheet.
@@ -2246,6 +2247,8 @@ Two clearly separate ideas:
 **Tap-to-pair matchups.** For team games, tap a player, then a teammate → a pair; tap a pair, then a pair on the other side → a match. **⚖️ Auto-pair by handicap** / **🔀 Shuffle** do it for you. Ryder Cup uses the same builder. **Match play** in an event has one **"Units per match — every match"** and one **"Net or gross — every match"** header instead of per-match fields.
 
 Configure Day starts clean for every new event and every new day — no carried-over ticks, hole chips or units — and keeps your work until you tap **Save Day**. The CTP hole picker shows par 3s only.
+
+**Three-player games in a bigger group.** **Splix 6's** and **Niners** are three-player games. A group of 3, 4 or 5 can switch either one on under *your group's games* and tap the three who are playing; the fourth (or fifth) simply is not in that game. It saves only with exactly three picked.
 
 ### Whole-Field 11's and Team 11's *(new)*
 
