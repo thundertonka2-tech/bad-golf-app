@@ -1,5 +1,5 @@
 # Bad Golf App — Complete User Documentation
-**Build Version:** v2026.11.2101
+**Build Version:** v2026.11.2102
 **Documentation Date:** November 2026
 **Audience:** Non-technical users, Kevin, and support staff
 
@@ -691,10 +691,13 @@ Under the score buttons, the scorecard now opens as **one big row per player**, 
   - each open card keeps its **Hole / Par / HCP / Score** lines and adds **one game line** underneath: *1↑ / AS / 2↓* on Match, *+2 / −1* on Units, points on Quota, to-par on 11's with **tossed holes crossed out**;
   - a player in **two matches** gets one line per match, each named for the opponent (*"Match v Kevin W."*);
   - a player who is not in that game sits at the bottom and says **"Not in this game"**.
-  The tab you pick is remembered for the round and is the same tab the Classic scorecard opens on.
+  The tab you pick is remembered for the round and is the same tab the Standard scorecard opens on.
 - **Team rounds — Scramble and Ryder Cup:** one card **per team**, with every partner's circle side by side, the team's score to par as the big number, and the team's hole-by-hole card inside (Hole, HCP, Par, Score — plus the Format line on Ryder Cup and the Match line on a match-play scramble). Your own team's card starts open. Team scores are entered with the score buttons, not by tapping the card.
 - **Team best ball (tournament carts):** below the player cards, a dashed **team card** shows all partners' circles, the team's best ball on every hole and its total to par.
-- **Classic scorecard:** the button at the top of the section switches back to the full table with yardages. Tap **New scorecard** to return. The app remembers your choice on that phone.
+- **Standard / Tiles:** the full-width button at the top of the section switches to the **Standard** scorecard (the full table with yardages). Tap **Tiles** to return. The app remembers your choice on that phone.
+- **One line of game tabs.** Strokes, Units and each game's tab sit on a single line; with many games the line slides sideways and the tab you are on stays in view.
+- **On the GPS screen too.** The **Card** button on the GPS screen opens these same tiles for your group (strokes: gross to par with net under it; your own tile open). **Standard** at the top right switches to the full scorecard — in a tournament that is where **Full field / My group** lives — and **Tiles** switches back. The phone remembers which one you chose. A team-only round (a scramble) keeps the standard scorecard there.
+- **Auto-advance** (GPS / Scorecard / Off) is now the last thing at the bottom of the Score screen.
 
 ### Editing a Score Without Leaving the Card
 
