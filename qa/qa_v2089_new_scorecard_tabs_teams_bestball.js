@@ -53,7 +53,7 @@ const { chromium } = require('playwright'), path = require('path');
   ok(R.cards.every(c => { const got = lineOf(c, 0), exp = R.classic[c.pid].holes; return got.length === 18 && got.every((v, h) => v === (exp[h] === '' || exp[h] == null ? '·' : exp[h])); }), '...each open card adds a Units line under the scores, hole by hole equal to the classic card', R.cards.map(c => lineOf(c, 0).join(' ')).slice(0, 1));
   ok(R.cards.every(c => c.scores.length === 18 && c.btns === 18 && c.labs.join().includes('Score') && c.labs.join().includes('Units')), '...and the Hole / Par / HCP / Score lines are still there (scores plus a game line)', R.cards[0].labs);
   // tap to edit still works on a game tab
-  await p.locator('.bg-ss-card[data-ss-pid="p1"] button.bg-ss-cell[data-ss-hole="4"]').tap(); await p.waitForTimeout(250);
+  await p.locator('#bg-sc-stand .bg-ss-card[data-ss-pid="p1"] button.bg-ss-cell[data-ss-hole="4"]').tap(); await p.waitForTimeout(250);
   ok(await p.evaluate(() => { const o = document.getElementById('bg-hole-edit'); const t = !!o && /Kevin/.test(o.innerText); try { bgCloseHoleScoreEdit(); } catch (e) {} return t; }), 'tapping a score on a game tab still opens the score editor');
   // Quota
   await tapTab(p, 'quota'); R = await read(p, true);

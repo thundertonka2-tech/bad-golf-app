@@ -58,17 +58,17 @@ const { chromium } = require('playwright'), path = require('path');
   const sz = await p.evaluate(() => { const f = s => parseFloat(getComputedStyle(document.querySelector(s)).fontSize); const cells = [...document.querySelectorAll('.bg-ss-cell')].map(x => x.getBoundingClientRect()); return { name: f('.bg-ss-name'), big: f('.bg-ss-big'), score: f('.bg-ss-cell .bg-ss-mark'), hole: f('.bg-ss-hn'), par: f('.bg-ss-pr'), hc: f('.bg-ss-hc'), meta: f('.bg-ss-meta'), cellH: Math.min(...cells.map(r => r.height)), rowH: document.querySelector('.bg-ss-row').getBoundingClientRect().height, old: parseFloat(getComputedStyle(document.querySelector('#scorecard-score-tab td') || document.body).fontSize) }; });
   ok(sz.name >= 20 && sz.big >= 28 && sz.score >= 19 && sz.hole >= 15 && sz.par >= 15 && sz.hc >= 14 && sz.meta >= 15 && sz.cellH >= 44 && sz.rowH >= 60, 'everything is bigger: name 20px, to par 28px, scores 19px, hole / par 15px, tap targets 44px+', sz);
   // tap to toggle
-  await p.locator('.bg-ss-card[data-ss-pid="p2"] .bg-ss-row').tap(); await p.waitForTimeout(150);
+  await p.locator('#bg-sc-stand .bg-ss-card[data-ss-pid="p2"] .bg-ss-row').tap(); await p.waitForTimeout(150);
   S = await snap(p);
   ok(S.cards.filter(c => c.open).map(c => c.id).sort().join() === 'p0,p2', 'tapping another player opens his card (mine stays open)', S.cards.map(c => c.id + ':' + c.open));
-  await p.locator('.bg-ss-card[data-ss-pid="p0"] .bg-ss-row').tap(); await p.waitForTimeout(150);
+  await p.locator('#bg-sc-stand .bg-ss-card[data-ss-pid="p0"] .bg-ss-row').tap(); await p.waitForTimeout(150);
   S = await snap(p);
   ok(S.cards.filter(c => c.open).map(c => c.id).join() === 'p2', 'tapping an open card closes it');
   await p.evaluate(() => renderScoreEntry()); await p.waitForTimeout(150);
   S = await snap(p);
   ok(S.cards.filter(c => c.open).map(c => c.id).join() === 'p2', 'what I opened / closed survives a repaint (it is not forced back open)');
   // tap a score -> the editor, for any player and any hole, played or not
-  await p.locator('.bg-ss-card[data-ss-pid="p2"] .bg-ss-cell[data-ss-hole="3"]').tap(); await p.waitForTimeout(250);
+  await p.locator('#bg-sc-stand .bg-ss-card[data-ss-pid="p2"] .bg-ss-cell[data-ss-hole="3"]').tap(); await p.waitForTimeout(250);
   let ed = await p.evaluate(() => { const o = document.getElementById('bg-hole-edit'); return o ? o.innerText.replace(/\s+/g, ' ').slice(0, 160) : null; });
   ok(ed && /Christopher/.test(ed) && /3/.test(ed), 'tapping a score opens the same score editor as the old card (Christopher, hole 3)', ed);
   const chg = await p.evaluate(async () => { const g = state.game, before = g.scores.p2[2]; const o = document.getElementById('bg-hole-edit'); const btns = [...o.querySelectorAll('button')]; const minus = () => [...document.getElementById('bg-hole-edit').querySelectorAll('button')].find(x => x.innerText.trim() === '\u2212' || x.innerText.trim() === '-'); minus().click(); await new Promise(r => setTimeout(r, 250)); const sv = [...(document.getElementById('bg-hole-edit') || document.createElement('div')).querySelectorAll('button')].find(x => /^done$/i.test(x.innerText.trim())); if (sv) sv.click(); await new Promise(r => setTimeout(r, 300)); return { before, after: g.scores.p2[2], labels: btns.map(x => x.innerText.trim()).slice(0, 14), open: !!document.getElementById('bg-hole-edit') }; });
@@ -76,7 +76,7 @@ const { chromium } = require('playwright'), path = require('path');
   await p.evaluate(() => { try { bgCloseHoleScoreEdit(); } catch (e) {} }); await p.waitForTimeout(150);
   const shown = await p.evaluate(() => { const c = document.querySelector('.bg-ss-card[data-ss-pid="p2"] .bg-ss-cell[data-ss-hole="3"] .bg-ss-mark'); return c ? c.innerText : null; });
   ok(shown === '6', '...and the new card shows the new score straight away', shown);
-  await p.locator('.bg-ss-card[data-ss-pid="p2"] .bg-ss-cell[data-ss-hole="17"]').tap(); await p.waitForTimeout(250);
+  await p.locator('#bg-sc-stand .bg-ss-card[data-ss-pid="p2"] .bg-ss-cell[data-ss-hole="17"]').tap(); await p.waitForTimeout(250);
   ed = await p.evaluate(() => { const o = document.getElementById('bg-hole-edit'); const t = o ? o.innerText.replace(/\s+/g, ' ').slice(0, 120) : null; try { bgCloseHoleScoreEdit(); } catch (e) {} return t; });
   ok(ed && /17/.test(ed), 'a hole with no score yet can be tapped too (hole 17)', ed);
   // classic switch
