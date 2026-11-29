@@ -1,5 +1,5 @@
 # Bad Golf App — Complete User Documentation
-**Build Version:** v2026.11.2099
+**Build Version:** v2026.11.2100
 **Documentation Date:** November 2026
 **Audience:** Non-technical users, Kevin, and support staff
 
@@ -1280,6 +1280,7 @@ Swipe between them. **Distance** (hole, par, FRONT / MID / BACK from the watch's
 
 - **Scoring** lists every player in the group with you first; tap a name to score them. − / + or the crown set strokes (+ on an empty hole starts at par, − at a birdie, like the phone).
 - **Who you can score follows the phone's rules:** anyone in a casual round; **only the group's scorekeeper** in an event (others show 🔒); your opponent only in a bracket.
+- **Every phone follows the group to the next hole.** When the scorekeeper finishes a hole and moves on, the other phones in the group move with them. Looking ahead at a later hole (on GPS or the Score screen) is just looking — it does not move anyone else's phone, and a phone is only ever taken to a hole the group has actually reached.
 - **Hole stats** appear when the round tracks them: **putts** (+ starts at 2, − on empty = chip-in), **fairway ← L · Hit · R →** on par 4s and 5s, **penalties** 0–3, and **GIR** worked out on the phone and shown read-only.
 - Scores write straight through to the phone's round (the phone toasts **"⌚ Score from your watch saved"**), go through the same protected save path as a tap, and fill junk games and the 3-putt snake exactly like the phone. **Out of range?** They queue and flush when the watch reconnects. Latest entry wins when two devices touch the same cell.
 - **Haptics:** a tap when another player's score lands; a stronger tap when you win a skin, closest-to-the-pin or a greenie, and on birdies, a new hole and the final score.
