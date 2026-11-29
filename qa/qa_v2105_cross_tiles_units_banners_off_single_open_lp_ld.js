@@ -45,7 +45,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       const two = await go(['quota', 'skins']); const lone = await go(['hammer']); return { one, closed, stays, reopened, two, lone }; });
     ok(A.one.score.n === 1 && A.one.score.open === 1 && A.one.gps.n === 1 && A.one.gps.open === 1, 'A1 ' + tag + ' one game: its tile starts open on the Score screen and on the GPS Card', A.one);
     ok(A.closed === 0 && A.stays === 0 && A.reopened === 1, 'A2 ' + tag + ' a tap closes it, it stays closed through a repaint, a tap opens it again', A);
-    ok(A.two.score.n === 2 && A.two.score.open === 0 && A.two.gps.open === 0, 'A3 ' + tag + ' two games: both start closed, on both screens', A.two);
+    ok(A.two.score.n === 2 && A.two.score.open === 0 && A.two.gps.open === 2, 'A3 ' + tag + ' two games: both start closed on the Score screen (on the GPS Card my games start open, v2107)', A.two);
     ok(A.lone.score.n === 1 && A.lone.score.open === 1, 'A4 ' + tag + ' a lone units-only game (Hammer) starts open too', A.lone);
     // ============ B. Long Putt / Long Drive bubbles ============
     const B = await p.evaluate(async () => { const { mk, cat } = window.__LIB; const g = mk(); ['quota', 'skins', 'longPutt', 'longDrive'].forEach(k => { g.games[k] = cat[k][0]; }); _bgGT.openScore = {}; state.game = g; switchTab('board'); await new Promise(r => setTimeout(r, 200));
@@ -96,7 +96,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     await ctx.close();
   }
   const src = fs.readFileSync(FILE, 'utf8');
-  ok(src.indexOf("close(); bgGoGameTile(/long putt/i);") > 0 && src.indexOf("close(); bgGoGameTile(/long drive/i);") > 0, 'E1 the Long Putt and Long Drive bubbles are wired to their tiles');
+  ok(src.indexOf("bgGoGameTile(/long putt/i);") > 0 && src.indexOf("bgGoGameTile(/long drive/i);") > 0, 'E1 the Long Putt and Long Drive bubbles are wired to their tiles');
   await b.close();
   fails.forEach(f => console.log('  FAIL  ' + f));
   console.log(fails.length ? ('FAILED ' + (n - fails.length) + '/' + n) : ('ALL ' + n + '/' + n + ' CHECKS PASSED'));

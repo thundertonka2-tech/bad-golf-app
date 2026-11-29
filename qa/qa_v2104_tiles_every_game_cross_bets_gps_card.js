@@ -74,8 +74,8 @@ const { chromium } = require('playwright'), path = require('path');
       const pr = panel.getBoundingClientRect(); r0.clip = c1.filter(c => { const r = c.getBoundingClientRect(); return r.right > pr.right + 1 || r.left < pr.left - 1; }).length;
       document.getElementById('gps-sc-view').click(); await new Promise(r => setTimeout(r, 300)); r0.stdHasGames = !!document.getElementById('gps-game-tiles'); try { localStorage.removeItem('bg_gps_card_view'); } catch (e) {}
       panel.style.display = 'none'; panel.classList.remove('is-open'); return r0; });
-    ok(C.shown && C.below && C.n === C.score && C.n >= 9 && C.open === 0 && C.playerTiles >= 4, 'C1 ' + tag + ' GPS Card: a Games section under the player tiles, the same game tiles as the Score screen, closed to start', C);
-    ok(C.afterTap === 1 && C.clip === 0 && !C.stdHasGames, 'C2 ' + tag + ' GPS Card: a tap opens a game tile there; nothing leaves the sheet; the Standard scorecard is unchanged', C);
+    ok(C.shown && C.below && C.n === C.score && C.n >= 9 && C.open === C.n && C.playerTiles >= 4, 'C1 ' + tag + ' GPS Card: a Games section under the player tiles, the same game tiles as the Score screen; my games open (v2107)', C);
+    ok(C.afterTap === C.n - 1 && C.clip === 0 && !C.stdHasGames, 'C2 ' + tag + ' GPS Card: a tap closes a game tile there; nothing leaves the sheet; the Standard scorecard is unchanged', C);
     // ============ D. cross bets: a tile each, on the Score screen, the leaderboard and the GPS Card ============
     const D = await p.evaluate(async () => {
       const PARS = [4,4,5,3,4,4,4,3,4,4,4,3,4,5,4,5,3,4], SIS = [9,11,3,15,13,1,7,17,5,8,10,18,14,12,6,4,16,2]; const TID = '00000000-0000-4000-8000-000000002104';
