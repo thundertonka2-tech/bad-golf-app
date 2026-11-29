@@ -19,6 +19,7 @@ const { chromium } = require('playwright'), path = require('path');
     if (opt.games.scramble) { g.scrambleData = {}; for (let h = 0; h < 12; h++) g.scrambleData[h + 1] = { teamA: PARS[h] + [0,-1,0,0,1,0,-1,0,0,0,0,-1][h], teamB: PARS[h] + [1,0,0,-1,0,1,0,0,1,0,-1,0][h] }; }
     saveGame = async () => true; window.__me = opt.me === undefined ? 'p0' : opt.me; gpsResolveMyId = () => window.__me;
     try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); localStorage.removeItem('bg_sc_view'); } catch (e) {}
+    try { _bgScStand.tabsInTiles = true; } catch (e) {}   // v2103: game tabs on the TILES were retired (each game has its own tile; tabs live in the Standard view). This script still exercises that tabbed-tile code, which is kept behind this switch.
     state.game = g; state.currentHole = 15; state.viewOnlyMode = false; switchTab('score'); state.currentHole = 15; renderScoreEntry();
     await new Promise(r => setTimeout(r, 300));
     document.querySelectorAll('body *').forEach(e => { const cs = getComputedStyle(e); if (cs.position === 'fixed' && !e.querySelector('#bg-sc-stand') && e.id !== 'bg-hole-edit') e.style.visibility = 'hidden'; });

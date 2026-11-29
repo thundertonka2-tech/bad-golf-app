@@ -38,6 +38,7 @@ const { chromium } = require('playwright'), path = require('path');
     uiConfirm = async () => true;
     gpsResolveMyId = () => 't2p0';
     try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); } catch (e) {}
+    try { _bgScStand.tabsInTiles = true; } catch (e) {}   // v2103: game tabs on the TILES were retired (each game has its own tile; tabs live in the Standard view). This script still exercises that tabbed-tile code, which is kept behind this switch.
     state.game = g; state.currentHole = opt.hole || 18; state.viewOnlyMode = false; switchTab('score'); renderScoreEntry();
     await new Promise(r => setTimeout(r, 500));
     ['auth-modal', 'new-round-confirm-modal'].forEach(id => { const m = document.getElementById(id); if (m) m.style.display = 'none'; });

@@ -1,5 +1,5 @@
 # Bad Golf App — Complete User Documentation
-**Build Version:** v2026.11.2102
+**Build Version:** v2026.11.2103
 **Documentation Date:** November 2026
 **Audience:** Non-technical users, Kevin, and support staff
 
@@ -695,7 +695,10 @@ Under the score buttons, the scorecard now opens as **one big row per player**, 
 - **Team rounds — Scramble and Ryder Cup:** one card **per team**, with every partner's circle side by side, the team's score to par as the big number, and the team's hole-by-hole card inside (Hole, HCP, Par, Score — plus the Format line on Ryder Cup and the Match line on a match-play scramble). Your own team's card starts open. Team scores are entered with the score buttons, not by tapping the card.
 - **Team best ball (tournament carts):** below the player cards, a dashed **team card** shows all partners' circles, the team's best ball on every hole and its total to par.
 - **Standard / Tiles:** the full-width button at the top of the section switches to the **Standard** scorecard (the full table with yardages). Tap **Tiles** to return. The app remembers your choice on that phone.
-- **One line of game tabs.** Strokes, Units and each game's tab sit on a single line; with many games the line slides sideways and the tab you are on stays in view.
+- **Game tabs live in the Standard scorecard.** The tiles show strokes only (gross to par, net under it). Tap **Standard** and the Strokes / Units / game tabs are there on one line; with many games the line slides sideways and the tab you are on stays in view.
+- **Games — a tile for every game.** Under the scorecard, a **Games** section has one tile per game being played (Skins, Quota, Stableford, 11's, Nassau, Closest to the Pin…). Each shows the game, its terms and who is leading; tap a tile to open it: a row per player with his circle and his number, or a row per hole for games like Skins. Buttons such as **Show all 18 holes** are inside the tile.
+- **A GPS bubble takes you to its game.** Tap the Quota, 11's, Stableford, Bingo Bango Bongo, Split Sixes, Niners, Nassau or Pot of Gold bubble on the GPS screen and you land on the Score screen with **that game's tile open and on screen** and the other game tiles closed. (Long Putt and Long Drive bubbles still go to where you enter them.)
+- **Round time** (for example `⏱ 14m · live`) sits beside the Scorecard title on the Score screen as well as on the leaderboard.
 - **On the GPS screen too.** The **Card** button on the GPS screen opens these same tiles for your group (strokes: gross to par with net under it; your own tile open). **Standard** at the top right switches to the full scorecard — in a tournament that is where **Full field / My group** lives — and **Tiles** switches back. The phone remembers which one you chose. A team-only round (a scramble) keeps the standard scorecard there.
 - **Auto-advance** (GPS / Scorecard / Off) is now the last thing at the bottom of the Score screen.
 
@@ -919,10 +922,10 @@ Every printed units figure is a **whole number**: fractions of .50 and under rou
 3. **Scope chips** — **🏆 Tournament total** / **👥 Group total** *(tournament rounds only; a casual round shows no chips)*
 4. **Unit Totals — who trails who**, with **📋 Every game — who won what** and **📲 Text Final Standings**
 5. **Event prize pools** *(tournament rounds under Tournament total only)*
-6. **Units standings**
-7. **Per-game breakdown** (its own card)
+6. **Units standings** — a rounded tile per player: place, his circle, name and handicap, strokes so far underneath, and his units as the big number on the right (green ahead, red behind)
+7. **Per-game breakdown** (its own card) — a tile per player: circle, name, his total, and a small box for each game with what it gave or cost him. Nothing to swipe sideways
 8. **Scorecard**
-9. **Game results** — the per-hole detail (`H16: Marcus Reed +15.00 units`, carries, **"Show all 18 holes"**)
+9. **Game results** — a tile per game, all open (the same tiles as the Score screen's Games section). **Standard** on the title switches to the older text list and **Tiles** switches back; the phone remembers. The per-hole detail (`H16: Marcus Reed +15.00 units`, carries, **"Show all 18 holes"**)
 10. **Actions** — Back · Home · Finish round · Invite friends · Edit round settings · Edit scorecard
 
 **Unit Totals is deliberately first.** The invite and edit buttons used to sit above the units; they're below **Game results** now.
@@ -975,7 +978,7 @@ While a round is unfinished, the **Unit Totals** heading carries a **"Running to
 
 ### Games & Units Chips
 
-**Per-game breakdown table:**
+**Per-game breakdown:** *(shown as a tile per player; the columns below are the boxes on each tile)*
 - **Games that actually gave out units sort to the front** of the horizontally-scrolling table; configured-but-empty prize pools move to the end. Nothing is dropped — *"the table is missing games we played"* was almost always games scrolled off to the right
 - Each group side game gets **its own named column** (Nassau, Birdie Bump, Stroke play…). The old catch-all **"Group games"** column only appears if there's group units that can't be attributed to a named game — so if you see it, it means something
 - **"Skins won"** shows your **net** (unit totals minus entry) with the skin count in parentheses, e.g. `+13.33 units (2)`
