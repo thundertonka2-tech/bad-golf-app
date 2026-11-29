@@ -1,5 +1,5 @@
 # Bad Golf App — Complete User Documentation
-**Build Version:** v2026.11.2100
+**Build Version:** v2026.11.2101
 **Documentation Date:** November 2026
 **Audience:** Non-technical users, Kevin, and support staff
 
@@ -677,8 +677,8 @@ Once the last score on a hole goes in, the app can move to the next hole for you
 Under the score buttons, the scorecard now opens as **one big row per player**, built to be read at arm's length:
 
 - **Who:** the player's **profile photo**, or a colored circle with his initials. Every player in the group gets a **different color**. Two players with the same first name show a last initial — **Kevin W.** and **Kevin B.**
-- **Handicap:** a blue **HCP 12** tag on every row.
-- **Where he stands:** his **place** (ties show a **T**), a large **score to par**, then *"thru 14"* and **gross · net** totals. Players are listed **low to high** — on net when anyone is getting strokes, on gross when nobody is.
+- **Handicap:** a blue **HCP 12** tag on every row. It is the handicap for **the game being played**: in a tournament, the main game's own percentage (a net game at 85% shows *HCP 3 (85%)* for a 4); in any other round, the percentage the net games on the card share. If the games use different percentages, or none sets one, it is the round's own handicap.
+- **Where he stands:** his **place** (ties show a **T**), then a large **gross score to par** for the holes played so far — the big number is always gross. Under it: *"thru 14"* and **Net −2 · 64 gross** (net to par first, then total strokes; the net part is left off when the round has no handicaps or the player plays gross). Players are listed **low to high on the big gross number**.
 - **Your own card starts open; everyone else's is collapsed.** Tap any row to open or close it.
 - **An open card** shows each nine on its own block: **Hole**, **Par**, **HCP** (the hole's handicap) and **Score**. A **white dot** above a score means he gets a stroke on that hole. The end of each nine shows the **gross with the net underneath**, and a **Total** line gives gross, net and net to par.
 - **Birdies are circled, bogeys are boxed, doubles or worse are filled in.**
