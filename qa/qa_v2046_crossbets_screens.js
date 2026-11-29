@@ -30,6 +30,9 @@ w.eval('_t2RefreshCrossGpsCache = async () => {};');
 const reseed = () => { w._t2CrossGps = { tid: TID, at: Date.now(), t: t, rows: rows }; };
 const banners = () => { const d = doc.createElement('div'); doc.body.appendChild(d); try { fn('_t2RenderCrossBanners')(A, d); } catch (e) {} fn('bgXbetButton')(A, d); return d; };
 
+// v2105 (Tyler: "lets remove them"): the bets are tiles in the Games section now; the banner area keeps the warnings and the button.
+const tiles = (G) => { const d = doc.createElement('div'); doc.body.appendChild(d); try { d.innerHTML = fn('bgGtHtml')(G, fn('bgGtCrossTiles')(G), 'board'); } catch (e) { d.textContent = 'ERR ' + e; } return d; };
+
 // 1. the entry button
 let bn = banners();
 const addBtn = bn.querySelector('.bg-xbet-add');
@@ -93,14 +96,16 @@ ok('builder buttons carry no inline style (commit guard)', [...ov.querySelectorA
   // 4. the banners on both carts (engine result of what was just saved)
   reseed();
   bn = banners();
-  const txt = bn.textContent;
-  ok('my card: Stroke play banner, per stroke, gross, with the live status', /Stroke play \(cross-group\): Tyler vs Britt/.test(txt) && /5 per stroke/.test(txt) && /gross/.test(txt) && /Tyler leads \(by 12\) thru 12/.test(txt), txt.slice(0, 500));
-  ok('my card: Quota banner, flat', /Quota \(cross-group\): Tyler vs Britt/.test(txt) && /20 flat/.test(txt), txt.slice(0, 700));
+  const txt = bn.textContent; let tl = tiles(A); const ttxt = tl.textContent;
+  ok('my card: the banners no longer list the bets (v2105)', !/\(cross-group\)/.test(txt), txt.slice(0, 300));
+  ok('my card: Stroke play tile, per stroke, gross, with the live status', /Stroke play: Tyler vs Britt/.test(ttxt) && /5 per stroke/.test(ttxt) && /gross/.test(ttxt) && /Tyler leads \(by 12\) thru 12/.test(ttxt), ttxt.slice(0, 500));
+  ok('my card: Quota tile, flat', /Quota: Tyler vs Britt/.test(ttxt) && /20 flat/.test(ttxt), ttxt.slice(0, 700));
+  ok('my card: the per-stroke tile carries running units (12 strokes x 5 = 60)', /\+60/.test(ttxt) && /-60/.test(ttxt) && /if it ended now/.test(ttxt), ttxt.slice(0, 700));
   ok('my card: the bet against the not-started player says it is waiting', /waiting for Chris/.test(txt), txt.slice(-500));
-  ok('my card: each of my bets has a remove link', bn.querySelectorAll('.bg-xbet-rm').length >= 2, String(bn.querySelectorAll('.bg-xbet-rm').length));
-  { const d = doc.createElement('div'); doc.body.appendChild(d); w.__setGame(B); fn('_t2RenderCrossBanners')(B, d); fn('bgXbetButton')(B, d);
-    ok('the OTHER card draws the same two bets with the same status', /Stroke play \(cross-group\): Tyler vs Britt/.test(d.textContent) && /Quota \(cross-group\)/.test(d.textContent) && /Tyler leads \(by 12\) thru 12/.test(d.textContent), d.textContent.slice(0, 500));
-    ok('the OTHER card cannot remove a bet it did not set', d.querySelectorAll('.bg-xbet-rm').length === 0);
+  ok('my card: each of my bets has a Remove button in its tile', tl.querySelectorAll('[data-gt-xrm]').length >= 2, String(tl.querySelectorAll('[data-gt-xrm]').length));
+  { w.__setGame(B); const d = tiles(B);
+    ok('the OTHER card draws the same two bets with the same status', /Stroke play: Tyler vs Britt/.test(d.textContent) && /Quota: /.test(d.textContent) && /Tyler leads \(by 12\) thru 12/.test(d.textContent), d.textContent.slice(0, 500));
+    ok('the OTHER card cannot remove a bet it did not set', d.querySelectorAll('[data-gt-xrm]').length === 0);
     ok('the OTHER card does not see bets it is not in', !/Kevin/.test(d.textContent.replace(/Cross bet with other groups.*/, '')), d.textContent.slice(0, 400));
     w.__setGame(A); }
 
@@ -109,8 +114,8 @@ ok('builder buttons carry no inline style (commit guard)', [...ov.querySelectorA
   w.eval('uiConfirm = async () => true;');
   await fn('bgXbetRemove')(A, rmId);
   ok('remove marks the bet off (kept as a tombstone so the other phone drops it too)', A.xbets[rmId].off === true && A.xbets[rmId].offAt > 0);
-  reseed(); bn = banners();
-  ok('removed bet is gone from the banners, the stroke bet stays', !/Quota \(cross-group\): Tyler vs Britt/.test(bn.textContent) && /Stroke play \(cross-group\): Tyler vs Britt/.test(bn.textContent));
+  reseed(); bn = banners(); tl = tiles(A);
+  ok('removed bet is gone from the tiles, the stroke bet stays', !/Quota: Tyler vs Britt/.test(tl.textContent) && /Stroke play: Tyler vs Britt/.test(tl.textContent), tl.textContent.slice(0, 400));
   w.eval('uiConfirm = async () => false;');
   const keep = Object.keys(A.xbets).find(id => !A.xbets[id].off);
   await fn('bgXbetRemove')(A, keep);
