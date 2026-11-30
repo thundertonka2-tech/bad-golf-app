@@ -1,5 +1,5 @@
 # Bad Golf App — Complete User Documentation
-**Build Version:** v2026.11.2110
+**Build Version:** v2026.11.2111
 **Documentation Date:** November 2026
 **Audience:** Non-technical users, Kevin, and support staff
 
@@ -932,7 +932,7 @@ Every printed units figure is a **whole number**: fractions of .50 and under rou
 9. **Unit Totals — who gives whom**, as a tile per transfer (both players' circles, the giver over the receiver, the units as the big number), with **📋 Game Totals** and **📲 Text Final Standings** underneath
 10. **Actions** — Back · Home · Finish round · Invite friends · Edit round settings · Edit scorecard
 
-**The 🏅 Games sheet has the same tiles.** Its scorecard — the whole field on the **Tournament** tab, your cart on the **Group** tab, the round's players on a casual round — opens as player tiles **sorted by best net score** (the big number is gross to par, net is on the line under it; tap a player for his card). **Standard** on the heading brings back the old wide card, and on the Tournament tab the **Standings — whole field** table with it; **Tiles** switches back. **Final standings** (who gives whom) and **Tournament Summary** / who-won-what are tiles too: a rounded tile per transfer with both players' circles, and a rounded tile per prize pool with the winner and the amount.
+**The 🏅 Games sheet has the same tiles.** Its scorecard — the whole field on the **Tournament** tab, your cart on the **Group** tab, the round's players on a casual round — opens as player tiles **sorted by best net score** (the big number is gross to par, net is on the line under it; tap a player for his card). **Standard** on the heading brings back the old wide card, and on the Tournament tab the **Standings — whole field** table with it; **Tiles** switches back. **Final standings** (who gives whom) and **Tournament Summary** / who-won-what are tiles too: a rounded tile per transfer with both players' circles, and a rounded tile per prize pool with the winner and the amount. **Tournament total — every game, every group** is a rounded tile per player (place, circle, name, his units as the big number, best first), and **Each group's own games** is a tile per group with its players inside.
 
 **Unit Totals is at the bottom** (since v2109), right under the game tiles: standings, scorecard and games first, then who gives whom. The invite and edit buttons sit below it.
 
