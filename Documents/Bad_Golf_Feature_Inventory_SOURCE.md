@@ -1,5 +1,5 @@
 # Bad Golf App — Complete User Documentation
-**Build Version:** v2026.11.2117
+**Build Version:** v2026.11.2118
 **Documentation Date:** November 2026
 **Audience:** Non-technical users, Kevin, and support staff
 
@@ -126,6 +126,7 @@ The Account card lists **Edit profile → Sign out → Delete account**.
 
 **What you can edit:**
 - **Profile photo** — tap **"📷 Add / change photo"** to upload an image from your device, or **"🙂 Pick a Bad Golf avatar"** to choose one of **20 built-in avatars** (men and women, a range of ages, all wearing the Bad Golf logo on the hat or polo). Either one shows as your avatar on the roster, in Friends and on every leaderboard
+  - **The change shows the moment you tap.** The preview, your Home photo and your circle on every tile update straight away and the picker closes; the save to your account runs behind it. With no signal you'll see **"Saved on this device — it will sync when you are back online"** and it is sent the next time the app opens. Your newest choice is the one that sticks — on this device and on your other devices.
 - **Display name** — first and last name (32-character limit)
 - **Email** — view the address on the account. If you used Apple's *Hide My Email*, this reads **"Signed in with Apple"** rather than a scrambled relay address
 - **Password** — New password + Update password (email sign-in only; the fields sit below the fold — the modal scrolls)
@@ -2748,7 +2749,7 @@ Tap **"+ Create a League"** under **More → ⛳ League**. **The create screen a
 
 The Friends tab is your player roster and your friend network. It's free — the whole social layer is. *(The **Live now** list is on Home.)*
 
-**Order on the tab:** Friend requests → Bad Golf Users → **Player stats** (with the picked player's badges row) → Compare to a friend. The Player stats picker shows each player's profile circle and full name, with you pinned first as "(me)".
+**Order on the tab:** Find a Friend → Bad Golf Users → **Player stats** (with the picked player's badges row) → Compare to a friend. The Player stats picker shows each player's profile circle and full name, with you pinned first as "(me)".
 
 ### Friends List
 
@@ -2760,9 +2761,9 @@ The Friends tab is your player roster and your friend network. It's free — the
   - The button disables on tap so you can't send two requests and two pushes
 - **Accepting and removing a friend now tell you the truth.** Accepting used to say **"Friend added"** even when the write failed, and removing a friend could silently fail and the person would reappear on the next load
 
-### Friend Requests
+### Find a Friend
 
-- **"Friend requests"** shows pending requests from other players
+- **"Find a Friend"** (the card at the top of the tab) shows pending requests from other players
 - **A red pill on the Friends header** reads **"1 request ▾"** / **"N requests ▾"** when you have pending requests. Tap the header to expand to Accept / ✕
 - An in-app **friend-request pop-up** appears when someone sends one, and a badge appears on the Friends tab
 - Accept and they appear in your Friends list; you can then invite each other to rounds, see each other on Home's Live now card, and read each other's posts on the crew message board
