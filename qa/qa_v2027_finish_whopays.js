@@ -25,7 +25,7 @@ const { chromium } = require('playwright'), path = require('path');
     const whole = bgNetsWhole(money, players);
     return { heading: /Who pays who/.test(html), rows: sec ? sec.querySelectorAll('.settle-row').length : -1, text: sec ? sec.textContent.replace(/\s+/g, ' ').trim().slice(0, 400) : '',
       st: st.map(s => [s.fromId, s.toId, s.amount]), reconcile: players.every(pl => Math.abs((net[pl.id] || 0) - (whole[pl.id] || 0)) < 0.01),
-      orderOk: html.indexOf('Who pays who') > html.indexOf('Final award') && html.indexOf('Who pays who') < html.indexOf('Scorecard'),
+      orderOk: html.indexOf('Final award') < 0 && html.indexOf('Who pays who') > html.indexOf('Final standings') && html.indexOf('Who pays who') < html.indexOf('Scorecard'),
       allSquare: (function () { const g2 = JSON.parse(JSON.stringify(g)); Object.keys(g2.scores).forEach(k => { g2.scores[k] = PARS.slice(); }); return /Who pays who/.test(buildRoundSummary(g2)); })() };
   });
   console.log(JSON.stringify(r, null, 1));
@@ -34,7 +34,7 @@ const { chromium } = require('playwright'), path = require('path');
   ok(r.rows === r.st.length && r.rows > 0, 'one card per payment');
   ok(/Larry/.test(r.text), 'payments name the players');
   ok(r.reconcile, 'payments reconcile to every player\'s Final award figure');
-  ok(r.orderOk, 'sits under Final award, above the scorecard');
+  ok(r.orderOk, 'sits under Final standings, above the scorecard; no Final award section (v2114)');
   ok(!r.allSquare, 'an all-square round shows no empty payments block');
   ok(!errs.length, 'no page errors ' + errs.slice(0, 2).join(' | '));
   console.log('  ' + pass + ' passed, ' + fail + ' failed'); await b.close(); process.exit(fail ? 1 : 0);

@@ -132,7 +132,7 @@ async function surfaces(g, label) {
   ok(label + ' Finish sheet Final standings == bgSettleNets', g.players.every(p => fin[p.id] === want[p.id]), JSON.stringify(fin));
   const award = {};
   [...t.querySelectorAll('#summary-payout-board .lb-row')].forEach(r => { const p = g.players.find(pp => txt(r).indexOf(pp.firstName) >= 0); if (p) award[p.id] = num(txt(r.querySelector('.money'))); });
-  ok(label + ' Finish sheet Final award rows == bgSettleNets', g.players.every(p => award[p.id] === want[p.id]), JSON.stringify(award));
+  ok(label + ' Finish sheet: the Final award rows are retired (v2114, they repeated Final standings)', Object.keys(award).length === 0, JSON.stringify(award));
   // texted RESULTS
   let text = ''; try { text = await w.bgPlainRoundShareText(g); } catch (e) { text = 'ERR ' + e.message; }
   const res = {};

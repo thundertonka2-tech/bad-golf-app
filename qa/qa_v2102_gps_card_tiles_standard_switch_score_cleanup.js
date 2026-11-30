@@ -42,7 +42,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(S.swFull && S.swCentre && S.swH >= 44, 'A2 ' + tag + ' the switch is the full width of the section, centred, a full tap target', { full: S.swFull, centre: S.swCentre, h: S.swH });
     ok(!S.help, 'A3 ' + tag + ' no small text under the Scorecard title', S.help);
     ok(S.tabs.length === 0, 'A4 ' + tag + ' v2103: the tiles carry no game tabs (each game has its own tile below)', S.tabs);
-    ok(S.recapShown ? (!S.recapH3 && !S.recapPrev && !S.recapNext && S.recapBody) : true, 'A5 ' + tag + ' the recap has no trophy title and no hole arrows (its box stays)', S);
+    ok(!S.recapShown, 'A5 ' + tag + ' the hole recap box is gone from the Score screen (v2114: the game tiles carry it)', S);
     ok(S.aaLast && S.aaBelowDelete && /Auto-advance/.test(S.aaTxt), 'A6 ' + tag + ' the auto-advance setting is the very last thing on the Score screen', { last: S.aaLast, below: S.aaBelowDelete, t: S.aaTxt });
     ok(!S.over, 'A7 ' + tag + ' nothing runs off the side', S.over);
     if (W === 390) { try { await p.evaluate(() => { const e = document.getElementById('prev-hole-recap-section'); (e && e.style.display !== 'none' ? e : document.getElementById('score-tab-scorecard-section')).scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); }); await p.waitForTimeout(200); await p.screenshot({ path: '/tmp/v2102_score.png' }); } catch (e) {} }
