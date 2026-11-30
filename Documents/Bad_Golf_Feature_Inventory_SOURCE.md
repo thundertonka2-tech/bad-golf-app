@@ -1,5 +1,5 @@
 # Bad Golf App — Complete User Documentation
-**Build Version:** v2026.11.2115
+**Build Version:** v2026.11.2116
 **Documentation Date:** November 2026
 **Audience:** Non-technical users, Kevin, and support staff
 
@@ -410,6 +410,7 @@ Tap **View** on any completed round (on Home, **Rounds**, **Crew** or the Tourne
 - **The full scorecard** — with birdie/eagle circles, strokes-given dots, skin circles, and **gross and net on every nine**. **Blue** = your group's own skins; **gold** = a tournament-wide field skin; a hole that wins both gets a combined blue+gold ring
 - **🏆 <Event name>** *(tournament rounds only — the whole block is left out on a casual round)* — Team Quota standings, **Final standings — whole event**, **Tourney games — who won what**, **Other groups' games — who won what** (one row per prize pool, each tagged `— Group N`, your own group left out), the whole-field scorecard, and **📊 Tournament Results**
   - **Who won what, for every kind of game.** After the event's own prize pools the sheet lists **Cross bets** (each bet, who won, and what each side made or lost — a 0-unit bet still names the winner), then **this group's own games** (11's, greenies, Nassau, Wolf …), then **the other groups' games**. One row per game, all already in the totals above.
+  - **Prize-pool tiles.** Every "who won what" list (Tournament Summary included) is a tile per prize pool: the game's name across the top with what it paid on the right, then a row for each winner with their circle and how many they won ("×10"), then the detail line (which holes, the distance, the score).
 - **📋 Every game — who won what** and **📲 Text Final Standings**
 - **🔓 Reopen round** on a finished round
 
