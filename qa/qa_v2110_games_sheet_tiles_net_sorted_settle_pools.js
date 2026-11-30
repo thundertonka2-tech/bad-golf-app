@@ -76,6 +76,17 @@ const { chromium } = require('playwright'), path = require('path');
     await p.evaluate(async () => { document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show')); ['rb-sc-tiles', 'rb-scorecard', 'rb-sc-head', 'rb-scope-event'].forEach(id => { const e = document.getElementById(id); if (e) e.remove(); }); await openRoundBetsSheet('QPLAIN', 'QA', {}); }); await p.waitForFunction(() => !!document.querySelector('#rb-sc-tiles'), null, { timeout: 15000 }); await p.waitForTimeout(900);
     S = await snap();
     ok(S.tiles && !S.table && S.n === 4 && S.sw === 'Standard' && sorted(S.sub.map(num)) && S.clip === 0, 'C1 ' + tag + ' a plain round\'s Games sheet: tiles in best-net order with the Standard button', S);
+    // ============ D. v2117: a ONE-cart event - the tiles are the whole field, so no standings table under them ============
+    await p.evaluate(async () => { document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show')); ['rb-sc-tiles', 'rb-scorecard', 'rb-sc-head', 'rb-scope-event'].forEach(id => { const e = document.getElementById(id); if (e) e.remove(); });
+      try { localStorage.removeItem('bg_rb_sc_view'); } catch (e) {} const g1 = window.__Q.g1; loadTourneyRawRounds = async () => [{ code: g1.code, data: g1 }]; window._t2CrossGps = null; await openRoundBetsSheet(g1.code, 'QA', {}); });
+    await p.waitForFunction(() => !!document.querySelector('#rb-sc-tiles') && !!document.querySelector('.bg-rb-fieldstd'), null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(1500);
+    await p.evaluate(() => { const b = [...document.querySelectorAll('#rb-tabs button')].find(b => /event|tourn/i.test(b.dataset.scope || b.textContent)); if (b) b.click(); }); await p.waitForTimeout(1500);
+    S = await snap();
+    ok(S.tiles && S.n === 4 && S.stdThere && !S.stdShown, 'D1 ' + tag + ' one-cart event: tiles for the four players, "Standings — whole field" not shown under them', { tiles: S.tiles, n: S.n, there: S.stdThere, shown: S.stdShown });
+    await p.evaluate(() => document.getElementById('rb-sc-view').click()); await p.waitForTimeout(500); S = await snap();
+    ok(!S.tiles && S.table && S.stdShown, 'D2 ' + tag + ' one-cart event: Standard brings the old card and the standings table back', { tiles: S.tiles, shown: S.stdShown });
+    await p.evaluate(() => document.getElementById('rb-sc-view').click()); await p.waitForTimeout(500); S = await snap();
+    ok(S.tiles && !S.stdShown, 'D3 ' + tag + ' one-cart event: Tiles again, table gone again', { tiles: S.tiles, shown: S.stdShown });
     ok(errs.length === 0, 'Z ' + tag + ' no page errors', errs);
     await ctx.close();
   }
