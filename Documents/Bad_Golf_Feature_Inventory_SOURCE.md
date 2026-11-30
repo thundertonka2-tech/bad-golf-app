@@ -1,5 +1,5 @@
 # Bad Golf App — Complete User Documentation
-**Build Version:** v2026.11.2108
+**Build Version:** v2026.11.2109
 **Documentation Date:** November 2026
 **Audience:** Non-technical users, Kevin, and support staff
 
@@ -924,15 +924,15 @@ Every printed units figure is a **whole number**: fractions of .50 and under rou
 1. A **view-only / spectating banner**, if you're not the scorer
 2. A one-line round header — **course · date · group** (e.g. *"🏆 Team Quota Test · Buffalo Creek Golf Club · 8/19/2026 · Group 2"*)
 3. **Scope chips** — **🏆 Tournament total** / **👥 Group total** *(tournament rounds only; a casual round shows no chips)*
-4. **Unit Totals — who trails who**, with **📋 Every game — who won what** and **📲 Text Final Standings**
-5. **Event prize pools** *(tournament rounds under Tournament total only)*
-6. **Units standings** — a rounded tile per player: place, his circle, name and handicap, strokes so far underneath, and his units as the big number on the right (green ahead, red behind)
-7. **Per-game breakdown** (its own card) — a tile per player: circle, name, his total, and a small box for each game with what it gave or cost him. Nothing to swipe sideways
-8. **Scorecard** — opens on the same **player tiles** as the Score screen (place, circle, gross to par with net under it; your own tile open, tap any player for his hole-by-hole card). **Standard** on the title switches to the full table (yardages, Strokes / Units / game tabs); **Tiles** switches back. In a tournament under **Tournament total** the tiles are the **whole field** for the day — every cart's players ranked together by gross to par, tap anyone for his card — and under **Group total** they are your cart. The phone remembers. A team-only round (a scramble) keeps the standard table
-9. **Game results** — a tile per game, all open (the same tiles as the Score screen's Games section). **Standard** on the title switches to the older text list and **Tiles** switches back; the phone remembers. The per-hole detail (`H16: Marcus Reed +15.00 units`, carries, **"Show all 18 holes"**)
+4. **Event prize pools** *(tournament rounds under Tournament total only)*
+5. **Units standings** — a rounded tile per player: place, his circle, name and handicap, strokes so far underneath, and his units as the big number on the right (green ahead, red behind)
+6. **Per-game breakdown** (its own card) — a tile per player: circle, name, his total, and a small box for each game with what it gave or cost him. Nothing to swipe sideways
+7. **Scorecard** — opens on the same **player tiles** as the Score screen (place, circle, gross to par with net under it; your own tile open, tap any player for his hole-by-hole card). **Standard** on the title switches to the full table (yardages, Strokes / Units / game tabs); **Tiles** switches back. In a tournament under **Tournament total** the tiles are the **whole field** for the day — every cart's players ranked together by gross to par, tap anyone for his card — and under **Group total** they are your cart. The phone remembers. A team-only round (a scramble) keeps the standard table
+8. **Game results** — a tile per game, all open (the same tiles as the Score screen's Games section). **Standard** on the title switches to the older text list and **Tiles** switches back; the phone remembers. The per-hole detail (`H16: Marcus Reed +15.00 units`, carries, **"Show all 18 holes"**)
+9. **Unit Totals — who gives whom**, as a tile per transfer (both players' circles, the giver over the receiver, the units as the big number), with **📋 Game Totals** and **📲 Text Final Standings** underneath
 10. **Actions** — Back · Home · Finish round · Invite friends · Edit round settings · Edit scorecard
 
-**Unit Totals is deliberately first.** The invite and edit buttons used to sit above the units; they're below **Game results** now.
+**Unit Totals is at the bottom** (since v2109), right under the game tiles: standings, scorecard and games first, then who gives whom. The invite and edit buttons sit below it.
 
 ### Group and Tournament Tabs
 
