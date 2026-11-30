@@ -1,5 +1,5 @@
 # Bad Golf App — Complete User Documentation
-**Build Version:** v2026.11.2118
+**Build Version:** v2026.11.2119
 **Documentation Date:** November 2026
 **Audience:** Non-technical users, Kevin, and support staff
 
@@ -127,6 +127,7 @@ The Account card lists **Edit profile → Sign out → Delete account**.
 **What you can edit:**
 - **Profile photo** — tap **"📷 Add / change photo"** to upload an image from your device, or **"🙂 Pick a Bad Golf avatar"** to choose one of **20 built-in avatars** (men and women, a range of ages, all wearing the Bad Golf logo on the hat or polo). Either one shows as your avatar on the roster, in Friends and on every leaderboard
   - **The change shows the moment you tap.** The preview, your Home photo and your circle on every tile update straight away and the picker closes; the save to your account runs behind it. With no signal you'll see **"Saved on this device — it will sync when you are back online"** and it is sent the next time the app opens. Your newest choice is the one that sticks — on this device and on your other devices.
+  - **A picture is only saved if it opens.** Some browser privacy / anti-tracking extensions scramble pictures a web page creates. The app checks the picture first and works around it; if the browser blocks it completely you'll see **"This browser is blocking the picture from being saved"** and nothing is changed — turn the extension off for the site, or use the phone app.
 - **Display name** — first and last name (32-character limit)
 - **Email** — view the address on the account. If you used Apple's *Hide My Email*, this reads **"Signed in with Apple"** rather than a scrambled relay address
 - **Password** — New password + Update password (email sign-in only; the fields sit below the fold — the modal scrolls)
