@@ -1,5 +1,5 @@
 # Bad Golf App — Complete User Documentation
-**Build Version:** v2026.11.2111
+**Build Version:** v2026.11.2112
 **Documentation Date:** November 2026
 **Audience:** Non-technical users, Kevin, and support staff
 
@@ -368,7 +368,7 @@ A single card near the top of Home holds your crew's social feed.
 
 ### Watching Friends Play — "Live now" (Home Tab)
 
-**Live now sits on Home, directly above "Your rounds"** — *"Friends' rounds in progress — tap 👀 Spectate to watch live."* It only shows while something is live. *(It used to be on the Crew/Friends tab.)*
+**Live now sits on Home, directly above "Your rounds"** — *"Friends' rounds in progress — tap 👀 Spectate to watch live."* It only shows while something is live. *(It used to be on the Crew/Friends tab.)* **A round you are part of is never in Live now** — it sits in **Your rounds** as the **LIVE** row with **Join now**, so you are not shown the same round twice.
 
 **Your own live round says "▶ Join", never Spectate.** If you're a player in a round that's in progress, its row reads **"▶ Join"** and tapping it drops you into the round to score. A Spectate link for your own round (from a notification or alert) takes you into the round too. Friends' rounds keep **👀 Spectate**.
 
@@ -699,6 +699,7 @@ Under the score buttons, the scorecard now opens as **one big row per player**, 
 - **Games — a tile for every game.** Under the scorecard, a **Games** section has one tile per game being played (Skins, Quota, Stableford, 11's, Nassau, Closest to the Pin…). Each shows the game, its terms and who is leading; tap a tile to open it: a row per player with his circle and his number, or a row per hole for games like Skins. Buttons such as **Show all 18 holes** are inside the tile.
 - **Every game has a tile.** Games that only ever showed as units — Hammer, Niners, High & Low, Marks, Hot Potato, Birdie Bump, Long Drive, Long Putt and the Low Net / GIR / Fewest Putts pools — have a tile too: a row per player with the units that game has given or cost him so far (or **No units yet** before it settles).
 - **Cross bets have tiles.** In a tournament, every cross bet a player on your card is in gets its own tile after your group's games — `Match: Tyler vs Kevin`, `Stroke play: Tyler vs Britt`, `Quota: Tyler, Larry, Britt` — showing **cross bet**, the stake, and where it stands right now (`Tyler 3 up thru 13`). A Nassau opens to its Front / Back / Total lines. They settle on the Event Leaderboard. Open a cross-bet tile to see its **running units**: each player with what he would win or lose **if it ended now** (a side still being played counts for whoever leads it), and the settled figure, marked **final**, once the rounds are finished. A bet you set from your own card has a **Remove this bet** button inside its tile. The Score screen no longer shows a separate banner for each cross bet — only the **➕ Cross bet** button and any warning about a bet that will not count.
+- **No status boxes at the top of the Score screen.** The boxes that repeated each game's standing above the score buttons (Nassau, Match play, Quota, Stableford, Split 6's, Bingo Bango Bongo, Team Quota, Team match / low ball, Scramble, Ryder Cup) are gone — the game tiles below carry it. What stays up top is what you act on: **Huckle**, **Banker**, the **Wolf / Captain** pick, 11's keep or toss, **➕ Cross bet**, and the 6's / Vegas boxes that say who your partner is on this hole.
 - **One game starts open.** Game tiles start closed; when the round has just one game, its tile starts open.
 - **On the GPS Card sheet too.** The **Card** button's tiles now carry the same **Games** section under the player tiles, so you can check any game or cross bet without leaving the map. Each time you tap **Card**, your own scorecard tile is open and so is every game or cross bet **you are in**; a game between other players on your card starts closed. Tap any tile to close or open it.
 - **A GPS bubble takes you to its game.** Tap the Quota, 11's, Stableford, Bingo Bango Bongo, Split Sixes, Niners, Nassau or Pot of Gold bubble on the GPS screen and you land on the Score screen with **that game's tile open and on screen** and the other game tiles closed. The chips on the **left** of the map do the same — each Nassau side, a match, your Quota place, Skins, Birdie Bump, a cross bet: tap one and you land on that game's tile (a cross-bet chip lands on its cross-bet tile). The net-units bubble still opens the leaderboard. The **Long Putt** and **Long Drive** bubbles take you to where you enter one until one has been recorded; after that they land on that game's tile.
@@ -1083,7 +1084,7 @@ The GPS is the marquee feature — satellite view of every hole with live distan
 - **"Score" button** (blue pill below the scorecard) — opens the full GPS view of the hole
 - **"Track Shot" pill** — manually log a drive distance
 
-**Spectate mode:** from the **Live now** card on Home, tap **👀 Spectate** on a friend's live round to open GPS read-only, following that player. *(Your own live round shows **▶ Join** instead.)*
+**Spectate mode:** from the **Live now** card on Home, tap **👀 Spectate** on a friend's live round to open GPS read-only, following that player. *(A round you are in is not listed there — it is in **Your rounds** with **Join now**.)*
 
 **It works offline on iPhone.** The map library is bundled on the device, so a course with no signal still draws the map.
 
