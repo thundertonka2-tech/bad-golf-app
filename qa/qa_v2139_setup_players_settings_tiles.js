@@ -53,7 +53,8 @@ const { chromium } = require('playwright'), path = require('path');
       info.pct65 = { on: seg('bg-sseg-pct').filter(x => x.classList.contains('is-on')).map(x => x.dataset.v), slider: vis(document.getElementById('hcp-pct')) };
       // private + tracking
       const pv = document.querySelector('#setup-private-block .track-row'); pv.click(); await new Promise(r => setTimeout(r, 50));
-      info.priv = { ck: document.getElementById('round-private').checked, lbl: N(pv.textContent), sw: getComputedStyle(pv.querySelector('.tk-sw')).display, emoji: /🔒/.test(pv.textContent) };
+      const _sw = pv.querySelector('.tk-sw'); const _kb = (() => { const a = _sw.getBoundingClientRect(); const cs = getComputedStyle(_sw, '::after'); const m = new DOMMatrix(cs.transform === 'none' ? undefined : cs.transform); return { right: a.left + parseFloat(cs.left) + m.m41 + parseFloat(cs.width), trackRight: a.right }; })();
+      info.priv = { knob: _kb, ck: document.getElementById('round-private').checked, lbl: N(pv.textContent), sw: getComputedStyle(pv.querySelector('.tk-sw')).display, emoji: /🔒/.test(pv.textContent) };
       pv.click();
       const tp = document.getElementById('track-putts').closest('.track-row'); tp.click(); await new Promise(r => setTimeout(r, 50));
       info.track = { ck: document.getElementById('track-putts').checked, bg: getComputedStyle(tp).backgroundColor };
@@ -72,6 +73,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(A.moreSel && A.loaded.on.join() === 'more' && A.loaded.sel, 'B3 ' + tag + ' More (or a loaded round on another option) shows the full list', A);
     ok(A.basis === 'lowest' && !A.basisSel, 'C1 ' + tag + ' Off the low sets the handicap basis', A);
     ok(!A.pctSlider0 && A.pct.v === '80' && /80%/.test(A.pct.lbl) && A.customSlider && A.pct65.on.join() === 'custom' && A.pct65.slider, 'C2 ' + tag + ' % quick picks set the slider; Custom (or 65%) shows it', A);
+    ok(A.priv.knob.right <= A.priv.knob.trackRight, 'D1b ' + tag + ' switched on, the knob stays inside the switch', A.priv.knob);
     ok(A.priv.ck && A.priv.lbl === 'Private round' && A.priv.sw === 'block' && !A.priv.emoji, 'D1 ' + tag + ' Private round is a switch row', A.priv);
     ok(A.track.ck && A.track.bg !== 'rgba(0, 0, 0, 0)', 'D2 ' + tag + ' tracking chips still toggle', A.track);
     ok(!A.clip.length && !A.over, 'D3 ' + tag + ' nothing runs off the card', A.clip);
