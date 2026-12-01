@@ -16,7 +16,7 @@ const { chromium } = require('playwright'), path = require('path');
       const scores = {}; pl.forEach((x, i) => { scores[x.id] = PARS.map((par, h) => par + ((h === 8 || h === 17) ? 1 : (i === 1 ? 2 + (h % 2) : (i + h) % 3))); });   // bogey on 9 and 18 for everyone; Michael well over
       state.game = { code: 'QNW', players: pl, scores, pars: PARS, sis: SIS, course: 'QA', createdAt: Date.now(), games: {} };
       state.currentHole = 18; state.viewOnlyMode = false; switchTab('score'); renderScoreEntry(); await new Promise(r => setTimeout(r, 1200)); document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show')); }, dark);
-    for (const CW of [285, 262, 340]) {
+    for (const CW of [285, 262, 235, 340]) {
       if (CW > W - 20) continue;
       const tag = W + 'px' + (dark ? ' dark' : '') + ' / tiles ' + CW + 'px';
       const S = await p.evaluate(async (CW) => { const host = document.getElementById('bg-sc-stand'); host.style.width = CW + 'px'; host.style.maxWidth = CW + 'px'; _bgScStand.open = {}; _bgScStand.seeded[String(state.game.code)] = 1; state.game.players.forEach(x => { _bgScStand.open[x.id] = 1; }); bgScStandPaint(state.game); await new Promise(r => setTimeout(r, 400));
