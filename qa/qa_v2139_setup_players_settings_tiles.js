@@ -19,13 +19,14 @@ const { chromium } = require('playwright'), path = require('path');
       await new Promise(r => setTimeout(r, 1500));
       document.querySelectorAll('#players-list .player-row').forEach(r => r.remove());
       addPlayerRow('Tyler', 'OConnor', 4.1); addPlayerRow('Kevin', 'Wells', 14.2);
-      try { bgEnhancePlayerRows(); renderPlayerTeeSelects(); } catch (e) {}
+      getCurrentTees = () => [{ label: 'Gold', yards: 7078, rating: 74, slope: 135 }, { label: 'Blue', yards: 6600, rating: 72, slope: 130 }, { label: 'White', yards: 6100, rating: 70, slope: 125 }];
+      try { bgEnhancePlayerRows(); renderPlayerTeeSelects(); bgEnhancePlayerRows(); } catch (e) {}
       await new Promise(r => setTimeout(r, 1000));
       const N = s => String(s || '').replace(/\s+/g, ' ').trim(); const vis = e => !!(e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0);
       const rows = [...document.querySelectorAll('#players-list .player-row')];
       const r0 = rows[0];
       const info = { n: rows.length, radius: parseFloat(getComputedStyle(r0).borderTopLeftRadius), av: !!r0.querySelector('.pr-av .bg-ss-av'), nm: N(r0.querySelector('.pr-name').textContent), nmW: getComputedStyle(r0.querySelector('.pr-name')).fontWeight,
-        meta: N(r0.querySelector('.pr-meta').textContent), up: !!r0.querySelector('.reorder-up svg'), rm: N(r0.querySelector('.player-remove-top').textContent), emoji: /[▲▼×]/.test(r0.innerText) };
+        meta: N(r0.querySelector('.pr-meta').textContent), tee: (() => { const t = r0.querySelector('.tee-select'); if (!t) return null; const c = document.createElement('canvas').getContext('2d'); const cs = getComputedStyle(t); c.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; const txt = t.options[t.selectedIndex].text; return { txt, need: Math.ceil(c.measureText(txt).width) + 46, w: Math.round(t.getBoundingClientRect().width), rowW: Math.round(r0.getBoundingClientRect().width), top: Math.round(t.getBoundingClientRect().top), nameBottom: Math.round(r0.querySelector('.name-row').getBoundingClientRect().bottom) }; })(), up: !!r0.querySelector('.reorder-up svg'), rm: N(r0.querySelector('.player-remove-top').textContent), emoji: /[▲▼×]/.test(r0.innerText) };
       r0.querySelector('.reorder-down').click(); await new Promise(r => setTimeout(r, 200));
       info.order = [...document.querySelectorAll('#players-list .player-row .first-name')].map(i => i.value);
       // holes
@@ -63,6 +64,7 @@ const { chromium } = require('playwright'), path = require('path');
       return info;
     }, dark);
     ok(A.n === 2 && A.radius >= 12 && A.av && A.nm === 'Tyler OConnor' && A.nmW === '700' && /^HCP 4\.1/.test(A.meta), 'A1 ' + tag + ' player tile: circle, full name in bold, HCP line', A);
+    ok(A.tee && /yds/.test(A.tee.txt) && A.tee.w >= A.tee.need && A.tee.w >= A.tee.rowW - 40 && A.tee.top >= A.tee.nameBottom, 'A1b ' + tag + ' tee box has its own full-width line, nothing cut off', A.tee);
     ok(A.up && A.rm === 'Remove' && !A.emoji, 'A2 ' + tag + ' arrows and Remove are icon buttons (no ▲ ▼ ×)', A);
     ok(A.order.join() === 'Kevin,Tyler', 'A3 ' + tag + ' the down arrow still moves the player', A.order);
     ok(A.holes.join() === '18,Front 9,Back 9,More' && A.holesOn.join() === 'all18' && A.selHidden0, 'B1 ' + tag + ' Holes: 18 / Front 9 / Back 9 / More, dropdown tucked away', A);
