@@ -36,7 +36,7 @@ const { chromium } = require('playwright'), path = require('path');
       _bgHomeFeedLoad = async () => {}; state._homeRoundsExpanded = true;
       t2ListMine = async () => [{ id: 'T1', name: 'Bad Golf Wednesday 12/2', num_days: 1, status: 'scheduled', created_at: '2', settings: { dayCourses: { 1: { id: 'bc', name: 'Buffalo Creek Golf Club' } } } },
                                 { id: 'T2', name: 'Birdie Bump Sunday', num_days: 1, status: 'scheduled', created_at: '1', settings: { dayCourses: { 1: { id: 'bc', name: 'Buffalo Creek Golf Club' } } } }];
-      reconcileMyScoreHistory = async () => false; healRecentScoreLines = async () => false; isRoundStale = () => false;
+      window.__avAsk = []; const _afn = bgAvatarForName; bgAvatarForName = function (n) { window.__avAsk.push(n); return _afn.apply(this, arguments); }; reconcileMyScoreHistory = async () => false; healRecentScoreLines = async () => false; isRoundStale = () => false;
     })()`);
     await p.evaluate(`state._homeRowsFreshOnce = true;`);
     await p.evaluate(`Promise.race([_renderHomeInvitesNow(), new Promise(r => setTimeout(r, 5000))])`);
@@ -56,6 +56,8 @@ const { chromium } = require('playwright'), path = require('path');
     ok(a && /Rambo/.test(a.pn) && /Kevin/.test(a.pn) && /MC/.test(a.pn), tag + ' my group as player names', a && a.pn);
     ok(a && a.tag === 'TOURNEY' && /bg-rt--t/.test(a.cls), tag + ' green TOURNEY tile', a && [a.tag, a.cls]);
     ok(H.tiles.every(x => x.inside) && !H.sx, tag + ' inside the card, no sideways scroll');
+    const ask = await p.evaluate(() => window.__avAsk);
+    ok(ask.includes('Kevin Wells') && ask.includes('Rambo Ray') && !ask.includes('Kevin W'), tag + ' bubbles look photos up by FULL name (v2166)', ask);
     ok(!errs.length, tag + ' no page errors', errs);
     await p.locator('#home-invites-card').screenshot({ path: SHOT + '/v2163_home_' + W + (dark ? '_dark' : '') + (process.env.QA_DESK ? '_desk' : '') + '.png' });
     await ctx.close();
