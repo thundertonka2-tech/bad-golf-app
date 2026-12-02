@@ -38,7 +38,7 @@ const { chromium } = require('playwright'), path = require('path');
       info.afterFront = { v: document.getElementById('nine-mode').value, ev: ev.slice(), on: seg('bg-sseg-holes').filter(x => x.classList.contains('is-on')).map(x => x.dataset.v) };
       seg('bg-sseg-holes').find(x => x.dataset.v === 'more').click(); await new Promise(r => setTimeout(r, 100));
       info.moreSel = vis(document.getElementById('nine-mode'));
-      document.getElementById('setup-holes-field').dataset.more = ''; document.getElementById('nine-mode').value = 'b9first'; bgSetupSegSync();
+      document.getElementById('setup-holes-field').dataset.more = ''; document.getElementById('nine-mode').value = 'f9x2'; bgSetupSegSync();
       info.loaded = { on: seg('bg-sseg-holes').filter(x => x.classList.contains('is-on')).map(x => x.dataset.v), sel: vis(document.getElementById('nine-mode')) };
       document.getElementById('nine-mode').value = 'all18'; bgSetupSegSync();
       // basis
@@ -68,7 +68,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(A.tee && /yds/.test(A.tee.txt) && A.tee.w >= A.tee.need && A.tee.w >= A.tee.rowW - 40 && A.tee.top >= A.tee.nameBottom, 'A1b ' + tag + ' tee box has its own full-width line, nothing cut off', A.tee);
     ok(A.up && A.rm === 'Remove' && !A.emoji, 'A2 ' + tag + ' arrows and Remove are icon buttons (no ▲ ▼ ×)', A);
     ok(A.order.join() === 'Kevin,Tyler', 'A3 ' + tag + ' the down arrow still moves the player', A.order);
-    ok(A.holes.join() === '18,Front 9,Back 9,More' && A.holesOn.join() === 'all18' && A.selHidden0, 'B1 ' + tag + ' Holes: 18 / Front 9 / Back 9 / More, dropdown tucked away', A);
+    ok(A.holes.join() === '18,Start 10,Front 9,Back 9,More' && A.holesOn.join() === 'all18' && A.selHidden0, 'B1 ' + tag + ' Holes: 18 / Front 9 / Back 9 / More, dropdown tucked away', A);
     ok(A.afterFront.v === 'front9' && A.afterFront.ev.includes('front9') && A.afterFront.on.join() === 'front9', 'B2 ' + tag + ' Front 9 sets the real Holes control and fires its change', A.afterFront);
     ok(A.moreSel && A.loaded.on.join() === 'more' && A.loaded.sel, 'B3 ' + tag + ' More (or a loaded round on another option) shows the full list', A);
     ok(A.basis === 'lowest' && !A.basisSel, 'C1 ' + tag + ' Off the low sets the handicap basis', A);
