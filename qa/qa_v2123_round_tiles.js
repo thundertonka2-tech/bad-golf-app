@@ -71,7 +71,7 @@ const { chromium } = require('playwright'), path = require('path');
       ok(g4 && /\+1 more/.test(g4.pn), tag + ' home: 6 partners cap at 5 + "+1 more"', g4 && g4.pn);
       ok(g1 && !/Gross \d/.test(g1.sub), tag + ' home: no "Nov 28 · Gross 80" text line (tile shows both)', g1 && g1.sub);
       const tm = T.find(x => /Scramble/.test(x.sub));
-      ok(tm && tm.g === '', tag + ' home: team-ball round shows its team line, no gross number', tm);
+      ok(tm && tm.g === '66' && tm.pn === 'Kevin' && tm.sub === '2 Man Scramble', tag + ' home: team-ball round -- my team score big, teammate as the circle (v2147)', tm);
       ok(T.every(x => x.inside && x.gIn) && !H.sx, tag + ' home: tiles and gross inside the card, nothing scrolls sideways', T.filter(x => !x.inside || !x.gIn));
       ok(/Tournament/.test(H.key) && /League/.test(H.key) && /Home course/.test(H.key), tag + ' home: key lists what is on screen', H.key);
       if (last && !dark) await p.locator('#home-invites-card').screenshot({ path: SHOT + '/v2123_home_' + W + '.png' });
