@@ -34,8 +34,8 @@ const { chromium } = require('playwright'), path = require('path');
           return Promise.resolve({ data: [], error: null }); } };
       _bgRead = async (mk, label) => (/renderLeague/.test(String(label)) ? { ok: true, data: SEASONS.map(x => Object.assign({}, x)) } : { ok: true, data: [] });
       try { lgAutoOpenAndSweep = () => {}; } catch (e) {}
-      window._lgShut = { s3: 1 }; window._lgExpanded = { s2: true };
       try { lgEnterTab(); } catch (e) {}
+      window._lgShut = { s3: 1 }; window._lgExpanded = { s1: true, s2: true };   // v2151: leagues open collapsed
       await Promise.race([renderLeague(), new Promise(r => setTimeout(r, 6000))]); await new Promise(r => setTimeout(r, 400));
     }, dark);
     const L = await p.evaluate(() => {

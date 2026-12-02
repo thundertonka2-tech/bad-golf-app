@@ -18,8 +18,8 @@ const { chromium } = require('playwright'), path = require('path');
     supa = { from(t) { return q(t === 'league_weeks' ? WEEKS : []); }, rpc() { return Promise.resolve({ data: [], error: null }); } };
     _bgRead = async (mk, label) => (/renderLeague/.test(String(label)) ? { ok: true, data: SEASONS.map(x => Object.assign({}, x)) } : { ok: true, data: [] });
     try { lgAutoOpenAndSweep = () => {}; } catch (e) {}
-    window._lgShut = {}; window._lgExpanded = { s2: true };
     try { lgEnterTab(); } catch (e) {}
+    window._lgShut = {}; window._lgExpanded = { s1: true, s2: true };   // v2151
     await Promise.race([renderLeague(), new Promise(r => setTimeout(r, 6000))]); await new Promise(r => setTimeout(r, 300));
     let called = null; lgDelete = (id) => { called = id; };
     const t = document.querySelector('.lg-row-trash'); if (t) t.click();
