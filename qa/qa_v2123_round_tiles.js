@@ -80,7 +80,9 @@ const { chromium } = require('playwright'), path = require('path');
     // ---------------- Rounds tab
     await p.evaluate(`window.__qaLast = 'LIVE1'; try { switchTab('rounds'); } catch (e) {}`);
     await p.waitForTimeout(300);
+    await p.evaluate(() => { window.__avAsk = []; if (!window.__avWrapped) { window.__avWrapped = 1; const _f = bgAvatarForName; bgAvatarForName = function (n) { window.__avAsk.push(n); return _f.apply(this, arguments); }; } });
     await p.evaluate(`Promise.race([loadRounds(), new Promise(r => setTimeout(r, 4000))])`);
+    { const ask = await p.evaluate(() => window.__avAsk.slice()); ok(ask.includes('Steve Smith') && ask.includes('Gregory Jackson'), tag + ' rounds: bubbles look photos up by FULL name (v2167)', ask.slice(0, 20)); }
     const RT = await p.evaluate(() => {
       const R = e => e.getBoundingClientRect();
       const grab = id => { const h = document.getElementById(id); if (!h) return []; return [...h.querySelectorAll('.bg-rt, .bg-rl')].filter(t => t.offsetParent).map(t => ({ cls: t.className, g: (t.querySelector('.bg-rt-gn') || {}).textContent || '', tag: (t.querySelector('.bg-rt-tag, .bg-rl-tag') || {}).textContent || '', btn: (t.querySelector('.recent-open-btn') || {}).textContent || '', tap: !!t.querySelector('.recent-row-tap, .past-row-tap'), w: Math.round(R(t).width), bb: getComputedStyle(t).borderBottomStyle + ' ' + getComputedStyle(t).borderBottomColor, ha: (t.querySelector('.bg-rt-ha title') || {}).textContent || '' })); };
