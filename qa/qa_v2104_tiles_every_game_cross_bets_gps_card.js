@@ -64,7 +64,7 @@ const { chromium } = require('playwright'), path = require('path');
       const ln = document.querySelector('#score-game-tiles [data-gt-key="u-lownetpool"]'); out._lowNet = ln ? ln.innerText.replace(/\s+/g, ' ') : null; out._n = document.querySelectorAll('#score-game-tiles .bg-gt-card').length; return out; });
     const offB = ['hammer', 'niners', 'highLow', 'marks', 'hotPotato', 'birdiePool', 'longPutt'].filter(k => !(Bv[k] && Bv[k].same && Bv[k].av >= 3));
     ok(offB.length === 0, 'B1 ' + tag + ' Hammer, Niners, High & Low, Marks, Hot Potato, Birdie Bump, Long Putt: a row per player with the units the engine settled', offB.map(k => [k, Bv[k]]));
-    ok(Bv._lowNet && /No units yet/.test(Bv._lowNet), 'B2 ' + tag + ' a pool that has not settled (Low Net) still has its tile and says "No units yet"', Bv._lowNet);
+    ok(Bv._lowNet && /Low Net Pool (Tied [E+−]\d*|[A-Za-z]+ [E+−]\d*)/.test(Bv._lowNet), 'B2 ' + tag + ' a pool that has not settled (Low Net) still has its tile, with the net leader (v2159)', Bv._lowNet);
     // ============ C. the GPS Card sheet: Games under the player tiles ============
     const C = await p.evaluate(async () => { const body = document.getElementById('gps-scorecard-body'), panel = document.getElementById('gps-scorecard-panel'); panel.style.display = 'block'; panel.classList.add('is-open'); _bgGT.openGps = {}; await bgPaintGpsScorecard(); await new Promise(r => setTimeout(r, 500));
       const sec = document.getElementById('gps-game-tiles-sec'), pl = document.getElementById('gps-sc-tiles'); const cards = [...document.querySelectorAll('#gps-game-tiles .bg-gt-card')];
