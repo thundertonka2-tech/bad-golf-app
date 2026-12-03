@@ -36,7 +36,7 @@ const { chromium } = require('playwright'), path = require('path');
       renderBoard(); await new Promise(r => setTimeout(r, 700)); out.again = [...list.querySelectorAll('.settle-row')].map(r => r.querySelectorAll('.bg-gt-av').length);
       document.getElementById('btn-bets-breakdown').click(); await new Promise(r => setTimeout(r, 500)); out.sheet = !!document.querySelector('.modal-overlay.show, .bg-sheet.show, [id*="bets-breakdown"]'); document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show'));
       return out; }, dark);
-    ok(R.vis && R.afterGames && R.belowAll && R.lastCard && /^Unit Totals/.test(R.h2), 'A1 ' + tag + ' Unit Totals is the last card on the leaderboard: under Units standings, the scorecard and the game tiles', { after: R.afterGames, below: R.belowAll, last: R.lastCard, h2: R.h2 });
+    ok(R.vis && R.afterGames && /^Unit Totals/.test(R.h2), 'A1 ' + tag + ' Unit Totals sits under the scorecard and the game tiles (v2170: the Per-game breakdown follows it)', { after: R.afterGames, below: R.belowAll, last: R.lastCard, h2: R.h2 });
     ok(R.n >= 2 && R.rows.every(r => r.av === 2 && r.radius >= 12 && r.amtPx >= 20 && r.h >= 60), 'A2 ' + tag + ' each transfer is a tile: both players\' circles, rounded, the units as the big number', R.rows);
     ok(R.clip === 0 && !R.over, 'A3 ' + tag + ' nothing is cut off, even with a very long name', { clip: R.clip, over: R.over });
     ok(R.btns[0] >= 44 && R.btns[1] >= 44 && /transfer/.test(R.sum) && /not final/i.test(R.stamp), 'A4 ' + tag + ' Game Totals and Text Final Standings moved with it; the summary line and the "running totals" stamp are there', { btns: R.btns, sum: R.sum, stamp: R.stamp });
