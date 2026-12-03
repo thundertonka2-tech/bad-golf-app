@@ -42,7 +42,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(r.t.filter(t => t.want).every(t => t.winText === t.want), tag + ': the winner text reads exactly as before', r.t.map(t => [t.winText, t.want]));
     ok(r.t.every(t => t.sepShown === 0 && t.avW.every(w => !w || (w >= 26 && w <= 30)) && t.rowH.every(h => h >= 44)), tag + ': separators hidden, circles 28px, rows 44px tall', r.t.map(t => [t.sepShown, t.avW, t.rowH]));
     ok(sk.amt === '2' && /pos/.test(sk.amtCls) && ctp.amt === '—' && /zero/.test(ctp.amtCls) && /neg/.test(ln.amtCls), tag + ': amounts and their colours unchanged', [sk.amt, sk.amtCls, ctp.amt, ln.amt, ln.amtCls]);
-    ok(sk.dets.length === 2 && sk.dets[0] === '16 skins · prize pool 40' && /^#5 Britt Hogland/.test(sk.dets[1]) && ctp.dets.join('|') === 'counts toward the CTP pool|23\' 8"', tag + ': note and detail lines kept', [sk.dets, ctp.dets]);
+    ok(sk.dets.length === 2 && sk.dets[0] === '16 skins · prize pool 40' && /^#5 Britt Hogland/.test(sk.dets[1]) && ctp.dets.join('|') === 'counts toward the CTP pool', tag + ': note and detail lines kept (v2178: the CTP distance moved into the heading)', [sk.dets, ctp.dets]);
     ok(fp.rows === 1 && fp.avs === 0 && fp.names[0] === 'no winner' && fp.dets.length === 0, tag + ': a pool nobody won says so', fp);
     ok(ln.rows === 1 && ln.names[0] === 'Bartholomew Featherstonehaugh-Montgomery', tag + ': a very long name wraps inside the tile', ln);
     ok(errs.length === 0, tag + ': no page errors', errs);

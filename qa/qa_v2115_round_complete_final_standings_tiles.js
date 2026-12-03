@@ -52,7 +52,7 @@ const { chromium } = require('playwright'), path = require('path');
     if (W === 390) { try { const e = await p.$('#summary-content .bg-fs-list'); if (e) await e.screenshot({ path: '/tmp/v2115_fs.png' }); } catch (e) {} }
     // a tournament round still shows its Quota block: same tile rows
     const B = await p.evaluate(() => { const g = window.__Q.g1; state.game = g; const el = document.getElementById('summary-content'); el.innerHTML = buildRoundSummary(g); const lists = [...el.querySelectorAll('.bg-fs-list')]; return { lists: lists.length, rows: lists.map(l => l.querySelectorAll('.bg-fs-row').length), old: el.innerHTML.indexOf('padding:9px 12px;') }; });
-    ok(B.lists >= 1 && B.rows.every(n => n >= 1) && B.old < 0, 'B1 ' + tag + ' tournament round: every standings block on the screen uses the tile rows; none of the old rows left', B);
+    ok(B.lists === 0 && B.old < 0, 'B1 ' + tag + ' tournament round: no group Final standings and none of the old rows (v2178: Unit totals tiles carry it)', B);
     await p.evaluate(() => { const ov = document.getElementById('summary-content').closest('.modal-overlay'); if (ov) ov.classList.remove('show'); document.getElementById('summary-content').innerHTML = ''; });
     ok(errs.length === 0, 'Z ' + tag + ' no page errors', errs);
     await ctx.close();
