@@ -60,5 +60,5 @@ const pr = ROWS(T, rows).filter(r => /Quota/.test(r.pot));
 check('Game Totals row: winner column names the places', pr.length === 1 && pr[0].winner === '1st Steve Miller · T2nd Kevin Wells, Fred Hall, Tommy Hall', JSON.stringify(pr.map(r => r.winner)));
 check('Game Totals row: detail carries the math lines', pr.length === 1 && /split 3 ways/.test(pr[0].detail) && /176/.test(pr[0].detail) && pr[0].detail.split('\n').length >= 5, pr[0] && pr[0].detail);
 const html = QHTML(fq);
-check('Event Leaderboard Quota block shows the math', /split 3 ways \(tied at −1\) = 14\.67 each/.test(html) && /1st 80% = 176/.test(html), html.slice(0, 600));
+check('Event Leaderboard Quota block shows the math', /split 3 ways \(tied at −1\) = 14\.67 each/.test(html) && /1st 80%<\/b><span>176/.test(html), html.slice(0, 600));
 L.done('qa_v2055_split_pool_math');
