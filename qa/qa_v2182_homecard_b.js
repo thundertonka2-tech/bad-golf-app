@@ -169,12 +169,14 @@ async function run(b, file, W, dark, withPhoto, shotName) {
       const L = N.L;
       ok(L.h <= oldH + 2, tag + ' L1 card is not taller than before (' + oldH + 'px)', L.h);
       ok(!L.over.length && !L.clip.length, tag + ' L2 nothing runs past the card or is clipped', { over: L.over, clip: L.clip });
-      ok(L.env && L.env.vis && L.env.w >= 44 && L.env.h >= 44 && L.me && L.me.vis && L.me.w >= 44 && L.me.h >= 44, tag + ' L3 envelope and Me bubble are 44px buttons', { env: L.env, me: L.me });
+      ok(L.env && L.env.vis && L.env.w >= 44 && L.env.h >= 44 && L.me && L.me.vis && L.me.w >= 44 && L.me.h >= 44, tag + ' L3 envelope and Me menu button (gear since v2183) are 44px buttons', { env: L.env, me: L.me });
       ok(L.photo && L.photo.w >= 44 && L.photo.h >= 44, tag + ' L4 the photo bubble is a 44px target', L.photo);
-      ok(L.logoOk && L.logo && L.logo.vis && L.logo.w >= 26 && L.logo.w <= 30 && L.logoSrc === 'BadGolfIcon.jpg', tag + ' L5 the Bad Golf logo (bundled BadGolfIcon.jpg) is loaded and ~28px', { ok: L.logoOk, logo: L.logo, src: L.logoSrc });
-      ok(L.logo && L.env && L.me && Math.abs((L.logo.top + L.logo.h / 2) - (L.env.top + L.env.h / 2)) <= 2 && L.env.right <= L.logo.left + 2 && L.logo.left - L.env.right <= 16 && L.me.top >= L.env.top + L.env.h - 2,
-        tag + ' L6 [envelope] [logo] on one line, centred with each other, envelope on the left; Me bubble below', { logo: L.logo, env: L.env, me: L.me });
-      ok(L.me && L.tiles.length && L.me.top + L.me.h <= L.tiles[0].top - L.cardTop + 2, tag + ' L6b the Me bubble clears the tiles', { me: L.me, tile0: L.tiles[0], cardTop: L.cardTop });
+      // v2183 Tyler 12/03 home logo: ON PURPOSE -- the BG logo icon (#bg-brand-mark) and the Me bubble are gone from the top
+      // right; #bg-me-btn is now a settings gear on the envelope's row (the mascot logo is tested in qa_v2183_home_logo_gear).
+      ok(!L.logo, tag + ' L5 the BG logo icon is gone from the top right (v2183)', { logo: L.logo });
+      ok(L.env && L.me && Math.abs((L.me.top + L.me.h / 2) - (L.env.top + L.env.h / 2)) <= 2 && L.env.right <= L.me.left + 2,
+        tag + ' L6 [envelope] [gear] on one line, centred with each other, envelope on the left (v2183)', { env: L.env, me: L.me });
+      ok(L.me && L.tiles.length && L.me.top + L.me.h <= L.tiles[0].top - L.cardTop + 2, tag + ' L6b the Me menu button clears the tiles', { me: L.me, tile0: L.tiles[0], cardTop: L.cardTop });
       ok(L.badge, tag + ' L7 the unread count still shows on the envelope');
       ok(L.idx && L.idx.t === L.want && Math.abs(parseFloat(L.idx.fs) - 34) <= 2 && (dark ? /63, 143, 214/.test(L.idx.c) : /24, 95, 165/.test(L.idx.c)), tag + ' L8 index big and blue (#185FA5 / dark #3F8FD6)', L.idx);
       ok(L.tr && /^▲ \d\.\d$/.test(L.tr.t), tag + ' L9 the trend is a small pill "▲ n.n" (index went up = worse)', L.tr);

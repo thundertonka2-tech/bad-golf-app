@@ -14,11 +14,12 @@ const { chromium } = require('playwright'), path = require('path');
     await p.evaluate((dark) => { if (dark) document.documentElement.setAttribute('data-theme', 'dark'); getMeName = async () => 'Tyler OConnor'; try { switchTab('home'); } catch (e) {} window.__nav = []; const _sw = switchTab; switchTab = function (t) { window.__nav.push(t); return _sw.apply(this, arguments); }; }, dark);
     await p.evaluate(() => bgPaintMeBtn()); await p.waitForTimeout(150);
     const H = await p.evaluate(() => { const me = document.getElementById('bg-me-btn'), mail = document.getElementById('bg-inbox-btn'); const r = me.getBoundingClientRect(), mr = mail.getBoundingClientRect();
-      return { bag: !!document.getElementById('bg-bag-btn'), ball: !!document.getElementById('bg-ball-btn'), ini: document.getElementById('bg-me-av').textContent, vis: r.width >= 40 && r.right <= innerWidth,
+      // v2183 Tyler 12/03 home logo: ON PURPOSE -- #bg-me-btn is a settings gear now (no photo / initials bubble, #bg-me-av gone)
+      return { bag: !!document.getElementById('bg-bag-btn'), ball: !!document.getElementById('bg-ball-btn'), ini: document.getElementById('bg-me-av') ? document.getElementById('bg-me-av').textContent : null, gear: !!me.querySelector('use[href="#bn2-gear"]'), vis: r.width >= 40 && r.right <= innerWidth,
         order: mr.left < r.left, sameRow: r.top >= mr.bottom - 2 || Math.abs((mr.top + mr.height / 2) - (r.top + r.height / 2)) < 4, /* v2182 Tyler 12/03 home card B: [envelope] [logo] on one line, the bubble under the logo */ line: !!mail.querySelector('svg.bg-hdr-line') }; });
     ok(!H.bag && !H.ball, tag + ' bag and ball buttons are gone', H);
-    ok(H.ini === 'TO' && H.vis, tag + ' my bubble shows TO and fits', H);
-    ok(H.order && H.sameRow && H.line, tag + ' outline envelope first, bubble after it (to its right, under the logo)', H);
+    ok(H.ini === null && H.gear && H.vis, tag + ' the Me menu button is the gear (no photo / initials bubble since v2183) and fits', H);
+    ok(H.order && H.sameRow && H.line, tag + ' outline envelope first, gear after it on the same row', H);
     await p.locator('#home-hcp-card').screenshot({ path: SHOT + '/v2165_hdr_' + W + (dark ? '_dark' : '') + (process.env.QA_DESK ? '_desk' : '') + '.png' }).catch(() => {});
     await p.click('#bg-me-btn'); await p.waitForTimeout(150);
     const M = await p.evaluate(() => { const m = document.querySelector('.bg-me-menu'); if (!m) return null; const r = m.getBoundingClientRect();
