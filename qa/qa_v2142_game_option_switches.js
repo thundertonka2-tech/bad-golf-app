@@ -16,17 +16,18 @@ const { chromium } = require('playwright'), path = require('path');
       ids.forEach(id => { const lab = document.getElementById(id).closest('label'); host.appendChild(lab); });
       document.body.innerHTML = ''; document.body.appendChild(host);
       const read = () => ids.map(id => { const lab = document.getElementById(id).closest('label'); const r = lab.getBoundingClientRect();
-        const tr = getComputedStyle(lab, '::before'), kn = getComputedStyle(lab, '::after');
-        const trR = r.right - parseFloat(tr.right), trL = trR - parseFloat(tr.width);
-        const knR = r.right - parseFloat(kn.right), knL = knR - parseFloat(kn.width);
-        const txt = lab.querySelector('.name, span'); const tR = txt.getBoundingClientRect().right; const tL = txt.getBoundingClientRect().left;
-        return { id, ck: document.getElementById(id).checked, track: tr.content !== 'none' && parseFloat(tr.width) === 44, trBg: tr.backgroundColor, knIn: knL >= trL - 0.5 && knR <= trR + 0.5, knRight: Math.round(knR - trL), textClear: tR <= trL - 4, leftAligned: tL - r.left <= 18, border: getComputedStyle(lab).borderTopColor }; });
+        const sw = document.getElementById(id); const sr = sw.getBoundingClientRect(); const kn = getComputedStyle(sw, '::after');
+        const trL = sr.left, trR = sr.right; const knL = sr.left + parseFloat(kn.left), knR = knL + parseFloat(kn.width);
+        const txt = lab.querySelector('.bg-opt-ttl'); const tR = txt.getBoundingClientRect().right; const tL = txt.getBoundingClientRect().left;
+        /* v2185: the options are .bg-opt rows with the app's standard .bg-sw switch (Tyler 12/3: "the button looks off") */
+        return { id, ck: sw.checked, track: sw.classList.contains('bg-sw') && Math.round(sr.width) === 44 && trR <= r.right - 8, trBg: getComputedStyle(sw).backgroundColor, knIn: knL >= trL - 0.5 && knR <= trR + 0.5, knRight: Math.round(knR - trL), textClear: tR <= trL - 4, leftAligned: tL - r.left <= 18, border: getComputedStyle(lab).borderTopColor, desc: !!lab.querySelector('.bg-opt-desc') && lab.querySelector('.bg-opt-desc').offsetHeight > 0 };
+      });
       const off = read(); ids.forEach(id => document.getElementById(id).closest('label').click()); await new Promise(r => setTimeout(r, 300)); const on = read();
       return { off, on, over: document.documentElement.scrollWidth > innerWidth + 1 };
     }, dark);
-    ok(R.off.every(x => !x.ck && x.track && x.knIn && x.textClear && x.leftAligned), 'A1 ' + tag + ' each option is a row with an off switch on the right, text clear of it', R.off);
+    ok(R.off.every(x => !x.ck && x.desc && x.track && x.knIn && x.textClear && x.leftAligned), 'A1 ' + tag + ' each option is a row with a title, its explanation and an off switch on the right, text clear of it', R.off);
     ok(R.on.every(x => x.ck && x.knIn && x.textClear), 'A2 ' + tag + ' tapping the row turns it on; the knob stays inside the switch', R.on);
-    ok(R.on.every((x, i) => x.knRight > R.off[i].knRight && x.trBg !== R.off[i].trBg && x.border === R.off[i].border), 'A3 ' + tag + ' on = knob slides right and the switch fills blue; the row itself does not change colour', { off: R.off, on: R.on });
+    ok(R.on.every((x, i) => x.knRight > R.off[i].knRight && x.trBg !== R.off[i].trBg && x.border === R.off[i].border), 'A3 ' + tag + ' on = knob slides right and the switch fills in; the row itself does not change colour', { off: R.off, on: R.on });
     ok(!R.over, 'A4 ' + tag + ' nothing runs sideways');
     if (W === 390) { await p.locator('#qa-host').screenshot({ path: '/tmp/v2142.png' }); }
     ok(errs.length === 0, 'Z ' + tag + ' no page errors', errs);

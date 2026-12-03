@@ -56,6 +56,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(a && /Rambo/.test(a.pn) && /Kevin/.test(a.pn) && /MC/.test(a.pn), tag + ' my group as player names', a && a.pn);
     ok(a && a.tag === 'TOURNEY' && /bg-rt--t/.test(a.cls), tag + ' green TOURNEY tile', a && [a.tag, a.cls]);
     ok(H.tiles.every(x => x.inside) && !H.sx, tag + ' inside the card, no sideways scroll');
+    ok(a && /bg-rt--sched/.test(a.cls) && c && /bg-rt--sched/.test(c.cls), tag + ' v2185: scheduled tiles carry the blue tint (bg-rt--sched)', H.tiles.map(x => x.cls));
     const ask = await p.evaluate(() => window.__avAsk);
     ok(ask.includes('Kevin Wells') && ask.includes('Rambo Ray') && !ask.includes('Kevin W'), tag + ' bubbles look photos up by FULL name (v2166)', ask);
     ok(!errs.length, tag + ' no page errors', errs);

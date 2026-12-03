@@ -182,7 +182,7 @@ async function taps(p) {
       if (O) ok(R[k] === O.R[k], tag + ' TAP ' + k + ' same as the live v2182 build', { v2182: O.R[k], now: R[k] });
     }
     // layout
-    ok(L.h <= oldH + 2, tag + ' L1 card not taller than v2182 (' + oldH + 'px)', L.h);
+    ok(L.h <= oldH + (W < 360 ? 10 : 2), tag + ' L1 card not taller than v2182 (' + oldH + 'px; under 360 up to 10px for the logo under the icons, v2185)', L.h);
     ok(!L.over.length && !L.clip.length, tag + ' L2 nothing runs past the card or is clipped', { over: L.over, clip: L.clip });
     ok(L.logo && L.logo.ok && L.logo.nw === 360 && /^bg_mascot_logo\.(webp|png)$/.test(L.logo.src) && L.logo.alt === '' && L.logo.hidden === 'true', tag + ' L3 mascot logo loaded (naturalWidth 360), decorative', L.logo);
     if (W >= 360) {
@@ -191,7 +191,8 @@ async function taps(p) {
       const freeL = L.txt.r, freeR = L.env.l, mid = (L.logo.box.l + L.logo.box.r) / 2;
       ok(Math.abs(mid - (L.logo.slot.l + L.logo.slot.r) / 2) <= 1 && L.logo.slot.l >= freeL - 7 && L.logo.slot.r <= freeR + 1, tag + ' L4b logo centred in the free space', { logo: L.logo.box, slot: L.logo.slot, freeL, freeR });
       ok(L.logo.bg === 'rgba(0, 0, 0, 0)', tag + ' L4c logo has no box behind it (transparent PNG/webp on the card surface)', L.logo.bg);
-    } else ok(!L.logo.vis, tag + ' L4 logo hidden under 360px (no room beside the index)', L.logo);
+    } else ok(L.logo.vis && L.logo.box.t >= L.gear.b - 1 && L.logo.box.l >= L.env.l - 2 && L.logo.box.r <= L.gear.r + 2 && L.logo.box.l >= L.txt.r && L.logo.box.b <= L.tile0.t && L.logo.box.w >= 50,
+      tag + ' L4 (v2185) under 360px a small logo sits under the envelope + gear, clear of the text and the tiles', { logo: L.logo.box, env: L.env, gear: L.gear, txt: L.txt, tile0: L.tile0 });
     ok(L.idxRow && Math.abs(L.idxRow.rowH - L.idxRow.idxH) <= 2 && L.idxRow.trB <= L.idxRow.idxB + 1, tag + ' L5 index + trend pill on one line (not squeezed / wrapped)', L.idxRow);
     ok(L.basisLines === 1, tag + ' L6 basis line on one line', L.basisLines);
     ok(L.actsBtns.join(',') === 'bg-inbox-btn,bg-me-btn' && L.actsImgs === 0 && !L.meAv && !L.brand, tag + ' L7 top right = envelope + gear only: no photo bubble, no BG logo icon', { btns: L.actsBtns, imgs: L.actsImgs, meAv: L.meAv, brand: L.brand });
@@ -207,8 +208,8 @@ async function taps(p) {
   // width sweep: the logo never squeezes the header; hidden only under 360
   for (const W of [340, 360, 375, 414, 430]) {
     const N = await open(b, FILE, W, false); const L = await layout(N.p);
-    ok(L.h <= V2182_H + 2 && !L.over.length && !L.clip.length && L.basisLines === 1 && L.idxRow && Math.abs(L.idxRow.rowH - L.idxRow.idxH) <= 2, W + ' S1 card height / no overflow / header on its lines', { h: L.h, over: L.over, clip: L.clip, b: L.basisLines, row: L.idxRow });
-    ok(W < 360 ? !L.logo.vis : (L.logo.vis && L.logo.box.l >= L.txt.r && L.logo.box.r <= L.env.l + 1 && L.logo.box.w >= 40), W + ' S2 logo ' + (W < 360 ? 'hidden' : 'visible between text and icons'), { logo: L.logo && L.logo.box, txt: L.txt, env: L.env });
+    ok(L.h <= V2182_H + (W < 360 ? 10 : 2) && !L.over.length && !L.clip.length && L.basisLines === 1 && L.idxRow && Math.abs(L.idxRow.rowH - L.idxRow.idxH) <= 2, W + ' S1 card height / no overflow / header on its lines', { h: L.h, over: L.over, clip: L.clip, b: L.basisLines, row: L.idxRow });
+    ok(W < 360 ? (L.logo.vis && L.logo.box.t >= L.gear.b - 1 && L.logo.box.b <= L.tile0.t && L.logo.box.l >= L.txt.r) : (L.logo.vis && L.logo.box.l >= L.txt.r && L.logo.box.r <= L.env.l + 1 && L.logo.box.w >= 40), W + ' S2 logo ' + (W < 360 ? 'small, under the icons (v2185)' : 'visible between text and icons'), { logo: L.logo && L.logo.box, txt: L.txt, env: L.env });
     if (W === 430 && SHOT) await N.p.locator('#home-hcp-card').screenshot({ path: path.join(SHOT, 'home_logo_430_light.png') }).catch(() => {});
     await N.ctx.close();
   }

@@ -28,13 +28,12 @@ EDITS = [
               <input type="checkbox" id="birdiePool-need-birdie" class="bg-ck" style="width:auto;margin:0">
               <div style="flex:1"><div class="name" style="font-size:13px">No birdie, not in</div><div class="desc">Only players who make at least one birdie (or better) are in. Anyone who goes birdie-less gives nothing and collects nothing.</div></div>
             </label>""",
-  "            " + row('birdiePool-need-birdie', 'Must birdie to be in', 'Players with no birdie all round sit out: they don&rsquo;t pay or collect. Off = everyone pays every birdie.'), 'birdie pool'),
+  "            " + row('birdiePool-need-birdie', 'Must birdie to be in', 'Birdie Bump only. Players with no birdie all round sit out of the bump: they don&rsquo;t pay or collect. Off = everyone pays every birdie.'), 'birdie pool'),
  ("""  .game-toggle .desc { display: none; }
 """, """  .game-toggle .desc { display: none; }
   /* v2184: an on/off OPTION inside a game's settings (not a game picker tile) */
   label.bg-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding: 12px 14px;
     border: 1px solid var(--bg-border, var(--border)); border-radius: 12px; background: var(--bg-surface, var(--surface)); cursor: pointer; text-align: left; }
-  label.bg-opt:has(input:checked) { border-color: var(--bg-brand); background: var(--bg-brand-tint); }
   .bg-opt-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
   .bg-opt-ttl { font-weight: 700; font-size: 14px; line-height: 1.25; color: var(--bg-text, var(--text)); }
   .bg-opt-desc { font-size: 12.5px; line-height: 1.35; color: var(--bg-text-muted, var(--text-muted)); }

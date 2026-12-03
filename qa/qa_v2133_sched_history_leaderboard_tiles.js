@@ -31,6 +31,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(/bg-rt/.test(A.c1.cls + ' ' + A.c1.big) && A.c1.big === '8:10' && A.c1.lbl === 'AM' && A.c1.date && /Buffalo Creek/.test(A.c1.crs) && A.c1.radius >= 12 && A.c1.w > 200 && A.c1.px <= 22 && A.c2.px <= 22, 'A1 ' + tag + ' a scheduled round is a round tile: date block, course, tee time big', A.c1);
     ok(A.c2.green && !A.c1.green, 'A2 ' + tag + ' the tournament day is the green tournament tile; the casual round is not', A);
     ok(A.c2.big === '9:30' && A.c2.lbl === 'AM' && /QA Cup/.test(A.c2.crs) && /Day 1/.test(A.c2.crs) && A.c2.date && A.c2.role === 'button' && A.c2.tab === 0, 'A3 ' + tag + ' an upcoming tournament day is a tile too, my tee time big', A.c2);
+    ok(/bg-rt--sched/.test(A.c1.cls) && /bg-rt--sched/.test(A.c2.cls), 'A2b ' + tag + ' v2185: both scheduled tiles on the Rounds tab carry the blue tint', [A.c1.cls, A.c2.cls]);
     ok(A.opened === 'qa-t', 'A4 ' + tag + ' Enter on the tournament-day tile opens the event', A.opened);
     ok(A.c1.clip === 0 && A.c2.clip === 0 && !A.over, 'A5 ' + tag + ' nothing runs off the screen', A);
 

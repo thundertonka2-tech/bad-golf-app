@@ -25,7 +25,7 @@ const { chromium } = require('playwright'), path = require('path');
       const Rc = e => e.getBoundingClientRect(); const host = document.getElementById('t2-list');
       const rows = [...host.querySelectorAll('.t2-collapsed-row')].filter(r => r.offsetParent);
       return { rows: rows.map(r => ({ tile: r.classList.contains('bg-t2t'), mon: (r.querySelector('.bg-rt-mon') || {}).textContent, day: (r.querySelector('.bg-rt-day') || {}).textContent, ttl: r.querySelector('.t2-crow-ttl').textContent,
-        thumb: !!r.querySelector('.bg-t2t-thumb'), pill: (r.querySelector('.bg-pill') || {}).textContent, meta: (r.querySelector('.t2-crow-meta') || {}).textContent, radius: getComputedStyle(r).borderTopLeftRadius,
+        thumb: !!r.querySelector('.bg-t2x-logo') && !r.querySelector('.bg-rt-date'), pill: (r.querySelector('.bg-pill') || {}).textContent, meta: (r.querySelector('.t2-crow-meta') || {}).textContent, radius: getComputedStyle(r).borderTopLeftRadius,
         ttlFs: getComputedStyle(r.querySelector('.t2-crow-ttl')).fontSize, ttlLines: Math.round(r.querySelector('.t2-crow-ttl').getBoundingClientRect().height / 18.75), inside: Rc(r).right <= Rc(host).right + 0.5 })),
         sx: document.documentElement.scrollWidth > innerWidth + 1 };
     })()`);
@@ -33,7 +33,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(Rw.length >= 3 && Rw.every(x => x.tile && x.radius === '16px'), tag + ': event rows are tiles', R);
     ok(Rw[0] && Rw[0].mon === 'NOV' && Rw[0].day === '30', tag + ': date block = first play day', Rw[0]);
     ok(Rw.every(x => x.ttlFs === '15px' && x.ttlLines <= 2), tag + ': name 15px, at most 2 lines', Rw.map(x => [x.ttlFs, x.ttlLines]));
-    ok(Rw.some(x => x.thumb) && Rw.filter(x => x.thumb).length === 1, tag + ': only an event with its own picture shows the thumb', Rw.map(x => x.thumb));
+    ok(Rw.some(x => x.thumb) && Rw.filter(x => x.thumb).length === 1, tag + ': only an event with its own picture leads with it instead of the date (v2185)', Rw.map(x => x.thumb));
     ok(Rw.every(x => /Finished/.test(x.pill || '') && /results & details/.test(x.meta || '')), tag + ': pill + "results & details" kept', Rw.map(x => [x.pill, x.meta]));
     ok(Rw.every(x => x.inside) && !R.sx, tag + ': nothing past the edge, nothing sideways');
     ok(errs.length === 0, tag + ': no page errors', errs);

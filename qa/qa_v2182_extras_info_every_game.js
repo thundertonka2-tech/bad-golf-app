@@ -65,7 +65,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(R.eng.need[0] === 11 && /best 11 holes count \(6 on a nine\)/.test(R.body["11's"] || '') && /7 tosses \(3 on a nine\)/.test(R.body["11's"] || ''), tag + " 11's: 11 holes (6 on a nine), 7 tosses", { need: R.eng.need });
     ok(R.eng.cross3 && R.eng.cross3.a === 10 && R.eng.cross3.b === -5 && /each loser gives the stake/.test(cb), tag + ' Cross bet with 3+ players: each loser gives the stake (engine +10/−5/−5)', R.eng.cross3);
     ok(/Pay each hole/.test(R.body['closest to the pin'] || '') && /One pool for the round/.test(R.body['closest to the pin'] || '') && /Hero Tax/.test(R.body['closest to the pin'] || ''), tag + ' Closest to the Pin: both pay modes, par-or-better and Hero Tax', (R.body['closest to the pin'] || '').slice(0, 120));
-    ok(/Birdies count on/.test(R.body['birdie bump'] || '') && /No birdie, not in/.test(R.body['birdie bump'] || ''), tag + ' Birdie Bump: gross/net and No birdie not in', '');
+    ok(/Birdies count on/.test(R.body['birdie bump'] || '') && /Must birdie to be in/.test(R.body['birdie bump'] || ''), tag + ' Birdie Bump: gross/net and Must birdie to be in (v2185 rename)', '');
     ok(/Next lowest score wins the hole/.test(R.body['team match play'] || '') && /Next lowest scores break the tie/.test(R.body['team low ball'] || ''), tag + ' Team match / low ball: tie options', '');
     ok(/Greenie always pays/.test(R.body['par 3 greenie'] || ''), tag + ' Par 3 Greenie: always-pays option', '');
     ok(['low net pool', 'wolf / captain', 'vegas'].every(k => (R.body[k] || '').length > 100), tag + ' Low Net, Wolf and Vegas entries are still there (games2 rewrites them)', Object.keys(R.body).filter(k => /low net|wolf|vegas/.test(k)));
