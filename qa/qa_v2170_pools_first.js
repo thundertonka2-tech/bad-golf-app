@@ -67,6 +67,9 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     ok(!B.rest.includes('Quota pool'), tag + ' Board: pool not repeated in the game tiles', B.rest);
     await p.evaluate(() => { const e = document.getElementById('board-pools-card'); window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - 10); });
     await p.screenshot({ path: SHOT + '/v2170_board_' + W + (dark ? '_dark' : '') + (process.env.QA_DESK ? '_desk' : '') + '.png' });
+    const BD = await p.evaluate(() => { const bd = document.getElementById('money-breakdown'); return { cards: bd.querySelectorAll('.bg-bd-card').length, pills: bd.querySelectorAll('.bg-bd-pill').length, av: bd.querySelectorAll('.bg-bd-card .bg-gt-av').length, txt: (bd.querySelector('.bg-bd-card') || {}).innerText || '' }; });
+    if (BD.cards) { ok(BD.av === BD.cards && BD.pills > 0 && !/Quota \(field\)/.test(BD.txt), tag + ' Per-game breakdown: bubble on every card, a pill per game, "Quota pool"', BD);
+      try { await p.locator('#money-breakdown').screenshot({ path: SHOT + '/v2172_bd_' + W + (dark ? '_dark' : '') + '.png' }); } catch (e) {} }
     ok(!errs.length, tag + ' no page errors', errs);
     await ctx.close();
   }

@@ -19,7 +19,7 @@ const { chromium } = require('playwright'), path = require('path');
       const pars = Array(18).fill(4); pars[9] = 4; pars[4] = 5; pars[6] = 3;
       const hoon = Array(18).fill(5); hoon[9] = 3; hoon[4] = 3;   // birdie #10, eagle #5
       const kev = Array(18).fill(4); kev[2] = 3;                  // live, birdie #3
-      const g1 = { code: 'HN1', course: 'Hanna Country Club', createdAt: now - 2 * 3600e3, finishedAt: now - 3600e3, pars, players: [{ id: 'a', name: 'Hoon Park' }], scores: { a: hoon } };
+      const g1 = { code: 'HN1', course: 'Hanna Country Club', createdAt: now - 2 * 3600e3, finishedAt: now - 3600e3, pars, players: [{ id: 'a', name: 'Hoon Park' }], scores: { a: hoon }, settledMoney: { final: true, net: { a: 12 } } };   // v2172: units on the score line
       const g2 = { code: 'KW2', course: 'Buffalo Creek Golf Club', createdAt: now - 1800e3, pars, players: [{ id: 'k', name: 'Kevin Wells' }], scores: { k: kev.map((s, i) => i < 5 ? s : null) }, bigShots: [{ y: 301, n: 'Kevin Wells', h: 2, at: now - 900e3 }] };
       _authUser = { id: 'me-uid', email: 'qa@x' };
       isSignedIn = () => true; getMeName = async () => 'Tyler OConnor';
@@ -40,7 +40,7 @@ const { chromium } = require('playwright'), path = require('path');
         const hl = document.getElementById('home-highlights'), bd = document.getElementById('home-board');
         const tiles = [...hl.querySelectorAll('.bg-fh')];
         return { board: { panel: !!bd.querySelector('.bg-fb'), input: !!bd.querySelector('#home-board-input'), post: !!bd.querySelector('#home-board-post'), av: !!bd.querySelector('.bg-fb-cmp .bg-fb-av'), empty: (bd.querySelector('.bg-fb-empty') || {}).textContent || '', msgs: [...bd.querySelectorAll('.bg-fb-msg')].map(m => ({ av: !!m.querySelector('.bg-fb-av'), body: !!m.querySelector('.bg-fb-body .bd-txt'), reply: !!m.querySelector('.bd-reply') })) },
-          tiles: tiles.map(t => ({ key: t.dataset.key, t: (t.querySelector('.bg-fh-t') || {}).textContent, s: (t.querySelector('.bg-fh-s') || {}).textContent, big: (t.querySelector('.bg-fh-big') || {}).textContent || '', tp: (t.querySelector('.bg-fh-tp') || {}).textContent || '',
+          tiles: tiles.map(t => ({ key: t.dataset.key, t: (t.querySelector('.bg-fh-t') || {}).textContent, s: (t.querySelector('.bg-fh-s') || {}).textContent, big: (t.querySelector('.bg-fh-big') || {}).textContent || '', u: (t.querySelector('.bg-fh-u') || {}).textContent || '', uTop: (() => { const a = t.querySelector('.bg-fh-u'), b = t.querySelector('.bg-fh-tp'); return a && b ? Math.round(a.getBoundingClientRect().top - b.getBoundingClientRect().top) : null; })(), tp: (t.querySelector('.bg-fh-tp') || {}).textContent || '',
             chips: [...t.querySelectorAll('.bg-fh-chip')].map(c => c.textContent), av: !!t.querySelector('.bg-fh-av'), ic: !!t.querySelector('.bg-fh-ic'),
             bump: (t.querySelector('.hl-bump') || {}).textContent, bumpBtn: !!t.querySelector('.hl-bump'), acts: t.querySelectorAll('.bg-fh-act').length, cmtW: (() => { const c = t.querySelector('.hl-cmt-toggle'), a = t.querySelector('.bg-fh-acts'); return c && a ? Math.round(c.getBoundingClientRect().width) >= Math.round(a.getBoundingClientRect().width) - 2 : false; })(), cmt: (t.querySelector('.hl-cmt-toggle') || {}).textContent,
             bumpers: (t.querySelector('.hl-bumpers') || {}).textContent || '', emoji: /[\\u{1F44A}\\u{1F4AC}\\u{1F3C6}]/u.test(t.textContent),
@@ -57,6 +57,7 @@ const { chromium } = require('playwright'), path = require('path');
       return { A, B, opened, cmt: (t0.querySelector('.hl-cmt-list') || {}).textContent, btn: window.__qaBtn };
     })()`);
     const T = R.A.tiles; const hoon = T.find(x => /Hoon finished a round/.test(x.t || '')), kev = T.find(x => /Kevin is playing/.test(x.t || ''));
+    { const hn = (R.A.tiles || []).find(x => /Hoon/.test(x.t || '')); ok(hn && hn.u === '+12 units' && Math.abs(hn.uTop || 0) <= 2, tag + ': units won on the same line as the score (v2172)', hn); }
     ok(R.A.board.panel && R.A.board.input && R.A.board.post && R.A.board.av, tag + ': board in its own panel with my circle, input and Post', R.A.board);
     ok(/No messages yet/.test(R.A.board.empty) && !R.A.boardEmoji, tag + ': empty board message, no emoji', R.A.board.empty);
     ok(R.B.board.msgs.length === 1 && R.B.board.msgs[0].av && R.B.board.msgs[0].body && R.B.board.msgs[0].reply, tag + ': a message gets an avatar + bubble, Reply kept', R.B.board.msgs);
