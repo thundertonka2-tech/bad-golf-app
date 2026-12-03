@@ -8,7 +8,7 @@ const { chromium } = require('playwright'), path = require('path');
 (async () => {
   const FILE = path.resolve(process.argv[2] || 'golf-app.html');
   const b = await chromium.launch(); const fails = []; let n = 0; const ok = (c, name, d) => { n++; if (!c) fails.push(name + (d !== undefined ? '   ' + JSON.stringify(d).slice(0, 500) : '')); };
-  const mk = async (W, theme) => { const p = await b.newPage({ viewport: { width: W, height: 844 }, isMobile: true, hasTouch: true }); p._errs = []; p.on('pageerror', e => p._errs.push(String(e).slice(0, 160))); await p.goto('file://' + FILE); await p.waitForTimeout(2200); await p.evaluate((t) => { document.documentElement.setAttribute('data-theme', t); try { localStorage.removeItem('bg_sc_view'); } catch (e) {} }, theme || 'dark'); return p; };
+  const mk = async (W, theme) => { const p = await b.newPage({ viewport: { width: W, height: 844 }, isMobile: true, hasTouch: true }); p._errs = []; p.on('pageerror', e => p._errs.push(String(e).slice(0, 160))); await p.goto('file://' + FILE); await p.waitForTimeout(2200); await p.evaluate((t) => { document.documentElement.setAttribute('data-theme', t); try { sessionStorage.removeItem('bg_sc_view'); } catch (e) {} }, theme || 'dark'); return p; };
   const start = (p, opt) => p.evaluate(async (opt) => {
     opt = opt || {};
     const PARS = [4,3,5,3,4,4,5,4,4,4,3,4,5,4,5,3,4,4], SIS = [5,7,9,11,3,1,15,17,13,6,8,10,12,4,2,16,18,14];
@@ -82,7 +82,7 @@ const { chromium } = require('playwright'), path = require('path');
   // classic switch
   await p.locator('#bg-sc-stand-switch').tap(); await p.waitForTimeout(200);
   S = await snap(p);
-  const cl = await p.evaluate(() => ({ ls: localStorage.getItem('bg_sc_view'), rows: document.querySelectorAll('#scorecard-score-tab tbody tr').length, tabs: !!document.querySelector('#scorecard-score-tab caption, #score-tab-scorecard-section .bg-sc-twin, #scorecard-score-tab thead'), help: document.getElementById('bg-sc-stand-help').innerText }));
+  const cl = await p.evaluate(() => ({ ls: sessionStorage.getItem('bg_sc_view'), rows: document.querySelectorAll('#scorecard-score-tab tbody tr').length, tabs: !!document.querySelector('#scorecard-score-tab caption, #score-tab-scorecard-section .bg-sc-twin, #scorecard-score-tab thead'), help: document.getElementById('bg-sc-stand-help').innerText }));
   ok(!S.stand && S.tableShown && S.cards.length === 0 && /^Tiles$/.test(S.sw.trim()) && cl.rows >= 4 && cl.ls === 'classic', '"Classic scorecard" brings the old table back (and the button now says "New scorecard")', { S: [S.stand, S.tableShown, S.sw], cl });
   await start(p);
   S = await snap(p);

@@ -33,7 +33,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
     await p.goto('file://' + FILE); await p.waitForTimeout(2300); await p.addStyleTag({ content: '#edit-name-modal,#auth-modal{display:none!important}' });
     const tag = W + 'px' + (dark ? ' dark' : '');
-    await p.evaluate((dark) => { if (dark) document.documentElement.setAttribute('data-theme', 'dark'); saveGame = async () => true; gpsResolveMyId = () => 'T'; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); localStorage.removeItem('bg_gt_view'); localStorage.removeItem('bg_gps_card_view'); } catch (e) {} }, dark);
+    await p.evaluate((dark) => { if (dark) document.documentElement.setAttribute('data-theme', 'dark'); saveGame = async () => true; gpsResolveMyId = () => 'T'; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); sessionStorage.removeItem('bg_gt_view'); sessionStorage.removeItem('bg_gps_card_view'); } catch (e) {} }, dark);
     await p.evaluate('window.__LIB = (' + LIB.toString() + ')();');
     // ============ A. one game: its tile starts open; more than one: all closed ============
     const A = await p.evaluate(async () => { const { mk, cat } = window.__LIB; const go = async (keys) => { const g = mk(); keys.forEach(k => { g.games[k] = cat[k][0]; }); _bgGT.openScore = {}; _bgGT.openGps = {}; state.game = g; state.currentHole = 13; state.viewOnlyMode = false; switchTab('score'); renderScoreEntry(); await new Promise(r => setTimeout(r, 1000)); document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show'));

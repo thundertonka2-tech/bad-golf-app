@@ -19,7 +19,7 @@ const { chromium } = require('playwright'), path = require('path');
     if (o.scramble) g.scrambleData = { A: full.G.map((v, i) => i < 6 ? v : null), B: full.T.map((v, i) => i < 6 ? v : null) };
     if (o.t2) g.t2 = { tournamentId: 't', day: 1, group: 1, format: 'stroke' };
     saveGame = async () => true; gpsResolveMyId = () => 'T';
-    try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); localStorage.removeItem('bg_sc_view'); if (!o.keepGpsView) localStorage.removeItem('bg_gps_card_view'); } catch (e) {}
+    try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); sessionStorage.removeItem('bg_sc_view'); if (!o.keepGpsView) sessionStorage.removeItem('bg_gps_card_view'); } catch (e) {}
     try { t2Get = async () => null; _t2FetchFieldSkinMap = async () => ({}); } catch (e) {}
     state.game = g; state.currentHole = 7; state.viewOnlyMode = false; switchTab('score'); renderScoreEntry(); await new Promise(r => setTimeout(r, 300));
     document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show'));
@@ -61,7 +61,7 @@ const { chromium } = require('playwright'), path = require('path');
     const B = () => p.evaluate(() => { const body = document.getElementById('gps-scorecard-body'), vb = document.getElementById('gps-sc-view'), tl = document.getElementById('gps-sc-tiles'); const cards = tl ? [...tl.querySelectorAll('.bg-ss-card')] : []; const br = body.getBoundingClientRect();
       return { view: vb ? vb.innerText.trim() : null, vbTop: vb && tl ? vb.getBoundingClientRect().bottom <= tl.getBoundingClientRect().top + 1 : null, vbH: vb ? vb.getBoundingClientRect().height : 0, tiles: cards.length, open: cards.filter(c => c.classList.contains('bg-ss-open')).map(c => c.dataset.ssPid),
         big: cards.map(c => c.dataset.ssPid + ' ' + c.querySelector('.bg-ss-big').innerText.trim() + ' | ' + c.querySelector('.bg-ss-sub').innerText.replace(/\s+/g, ' ').trim()), rowGrid: cards.length ? getComputedStyle(cards[0].querySelector('.bg-ss-row')).display : null,
-        fits: cards.every(c => { const r = c.getBoundingClientRect(); return r.left >= br.left - 1 && r.right <= br.right + 1 && r.width > 200; }), table: !!body.querySelector('table'), scope: !!document.getElementById('gps-sc-scope'), tabs: tl ? tl.querySelectorAll('.bg-ss-tab').length : 0, ls: localStorage.getItem('bg_gps_card_view'), over: document.documentElement.scrollWidth > innerWidth }; });
+        fits: cards.every(c => { const r = c.getBoundingClientRect(); return r.left >= br.left - 1 && r.right <= br.right + 1 && r.width > 200; }), table: !!body.querySelector('table'), scope: !!document.getElementById('gps-sc-scope'), tabs: tl ? tl.querySelectorAll('.bg-ss-tab').length : 0, ls: sessionStorage.getItem('bg_gps_card_view'), over: document.documentElement.scrollWidth > innerWidth }; });
     await openCard(); let G = await B();
     ok(G.tiles === 4 && !G.table && G.view === 'Standard' && G.vbTop && G.vbH >= 40, 'B1 ' + tag + ' the Card sheet opens on the tiles, with a "Standard" button above them', G);
     ok(G.rowGrid === 'grid' && G.fits && !G.over, 'B2 ' + tag + ' the tiles are laid out as on the Score screen and fit the sheet', G);
@@ -81,7 +81,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(G.tiles === 4 && G.view === 'Standard' && !G.scope, 'B9 ' + tag + ' tournament round: tiles first (this group)', G);
     await p.locator('#gps-sc-view').tap(); await p.waitForTimeout(600); G = await B();
     ok(G.table && G.scope && G.view === 'Tiles', 'B10 ' + tag + ' ... and Standard still has Full field / My group', G);
-    await p.evaluate(() => { try { localStorage.removeItem('bg_gps_card_view'); } catch (e) {} });
+    await p.evaluate(() => { try { sessionStorage.removeItem('bg_gps_card_view'); } catch (e) {} });
     // a scramble: team-only round keeps the standard sheet on GPS, no switch
     await start(p, { scramble: true }); await openCard(); G = await B();
     ok(G.tiles === 0 && G.view === null, 'B11 ' + tag + ' a scramble keeps the standard sheet on GPS (no tiles, no switch)', G);

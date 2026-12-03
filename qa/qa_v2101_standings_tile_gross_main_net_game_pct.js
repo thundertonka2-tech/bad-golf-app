@@ -16,7 +16,7 @@ const { chromium } = require('playwright'), path = require('path');
     const scores = {}; players.forEach(pl => { scores[pl.id] = full[pl.id].map((v, i) => i < o.thru ? v : null); });
     const g = { code: 'TL' + Math.floor(Math.random() * 1e6), players, scores, pars, sis, tees: [{ label: 'Blue' }], hcpRules: Object.assign({ pct: 100, set: true, basis: 'full', hcp18: false, holes: 18, noHandicaps: false, noPar3Strokes: true }, o.rules || {}), course: 'QA', courseId: 'qa', createdAt: Date.now(), updatedAt: Date.now(), games: o.games };
     if (o.t2) g.t2 = { tournamentId: 't', day: 1, group: 1, format: o.t2 };
-    saveGame = async () => true; gpsResolveMyId = () => 'T'; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); localStorage.removeItem('bg_sc_view'); } catch (e) {}
+    saveGame = async () => true; gpsResolveMyId = () => 'T'; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); sessionStorage.removeItem('bg_sc_view'); } catch (e) {}
     state.game = g; state.currentHole = Math.min(18, o.thru + 1); state.viewOnlyMode = false; switchTab('score'); renderScoreEntry(); await new Promise(r => setTimeout(r, 300));
     const box = document.getElementById('bg-sc-stand'); const out = { pct: bgScStandGamePct(g), over: document.documentElement.scrollWidth > innerWidth, rows: {} , order: [] };
     [...box.querySelectorAll('.bg-ss-card')].forEach(c => { const r = c.querySelector('.bg-ss-row').getBoundingClientRect(), sb = c.querySelector('.bg-ss-sub'); out.order.push(c.dataset.ssPid);

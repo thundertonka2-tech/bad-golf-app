@@ -33,7 +33,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
     await p.goto('file://' + FILE); await p.waitForTimeout(2300); await p.addStyleTag({ content: '#edit-name-modal,#auth-modal{display:none!important}' });
     const tag = W + 'px' + (dark ? ' dark' : '');
-    await p.evaluate((dark) => { if (dark) document.documentElement.setAttribute('data-theme', 'dark'); saveGame = async () => true; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); localStorage.removeItem('bg_gt_view'); localStorage.removeItem('bg_gps_card_view'); } catch (e) {} }, dark);
+    await p.evaluate((dark) => { if (dark) document.documentElement.setAttribute('data-theme', 'dark'); saveGame = async () => true; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); sessionStorage.removeItem('bg_gt_view'); sessionStorage.removeItem('bg_gps_card_view'); } catch (e) {} }, dark);
     await p.evaluate('window.__LIB = (' + LIB.toString() + ')();');
     const R = await p.evaluate(async () => { const { mk, cat } = window.__LIB;
       const openCard = async () => { const panel = document.getElementById('gps-scorecard-panel'); bgGpsCardOpened(); panel.style.display = 'block'; panel.classList.add('is-open'); await bgPaintGpsScorecard(); await new Promise(r => setTimeout(r, 500)); };

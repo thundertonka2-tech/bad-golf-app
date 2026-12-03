@@ -35,7 +35,7 @@ const { chromium } = require('playwright'), path = require('path');
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
     await p.goto('file://' + FILE); await p.waitForTimeout(2300); await p.addStyleTag({ content: '#edit-name-modal,#auth-modal{display:none!important}' });
     const tag = W + 'px' + (dark ? ' dark' : '');
-    await p.evaluate((dark) => { if (dark) document.documentElement.setAttribute('data-theme', 'dark'); saveGame = async () => true; gpsResolveMyId = () => 'T'; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); localStorage.removeItem('bg_gt_view'); localStorage.removeItem('bg_gps_card_view'); } catch (e) {} }, dark);
+    await p.evaluate((dark) => { if (dark) document.documentElement.setAttribute('data-theme', 'dark'); saveGame = async () => true; gpsResolveMyId = () => 'T'; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); sessionStorage.removeItem('bg_gt_view'); sessionStorage.removeItem('bg_gps_card_view'); } catch (e) {} }, dark);
     await p.evaluate('window.__LIB = (' + LIB.toString() + ')();');
     // ============ A. every game we offer, one round each: its own tile on the Score screen ============
     const A = await p.evaluate(async () => { const { mk, cat } = window.__LIB; const res = {}; const icons = Object.keys(BG_GAME_ICON).filter(k => ['chipIn', 'arnie'].indexOf(k) < 0);
@@ -72,7 +72,7 @@ const { chromium } = require('playwright'), path = require('path');
       cards[0].querySelector('.bg-gt-row').click(); await new Promise(r => setTimeout(r, 150)); const c1 = [...document.querySelectorAll('#gps-game-tiles .bg-gt-card')];
       r0.afterTap = c1.filter(c => c.classList.contains('bg-gt-open')).length; r0.scoreOpen = document.querySelectorAll('#score-game-tiles .bg-gt-open').length; r0.playerTiles = document.querySelectorAll('#gps-sc-tiles [data-ss-toggle]').length;
       const pr = panel.getBoundingClientRect(); r0.clip = c1.filter(c => { const r = c.getBoundingClientRect(); return r.right > pr.right + 1 || r.left < pr.left - 1; }).length;
-      document.getElementById('gps-sc-view').click(); await new Promise(r => setTimeout(r, 300)); r0.stdHasGames = !!document.getElementById('gps-game-tiles'); try { localStorage.removeItem('bg_gps_card_view'); } catch (e) {}
+      document.getElementById('gps-sc-view').click(); await new Promise(r => setTimeout(r, 300)); r0.stdHasGames = !!document.getElementById('gps-game-tiles'); try { sessionStorage.removeItem('bg_gps_card_view'); } catch (e) {}
       panel.style.display = 'none'; panel.classList.remove('is-open'); return r0; });
     ok(C.shown && C.below && C.n === C.score && C.n >= 9 && C.open === C.n && C.playerTiles >= 4, 'C1 ' + tag + ' GPS Card: a Games section under the player tiles, the same game tiles as the Score screen; my games open (v2107)', C);
     ok(C.afterTap === C.n - 1 && C.clip === 0 && !C.stdHasGames, 'C2 ' + tag + ' GPS Card: a tap closes a game tile there; nothing leaves the sheet; the Standard scorecard is unchanged', C);

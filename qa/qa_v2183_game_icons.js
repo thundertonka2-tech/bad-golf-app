@@ -29,7 +29,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     const net = []; p.on('request', r => { const u = r.url(); if (/game-icons\//.test(u)) net.push(u.replace(/.*game-icons\//, '')); });
     await p.goto('file://' + FILE); await p.waitForTimeout(2300); await p.addStyleTag({ content: '#edit-name-modal,#auth-modal{display:none!important}' });
     const firstPaint = net.slice();
-    await p.evaluate((dark) => { if (dark) document.documentElement.setAttribute('data-theme', 'dark'); saveGame = async () => true; gpsResolveMyId = () => 'T'; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); localStorage.removeItem('bg_gt_view'); } catch (e) {} }, dark);
+    await p.evaluate((dark) => { if (dark) document.documentElement.setAttribute('data-theme', 'dark'); saveGame = async () => true; gpsResolveMyId = () => 'T'; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); sessionStorage.removeItem('bg_gt_view'); } catch (e) {} }, dark);
     await p.evaluate(HELP); await p.evaluate('window.__LIB = (' + LIB + ')();');
     ok(firstPaint.length === 0, tag + ' P0 no icon is fetched on first paint (Home has none; lazy images load only when shown)', firstPaint);
 
@@ -111,10 +111,10 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     const B = await p.evaluate(async () => { const { W8, loaded } = window.__GI; const { mk, cat } = window.__LIB; const g = mk(); ['skins', 'nassau', 'ctp', 'p3greenie', 'ryderCup', 'umbrella', 'animals', 'snake', 'junk'].forEach(k => { if (cat[k]) g.games[k] = cat[k][0]; });
       state.game = g; state.viewOnlyMode = false; switchTab('board'); renderBoard(); await W8(500); bgGtPaint(true); await W8(200);
       const tiles = await loaded(window.__GI.imgs(document.getElementById('game-tiles-list'), '.bg-gt-ic img.bg-gicon'));
-      try { localStorage.setItem('bg_gt_view', 'standard'); } catch (e) {} bgGtPaint(true); renderBoard(); await W8(300); bgGtPaint(true); await W8(200);
+      try { sessionStorage.setItem('bg_gt_view', 'standard'); } catch (e) {} bgGtPaint(true); renderBoard(); await W8(300); bgGtPaint(true); await W8(200);
       const heads = [...document.querySelectorAll('#game-results-list .game-result > .head > .lbl')].map(l => ({ t: l.textContent.replace(/\s+/g, ' ').trim().slice(0, 40), im: l.querySelector('img.bg-gicon') }));
       const hl = []; for (const h of heads) hl.push({ t: h.t, k: h.im ? (await loaded([h.im]))[0] : null });
-      try { localStorage.removeItem('bg_gt_view'); } catch (e) {} bgGtPaint(true); await W8(200);
+      try { sessionStorage.removeItem('bg_gt_view'); } catch (e) {} bgGtPaint(true); await W8(200);
       const back = document.querySelectorAll('#game-tiles-list .bg-gt-card').length;
       return { tiles, hl, back }; });
     ok(B.tiles.length >= 8 && B.tiles.every(x => x.w > 0), tag + ' B1 Board: every game tile has its icon image', B.tiles);

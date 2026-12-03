@@ -10,7 +10,7 @@ const { chromium } = require('playwright'), path = require('path'); const LIB = 
     const ctx = await b.newContext({ viewport: { width: W, height: 844 }, isMobile: true, hasTouch: true }); await ctx.route(/supabase\.co/, r => r.abort());
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
     await p.goto('file://' + FILE); await p.waitForTimeout(2300); await p.addStyleTag({ content: '#edit-name-modal,#auth-modal{display:none!important}' });
-    await p.evaluate((dark) => { if (dark) document.documentElement.setAttribute('data-theme', 'dark'); saveGame = async () => true; gpsResolveMyId = () => 'P2'; console.warn = () => {}; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); localStorage.removeItem('bg_gt_view'); } catch (e) {} }, dark);
+    await p.evaluate((dark) => { if (dark) document.documentElement.setAttribute('data-theme', 'dark'); saveGame = async () => true; gpsResolveMyId = () => 'P2'; console.warn = () => {}; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); sessionStorage.removeItem('bg_gt_view'); } catch (e) {} }, dark);
     await p.evaluate('window.__G = (' + LIB.toString() + ')();');
     const tag = W + (dark ? 'dark' : '');
     const keys = await p.evaluate(() => Object.keys(window.__G.cat(window.__G.mk({ n: 4 }))));

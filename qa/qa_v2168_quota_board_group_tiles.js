@@ -47,7 +47,7 @@ const { chromium } = require('playwright'), path = require('path');
       const host = document.createElement('div'); host.id = 'qa-host'; host.style.cssText = 'position:relative;z-index:99999;margin:8px;background:var(--bg-surface,#fff)';
       host.innerHTML = '<div class="card bg-evgrp-sc"><h3 class="bg-sec" id="rb-sc-head">Scorecard</h3><div id="rb-scorecard">' + sc + '</div></div>';
       document.body.prepend(host); window.scrollTo(0, 0);
-      try { localStorage.removeItem('bg_rb_sc_view'); } catch (e) {}
+      try { sessionStorage.removeItem('bg_rb_sc_view'); } catch (e) {}
       const card = host.querySelector('.bg-evgrp-sc'); window.__g = g;
       bgRbTiles(card, g, null, { tabs: true });
       const tabs = [...card.querySelectorAll('#rb-sc-tiles .bg-ss-tab')].map(x => x.textContent.trim());

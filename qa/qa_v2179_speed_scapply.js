@@ -15,7 +15,7 @@ const FXSRC = '(' + require('./qa_v2179_speed_lib.js').toString() + ')();';
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
     await p.addInitScript(FXSRC);
     await p.goto('file://' + FILE); await p.waitForTimeout(2300); await p.addStyleTag({ content: '#edit-name-modal,#auth-modal{display:none!important}' });
-    await p.evaluate(ev => { window.__EV = ev; document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show')); try { localStorage.setItem('bg_sc_view', 'classic'); } catch (e) {} }, EV);
+    await p.evaluate(ev => { window.__EV = ev; document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show')); try { sessionStorage.setItem('bg_sc_view', 'classic'); } catch (e) {} }, EV);
     const R = await p.evaluate(async (sc) => {
       let X; if (sc === 'big') X = __FX.bigEvent(24, 6, 30); else if (sc === 'badwed') X = __FX.loadFixture(window.__EV, 'PINE27', 'g1b'); else { X = { g: __FX.round4() }; __FX.stub('T'); }
       state.game = X.g; state.currentHole = 13; state.viewOnlyMode = false; switchTab('score'); renderScoreEntry(); try { bgFieldLive(X.g); } catch (e) {} await new Promise(r => setTimeout(r, 1500));

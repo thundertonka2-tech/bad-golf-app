@@ -17,7 +17,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     const ids = players.map(x => x.id);
     const g = { code: 'GT' + Math.floor(Math.random() * 1e6), players, scores, pars, sis, tees: [{ label: 'Blue', rating: 72.2, slope: 127, yards: 6499 }], hcpRules: { pct: 100, basis: 'full', holes: 18 }, course: 'QA', courseId: 'qa', createdAt: Date.now() - 7200000, firstScoreAt: Date.now() - 5400000, updatedAt: Date.now(),
       games: o.noGames ? {} : { skins: { value: 1, net: true, participants: ids }, quota: { value: 5, participants: ids }, stroke: { net: true, buyin: 5, hcpPct: 100, participants: ids }, stableford: { value: 1, participants: ids }, elevens: { value: 5, net: true, payout: 'winner', participants: ids }, ctp: { holes: [4, 8, 12, 17], value: 5, participants: ids } } };
-    saveGame = async () => true; gpsResolveMyId = () => 'T'; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); localStorage.removeItem('bg_gt_view'); localStorage.removeItem('bg_sc_view'); } catch (e) {}
+    saveGame = async () => true; gpsResolveMyId = () => 'T'; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); sessionStorage.removeItem('bg_gt_view'); sessionStorage.removeItem('bg_sc_view'); } catch (e) {}
     try { _bgGT.openScore = {}; _bgGT.closedBoard = {}; } catch (e) {}
     state.game = g; state.currentHole = 13; state.viewOnlyMode = false; switchTab('score'); renderScoreEntry(); await new Promise(r => setTimeout(r, 1300));
     document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show')); return true; }, o);
@@ -75,7 +75,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     let sv = await sw(); ok(sv.t === 'Standard' && sv.shown && sv.h >= 44, 'C3 ' + tag + ' a "Standard" button sits on the Game results title', sv);
     ok(/^⏱ 1h 30m · live$/.test(String(B.time[1]).trim()), 'C4 ' + tag + ' the round time is still on the leaderboard', B.time);
     await p.locator('#bg-gt-switch').tap(); await p.waitForTimeout(450); B = await snap(p, 'board'); sv = await sw();
-    ok(!B.listShown && B.srcShown && sv.t === 'Tiles' && (await p.evaluate(() => localStorage.getItem('bg_gt_view'))) === 'standard', 'C5 ' + tag + ' tap Standard: the old Game results text, the button reads "Tiles", and it is remembered', { list: B.listShown, src: B.srcShown, sv });
+    ok(!B.listShown && B.srcShown && sv.t === 'Tiles' && (await p.evaluate(() => sessionStorage.getItem('bg_gt_view'))) === 'standard', 'C5 ' + tag + ' tap Standard: the old Game results text, the button reads "Tiles", and it is remembered', { list: B.listShown, src: B.srcShown, sv });
     await p.locator('#bg-gt-switch').tap(); await p.waitForTimeout(450); B = await snap(p, 'board');
     ok(B.listShown && !B.srcShown && B.n === B.srcN, 'C6 ' + tag + ' tap Tiles: back to the tiles', { list: B.listShown, src: B.srcShown });
     const k0 = B.keys[0]; await p.locator('#game-tiles-list .bg-gt-row').first().tap(); await p.waitForTimeout(450); B = await snap(p, 'board');

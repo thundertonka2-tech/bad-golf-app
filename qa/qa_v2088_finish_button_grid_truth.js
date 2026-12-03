@@ -17,7 +17,7 @@ const { chromium } = require('playwright'), path = require('path');
     const g = { code: 'FIN' + Math.floor(Math.random() * 1e6), players, scores, pars: nH === 9 ? PARS.slice(0, 9) : PARS, sis: nH === 9 ? [5,7,9,3,1,2,6,8,4] : SIS, tees:[{label:'Blue',rating:72.2,slope:127,yards:6499}], hcpRules:{pct:100,basis:'full',holes:nH}, course:'QA', courseId:'qa', createdAt: Date.now(), updatedAt: Date.now(), games: opt.el ? { elevens: { value: 20, mode: 'pool', net: true, hcpPct: 100, payout: 'winner', participants: players.map(x=>x.id) } } : { skins: { value: 1 } } };
     if (nH === 9) g.holes = 9; if (opt.start) g.startHole = opt.start;
     if (opt.el) { g.elevensData = {}; players.forEach(pl => { g.elevensData[pl.id] = {}; for (let h = 1; h <= (opt.owe ? 16 : 17); h++) g.elevensData[pl.id][h] = { v: h <= 10 ? 'k' : 'x', at: h }; }); }
-    saveGame = async () => true; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); localStorage.removeItem('bg_sc_view'); } catch (e) {}
+    saveGame = async () => true; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); sessionStorage.removeItem('bg_sc_view'); } catch (e) {}
     try { bgElevensSheetClose(); } catch (e) {}
     state.game = g; state.currentHole = last; state.viewOnlyMode = false; switchTab('score'); state.currentHole = last; renderScoreEntry();
     await new Promise(r => setTimeout(r, 250));

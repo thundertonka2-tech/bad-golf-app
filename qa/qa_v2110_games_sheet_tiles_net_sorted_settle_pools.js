@@ -12,7 +12,7 @@ const { chromium } = require('playwright'), path = require('path');
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
     await p.goto('file://' + FILE); await p.waitForTimeout(2300); await p.addStyleTag({ content: '#edit-name-modal,#auth-modal{display:none!important}' });
     const tag = W + 'px' + (dark ? ' dark' : '');
-    await p.evaluate(async (dark) => { if (dark) document.documentElement.setAttribute('data-theme', 'dark'); saveGame = async () => true; try { localStorage.removeItem('bg_rb_sc_view'); } catch (e) {}
+    await p.evaluate(async (dark) => { if (dark) document.documentElement.setAttribute('data-theme', 'dark'); saveGame = async () => true; try { sessionStorage.removeItem('bg_rb_sc_view'); } catch (e) {}
       const PARS = [4,4,5,3,4,4,4,3,4,4,4,3,4,5,4,5,3,4], SIS = [9,11,3,15,13,1,7,17,5,8,10,18,14,12,6,4,16,2]; const TID = '00000000-0000-4000-8000-000000002104';
       const mkRound = (code, grp, list, D) => { const players = list.map((x, i) => ({ id: 't2p' + i + '-' + code, name: x[0], firstName: x[0].split(' ')[0], lastName: x[0].split(' ')[1], hcp: x[1], rawHcp: x[1], baseHcp: x[1], teeLabel: 'Blue', t2pid: 'tp-' + code + '-' + i }));
         const scores = {}; players.forEach((pl, i) => { scores[pl.id] = PARS.map((par, h) => h < 12 ? par + D[i][h] : null); });
@@ -78,7 +78,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(S.tiles && !S.table && S.n === 4 && S.sw === 'Standard' && sorted(S.sub.map(num)) && S.clip === 0, 'C1 ' + tag + ' a plain round\'s Games sheet: tiles in best-net order with the Standard button', S);
     // ============ D. v2117: a ONE-cart event - the tiles are the whole field, so no standings table under them ============
     await p.evaluate(async () => { document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show')); ['rb-sc-tiles', 'rb-scorecard', 'rb-sc-head', 'rb-scope-event'].forEach(id => { const e = document.getElementById(id); if (e) e.remove(); });
-      try { localStorage.removeItem('bg_rb_sc_view'); } catch (e) {} const g1 = window.__Q.g1; loadTourneyRawRounds = async () => [{ code: g1.code, data: g1 }]; window._t2CrossGps = null; await openRoundBetsSheet(g1.code, 'QA', {}); });
+      try { sessionStorage.removeItem('bg_rb_sc_view'); } catch (e) {} const g1 = window.__Q.g1; loadTourneyRawRounds = async () => [{ code: g1.code, data: g1 }]; window._t2CrossGps = null; await openRoundBetsSheet(g1.code, 'QA', {}); });
     await p.waitForFunction(() => !!document.querySelector('#rb-sc-tiles') && !!document.querySelector('.bg-rb-fieldstd'), null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(1500);
     await p.evaluate(() => { const b = [...document.querySelectorAll('#rb-tabs button')].find(b => /event|tourn/i.test(b.dataset.scope || b.textContent)); if (b) b.click(); }); await p.waitForTimeout(1500);
     S = await snap();

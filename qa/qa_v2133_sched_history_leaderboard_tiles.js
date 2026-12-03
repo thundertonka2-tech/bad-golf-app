@@ -11,7 +11,7 @@ const { chromium } = require('playwright'), path = require('path');
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
     await p.goto('file://' + FILE); await p.waitForTimeout(2300); await p.addStyleTag({ content: '#edit-name-modal,#auth-modal{display:none!important}' });
     const tag = W + 'px' + (dark ? ' dark' : '');
-    await p.evaluate((dark) => { if (dark) document.documentElement.setAttribute('data-theme', 'dark'); try { localStorage.removeItem('bg_rb_sc_view'); } catch (e) {} supa = null; });
+    await p.evaluate((dark) => { if (dark) document.documentElement.setAttribute('data-theme', 'dark'); try { sessionStorage.removeItem('bg_rb_sc_view'); } catch (e) {} supa = null; });
 
     // ---------- A. Scheduled rounds ----------
     const A = await p.evaluate(() => {
@@ -62,7 +62,7 @@ const { chromium } = require('playwright'), path = require('path');
 
     // ---------- C. Tournament leaderboard ----------
     await p.reload(); await p.waitForTimeout(2300); await p.addStyleTag({ content: '#edit-name-modal,#auth-modal{display:none!important}' });
-    await p.evaluate(async (dark) => { if (dark) document.documentElement.setAttribute('data-theme', 'dark'); saveGame = async () => true; try { localStorage.removeItem('bg_rb_sc_view'); } catch (e) {}
+    await p.evaluate(async (dark) => { if (dark) document.documentElement.setAttribute('data-theme', 'dark'); saveGame = async () => true; try { sessionStorage.removeItem('bg_rb_sc_view'); } catch (e) {}
       const PARS = [4,4,5,3,4,4,4,3,4,4,4,3,4,5,4,5,3,4], SIS = [9,11,3,15,13,1,7,17,5,8,10,18,14,12,6,4,16,2]; const TID = '00000000-0000-4000-8000-000000002133';
       const mkRound = (code, grp, list, D) => { const players = list.map((x, i) => ({ id: 't2p' + i + '-' + code, name: x[0], firstName: x[0].split(' ')[0], lastName: x[0].split(' ')[1], hcp: x[1], rawHcp: x[1], baseHcp: x[1], teeLabel: 'Blue', t2pid: 'tp-' + code + '-' + i }));
         const scores = {}; players.forEach((pl, i) => { scores[pl.id] = PARS.map((par, h) => par + D[i][h % D[i].length]); });
@@ -100,7 +100,7 @@ const { chromium } = require('playwright'), path = require('path');
     const D = await p.evaluate(() => {
       const N = s => String(s || '').replace(/\s+/g, ' ').trim(); const st = document.querySelector('.bg-fst-list'); const lb = st.closest('.bg-rb-fieldstd'); const br = document.querySelector('.bg-evsc').getBoundingClientRect();
       const rows = [...st.querySelectorAll('.bg-fst-row')]; const host = st.getBoundingClientRect();
-      return { stVis: getComputedStyle(lb).display !== 'none', sw: N(document.querySelector('#rb-sc-view').textContent), table: document.querySelector('#rb-scorecard').getBoundingClientRect().height, view: localStorage.getItem('bg_rb_sc_view'),
+      return { stVis: getComputedStyle(lb).display !== 'none', sw: N(document.querySelector('#rb-sc-view').textContent), table: document.querySelector('#rb-scorecard').getBoundingClientRect().height, view: sessionStorage.getItem('bg_rb_sc_view'),
         rows: rows.map(r => ({ rk: N(r.querySelector('.bg-et-pos').textContent), nm: N(r.querySelector('strong').textContent), big: N(r.querySelector('.bg-fs-amt').textContent), lbl: N(r.querySelector('.bg-fst-big small').textContent), sub: N(r.querySelector('.small-text').textContent), av: r.querySelectorAll('.bg-gt-av').length, radius: parseFloat(getComputedStyle(r).borderRadius), nmH: r.querySelector('strong').getBoundingClientRect().height, wb: getComputedStyle(r.querySelector('strong')).wordBreak + '/' + getComputedStyle(r.querySelector('strong')).overflowWrap })),
         clip: [...st.querySelectorAll('*')].filter(e => { const q = e.getBoundingClientRect(); return q.width && (q.right > host.right + 1 || q.left < host.left - 1); }).length, over: document.documentElement.scrollWidth > innerWidth };
     });

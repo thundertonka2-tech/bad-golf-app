@@ -14,7 +14,7 @@ const { chromium } = require('playwright'), path = require('path');
     const g = { code: 'BS' + Math.floor(Math.random() * 1e6), players, scores, pars, sis, tees: [{ label: 'Blue', rating: 72.2, slope: 127, yards: 6499 }], hcpRules: { pct: 100, basis: 'full', holes: 18 }, course: 'QA', courseId: 'qa', createdAt: Date.now() - 7200000, firstScoreAt: Date.now() - 5400000, updatedAt: Date.now(),
       games: o.scramble ? { scramble: { value: 5, teamA: ['G', 'S'], teamB: ['T', 'L'] } } : { skins: { value: 1, net: true, participants: ids }, quota: { value: 5, participants: ids } } };
     if (o.scramble) g.scrambleData = { A: full.G.map((v, i) => i < 6 ? v : null), B: full.T.map((v, i) => i < 6 ? v : null) };
-    saveGame = async () => true; gpsResolveMyId = () => 'T'; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); if (!o.keep) localStorage.removeItem('bg_board_sc_view'); } catch (e) {}
+    saveGame = async () => true; gpsResolveMyId = () => 'T'; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); if (!o.keep) sessionStorage.removeItem('bg_board_sc_view'); } catch (e) {}
     try { _bgScStand.open = {}; _bgScStand.seeded = {}; } catch (e) {}
     state.game = g; state.currentHole = 13; state.viewOnlyMode = false; switchTab('board'); renderBoard(); await new Promise(r => setTimeout(r, 900));
     document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show')); return true; }, o);
@@ -22,7 +22,7 @@ const { chromium } = require('playwright'), path = require('path');
     const rows = [...box.querySelectorAll('[data-ss-toggle]')]; const cr = card.getBoundingClientRect(); const N = s => String(s || '').replace(/\s+/g, ' ').trim();
     return { tiles: vis(box), table: vis(wrap), sw: sw && getComputedStyle(sw).display !== 'none' ? N(sw.textContent) : null, swH: sw ? Math.round(sw.getBoundingClientRect().height) : 0, n: rows.length, rowH: rows.map(r => Math.round(r.getBoundingClientRect().height)), open: rows.filter(r => r.getAttribute('aria-expanded') === 'true').map(r => r.dataset.ssToggle),
       txt: N(box.innerText).slice(0, 260), tabs: box.querySelectorAll('.bg-ss-tab').length, stdTabs: document.querySelectorAll('#scorecard caption .sc-tab').length, time: N((document.getElementById('round-duration') || {}).textContent),
-      clip: [...box.querySelectorAll('*')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > cr.right + 1 || r.left < cr.left - 1); }).length, over: document.documentElement.scrollWidth > innerWidth, h2: N(card.querySelector('h2').innerText), pref: localStorage.getItem('bg_board_sc_view'),
+      clip: [...box.querySelectorAll('*')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > cr.right + 1 || r.left < cr.left - 1); }).length, over: document.documentElement.scrollWidth > innerWidth, h2: N(card.querySelector('h2').innerText), pref: sessionStorage.getItem('bg_board_sc_view'),
       radius: rows.length ? getComputedStyle(rows[0].closest('.bg-ss-card') || rows[0]).borderRadius : '', scoreTiles: document.querySelectorAll('#bg-sc-stand [data-ss-toggle]').length }; });
   for (const [W, dark] of [[390, false], [320, true]]) {
     const ctx = await b.newContext({ viewport: { width: W, height: 844 }, isMobile: true, hasTouch: true }); await ctx.route(/supabase\.co/, r => r.abort());

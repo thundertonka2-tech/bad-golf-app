@@ -7,7 +7,7 @@ const { chromium } = require('playwright'), path = require('path');
 (async () => {
   const FILE = path.resolve(process.argv[2] || 'golf-app.html');
   const b = await chromium.launch(); const fails = []; let n = 0; const ok = (c, name, d) => { n++; if (!c) fails.push(name + (d !== undefined ? '   ' + JSON.stringify(d).slice(0, 600) : '')); };
-  const mk = async (W, theme) => { const p = await b.newPage({ viewport: { width: W, height: 844 }, isMobile: true, hasTouch: true, geolocation: { latitude: 32.93, longitude: -96.46 }, permissions: ['geolocation'] }); p._errs = []; p.on('pageerror', e => p._errs.push(String(e).slice(0, 200))); await p.goto('file://' + FILE); await p.waitForTimeout(2200); await p.evaluate((t) => { document.documentElement.setAttribute('data-theme', t); try { localStorage.removeItem('bg_sc_view'); } catch (e) {} }, theme || 'dark'); return p; };
+  const mk = async (W, theme) => { const p = await b.newPage({ viewport: { width: W, height: 844 }, isMobile: true, hasTouch: true, geolocation: { latitude: 32.93, longitude: -96.46 }, permissions: ['geolocation'] }); p._errs = []; p.on('pageerror', e => p._errs.push(String(e).slice(0, 200))); await p.goto('file://' + FILE); await p.waitForTimeout(2200); await p.evaluate((t) => { document.documentElement.setAttribute('data-theme', t); try { sessionStorage.removeItem('bg_sc_view'); } catch (e) {} }, theme || 'dark'); return p; };
   const start = (p, opt) => p.evaluate(async (opt) => {
     opt = opt || {};
     const PARS = [4,3,5,3,4,4,5,4,4,4,3,4,5,4,5,3,4,4], SIS = [5,7,9,11,3,1,15,17,13,6,8,10,12,4,2,16,18,14];
@@ -18,7 +18,7 @@ const { chromium } = require('playwright'), path = require('path');
     if (opt.games.elevens) { g.elevensData = {}; players.forEach((pl, i) => { g.elevensData[pl.id] = {}; for (let h = 1; h <= 14; h++) g.elevensData[pl.id][h] = { v: (h + i) % 3 === 0 ? 'x' : 'k', at: h }; }); }
     if (opt.games.scramble) { g.scrambleData = {}; for (let h = 0; h < 12; h++) g.scrambleData[h + 1] = { teamA: PARS[h] + [0,-1,0,0,1,0,-1,0,0,0,0,-1][h], teamB: PARS[h] + [1,0,0,-1,0,1,0,0,1,0,-1,0][h] }; }
     saveGame = async () => true; window.__me = opt.me === undefined ? 'p0' : opt.me; gpsResolveMyId = () => window.__me;
-    try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); localStorage.removeItem('bg_sc_view'); } catch (e) {}
+    try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); sessionStorage.removeItem('bg_sc_view'); } catch (e) {}
     try { _bgScStand.tabsInTiles = true; } catch (e) {}   // v2103: game tabs on the TILES were retired (each game has its own tile; tabs live in the Standard view). This script still exercises that tabbed-tile code, which is kept behind this switch.
     state.game = g; state.currentHole = 15; state.viewOnlyMode = false; switchTab('score'); state.currentHole = 15; renderScoreEntry();
     await new Promise(r => setTimeout(r, 300));

@@ -55,7 +55,7 @@ const X = +(process.env.QA_SPEED_X || 1);
   for (const sc of ['round4', 'badwed', 'big']) {
     const { ctx, p, errs, cdp } = await newPage(0);
     await p.goto('file://' + FILE); await p.waitForTimeout(2300); await p.addStyleTag({ content: '#edit-name-modal,#auth-modal{display:none!important}' });
-    await p.evaluate(ev => { window.__EV = ev; __FX.initPerf(); document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show')); try { localStorage.removeItem('bg_gt_view'); } catch (e) {} }, EV);
+    await p.evaluate(ev => { window.__EV = ev; __FX.initPerf(); document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show')); try { sessionStorage.removeItem('bg_gt_view'); } catch (e) {} }, EV);
     await p.evaluate(W => __FX.wrap(W), WRAP);
     await p.evaluate(SETUP[sc]); await p.waitForTimeout(2500);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });

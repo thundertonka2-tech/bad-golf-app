@@ -9,7 +9,7 @@ const { chromium } = require('playwright'), path = require('path');
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
     await p.goto('file://' + FILE); await p.waitForTimeout(2300); await p.addStyleTag({ content: '#edit-name-modal,#auth-modal{display:none!important} .bnav,#bottom-nav,.bottom-nav,nav{display:none!important}' });
     const R = await p.evaluate(async () => {
-      saveGame = async () => true; try { localStorage.removeItem('bg_gt_view'); } catch (e) {}
+      saveGame = async () => true; try { sessionStorage.removeItem('bg_gt_view'); } catch (e) {}
       const N = s => String(s || '').replace(/\s+/g, ' ').trim();
       const PARS = [4,4,5,3,4,4,4,3,4,4,4,3,4,5,4,5,3,4];
       const pl = [{ id: 'a', name: 'Tyler OConnor', firstName: 'Tyler', lastName: 'OConnor', hcp: 0 }, { id: 'b', name: 'Bingo Bongo', firstName: 'Bingo', lastName: 'Bongo', hcp: 0 }, { id: 'c', name: 'Big Bets', firstName: 'Big', lastName: 'Bets', hcp: 0 }];

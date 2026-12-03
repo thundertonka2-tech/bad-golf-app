@@ -11,7 +11,7 @@ const { chromium } = require('playwright'), path = require('path');
     await p.goto('file://' + FILE); await p.waitForTimeout(2300); await p.addStyleTag({ content: '#edit-name-modal,#auth-modal{display:none!important} .bnav,#bottom-nav,.bottom-nav,nav{display:none!important}' });
     const R = await p.evaluate(async (dark) => {
       if (dark) document.documentElement.setAttribute('data-theme', 'dark');
-      saveGame = async () => true; try { localStorage.removeItem('bg_gt_view'); } catch (e) {}
+      saveGame = async () => true; try { sessionStorage.removeItem('bg_gt_view'); } catch (e) {}
       const N = s => String(s || '').replace(/\s+/g, ' ').trim();
       const PARS = [4,4,5,3,4,4,4,3,4,4,4,3,4,5,4,5,3,4];
       const pl = [{ id: 'a', name: 'Tyler OConnor', firstName: 'Tyler', lastName: 'OConnor', hcp: 0 }, { id: 'b', name: 'Apple Test Review (no delete)', firstName: 'Apple', lastName: 'Test Review (no delete)', hcp: 0 }];
