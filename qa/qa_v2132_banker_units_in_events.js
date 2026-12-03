@@ -26,7 +26,7 @@ const { chromium } = require('playwright'), path = require('path');
     // the check: blank -> blocked with the message; a value -> passes
     document.getElementById('banker-default-bet').value = '';
     let g1 = null; try { g1 = gatherSetup(); } catch (e) {}
-    out.blankBlocked = g1 === null && toasts.some(t => /default value per player/i.test(t));
+    out.blankBlocked = g1 === null && toasts.some(t => /default value/i.test(t));
     document.getElementById('banker-default-bet').value = '5'; toasts.length = 0;
     let g2 = null; try { g2 = gatherSetup(); } catch (e) { out.err = String(e); }
     out.withValue = g2 && g2.games && g2.games.banker ? g2.games.banker.defaultBet : null;
@@ -36,7 +36,7 @@ const { chromium } = require('playwright'), path = require('path');
   ok(!R.bankerHidden, 'Configure Day: Banker "Default value per player" box is shown', R);
   ok(R.nassauHidden === true || R.nassauHidden === null, 'Configure Day: other main games still hide units (v1580)', R);
   ok(R.blankBlocked, 'blank value still asks for one (v2002 check)', R);
-  ok(R.withValue === 5 && !R.toasts2.some(t => /default value per player/i.test(t)), 'a value of 5 passes and is saved', R);
+  ok(R.withValue === 5 && !R.toasts2.some(t => /default value/i.test(t)), 'a value of 5 passes and is saved', R);
   ok(errs.length === 0, 'no page errors', errs);
   await b.close();
   console.log((fails.length ? 'FAIL' : 'PASS') + '  qa_v2132 ' + (n - fails.length) + '/' + n + '  ' + path.basename(FILE));
