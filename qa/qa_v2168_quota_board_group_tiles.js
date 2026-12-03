@@ -62,6 +62,9 @@ const { chromium } = require('playwright'), path = require('path');
         return { on: on && on.dataset.ssTab, tbl: t && t.dataset.scMode, bigs: [...c.querySelectorAll('#rb-sc-tiles .bg-ss-big')].map(x => x.textContent), subs: [...c.querySelectorAll('#rb-sc-tiles .bg-ss-sub')].map(x => x.textContent) }; }, mode);
       ok(S.on === mode && S.tbl === mode && S.bigs.length === 3, tag + ' group: ' + mode + ' tab switches the tiles and the card', S);
       if (mode === 'quota') ok(S.subs.some(x => /pts/.test(x) && /quota/i.test(x)), tag + ' group: quota tab shows pts vs quota on the tiles', S.subs);
+      if (mode === 'quota') { const Q = await p.evaluate(() => { const c = document.querySelector('#rb-sc-tiles .bg-ss-card [data-ss-toggle]'); c.click(); return new Promise(r => setTimeout(() => { const card = document.querySelector('#rb-sc-tiles .bg-ss-open'); const first = card && card.querySelector('.bg-ss-nine > .bg-ss-gfirst'); const nine = card && card.querySelector('.bg-ss-nine'); const kids = nine ? [...nine.children] : []; r({ gfirst: !!first, order: kids.map(k => k.className.split(' ').slice(0, 3).join('.')), quiet: !!(card && card.querySelector('.bg-ss-line-quiet')) }); }, 200)); });
+        ok(Q.gfirst && Q.quiet && Q.order.indexOf('bg-ss-gfirst') < Q.order.findIndex(x => /bg-ss-line-s/.test(x)), tag + ' group: quota tab opens on the quota points row, strokes under it (v2175)', Q);
+        await p.locator('.bg-evgrp-sc').screenshot({ path: SHOT + '/v2175_quota_open_' + W + (dark ? '_dark' : '') + '.png' }); }
       await p.locator('.bg-evgrp-sc').screenshot({ path: SHOT + '/v2168_grp_' + mode + '_' + W + (dark ? '_dark' : '') + (process.env.QA_DESK ? '_desk' : '') + '.png' });
     }
     await p.locator('#rb-sc-view').click(); await p.waitForTimeout(120);
