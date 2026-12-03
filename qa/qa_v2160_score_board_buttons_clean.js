@@ -30,7 +30,7 @@ const { chromium } = require('playwright'), path = require('path');
       const look = ids.map(id => { const e = document.getElementById(id); if (!e || !e.offsetParent) return { id, hidden: true }; const cs = getComputedStyle(e); return { id, t: e.textContent.trim(), r: parseFloat(cs.borderTopLeftRadius), h: Math.round(e.getBoundingClientRect().height), bg: cs.backgroundColor }; });
       // icon-only buttons on the score screen keep their icon
       switchTab('score'); renderScoreEntry(); await new Promise(r => setTimeout(r, 900));
-      const photo = document.getElementById('btn-share-join-score'); const iconOnly = photo ? photo.textContent.trim() : null;
+      const photo = document.getElementById('btn-share-join-score'); const iconOnly = photo ? (photo.querySelector('svg') ? 'svg' : photo.textContent.trim()) : null;   // v2182 Q30: outline SVG icon
       return { emoji: txt.filter(x => RX.test(x.t)), look, iconOnly };
     }, dark);
     ok(R.emoji.length === 0, 'A ' + tag + ' no emoji left on the Board buttons', R.emoji);

@@ -24,9 +24,9 @@ const { chromium } = require('playwright'), path = require('path');
       document.body.prepend(host); window.scrollTo(0, 0);
       const t = [...host.querySelectorAll('.bg-qf-row')];
       const R = e => e.getBoundingClientRect(); const hr = R(host);
-      return { n: t.length, first: t[0] && t[0].innerText.replace(/\s+/g, ' '), rk: t.map(x => x.querySelector('.bg-et-pos').textContent),
+      return { n: t.length, first: t[0] && t[0].innerText.replace(/\s+/g, ' '), rk: t.map(x => (x.querySelector('.bg-gt-rk') || x.querySelector('.bg-et-pos')).textContent) /* v2182 Tyler decision Q29: the Quota pool tile's rows */,
         win: t.filter(x => x.classList.contains('is-win')).length, sum: (host.querySelector('.bg-qf-sum') || {}).innerText || '',
-        units: t.map(x => x.querySelector('.bg-fs-amt').textContent), inside: t.every(x => R(x).right <= hr.right + 0.5 && R(x).left >= hr.left - 0.5),
+        units: t.map(x => (x.querySelector('.bg-gt-fqr b') || x.querySelector('.bg-fs-amt')).textContent), inside: t.every(x => R(x).right <= hr.right + 0.5 && R(x).left >= hr.left - 0.5),
         sx: document.documentElement.scrollWidth > innerWidth + 1, oldTable: /Figures on the cards/.test(host.innerText), emoji: /\u{1F3AF}/u.test(host.innerText) };
     }, dark);
     ok(Q.n === 9 && Q.rk.slice(0, 5).join() === 'T1,T1,T1,T1,5', tag + ' quota: 9 tiles, 4-way tie shown as T1', Q.rk);

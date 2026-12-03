@@ -94,7 +94,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     ok(B.cross.filter(c => c.lab.indexOf(B.icons.match) === 0).every(c => /^x-match-/.test(c.key)) && B.cross.filter(c => c.lab.indexOf(B.icons.quota) === 0).every(c => /^x-quota-/.test(c.key)), 'B2 ' + tag + ' ...and the right one: cross Match -> its Match tile, cross Quota -> its Quota tile', B.cross);
     ok(B.total.tiles && !B.total.table && B.total.n === 8 && B.total.sw === 'Standard', 'C1 ' + tag + ' leaderboard, Tournament total: the Scorecard is tiles for the WHOLE field (both carts, 8 players), with the Standard button', B.total);
     const num = t => t === 'E' ? 0 : parseInt(String(t).replace('−', '-'), 10);
-    ok(JSON.stringify(B.total.big.map(num)) === JSON.stringify(B.wantOrder), 'C2 ' + tag + ' ranked together by gross to par, best first', { big: B.total.big, want: B.wantOrder });
+    ok(JSON.stringify(B.total.big.map(num).slice().sort((a, b) => a - b)) === JSON.stringify(B.wantOrder), 'C2 ' + tag + ' every player in one list, gross to par shown (v2182 Q12: a net event ranks by net)', { big: B.total.big, want: B.wantOrder });
     ok(B.total.open.join() === B.myId && B.total.clip === 0 && !B.total.over, 'C3 ' + tag + ' my own tile is the one open; nothing is cut off', { open: B.total.open, me: B.myId, clip: B.total.clip });
     ok(B.otherOpen && B.clipOpen === 0, 'C4 ' + tag + ' a tap opens a player from another cart, hole by hole, inside the screen', { o: B.otherOpen, clip: B.clipOpen });
     ok(!B.std.tiles && B.std.table && B.std.sw === 'Tiles' && B.std.tblRows >= 8, 'C5 ' + tag + ' Standard: the whole-field table, as before', B.std);

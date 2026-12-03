@@ -2,7 +2,7 @@
 // navigator.onLine false) and one finished 9-hole round on it (fixture from the lifecycle run).
 //   P06 a database read fails at once offline (no ~7 s retry), and Rounds shows the round within 2 s (no false
 //       "No saved rounds yet"); P07 overlapping refreshes draw it once, and deleting it leaves no stale "1 round";
-//   P08 Stats "How You Stack Up" leaves the 9-hole 48 out of Avg Score; P09 Lifetime Games 0 reads "0", not green "+0";
+//   P08 Stats "How You Stack Up" leaves the 9-hole 48 out of Avg Score; P09 Units (was Lifetime units) 0 reads "0", not green "+0";
 //   + a signed-in "Enter a Past Round" adds an 18-hole card with the right differential.
 //   node qa/qa_v2179_flows_offline_rounds_stats.js golf-app.html
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
@@ -32,13 +32,13 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       _authUser = { id: 'qa-uid', email: 'qa@x' }; isSignedIn = () => true; getMeName = async () => 'Tyler OConnor'; bgMyNames = () => ['Tyler OConnor'];
       switchTab('stats'); await new Promise(r => setTimeout(r, 2500));
       const pn = document.getElementById('panel-stats'); const t = pn.innerText.replace(/\s+/g, ' ');
-      const tiles = [...pn.querySelectorAll('*')].filter(e => e.children.length === 0 && /^Lifetime Games$/.test(e.textContent.trim()));
+      const tiles = [...pn.querySelectorAll('.bg-hk-t *')].filter(e => e.children.length === 0 && /^Units$/.test(e.textContent.trim()));   // v2182 Tyler 12/03 home card B: "Lifetime units" -> "Units"
       const lt = tiles.length ? tiles[0].parentElement.innerText.replace(/\s+/g, ' ').trim() : '';
-      const ltVal = tiles.length ? [...tiles[0].parentElement.querySelectorAll('*')].find(e => e.children.length === 0 && e.textContent.trim() !== 'Lifetime Games') : null;
+      const ltVal = tiles.length ? [...tiles[0].parentElement.querySelectorAll('*')].find(e => e.children.length === 0 && e.textContent.trim() !== 'Units') : null;
       return { stack: /How You Stack Up/i.test(t), avgTrack: !!pn.querySelector('[data-bench="score"]'), lt, ltColor: ltVal ? getComputedStyle(ltVal).color : '', ltStyle: ltVal ? (ltVal.getAttribute('style') || '') + '|' + ((ltVal.parentElement.getAttribute('style')) || '') : '', bad: t.match(/.{0,20}(NaN|undefined|\[object Object\]).{0,10}/g) || [] };
     });
     ok(!S.avgTrack, tag + ' P08 a 9-hole card is not plotted on the Avg Score stack-up track', S);
-    ok(/^0\s*Lifetime Games$/.test(S.lt) && !/money-pos/.test(S.ltStyle), tag + ' P09 Lifetime Games reads a plain "0"', S);
+    ok(/^0\s*Units$/.test(S.lt) && !/money-pos/.test(S.ltStyle), tag + ' P09 the Units tile (was Lifetime units) reads a plain "0"', S);
     ok(!S.bad.length, tag + ' Stats has no NaN/undefined', S.bad);
     // Enter a Past Round (18 holes, 88 on 71.2 / 128)
     await p.evaluate(() => switchTab('rounds')); await p.waitForTimeout(1200);

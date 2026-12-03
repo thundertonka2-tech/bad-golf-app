@@ -84,7 +84,7 @@ const { chromium } = require('playwright'), path = require('path');
     const C = await p.evaluate(() => {
       const N = s => String(s || '').replace(/\s+/g, ' ').trim(); const st = document.querySelector('.bg-fst-list'); const lb = st.closest('.bg-rb-fieldstd'); const body = st.closest('.bg-rb-tiles') || document.querySelector('.bg-evsc').parentElement;
       const scT = document.querySelector('#rb-sc-tiles'); const sw = document.querySelector('#rb-sc-view');
-      const aw = [...document.querySelectorAll('h3')].find(h => /^Awards$/.test(N(h.textContent)));
+      const aw = [...document.querySelectorAll('h3')].find(h => /^(Awards|Unit totals)$/.test(N(h.textContent)));   // v2182 Tyler decision Q11: the heading is now "Unit totals"
       let awList = aw; while (awList && !(awList.classList && awList.classList.contains('bg-et-tiles'))) awList = awList.nextElementSibling;
       const cards = [...scT.querySelectorAll('.bg-ss-card')];
       return { stRows: st.querySelectorAll('.bg-fst-row').length, stHidden: getComputedStyle(lb).display === 'none', scVis: scT.getBoundingClientRect().height > 0, cards: cards.length,

@@ -59,11 +59,13 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       const before = (a, c) => !!(a && c && (a.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING));
       return { pools: vis('board-pools-card'), poolTiles: [...document.querySelectorAll('#board-pool-tiles .bg-gt-name')].map(x => x.textContent.trim()),
         unitsStd: vis('board-units-standings-card'), order: before(pc, sc) && before(sc, gr) && before(gr, su) && before(su, bd),
-        rest: [...document.querySelectorAll('#game-tiles-list .bg-gt-name')].map(x => x.textContent.trim()) };
+        rest: [...document.querySelectorAll('#game-tiles-list .bg-gt-name')].map(x => x.textContent.trim()),
+        suH: su && su.querySelector('h2') ? su.querySelector('h2').childNodes[0].textContent.trim() : null };   // v2182 Q27
     });
     ok(B.pools && B.poolTiles[0] === 'Quota pool', tag + ' Board: Pools card on top with the Quota pool', B);
     ok(!B.unitsStd, tag + ' Board: Units standings is gone', B);
-    ok(B.order, tag + ' Board: Pools → Scorecard → Games → Unit Totals → Per-game breakdown', B);
+    ok(B.order, tag + ' Board: Pools → Scorecard → Games → Unit totals → Per-game breakdown', B);
+    ok(B.suH === 'Unit totals', tag + ' Board: the heading reads "Unit totals" (v2182 Tyler decision Q27: sentence case)', B.suH);
     ok(!B.rest.includes('Quota pool'), tag + ' Board: pool not repeated in the game tiles', B.rest);
     await p.evaluate(() => { const e = document.getElementById('board-pools-card'); window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - 10); });
     await p.screenshot({ path: SHOT + '/v2170_board_' + W + (dark ? '_dark' : '') + (process.env.QA_DESK ? '_desk' : '') + '.png' });

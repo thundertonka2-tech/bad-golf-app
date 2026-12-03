@@ -26,9 +26,10 @@ const L = require('./qa_v2179_tourney_lib.js'); const S = require('./qa_v2179_to
         const t = [...document.querySelectorAll('#score-game-tiles .bg-gt-card')].find(x => /Birdie Bump/.test(x.querySelector('.bg-gt-name').textContent)); if (!t) return { none: true };
         if (!t.classList.contains('bg-gt-open')) { t.querySelector('.bg-gt-row').click(); await wait(200); }
         const t2 = [...document.querySelectorAll('#score-game-tiles .bg-gt-card')].find(x => /Birdie Bump/.test(x.querySelector('.bg-gt-name').textContent));
-        return { txt: N(t2.innerText), rows: t2.querySelectorAll('.bg-gt-pl').length, pill: N((t2.querySelector('.bg-gt-pill') || {}).textContent), firstPool: N(document.querySelectorAll('#score-game-tiles .bg-gt-card .bg-gt-name')[1].textContent) };`);
+        return { txt: N(t2.innerText), rows: t2.querySelectorAll('.bg-gt-pl').length, pill: N((t2.querySelector('.bg-gt-pill') || {}).textContent), firstPool: N(document.querySelectorAll('#score-game-tiles .bg-gt-card .bg-gt-name')[1].textContent), names: [...document.querySelectorAll('#score-game-tiles .bg-gt-card .bg-gt-name')].map(x => N(x.textContent)) };`);
       ok(r.rows === 8 && !/No units yet/.test(r.txt) && /MC Donk/.test(r.txt) && /\+26/.test(r.txt) && /3 birdies/.test(r.txt) && /Tied \+26/.test(r.txt), '03 ' + tag + ' Score: the field Birdie Bump tile lists the field with birdies + units (Tied +26)', r);
-      ok(r.firstPool === 'Birdie Bump', '03 ' + tag + ' it sits with the pools, right after the Quota pool', r.firstPool); }
+      // v2182 Tyler decision Q13: every field pool has a tile, in the Tournament Summary's order -- Birdie Bump sits after Skins / CTP / Low Net
+      ok(r.names[0] === 'Quota pool' && r.names.indexOf('Birdie Bump') > 0 && r.names.slice(0, r.names.indexOf('Birdie Bump')).every(n => /Quota pool|Skins|Long Putt|Closest|Greenie|Low Net|GIRs|Putts/.test(n)), '03 ' + tag + ' it sits with the pools (Quota pool first, the Summary order after it)', r.names); }
     // 04 + 05 + 07 -- Event Leaderboard: Birdie Bump tie names both; Quota pool places each get their own bubble; Who pays who
     { const { r } = await run('evA', W, dark, `state.game = raw[0].data; await openEventLeaderboard(T); await wait(2600); const ov = [...document.querySelectorAll('.modal-overlay.show')].pop();
         const tiles = [...ov.querySelectorAll('.bg-pot-tile')]; const bb = tiles.find(x => /Birdie Bump/.test(x.textContent)), q = tiles.find(x => /^Quota/.test(N(x.querySelector('.bg-pot-nm').textContent)));

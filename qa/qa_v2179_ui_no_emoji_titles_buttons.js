@@ -2,6 +2,9 @@
 // Fails if any visible button label or h1-h4 / <summary> / section title on the main screens carries an emoji
 // (anywhere in a title; leading in a button label -- icon-only buttons, game-tile icon circles, player bubbles,
 // badges and the bottom nav keep theirs), plus a few dark-mode contrast and a11y spot checks from the same audit.
+// v2182 Tyler decision Q37: in-app callout lines (⚠️ duplicates, 🔒 LOCKED, 🥇 Champion, 🏁 every day finished, 🔁 Most
+// mulligans, 👑 scorekeeper, 💧 Sips, admin ✅/❌ sweep banners) carry no leading emoji -- E (runtime) and F (source) --
+// while share texts and the shared picture keep theirs (G).
 //   node qa/qa_v2179_ui_no_emoji_titles_buttons.js golf-app.html
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
 (async () => {
@@ -54,16 +57,30 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       let tagC = null; try { const d = document.createElement('div'); d.className = 'bg-rl bg-rl--t'; d.innerHTML = '<span class="bg-rl-tag">TOURNEY</span>'; document.body.appendChild(d); await W8(400); tagC = getComputedStyle(d.firstChild).color; d.remove(); } catch (e) {}
       // GPS "not mapped" title on the dark panel
       const gt = document.getElementById('gps-setup-title'); const gtc = gt ? getComputedStyle(gt).color : null;
-      return { bad, later: h.textContent, solo: h2.textContent, tagC, gtc };
+      // v2182 Q37: the admin sweep banners and the Sips / scorekeeper style callouts start with words, not an emoji
+      const lead = new RegExp('^' + EMO.source, 'u'); const callouts = [];
+      try { _bgSweepDone('TX', 'ok'); callouts.push(document.querySelector('#bg-sweep-ov > div').textContent.trim()); _bgSweepFail('TX', 3, 'x'); callouts.push(document.querySelector('#bg-sweep-ov > div').textContent.trim()); document.getElementById('bg-sweep-ov').remove(); } catch (e) { callouts.push('ERR ' + e); }
+      const calloutBad = callouts.filter(t => lead.test(t) || /^ERR/.test(t));
+      return { bad, later: h.textContent, solo: h2.textContent, tagC, gtc, callouts, calloutBad };
     }, { EV, dark });
     ok(R.bad.length === 0, tag + ' A: no emoji in any title or at the start of any button label on the main screens', R.bad.slice(0, 20));
     ok(R.later === 'Games later' && R.solo === '🏆', tag + ' B: a title added later loses its emoji; an emoji-only one keeps it', [R.later, R.solo]);
     ok(!/74, 222, 128|255, 140, 66/.test(R.tagC || ''), tag + ' C: the white TOURNEY tag on the live card is not repainted bright green/orange in dark mode', R.tagC);
     ok(R.gtc === 'rgb(123, 182, 232)', tag + ' D: GPS "not mapped" title reads on the dark panel', R.gtc);
+    ok(R.callouts.length === 2 && !R.calloutBad.length && /^TX SWEEP COMPLETE$/.test(R.callouts[0]), tag + ' E: the admin sweep banners start with words, not ✅ / ❌ (v2182 Q37)', R.callouts);
     ok(!errs.length, tag + ' Z: no page errors', errs);
     await ctx.close();
   }
   await b.close();
+  // v2182 Q37 -- F: the in-app callouts are written without their leading emoji; G: the share texts / shared picture keep theirs
+  { const SRC = fs.readFileSync(FILE, 'utf8');
+    const OLDC = ['">⚠️ \' + dupes.length', '">🔒 \' + esc(nm) + \' is LOCKED', '">🔁 Most mulligans: ', '">🥇 Champion: ', '">🏁 Every day is finished', '">👑 You\\\'re the scorekeeper',
+      '">💧 Sips · hole', '">💧 Sips this hole', '">✅ \'+st+\' SWEEP COMPLETE', '">❌ \'+st+\' sweep FAILED', "title.textContent = '✅ DONE — '"];
+    const left = OLDC.filter(x => SRC.indexOf(x) >= 0);
+    ok(!left.length, 'F: no in-app callout starts with its old emoji (v2182 Q37)', left);
+    const NEWC = ['Most mulligans: ${', '">Champion: \' + nm(st.champion)', '">You\\\'re the scorekeeper — Group', '">Every day is finished — see the E', '">\'+st+\' SWEEP COMPLETE'];
+    ok(NEWC.every(x => SRC.indexOf(x) >= 0), 'F2: the callouts are still there, just without the emoji', NEWC.filter(x => SRC.indexOf(x) < 0));
+    ok(SRC.indexOf("title = '🏆 ' + ((t && t.name) || 'Tournament') + ' — every game'") >= 0 && SRC.indexOf("ctx.fillText('🏆 ' + (tourneyName") >= 0, 'G: the shared picture keeps its emoji titles'); }
   fails.forEach(f => console.log('  FAIL  ' + f));
   console.log((fails.length ? 'FAILED ' : 'PASSED ') + (n - fails.length) + '/' + n); process.exit(fails.length ? 1 : 0);
 })();

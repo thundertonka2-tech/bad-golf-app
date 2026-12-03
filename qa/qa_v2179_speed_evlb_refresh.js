@@ -14,8 +14,8 @@ const FXSRC = '(' + require('./qa_v2179_speed_lib.js').toString() + ')();';
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); await ctx.route(/supabase\.co/, r => r.abort());
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
     await p.addInitScript(FXSRC);
-    // the leaderboard's 15 s refresh runs every 1.2 s here so the test is quick
-    await p.addInitScript(() => { const si = window.setInterval; window.setInterval = function (f, ms) { if (ms === 15000) ms = 1200; return si.call(this, f, ms); }; });
+    // the leaderboard's 30 s refresh runs every 1.2 s here so the test is quick
+    await p.addInitScript(() => { const si = window.setInterval; window.setInterval = function (f, ms) { if (ms === 30000) ms = 1200;   /* v2182 Q19: the leaderboard refresh is 30 s now */ return si.call(this, f, ms); }; });
     await p.goto('file://' + FILE); await p.waitForTimeout(2300); await p.addStyleTag({ content: '#edit-name-modal,#auth-modal{display:none!important}' });
     await p.evaluate(ev => { window.__EV = ev; __FX.initPerf(); document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show')); }, EV);
     const R = await p.evaluate(async (sc) => {
