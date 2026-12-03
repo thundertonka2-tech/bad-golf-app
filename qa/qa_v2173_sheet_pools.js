@@ -21,13 +21,15 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       await new Promise(r => setTimeout(r, 1500));
       const tab = document.getElementById('rb-tab-e'); if (tab) { tab.click(); await new Promise(r => setTimeout(r, 600)); }
       const pools = document.getElementById('rb-pools'), sc = document.getElementById('rb-sc-head');
-      return { shown: !!(pools && !pools.hidden), names: pools ? [...pools.querySelectorAll('.bg-gt-name')].map(x => x.textContent) : [], now: pools ? (pools.querySelector('.bg-gt-now') || {}).textContent : '',
+      const hd = document.querySelector('.bg-rbh-t'); window.__hd = { t: hd && hd.textContent, emoji: /[\u{1F300}-\u{1FAFF}]/u.test((hd && hd.closest('.modal') || document.body).querySelector('.bg-rbh-s') ? hd.parentElement.textContent : ''), pin: !!document.querySelector('.bg-rbh-s use[href="#bn2-pin"]') };
+      return { hd: window.__hd, shown: !!(pools && !pools.hidden), names: pools ? [...pools.querySelectorAll('.bg-gt-name')].map(x => x.textContent) : [], now: pools ? (pools.querySelector('.bg-gt-now') || {}).textContent : '',
         rows: pools ? pools.querySelectorAll('.bg-gt-fq').length : 0, before: !!(pools && sc && (pools.compareDocumentPosition(sc) & Node.DOCUMENT_POSITION_FOLLOWING)) };
     }, { EV, dark });
     ok(R.shown && R.names[0] === 'Quota pool' && R.rows === 9, tag + ' Tournament tab: Quota pool tile with the whole field', R);
     ok(/^You: 24 pts/.test(R.now || ''), tag + ' my line pinned', R.now);
     ok(R.before, tag + ' pools above the scorecard', R);
-    await p.screenshot({ path: SHOT + '/v2173_sheet_' + W + (dark ? '_dark' : '') + '.png' });
+    ok(R.hd && R.hd.t === 'Games' && !R.hd.emoji && R.hd.pin, tag + ' header: Games, outline pin, no emoji (v2174)', R.hd);
+    await p.evaluate(() => { const m = document.querySelector('.bg-rbh-t'); if (m) m.scrollIntoView(); }); await p.screenshot({ path: SHOT + '/v2173_sheet_' + W + (dark ? '_dark' : '') + '.png' });
     ok(!errs.length, tag + ' no page errors', errs);
     await ctx.close();
   }
