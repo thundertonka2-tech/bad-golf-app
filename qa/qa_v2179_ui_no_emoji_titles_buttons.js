@@ -1,0 +1,69 @@
+// qa/qa_v2179_ui_no_emoji_titles_buttons.js -- v2179 overnight UI audit. Tyler: "no emoji on buttons or section titles".
+// Fails if any visible button label or h1-h4 / <summary> / section title on the main screens carries an emoji
+// (anywhere in a title; leading in a button label -- icon-only buttons, game-tile icon circles, player bubbles,
+// badges and the bottom nav keep theirs), plus a few dark-mode contrast and a11y spot checks from the same audit.
+//   node qa/qa_v2179_ui_no_emoji_titles_buttons.js golf-app.html
+const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
+(async () => {
+  const FILE = path.resolve(process.argv[2] || 'golf-app.html');
+  const EV = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/badwed_1202_event.json'), 'utf8'));
+  const b = await chromium.launch(); const fails = []; let n = 0;
+  const ok = (c, name, d) => { n++; if (!c) fails.push(name + (d !== undefined ? '   ' + JSON.stringify(d).slice(0, 900) : '')); };
+  for (const [W, dark] of [[390, false], [320, true]]) {
+    const tag = W + (dark ? ' dark' : '');
+    const ctx = await b.newContext({ viewport: { width: W, height: 844 }, isMobile: true, hasTouch: true }); await ctx.route(/supabase\.co/, r => r.abort());
+    const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
+    await p.goto('file://' + FILE); await p.waitForTimeout(2300); await p.addStyleTag({ content: '#edit-name-modal,#auth-modal{display:none!important}' });
+    const R = await p.evaluate(async ({ EV, dark }) => {
+      if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      const W8 = ms => new Promise(r => setTimeout(r, ms));
+      const EMO = /(?:\d️?⃣|[\u{1F300}-\u{1FAFF}\u{2600}-\u{2712}\u{2719}-\u{27BF}\u{2B50}\u{2B05}-\u{2B07}\u{2139}])/u;
+      const KEEP = (typeof _BG_BTN_KEEP !== 'undefined' ? _BG_BTN_KEEP : '.bottom-nav') + ', .bdg-emo, [class*="bgb-"]';
+      const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && (!e.checkVisibility || e.checkVisibility({ checkVisibilityCSS: true })); };
+      const scan = (where) => {
+        const out = [];
+        document.querySelectorAll('h1, h2, h3, h4, summary, .bg-info-modal-title, .t2-wiz-title, .course-list-group-label, .t2-bets-heading-tourney, .t2-bets-heading-group').forEach(h => {
+          if (!vis(h) || h.closest(KEEP)) return; const _c = h.cloneNode(true); _c.querySelectorAll('.gg-crow-ico, .t2-crow-img, .bg-gt-ic, .bg-ss-av').forEach(x => x.remove()); const t = (_c.textContent || '').replace(/\s+/g, ' ').trim();   // an icon in its own icon box (the tile pattern) is not a title emoji
+          if (t && EMO.test(t.replace(/[✓✕▸▾▴▲▼]/g, ''))) out.push(where + ' title: ' + t.slice(0, 60));
+        });
+        document.querySelectorAll('button, [role="button"]').forEach(x => {
+          if (!vis(x) || x.closest(KEEP)) return; const t = (x.textContent || '').replace(/\s+/g, ' ').trim();
+          if (new RegExp('^' + EMO.source, 'u').test(t) && t.replace(new RegExp(EMO.source + '\\uFE0F?', 'gu'), '').trim()) out.push(where + ' button: ' + t.slice(0, 60));
+        });
+        return out;
+      };
+      const closeAll = () => document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show'));
+      saveGame = async () => true; const bad = [];
+      for (const tab of ['home', 'rounds', 'tourneys', 'stats', 'setup', 'crew', 'profile', 'bets', 'times', 'badges', 'courses']) {
+        try { switchTab(tab); } catch (e) {} await W8(700); closeAll(); await W8(120); bad.push(...scan(tab));
+      }
+      // Info modal title (built at runtime from the tile)
+      try { switchTab('bets'); await W8(500); const t = [...document.querySelectorAll('#panel-bets button')].filter(x => x.offsetParent)[0]; if (t) { t.click(); await W8(400); bad.push(...scan('info-modal')); } closeAll(); } catch (e) {}
+      // a live round: Score + Board
+      const T = { id: '521f7c21-5f55-45e4-8d8b-4005a9d54dcf', name: EV.name, num_days: 1, status: 'active', settings: EV.settings, commissioner_id: 'u0' };
+      const rows = EV.rounds.map(r => ({ code: r.data.code, data: JSON.parse(JSON.stringify(r.data)), updated_at: r.updated_at }));
+      t2Get = async () => T; t2GetX = async () => ({ ok: true, data: T }); t2GetPlayers = async () => []; loadTourneyRawRounds = async () => rows; loadGame = async c => (rows.find(r => r.code === c) || {}).data || null;
+      gpsResolveMyId = () => 'g1b'; try { _t2FetchFieldSkinMap = async () => ({}); _t2RefreshCrossGpsCache = async () => {}; } catch (e) {}
+      const g = rows.find(r => r.code === 'PINE27').data; state.game = g; state.currentHole = 10; state.viewOnlyMode = false;
+      switchTab('score'); renderScoreEntry(); await W8(1200); closeAll(); bad.push(...scan('score'));
+      switchTab('board'); renderBoard(); await W8(1000); bad.push(...scan('board'));
+      // a heading written later by code loses its emoji; an emoji-only one keeps it
+      const h = document.createElement('h3'); h.textContent = '🎲 Games later'; document.body.appendChild(h);
+      const h2 = document.createElement('h2'); h2.textContent = '🏆'; document.body.appendChild(h2); await W8(150);
+      // dark mode: the white TOURNEY tag on the live card keeps readable text
+      let tagC = null; try { const d = document.createElement('div'); d.className = 'bg-rl bg-rl--t'; d.innerHTML = '<span class="bg-rl-tag">TOURNEY</span>'; document.body.appendChild(d); await W8(400); tagC = getComputedStyle(d.firstChild).color; d.remove(); } catch (e) {}
+      // GPS "not mapped" title on the dark panel
+      const gt = document.getElementById('gps-setup-title'); const gtc = gt ? getComputedStyle(gt).color : null;
+      return { bad, later: h.textContent, solo: h2.textContent, tagC, gtc };
+    }, { EV, dark });
+    ok(R.bad.length === 0, tag + ' A: no emoji in any title or at the start of any button label on the main screens', R.bad.slice(0, 20));
+    ok(R.later === 'Games later' && R.solo === '🏆', tag + ' B: a title added later loses its emoji; an emoji-only one keeps it', [R.later, R.solo]);
+    ok(!/74, 222, 128|255, 140, 66/.test(R.tagC || ''), tag + ' C: the white TOURNEY tag on the live card is not repainted bright green/orange in dark mode', R.tagC);
+    ok(R.gtc === 'rgb(123, 182, 232)', tag + ' D: GPS "not mapped" title reads on the dark panel', R.gtc);
+    ok(!errs.length, tag + ' Z: no page errors', errs);
+    await ctx.close();
+  }
+  await b.close();
+  fails.forEach(f => console.log('  FAIL  ' + f));
+  console.log((fails.length ? 'FAILED ' : 'PASSED ') + (n - fails.length) + '/' + n); process.exit(fails.length ? 1 : 0);
+})();
