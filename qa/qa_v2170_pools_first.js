@@ -45,7 +45,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       return out;
     }, { EV, dark });
     ok(R.gamesAbove, tag + ' Score: Games section is above the Scorecard', R);
-    ok(R.first === 'Quota pool' && R.names.some(x => /^Quota\|.*Tyler vs Kevin/.test(x)), tag + ' Score: Quota pool tile first; the Tyler vs Kevin group Quota stays as its own bet (v2176)', R.names);
+    ok(R.first === 'Quota pool' && R.names.some(x => /^Quota: Tyler vs Kevin\|group bet/.test(x)), tag + ' Score: Quota pool tile first; the Tyler vs Kevin group Quota stays as its own bet (v2176)', R.names);
     ok(/^You: 24 pts · quota 30 · −6 · T6th$/.test(R.now || ''), tag + ' Score: my line pinned in the header', R.now);
     ok(R.fq.length === 9 && /Robert Homan/.test(R.fq.join('|')) && /Paul Husebo/.test(R.fq.join('|')), tag + ' Score: the whole field (9) in the pool tile', R.fq);
     ok(/Tyler OConnor/.test(R.me || ''), tag + ' Score: my row marked', R.me);
