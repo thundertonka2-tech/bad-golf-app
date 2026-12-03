@@ -1,0 +1,37 @@
+// qa/qa_v2173_sheet_pools.js -- Tyler 12/2: the round Games sheet's Tournament tab leads with the pools (Quota pool with
+// my line), then the scorecard. Real cards: qa/fixtures/badwed_1202_event.json.   node qa/qa_v2173_sheet_pools.js golf-app.html
+const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
+(async () => {
+  const FILE = path.resolve(process.argv[2] || 'golf-app.html'); const SHOT = process.env.QA_SHOTS || '/tmp';
+  const EV = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/badwed_1202_event.json'), 'utf8'));
+  const b = await chromium.launch(); const fails = []; let n = 0;
+  const ok = (c, name, d) => { n++; if (!c) fails.push(name + (d !== undefined ? '   ' + JSON.stringify(d).slice(0, 900) : '')); };
+  for (const [W, dark] of [[390, false], [320, true]]) {
+    const tag = W + (dark ? ' dark' : '');
+    const ctx = await b.newContext({ viewport: { width: W, height: 844 }, isMobile: true, hasTouch: true }); await ctx.route(/supabase\.co/, r => r.abort());
+    const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
+    await p.goto('file://' + FILE); await p.waitForTimeout(2300); await p.addStyleTag({ content: '#edit-name-modal,#auth-modal{display:none!important}' });
+    const R = await p.evaluate(async ({ EV, dark }) => {
+      if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      const T = { id: '521f7c21-5f55-45e4-8d8b-4005a9d54dcf', name: EV.name, num_days: 1, status: 'active', settings: EV.settings, commissioner_id: 'u0' };
+      const rows = EV.rounds.map(r => ({ code: r.data.code, data: r.data, updated_at: r.updated_at }));
+      t2Get = async () => T; t2GetPlayers = async () => []; loadTourneyRawRounds = async () => rows; loadGame = async c => (rows.find(r => r.code === c) || {}).data || null;
+      gpsResolveMyId = () => 'g1b'; try { _t2FetchFieldSkinMap = async () => ({}); } catch (e) {}
+      try { await openRoundBetsSheet('PINE27', 'Buffalo Creek Golf Club', { scope: 'event' }); } catch (e) { return { err: String(e) }; }
+      await new Promise(r => setTimeout(r, 1500));
+      const tab = document.getElementById('rb-tab-e'); if (tab) { tab.click(); await new Promise(r => setTimeout(r, 600)); }
+      const pools = document.getElementById('rb-pools'), sc = document.getElementById('rb-sc-head');
+      return { shown: !!(pools && !pools.hidden), names: pools ? [...pools.querySelectorAll('.bg-gt-name')].map(x => x.textContent) : [], now: pools ? (pools.querySelector('.bg-gt-now') || {}).textContent : '',
+        rows: pools ? pools.querySelectorAll('.bg-gt-fq').length : 0, before: !!(pools && sc && (pools.compareDocumentPosition(sc) & Node.DOCUMENT_POSITION_FOLLOWING)) };
+    }, { EV, dark });
+    ok(R.shown && R.names[0] === 'Quota pool' && R.rows === 9, tag + ' Tournament tab: Quota pool tile with the whole field', R);
+    ok(/^You: 24 pts/.test(R.now || ''), tag + ' my line pinned', R.now);
+    ok(R.before, tag + ' pools above the scorecard', R);
+    await p.screenshot({ path: SHOT + '/v2173_sheet_' + W + (dark ? '_dark' : '') + '.png' });
+    ok(!errs.length, tag + ' no page errors', errs);
+    await ctx.close();
+  }
+  await b.close();
+  console.log((fails.length ? 'FAIL' : 'PASS') + '  qa_v2173 ' + (n - fails.length) + '/' + n); fails.forEach(f => console.log('  ✗ ' + f));
+  process.exit(fails.length ? 1 : 0);
+})();
