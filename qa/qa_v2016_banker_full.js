@@ -14,7 +14,7 @@
 //     default is NO bet (DECISIONS PTS-2); a pre-v1038 round with only value/min/max keeps (min+max)/2.
 //   * player press doubles his own game; banker gets ONE move per hole: press-back (x2 every game) OR blind
 //     press (x3 every game) -- a blind recorded with a press-back wins. Par-3 house rule: on a par 3 the first
-//     press on a pairing trebles and every later one doubles; the banker's press-back counts on every pairing.
+//     press on a pairing trebles and every later one doubles; the banker's press-back DOUBLES (v2220, Tyler 12/4).
 //   * birdie auto-double, gross by default (net option), against the player's OWN tee par: player birdie
 //     doubles his own match, banker birdie doubles every match, eagle triples with the eagle option; "all"
 //     modes: anyone's birdie doubles (eagle triples) every match.
@@ -231,7 +231,7 @@ function oBanker(g, rot) {
       let own = 0; if (pr) own = pr.pressed === true ? 1 : (pr.pressCount || 0);
       let m;
       if (pr && pr.multiplier) m = pr.multiplier * Math.pow(2, reps);
-      else if (cfg.par3TriplePress && g.pars[i] === 3) { const k = own + reps; m = k > 0 ? 3 * Math.pow(2, k - 1) : 1; }
+      else if (cfg.par3TriplePress && g.pars[i] === 3) { m = (own > 0 ? 3 * Math.pow(2, own - 1) : 1) * Math.pow(2, reps); }   // v2220: a player's press trebles, the banker's press-back doubles
       else m = Math.pow(2, own + reps);
       if (blind) m *= 3;
       if (AP[h] && AP[h][p.id]) m *= 2;

@@ -26,7 +26,9 @@ const h2 = r => (r.holeResults || []).find(x => x.hole === 2);
   ok('auto triple on: the par 3 is worth 3 before anyone presses', h2(on).matchups.find(m => m.playerId === 'p0').wager === 3 && on.money.p0 === 3 && on.money.p1 === -3, { m: on.money, h: h2(on) });
   ok('...and only on par 3s (a par 4 stays 1x)', pm({ par3Auto: true }, 4, null, 0) === 1 && pm({ par3Auto: true }, 3, null, 0) === 3);
   ok('...a press on top multiplies (3 x 2 = 6), a press-back too (x2 = 12)', pm({ par3Auto: true }, 3, { pressed: true }, 0) === 6 && pm({ par3Auto: true }, 3, { pressed: true }, 1) === 12);
-  ok('mid-air triple press unchanged: the first press on a par 3 triples (3), the next doubles (6)', pm({ par3TriplePress: true }, 3, { pressed: true }, 0) === 3 && pm({ par3TriplePress: true }, 3, { pressed: true }, 1) === 6);
+  ok('mid-air triple press: a player press on a par 3 triples (3); the banker press-back doubles it (6)', pm({ par3TriplePress: true }, 3, { pressed: true }, 0) === 3 && pm({ par3TriplePress: true }, 3, { pressed: true }, 1) === 6);
+  ok('v2220: a banker press-back on a game nobody pressed is x2, not x3 (Tyler: "for the press back it would be x2")', pm({ par3TriplePress: true }, 3, null, 1) === 2 && pm({ par3TriplePress: true }, 3, null, 2) === 4);
+  ok('v2220: two player presses on a par 3 = 3 x 2 = 6; plus a press-back = 12', pm({ par3TriplePress: true }, 3, { pressCount: 2 }, 0) === 6 && pm({ par3TriplePress: true }, 3, { pressCount: 2 }, 1) === 12);
 }
 // 2) presses on par 3s only
 {
