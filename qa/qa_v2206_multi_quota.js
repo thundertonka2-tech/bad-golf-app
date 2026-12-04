@@ -36,7 +36,7 @@ const { chromium } = require('playwright'), path = require('path');
     document.querySelector('#quota-extra-list .bg-qx-p[data-n="Kevin Test"]').click();
     document.querySelector('#quota-extra-list .bg-qx-p[data-n="Roland Test"]').click();
     const v = document.querySelector('#quota-extra-list .bg-qx-val'); v.value = '2'; v.dispatchEvent(new Event('change', { bubbles: true }));
-    const on = [...document.querySelectorAll('#quota-extra-list .bg-qx-p.on')].map(x => x.dataset.n);
+    const on = [...document.querySelectorAll('#quota-extra-list .bg-qx-p.active')].map(x => x.dataset.n);
     const players = getCurrentSetupPlayers().map((p, i) => ({ id: 'id' + i, name: p.name }));
     const cfg = bgQuotaExtrasCfg(state.quotaExtras, players, { basis: 'auto' });
     const btnOk = !document.querySelector('#quota-extra-wrap button[style]');
