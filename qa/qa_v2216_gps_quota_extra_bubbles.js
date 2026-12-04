@@ -51,7 +51,6 @@ ok('...and Beau (not in it) sees the leader\'s lead', B3.length === 1 && (/ up$/
   ok('finished: the full quota (the settled result)', fT.val === (dF > 0 ? '+' + dF : (dF < 0 ? '\u2212' + Math.abs(dF) : 'AS')), { fT, dF });
 }
 // the GPS screen wires it
-ok('GPS screen: updateQuotaBubble paints the extra bubbles first, they hide on a new hole, and they share the Quota look',
-  /function updateQuotaBubble\(\) \{\n    try \{ updateQuotaExtraBubbles\(\); \}/.test(SRC) && /querySelectorAll\('\.gps-qx-bubble'\)\.forEach\(function \(x\) \{ x\.style\.display = 'none'; \}\)/.test(SRC) && /\.gps-qx-bubble \{/.test(SRC));
+ok('v2217: the extra bets moved to LEFT chips -- the right-side extra bubbles are always hidden', /bgQuotaSideChips\(g, myId\)/.test(SRC) && /querySelectorAll\('\.gps-qx-bubble'\)\.forEach\(function \(x\) \{ x\.style\.display = 'none'; \}\)/.test(SRC));
 console.log((fails ? 'FAIL' : 'PASS') + '  qa_v2216_gps_quota_extra_bubbles ' + (checks - fails) + '/' + checks);
 process.exit(fails ? 1 : 0);
