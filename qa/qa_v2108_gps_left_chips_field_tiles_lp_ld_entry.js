@@ -42,17 +42,17 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       const mI = { value: 20, net: true, pair: ['Tyler OConnor', 'Gregory Jackson'], participants: ['T', 'G'], participantNames: ['Tyler OConnor', 'Gregory Jackson'] }; g.games.match = Object.assign({}, mI, { instances: [mI] });
       _bgGT.openScore = {}; state.game = g; state.currentHole = 13; state.viewOnlyMode = false; switchTab('score'); renderScoreEntry(); await new Promise(r => setTimeout(r, 900)); document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show'));
       const N = s => String(s || '').replace(/\s+/g, ' ').trim(); const res = []; updateGpsMoneyMatch();
-      const count = document.querySelectorAll('#gps-mm-matches [data-mm-i]').length;
+      const SEL = '#gps-mm-matches [data-mm-i], #gps-rs-mm [data-rs-i]'; const count = document.querySelectorAll(SEL).length;   // v2218: whole-group games are right-side chips
       for (let i = 0; i < count; i++) { switchTab('board'); await new Promise(r => setTimeout(r, 150)); window.scrollTo(0, 0); updateGpsMoneyMatch();
-        const chip = document.querySelectorAll('#gps-mm-matches [data-mm-i]')[i]; const lab = N(chip.querySelector('.mm-lbl').textContent), txt = N(chip.textContent);
+        const chip = document.querySelectorAll(SEL)[i]; const side = chip.closest('#gps-rs-mm') ? 'R' : 'L'; const lab = N(chip.querySelector('.mm-lbl').textContent), txt = N(chip.textContent);
         chip.click(); await new Promise(r => setTimeout(r, 950));
         const open = [...document.querySelectorAll('#score-game-tiles .bg-gt-open')]; const r = open[0] ? open[0].getBoundingClientRect() : null;
-        res.push({ lab, txt, score: document.getElementById('panel-score').classList.contains('active'), n: open.length, name: open[0] ? N(open[0].querySelector('.bg-gt-name').textContent) : null, icon: open[0] ? N(open[0].querySelector('.bg-gt-ic').textContent) : null, inView: !!r && r.top >= 0 && r.top < innerHeight * 0.7 }); }
+        res.push({ side, lab, txt, score: document.getElementById('panel-score').classList.contains('active'), n: open.length, name: open[0] ? N(open[0].querySelector('.bg-gt-name').textContent) : null, icon: open[0] ? N(open[0].querySelector('.bg-gt-ic').textContent) : null, inView: !!r && r.top >= 0 && r.top < innerHeight * 0.7 }); }
       // the net-units bubble is not a game: it still opens the leaderboard
       switchTab('score'); await new Promise(r => setTimeout(r, 100)); updateGpsMoneyMatch(); const me = document.getElementById('gps-mm-money'); let money = null; if (me && me.style.display !== 'none') { me.click(); await new Promise(r => setTimeout(r, 300)); money = document.getElementById('panel-board').classList.contains('active'); }
       return { res, money, icons: { nassau: bgGameIcon('nassau'), quota: bgGameIcon('quota'), match: bgGameIcon('match'), skins: bgGameIcon('skins') } }; });
     const want = lab => lab.indexOf(A.icons.nassau) === 0 ? 'Nassau' : lab.indexOf(A.icons.quota) === 0 ? 'Quota' : lab.indexOf(A.icons.match) === 0 ? 'Match play' : lab.indexOf(A.icons.skins) === 0 ? 'Skins' : null;
-    ok(A.res.length >= 3 && A.res.some(r => want(r.lab) === 'Nassau') && A.res.some(r => want(r.lab) === 'Quota'), 'A0 ' + tag + ' the left stack has Nassau and Quota chips in this round', A.res.map(r => r.lab + '|' + r.txt));
+    ok(A.res.length >= 3 && A.res.some(r => want(r.lab) === 'Nassau' && r.side === 'R') && A.res.some(r => want(r.lab) === 'Match play' && r.side === 'L') && !A.res.some(r => want(r.lab) === 'Quota'), 'A0 ' + tag + ' v2218: whole-group Nassau is a RIGHT chip, the 1v1 match a LEFT chip, Quota only in its right bubble', A.res.map(r => r.side + ':' + r.lab + '|' + r.txt));
     const badA = A.res.filter(r => !(r.score && r.n === 1 && r.inView && (want(r.lab) == null || r.name === want(r.lab))));
     ok(badA.length === 0, 'A1 ' + tag + ' every chip on the left lands on the Score screen with ITS game\'s tile open and on screen (Nassau -> Nassau, Quota -> Quota ...)', badA);
     ok(A.res.filter(r => want(r.lab) === 'Nassau').every(r => r.name === 'Nassau') && A.res.filter(r => want(r.lab) === 'Match play').every(r => r.name === 'Match play'), 'A2 ' + tag + ' each Nassau side chip opens Nassau; the match chip opens Match play', A.res.map(r => r.lab + '>' + r.name));
