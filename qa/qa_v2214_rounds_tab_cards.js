@@ -17,7 +17,7 @@ const { chromium } = require('playwright'), path = require('path');
     ov.style.display = 'none';
     // regular tile through the real Rounds list
     getMeName = async () => 'Tyler OConnor'; localStorage.setItem('golf:me-name', 'Tyler OConnor');
-    const t = { id: 'tn-r1', name: 'Buffalo Creek Golf Club', type: 'tourney', course: 'Buffalo Creek Golf Club', date: '2026-12-04', time: '07:00', status: 'scheduled', createdBy: 'Tyler OConnor',
+    const t = { id: 'tn-r1', name: 'Buffalo Creek Golf Club', type: 'tourney', course: 'Buffalo Creek Golf Club', date: (() => { const d = new Date(Date.now() + 2 * 864e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })(), time: '07:00'   /* v2226: always in the future (the fixed 12/4 date went stale) */, status: 'scheduled', createdBy: 'Tyler OConnor',
       players: 'Tyler OConnor, Kevin Wells', savedConfig: { course: 'Buffalo Creek Golf Club', players: [{ name: 'Tyler OConnor' }, { name: 'Kevin Wells' }], games: { skins: { value: 1 } } } };
     await saveTourneys([t]); let acts = null; openTourneyActions = x => { acts = x.id; };
     try { await renderTourneyList(); } catch (e) { out.rerr = String(e); }
