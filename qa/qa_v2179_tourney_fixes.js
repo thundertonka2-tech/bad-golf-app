@@ -64,7 +64,7 @@ const L = require('./qa_v2179_tourney_lib.js'); const S = require('./qa_v2179_to
       return o;`);
     const has = (id, re) => (r[id] || []).some(x => re.test(x));
     ok(!r.inflight.some(x => /0 birdies/.test(x)), '08 GPS: no "0 birdies" while the first field read is in flight', r.inflight);
-    ok(has('d1g1a', /🏆 Tied 3rd of 8$/) && has('d1g1c', /🏆 Tied 3rd of 8$/) && has('d1g2c', /🏆 7th of 8$/) && has('d1g1d', /🏆 1st of 8$/), '08 GPS: Low Net pool chip ranks by net (Kevin/Rambo tied 3rd, Heath 7th)', r);
+    ok(has('d1g1a', /🏆 Tied 3rd$/) && has('d1g1c', /🏆 Tied 3rd$/) && has('d1g2c', /🏆 7th$/) && has('d1g1d', /🏆 1st$/)   /* v2239: no " of N" */, '08 GPS: Low Net pool chip ranks by net (Kevin/Rambo tied 3rd, Heath 7th)', r);
     ok(has('d1g1a', /5 skins \+12/) && has('d1g1d', /5 skins \+12/), '08 GPS: event Skins chip counts the skins paid (x5), not holes', [r.d1g1a, r.d1g1d]);
     const dup = ['d1g1a', 'd1g1c', 'd1g1d'].filter(id => new Set(r[id]).size !== r[id].length);
     ok(!dup.length, '08 GPS: no chip twice for a cart with its own group games', dup.map(id => r[id])); }

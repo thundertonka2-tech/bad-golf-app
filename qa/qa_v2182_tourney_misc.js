@@ -37,9 +37,9 @@ const L = require('./qa_v2179_tourney_lib.js'); const S = require('./qa_v2179_to
     ok(r.net === false && ['F', 'own', 'B', 'rb'].every(k => r[k].length && sortedBy(r[k], 2)), 'Q12 a no-handicap event is a gross event: every screen ranks by gross', r); }
   // Q14
   { const { r, errs } = await run('evA', 390, false, `const g = myG(); state.game = g; updateGpsMoneyMatch(); const a = N(document.getElementById('gps-mm-money').innerText); await wait(1500); updateGpsMoneyMatch(); return { a, b: N(document.getElementById('gps-mm-money').innerText), cls: document.getElementById('gps-mm-money').className };`);
-    ok(/Group −15 · Event …$/.test(r.a) && /Group −15 · Event −102$/.test(r.b) && /neg/.test(r.cls), 'Q14 GPS bubble: "Group −15 · Event −102" (Event … until read)', r); ok(!errs.length, 'Q14 no page errors', errs); }
+    ok(/💵−15$/.test(r.a) && /💵−102$/.test(r.b) && /neg/.test(r.cls), 'Q14 GPS bubble (v2239: one number): group −15 until the event reads, then event −102', r); ok(!errs.length, 'Q14 no page errors', errs); }
   { const { r } = await run('fixture', 390, false, `const g = myG(); state.game = g; updateGpsMoneyMatch(); await wait(1500); updateGpsMoneyMatch(); return N(document.getElementById('gps-mm-money').innerText);`);
-    ok(/Group 0 · Event \+10$/.test(r), 'Q14 a cart with no group games still shows both (Group 0 · Event +10)', r); }
+    ok(/💵\+10$/.test(r), 'Q14 a cart with no group games shows the event total (v2239: +10)', r); }
   // Q15 + Known
   const bdFn = `const g = myG(); state.game = g; state.viewOnlyMode = false; _t2BoardFilterScope[g.code] = 'total'; switchTab('board'); renderBoard(); await wait(2600); try { bgBdTilesPaint(); } catch (e) {} await wait(200);
       const bd = document.getElementById('money-breakdown'); const tb = [...bd.querySelectorAll('table')].pop(); return { rows: [...tb.querySelectorAll('tbody tr')].map(tr => [...tr.cells].map(c => N(c.textContent))), tiles: N((bd.querySelector('.bg-bd-tiles') || {}).innerText) };`;
