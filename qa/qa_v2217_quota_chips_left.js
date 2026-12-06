@@ -22,18 +22,18 @@ ok('chip builder exists', typeof chips === 'function');
 const g = base();
 const T = chips(g, 'p0');
 ok('today\'s card, Tyler: 2 left chips (whole-group Quota stays on the right)', T.length === 2, T);
-ok('Tyler v Kevin chip: "+N vs Kevin", green when Tyler is ahead', /^(\+\d+|−\d+|AS) vs Kevin$/.test(T[0].text) && (T[0].text[0] === '+' ? T[0].cls === 'pos' : true), T[0]);
-ok('Kevin v Rolo chip (Tyler not in it): "Kevin up N" / "Rolo up N" / "Kevin v Rolo AS", white', /^(Kevin|Rolo) up \d+$|^Kevin v Rolo AS$/.test(T[1].text) && T[1].cls === 'even', T[1]);
+ok('Tyler v Kevin chip: "+N pts vs Kevin" (v2228 points wording), green when Tyler is ahead', /^(\+\d+ pts?|−\d+ pts?|Even) vs Kevin$/.test(T[0].text) && (T[0].text[0] === '+' ? T[0].cls === 'pos' : true), T[0]);
+ok('Kevin v Rolo chip (Tyler not in it): "Kevin +N pts" / "Rolo +N pts" / "Kevin v Rolo even" (v2228), white', /^(Kevin|Rolo) \+\d+ pts?$|^Kevin v Rolo even$/.test(T[1].text) && T[1].cls === 'even', T[1]);
 ok('chips lead with the Quota icon (icon + tap target)', T.every(c => c.label === w.bgGameIcon('quota') && c.ik === 'quota'), T.map(c => c.label));
 const K = chips(g, 'p1');
 ok('Kevin: "vs Tyler" and "vs Rolo"', K.length === 2 && / vs Tyler$/.test(K[0].text) && / vs Rolo$/.test(K[1].text), K);
-ok('Kevin\'s side of the Tyler bet mirrors Tyler\'s', (T[0].text.startsWith('AS') && K[0].text.startsWith('AS')) || (T[0].cls === 'pos' && K[0].cls === 'neg') || (T[0].cls === 'neg' && K[0].cls === 'pos'), [T[0], K[0]]);
+ok('Kevin\'s side of the Tyler bet mirrors Tyler\'s', (T[0].text.startsWith('Even') && K[0].text.startsWith('Even')) || (T[0].cls === 'pos' && K[0].cls === 'neg') || (T[0].cls === 'neg' && K[0].cls === 'pos'), [T[0], K[0]]);
 // a main Quota that is only part of the card is a side bet too
 const g2 = base(); g2.games.quota.participants = ['p0', 'p3']; g2.games.quotaMore = [];
 const T2 = chips(g2, 'p0');
 ok('main Quota for only Tyler + Beau: it is a left chip, "vs Beau"', T2.length === 1 && / vs Beau$/.test(T2[0].text), T2);
 ok('whole-group main Quota and no extras: no left chips', chips(Object.assign(base(), { games: { quota: base().games.quota } }), 'p0').length === 0);
-ok('before anyone scores: all square', chips(Object.assign(base(), { scores: {} }), 'p0').every(c => /AS/.test(c.text)), chips(Object.assign(base(), { scores: {} }), 'p0'));
+ok('before anyone scores: even (v2228)', chips(Object.assign(base(), { scores: {} }), 'p0').every(c => /\b[Ee]ven\b/.test(c.text)), chips(Object.assign(base(), { scores: {} }), 'p0'));
 // wiring
 ok('left column takes the chips (updateGpsMoneyMatch)', /bgQuotaSideChips\(g, myId\)\.forEach\(s => statuses\.push\(s\)\)/.test(SRC));
 ok('right side: no extra-quota bubbles, and a part-group main Quota hides its right bubble', /function updateQuotaBubble\(\) \{[\s\S]{0,700}querySelectorAll\('\.gps-qx-bubble'\)\.forEach\(function \(x\) \{ x\.style\.display = 'none'; \}\)[\s\S]{0,300}bgQuotaMainLabel\(_g0\)/.test(SRC));

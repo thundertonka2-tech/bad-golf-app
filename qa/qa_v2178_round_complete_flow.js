@@ -41,7 +41,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     const order = ['Pools', 'Scorecard', 'Games', 'Unit totals', 'Who pays who', 'Per-game breakdown'].map(h => R.heads.findIndex(x => x.indexOf(h) === 0));
     ok(order.every(i => i >= 0) && order.every((v, i) => !i || v > order[i - 1]), tag + ' order: Pools, Scorecard, Games, Unit totals, Who pays who, Per-game breakdown', R.heads);
     ok(R.pools[0] === 'Quota pool', tag + ' Quota pool first', R.pools);
-    ok(R.games.some(x => /^Quota: Tyler vs Kevin\|.*group bet · no stakes.*Kevin won \(by 6\)/.test(x)), tag + ' the Tyler vs Kevin quota tile is in Games', R.games);
+    ok(R.games.some(x => /^Quota: Tyler vs Kevin\|.*group bet · no stakes.*Kevin won \(by 6 pts\)/.test(x)   /* v2228: points */), tag + ' the Tyler vs Kevin quota tile is in Games', R.games);
     ok(R.scTiles === 9, tag + ' scorecard tiles: whole field (9)', R.scTiles);
     ok(R.units === 9 && R.bdTiles >= 8, tag + ' unit totals tiles + breakdown tiles', [R.units, R.bdTiles]);
     ok(!R.oldFs && !R.oldPots, tag + ' no group Final standings, no old pot tables', [R.oldFs, R.oldPots]);

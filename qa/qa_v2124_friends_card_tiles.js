@@ -61,7 +61,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(R.A.board.panel && R.A.board.input && R.A.board.post && R.A.board.av, tag + ': board in its own panel with my circle, input and Post', R.A.board);
     ok(/No messages yet/.test(R.A.board.empty) && !R.A.boardEmoji, tag + ': empty board message, no emoji', R.A.board.empty);
     ok(R.B.board.msgs.length === 1 && R.B.board.msgs[0].av && R.B.board.msgs[0].body && R.B.board.msgs[0].reply, tag + ': a message gets an avatar + bubble, Reply kept', R.B.board.msgs);
-    ok(hoon && hoon.big === '86' && hoon.tp === '+14' && hoon.av, tag + ': finished round tile — avatar, 86 big, +14 (card adds to 86 on par 72)', hoon);
+    ok(hoon && hoon.big === '86' && hoon.tp === '' && hoon.av, tag + ': finished round tile — avatar, 86 big, no to-par beside the units (v2235: the score already shows)', hoon);
     ok(hoon && hoon.chips.join('|') === 'Eagle on #5|Birdie on #10', tag + ': the round\'s eagle + birdie ride inside it as chips (no separate tiles)', hoon && hoon.chips);
     ok(hoon && hoon.key === 'HN1|finished|a', tag + ': round tile keeps the finished key, so its old reactions carry over', hoon && hoon.key);
     ok(!T.some(x => /^Birdie|^Eagle/.test(x.t || '')), tag + ': no stand-alone birdie / eagle tiles', T.map(x => x.t));

@@ -37,7 +37,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
   const b1 = await p.evaluate(() => document.getElementById('game-banners').innerText);
   const b1n = await p.evaluate(() => document.querySelectorAll('#game-banners button').length);
   const c1 = await p.evaluate(() => { const c = document.querySelector('#game-banners .bg-el-card'); if (!c) return null; return { rows: c.querySelectorAll('.bg-el-row').length, avs: [...c.querySelectorAll('.bg-el-av')].map(a => a.innerText + '|' + a.getAttribute('aria-label')), names: /Tyler|Kevin|Rolo|Steve/.test(c.innerText), old: c.classList.contains('turn-banner'), inlineBtn: [...c.querySelectorAll('button')].some(x => x.getAttribute('style')) }; });
-  ok(c1 && c1.rows === 4 && c1.avs.length === 4 && c1.avs[0] === 'TQ|Tyler' && !c1.names && !c1.old, 'the 11\'s card is the new look: a circle with initials per player (name kept as the label), no names in the box, not the old banner box', c1);
+  ok(c1 && c1.rows === 4 && c1.avs.length === 4 && c1.avs[0] === 'TQ|Tyler' && c1.names && !c1.old, 'the 11\'s card is the new look: a circle with initials per player, and (v2228, Tyler 12/05) each row names its player, not the old banner box', c1);
   ok(/Waiting on scores/.test(b1) && /Score first/.test(b1) && /0\/11 kept/.test(b1) && /7 tosses left/.test(b1) && b1n === 0, 'while scores are going in it shows kept / tosses left and asks nothing', b1.slice(0, 200));
   await p.waitForTimeout(1900);
   ok((await sheet()) === null, 'no sheet while players are still missing a score');
@@ -98,7 +98,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
   await start();
   const ed = await p.evaluate(async () => {
     const g = state.game; g.players.forEach(pl => { for (let h = 0; h < 4; h++) g.scores[pl.id][h] = g.pars[h]; });   // typed into the grid: holes 1-4, no answers
-    bgElevensSheetArm(g, 2, 50); await new Promise(r => setTimeout(r, 250));
+    bgElMarkScorer(g, 2); bgElevensSheetArm(g, 2, 50); await new Promise(r => setTimeout(r, 250));
     const ov = document.getElementById('bg-el-sheet');
     return { open: !!ov, title: ov && ov.querySelector('h2').innerText, btns: ov ? ov.querySelectorAll('.bg-el-sh-btn').length : 0, locked: ov ? /🔒/.test(ov.innerText) : null };
   });
@@ -134,12 +134,12 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
   ok(nx2.hole === 2 && !nx2.open && nx2.d === 'kkkk', '...and its Next button saves the answers and moves on to hole 2', nx2);
   // a wait still running for hole 1 is not thrown away when another hole is armed
   await start();
-  const arm = await p.evaluate(async () => { const g = state.game; g.players.forEach(pl => { g.scores[pl.id][0] = 4; }); bgElevensSheetArm(g, 1, 5000); state.currentHole = 2; bgElevensSheetArm(g, 2, 5000); await new Promise(r => setTimeout(r, 150)); const ov = document.getElementById('bg-el-sheet'); const t = ov && ov.querySelector('h2').innerText; bgElevensSheetClose(); return t; });
+  const arm = await p.evaluate(async () => { const g = state.game; g.players.forEach(pl => { g.scores[pl.id][0] = 4; }); bgElMarkScorer(g, 1); bgElevensSheetArm(g, 1, 5000); state.currentHole = 2; bgElMarkScorer(g, 2); bgElevensSheetArm(g, 2, 5000); await new Promise(r => setTimeout(r, 150)); const ov = document.getElementById('bg-el-sheet'); const t = ov && ov.querySelector('h2').innerText; bgElevensSheetClose(); return t; });
   ok(/Hole 1/.test(arm || ''), 'moving to another hole while hole 1 was still waiting to ask brings hole 1\'s sheet up at once', arm);
 
   // ---- 5. view only never sees it; a round without 11's never sees it ----
   await start();
-  const vo = await p.evaluate(async () => { const g = state.game; g.players.forEach(pl => { g.scores[pl.id][0] = 4; }); state.viewOnlyMode = true; bgElevensSheetArm(g, 1, 30); await new Promise(r => setTimeout(r, 150)); const a = !!document.getElementById('bg-el-sheet'); const o = bgElevensSheetOpen(1); state.viewOnlyMode = false; delete g.games.elevens; bgElevensSheetArm(g, 1, 30); await new Promise(r => setTimeout(r, 150)); return [a, o, !!document.getElementById('bg-el-sheet')]; });
+  const vo = await p.evaluate(async () => { const g = state.game; g.players.forEach(pl => { g.scores[pl.id][0] = 4; }); state.viewOnlyMode = true; bgElMarkScorer(g, 1); bgElevensSheetArm(g, 1, 30); await new Promise(r => setTimeout(r, 150)); const a = !!document.getElementById('bg-el-sheet'); const o = bgElevensSheetOpen(1); state.viewOnlyMode = false; delete g.games.elevens; bgElMarkScorer(g, 1); bgElevensSheetArm(g, 1, 30); await new Promise(r => setTimeout(r, 150)); return [a, o, !!document.getElementById('bg-el-sheet')]; });
   ok(vo[0] === false && vo[1] === false && vo[2] === false, 'no sheet for a viewer, and none on a round without 11\'s', vo);
 
   // ---- 6. setup: Single games / Team games ----

@@ -31,8 +31,8 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
         gqText: gq ? N(gq.textContent).slice(0, 300) : null };
     }, { EV, dark });
     ok(R.names[0] === 'Quota pool', tag + ' field pool still first', R.names);
-    ok(!!R.gqText && !/Rambo/.test(R.gqText) && /Quota: Tyler vs Kevin/.test(R.gqText) && /group bet · no stakes/.test(R.gqText) && /Kevin (up|won \(by) 6/.test(R.gqText) && !/your group/.test(R.gqText), tag + ' Tyler vs Kevin quota tile stays, Rambo not in it', R);
-    ok(R.st.some(s => /^vs Kevin [−+]?\d+$|^vs Kevin AS$/.test(s)) && !R.st.some(s => /of 3/.test(s)), tag + ' GPS bubble reads vs Kevin, no "of 3"', R.st);
+    ok(!!R.gqText && !/Rambo/.test(R.gqText) && /Quota: Tyler vs Kevin/.test(R.gqText) && /group bet · no stakes/.test(R.gqText) && /Kevin (\+6 pts|won \(by 6 pts\))/.test(R.gqText) && !/your group/.test(R.gqText), tag + ' Tyler vs Kevin quota tile stays, Rambo not in it', R);
+    ok(R.st.some(s => /^[−+]\d+ pts? vs Kevin$|^Even vs Kevin$/.test(s))   /* v2228: points wording */ && !R.st.some(s => /of 3/.test(s)), tag + ' GPS bubble reads vs Kevin, no "of 3"', R.st);
     ok(!errs.length, tag + ' no page errors', errs);
     await p.screenshot({ path: SHOT + '/v2176_score_' + W + (dark ? '_dark' : '') + '.png' });
     console.log(tag, JSON.stringify(R).slice(0, 700));

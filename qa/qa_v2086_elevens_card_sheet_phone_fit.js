@@ -39,7 +39,7 @@ const { chromium } = require('playwright'), path = require('path');
       const c0 = cards[0]; return { n: cards.length, bad, photo: !!(c0 && c0.querySelector('.bg-el-av-photo img')), ini: c0 ? c0.querySelector('.bg-el-av').innerText : '', fs: c0 ? Math.min(...[...c0.querySelectorAll('b, .bg-el-stat > span, button, .bg-el-note, .bg-el-chip')].map(e => parseFloat(getComputedStyle(e).fontSize))) : 0, txt: c0 ? c0.innerText.replace(/\s+/g, ' ').slice(0, 120) : '' }; });
     let C = await card();
     ok(C.n === 2 && C.bad === '', theme + ' ' + W + ': card while scoring (Waiting on scores / Score first) fits', C);
-    ok(C.photo && C.ini === 'CM' && C.fs >= 12, theme + ' ' + W + ': a profile photo shows as the photo, no photo shows initials; smallest text is 12px or more', { photo: C.photo, ini: C.ini, fs: C.fs });
+    ok(C.photo && /^[A-Z]{2}$/.test(C.ini) && C.fs >= 12 /* v2228: rows now run 1st to last, so the first row is whoever leads */, theme + ' ' + W + ': a profile photo shows as the photo, no photo shows initials; smallest text is 12px or more', { photo: C.photo, ini: C.ini, fs: C.fs });
     await p.evaluate(async () => { for (let i = 0; i < 8; i++) await handleScoreChange('p3', 'inc'); }); await p.waitForTimeout(1900);
     const S = await p.evaluate(() => { const ov = document.getElementById('bg-el-sheet'); if (!ov) return null; const bx = ov.querySelector('.bg-el-sh'), r = bx.getBoundingClientRect(); let bad = '';
       if (r.left < 0 || r.right > innerWidth || r.top < 0 || r.bottom > innerHeight) bad += 'sheet-off-screen ';
