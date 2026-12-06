@@ -78,7 +78,7 @@ const { chromium } = require('playwright'), path = require('path');
     if (W === 390) { try { await p.locator('#gps-scorecard-body').screenshot({ path: '/tmp/v2102_gps_tiles.png' }); } catch (e) {} }
     // a tournament round: Standard keeps its full field / my group switch, tiles are the default
     await start(p, { t2: true }); await openCard(); G = await B();
-    ok(G.tiles === 4 && G.view === 'Standard' && !G.scope, 'B9 ' + tag + ' tournament round: tiles first (this group)', G);
+    ok(G.tiles === 4 && G.view === 'Standard' && G.scope, 'B9 ' + tag + ' tournament round: tiles first, with Full field / My group (v2247 -- no field loaded here, so this group)', G);
     await p.locator('#gps-sc-view').tap(); await p.waitForTimeout(600); G = await B();
     ok(G.table && G.scope && G.view === 'Tiles', 'B10 ' + tag + ' ... and Standard still has Full field / My group', G);
     await p.evaluate(() => { try { sessionStorage.removeItem('bg_gps_card_view'); } catch (e) {} });
