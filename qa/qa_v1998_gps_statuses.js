@@ -205,7 +205,7 @@ seed(7);
   const fs = s.filter(x => x.label.indexOf(icon('skins') + ' 🏆') === 0);
   check('field skins chip "1 skin +30" with 🏆 marker', fs[0] && fs[0].text === '1 skin +30', JSON.stringify(fs[0]));
   const lp = s.filter(x => x.label.indexOf(icon('lowNetPool') + ' 🏆') === 0);
-  check('field low net pool chip "2nd of 2"', lp[0] && lp[0].text === '2nd of 2', JSON.stringify(lp[0]));
+  check('field low net pool chip "2nd" (v2239: no \" of N\")', lp[0] && lp[0].text === '2nd', JSON.stringify(lp[0]));
   delete ctx.window._t2FieldLead;
 }
 // ---- Group prize pools: live rank (girPool reads g.girsData — is that the right key?) ----
@@ -218,15 +218,15 @@ seed(7);
   const s = statuses(g, ids[0], 10);
   const gir = find(s, 'girPool');
   check('GIR pool chip appears', gir.length === 1, JSON.stringify(gir));
-  check('F1: GIR pool chip ranks me 1st when I have every GIR (reads g.girData, not girsData)', gir[0] && gir[0].text === '1st of 4', gir[0] && gir[0].text);
+  check('F1: GIR pool chip ranks me 1st when I have every GIR (reads g.girData, not girsData)', gir[0] && gir[0].text === '1st', gir[0] && gir[0].text);
   // the discriminating case (t1b): the player with every GIR is NOT the first in the list, so a
   // key that reads nothing (everyone 0, stable sort) would still put p0 1st.
   { const g2 = mkRound('GP2', 4, {}, { thru: 9 }); const id2 = g2.players.map(p=>p.id);
     g2.games = { girPool: Object.assign({ value:5 }, P(g2)) };
     g2.players.forEach((p,i)=>{ for (let h=0;h<9;h++) g2.girData[p.id][h] = i===2; });
     const s2 = find(statuses(g2, id2[2], 10), 'girPool'), s0 = find(statuses(g2, id2[0], 10), 'girPool');
-    check('F1: GIR pool chip ranks the THIRD player 1st when he has 9/9 GIRs', s2[0] && s2[0].text === '1st of 4', s2[0] && s2[0].text);
-    check('F1: ...and the player with 0 GIRs is not 1st', s0[0] && s0[0].text !== '1st of 4', s0[0] && s0[0].text); }
+    check('F1: GIR pool chip ranks the THIRD player 1st when he has 9/9 GIRs', s2[0] && s2[0].text === '1st', s2[0] && s2[0].text);
+    check('F1: ...and the player with 0 GIRs is not 1st', s0[0] && s0[0].text !== '1st', s0[0] && s0[0].text); }
   const pu = find(s, 'puttsPool');
   check('putts pool chip appears', pu.length === 1);
   const ln = find(s, 'lowNetPool');
