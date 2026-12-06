@@ -33,7 +33,7 @@ const { chromium } = require('playwright'), path = require('path'); const LIB = 
         // the tiles: names, and every per-player figure vs the engine
         const T = bgGtAll(g); out.tiles = T.map(t => t.name); out.tileTxt = T.map(t => [t.name, t.pill, t.terms].join(' | '));
         const money = (out.row && out.row.money) || {}; out.tileRows = [];
-        T.forEach(t => (t.rows || []).forEach(r => { if (r.t === 'player' && /^u-/.test(String(t.key)) && t.key.replace(/^u-/, '') === rk.toLowerCase()) out.tileRows.push([r.p.id, r.val || r.delta, money[r.p.id] || 0, r.val]); }));
+        T.forEach(t => (t.rows || []).forEach(r => { if (r.t === 'player' && /^u-/.test(String(t.key)) && t.key.replace(/^u-/, '') === rk.toLowerCase()) out.tileRows.push([r.p.id, r.delta || r.val, money[r.p.id] || 0, r.val]); /* v2231: the units are the row's delta; val may now hold the game's figure (pts, marks) */ }));
         const _tt = out.tileTxt.join(' / '); out.tileBad = BAD.test(_tt) ? _tt : null;
         // the texted standings
         const txt = await bgPlainRoundShareText(g); out.txtBad = BAD.test(txt) ? txt : null;

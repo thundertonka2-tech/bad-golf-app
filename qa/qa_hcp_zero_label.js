@@ -29,7 +29,7 @@ ok('no game / no player is safe', w.bgHcpWhy(null,null)==='' && w.bgHcpWhy(G(),n
 console.log('\n-- it is wired into the score row --');
 const fs=require('fs');
 const src=fs.readFileSync(FILE,'utf8');   // v1998: the html the loader booted (argv[2]), not a hard-coded Mac path
-ok('the meta row calls it', /HCP \$\{p\.hcp\}\$\{bgHcpWhy\(g, p\)\}/.test(src));
+ok('the meta row calls it', /HCP \$\{[^\n]{0,90}p\.hcp\}\$\{bgHcpWhy\(g, p\)\}/.test(src));   // v2238: plus handicaps now print as +N first
 ok('bgHcpTag still exists untouched', /function bgHcpTag\(g, p\) \{/.test(src));
 console.log('\n'+(fails? fails+' FAILURE(S)':'ALL HCP-LABEL CHECKS PASSED'));
 process.exit(fails?1:0);

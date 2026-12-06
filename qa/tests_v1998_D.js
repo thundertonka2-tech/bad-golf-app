@@ -224,7 +224,7 @@ function event() {
   const gw = w.bgSettleNets(w.computeAllGameMoney(g).combined, g.players);
   ok('G4 bgGroupBetRows rows carry the cart\'s zero-sum figure', grp[0].rows.every(r => r.whole === gw[r.id]), JSON.stringify(grp[0].rows.map(r => r.whole)));
   const html = w.bgEventBreakdownHtml(pay, [g]);
-  ok('G5 Games sheet event breakdown prints the whole figures', /Gregory Jackson<\/span> \+174/.test(html) && /Tyler OConnor<\/span> \+34|Tyler OConnor<\/span> \+33/.test(html), html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 200));
+  ok('G5 Games sheet event breakdown prints the whole figures', (t => /Gregory Jackson \+174\b/.test(t) && /Tyler OConnor \+3[34]\b/.test(t))(html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')) /* v2238: rows carry avatars now; read the text */, html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 200));
 }
 
 // ── C: fuzz ───────────────────────────────────────────────────────────────────

@@ -62,7 +62,10 @@ ok('filter keeps Fewest putts', keep.includes('Fewest putts — whole field'));
 ok('filter keeps Skins + Nassau + Low Net', keep.length === 6, 'kept ' + keep.length);
 
 // --- render the kept rows through the real _bgPotTableHtml -------------------
-const mk = new Function('escapeHtml','_bgPotMoneyFmt', potRow + '\n' + tbl + '\nreturn {_bgPotRow,_bgPotTableHtml};');
+// v2238: the table now draws winner avatars (_bgPotWinnersHtml) and game icons; grab the winners helper and stub
+// the icon/avatar helpers so the rows still render here
+const winners = grab('function _bgPotWinnersHtml(', '\n}\n');
+const mk = new Function('escapeHtml','_bgPotMoneyFmt', 'var bgGameIconHas = () => false, bgGameIconImg = () => \'\', bgGameIconKeyOf = () => \'\', bgAvCircleHtml = () => \'\', bgScStandColors = () => ({}), _bgGtPlayer = () => null, state = { game: null };\n' + winners + '\n' + potRow + '\n' + tbl + '\nreturn {_bgPotRow,_bgPotTableHtml};');
 const M = mk(s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])), v => '$' + Number(v||0).toFixed(2));
 const rows = [
   M._bgPotRow('Closest to the pin, #12 — whole field','Ovalcollier Golfapp',"5' 0\"",80,''),

@@ -39,7 +39,7 @@ ok('functions exist', [info, fn('bgElevensCardModels'), fn('bgElevensFieldPlaceF
   ok('a player not in the game gets no bubble', info(mk(['X', 'Y'], [0, 0], {}), 'nope') === null && info(g, 'nobody') === null);
   const d = mk(['Ann', 'Bob', 'Cal'], [0, 1, 0], { elevens: { value: 5, net: true, hcpPct: 100 } }, { finishedAt: 5 });
   keep(d, d.players.map(p => p.id));
-  ok('finished group game: my place, ties marked (Ann T1st of 3, Bob 3rd of 3)', info(d, d.players[0].id).val === 'T1st' && info(d, d.players[0].id).sub === 'of 3' && info(d, d.players[1].id).val === '3rd', [info(d, d.players[0].id), info(d, d.players[1].id)]);
+  ok('finished group game: my place, ties marked (Ann T1st of 3, Bob 3rd of 3)', info(d, d.players[0].id).val === '1st' && info(d, d.players[0].id).sub === 'tied \u00b7 of 3' /* v2171: 'T4th' read as 14th, ties now say 'tied' */ && info(d, d.players[1].id).val === '3rd', [info(d, d.players[0].id), info(d, d.players[1].id)]);
   // tournament: the whole-field pool wins over the cart's own game
   const fcfg = { elevens: { value: 5, net: true, hcpPct: 100, payout: '7030', scope: 'field' } };
   const T = { tournamentId: 't-80', day: 1 };
@@ -54,7 +54,7 @@ ok('functions exist', [info, fn('bgElevensCardModels'), fn('bgElevensFieldPlaceF
   w._t2CrossGps = { tid: 't-80', rows: rows, t: { id: 't-80', settings: {} }, at: Date.now() };
   try { w.__fn('(_t2RefreshCrossGpsCache = function () { return null; })'); } catch (e) {}
   I = info(c1, c1.players[0].id);
-  ok('tourney 11\'s AND a group 11\'s on the same card: the bubble is the tournament\'s (T2nd of 6, whole tournament)', I && I.key === 'elevens' && I.field === true && I.val === 'T2nd' && I.sub === 'of 6' && /whole tournament/.test(I.title), I);
+  ok('tourney 11\'s AND a group 11\'s on the same card: the bubble is the tournament\'s (T2nd of 6, whole tournament)', I && I.key === 'elevens' && I.field === true && I.val === '2nd' && I.sub === 'tied \u00b7 of 6' /* v2171 */ && /whole tournament/.test(I.title), I);
   const onlyTeamField = mk(['Ann', 'Bob', 'Cal', 'Dan'], [0, 1, 2, 3], { teamElevens: { value: 5, net: true, scope: 'field' } }, { t2: Object.assign({ group: 'g9' }, T) });
   onlyTeamField.groupGames = { elevens: { value: 2, net: true, hcpPct: 100 } };
   I = info(onlyTeamField, onlyTeamField.players[0].id);
@@ -130,7 +130,8 @@ ok('functions exist', [info, fn('bgElevensCardModels'), fn('bgElevensFieldPlaceF
   const CM = fn('computeAllGameMoney')(cart);
   ok('...and for a cart\'s own game in an event', fn('bgGameResultLine')(cart, 'grp:elevens', CM.results) === line, fn('bgGameResultLine')(cart, 'grp:elevens', CM.results));
   ok('Low Net Pool line is unchanged', /lowNetPool' \|\| k === 'girPool'/.test(SRC));
-  ok('the guide links carry a current build', (() => { const bv = (/BGVER=(v[0-9.]+)/.exec(SRC) || [])[1]; return !!bv && SRC.indexOf('Bad_Golf_Player_Guide.pdf?v=' + bv) >= 0; })());   // v2100: was a regex that only knew builds 208x/209x
+  // v2238: the anchor's href never fires (onclick returns false); bgOpenDoc is the url every platform opens and stamps BG_BUILD itself
+  ok('the guide links carry a current build', /onclick="return bgOpenDoc\('Bad_Golf_Player_Guide\.pdf'\)"/.test(SRC) && /function bgOpenDoc\(name\)\{[\s\S]{0,600}'\?v='\+BG_BUILD/.test(SRC));   // v2100: was a regex that only knew builds 208x/209x
 }
 console.log((fails ? 'FAILED ' : 'ALL ') + (checks - fails) + '/' + checks + ' CHECKS PASSED');
 process.exit(fails ? 1 : 0);

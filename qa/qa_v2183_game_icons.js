@@ -92,7 +92,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       state.game = g; state.currentHole = 13; state.viewOnlyMode = false; switchTab('score'); renderScoreEntry(); await W8(700);
       const ov = document.getElementById('gps-overlay'); if (ov) ov.classList.add('open'); document.body.classList.add('gps-open');
       updateGpsMoneyMatch(); await W8(200);
-      const chips = [...document.querySelectorAll('#gps-mm-matches [data-mm-i]')]; const host = document.getElementById('gps-mm-matches'); if (host) { let e = host; while (e) { if (getComputedStyle(e).display === 'none') e.style.display = 'block'; e = e.parentElement; } }
+      const chips = [...document.querySelectorAll('#gps-mm-matches [data-mm-i], #gps-rs-mm [data-rs-i]')]; /* v2218 moved whole-group game chips to the right stack (#gps-rs-mm); read both stacks */ ['gps-mm-matches', 'gps-rs-mm'].forEach(id => { const host = document.getElementById(id); if (host) { let e = host; while (e) { if (getComputedStyle(e).display === 'none') e.style.display = 'block'; e = e.parentElement; } } });
       const cr = []; for (const c of chips) { const im = c.querySelector('.mm-ic img.bg-gicon'); cr.push({ k: im ? (await loaded([im]))[0] : null, lab: c.querySelector('.mm-lbl').textContent.trim(), txt: c.textContent.replace(/\s+/g, ' ').trim() }); }
       // right stack: the shared bubble label helper
       const lbl = document.createElement('div'); lbl.className = 'lbl'; const rs = document.getElementById('gps-right-stack') || document.body; const bub = document.createElement('div'); bub.appendChild(lbl); rs.appendChild(bub);
@@ -103,7 +103,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       if (ov) ov.classList.remove('open'); document.body.classList.remove('gps-open');
       return { cr, bL, bTxt, card }; });
     ok(G.cr.length >= 3 && G.cr.every(c => c.k && c.k.w > 0), tag + ' G1 GPS left stack: every game chip leads with the illustrated icon', G.cr);
-    ok(G.cr.some(c => c.k && c.k.k === 'nassau') && G.cr.some(c => c.k && c.k.k === 'quota') && G.cr.every(c => c.lab && /\S/.test(c.lab)), tag + ' G2 GPS chips: Nassau / Quota icons; the chip text keeps its emoji for the chip -> tile matcher', G.cr.map(c => [c.k && c.k.k, c.lab]));
+    ok(G.cr.some(c => c.k && c.k.k === 'nassau') && G.bL && G.bL.k === 'quota' && G.cr.every(c => c.lab && /\S/.test(c.lab)), tag + ' G2 GPS chips: Nassau icon on its chip, Quota on its bubble (v2217: a whole-group Quota is a bubble, not a chip); the chip text keeps its emoji for the chip -> tile matcher', G.cr.map(c => [c.k && c.k.k, c.lab]));
     ok(G.bL && G.bL.k === 'quota' && G.bL.w > 0 && /Tyler/.test(G.bTxt), tag + ' G3 GPS right-stack bubble: the icon image + " · Name"', [G.bL, G.bTxt]);
     ok(G.card.length >= 6 && G.card.every(x => x.w > 0), tag + ' G4 GPS Card: the game tiles carry the icon images', G.card);
 

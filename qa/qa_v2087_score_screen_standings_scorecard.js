@@ -206,7 +206,7 @@ const { chromium } = require('playwright'), path = require('path');
         const t = c.querySelector('.bg-ss-total'); if (t && t.scrollWidth > t.clientWidth + 1) bad += 'total-cut '; });
       const sw = document.getElementById('bg-sc-stand-switch').getBoundingClientRect(); if (sw.height < 40 || sw.right > innerWidth) bad += 'switch ';
       return { bad, w: Math.round(bx.width), score: parseFloat(getComputedStyle(box.querySelector('.bg-ss-mark')).fontSize), tens: box.querySelector('.bg-ss-card[data-ss-pid="p2"] .bg-ss-mark').innerText }; });
-    ok(F.bad === '' && F.tens === '10' && F.score >= 17, theme + ' ' + W + ': all four cards open, long name, two-digit scores and a 36 handicap - nothing overlaps, is cut off or leaves the card', F);
+    ok(F.bad === '' && F.tens === '10' && F.score >= 14 /* v2121: on a narrow card the scores step down to 15px so nine fit */, theme + ' ' + W + ': all four cards open, long name, two-digit scores and a 36 handicap - nothing overlaps, is cut off or leaves the card', F);
     ok(p._errs.length === 0, theme + ' ' + W + ': no page errors', p._errs.slice(0, 2));
     await p.close();
   }

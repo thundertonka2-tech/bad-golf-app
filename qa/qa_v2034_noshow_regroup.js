@@ -245,7 +245,8 @@ async function kevinsSteps(T) {
   ev('_t2Current = globalThis.__T');
   await qa.fn('t2SwapTap')(chip('kevin'));
   clearSpy(); await qa.fn('t2MoveHere')(Object.assign(hereBtn('grp-2'), {}));
-  check('moving into a started cart is refused', inGroup('kevin', 'grp-1') && toasts().some(t => /already opened|swap/i.test(t)), toasts().join(' / '));
+  // v2238: started carts now take LATE ADDS (t2LateAddRefusal); this card (QA99) can't be read here, so the move is still refused, with that reason
+  check('moving into a started cart is refused', inGroup('kevin', 'grp-1') && toasts().some(t => /already opened|swap|read that group/i.test(t)), toasts().join(' / '));
 
   console.log('\n' + pass + ' passed, ' + fails.length + ' failed');
   fails.forEach(f => console.log('   FAIL ' + f));

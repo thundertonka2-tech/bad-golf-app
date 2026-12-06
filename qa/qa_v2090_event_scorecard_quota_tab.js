@@ -30,7 +30,7 @@ const mk = (code, grp, specs) => {
   const F = qa.fn('_t2FieldScorecardHtml');
   const tabsOf = html => { const out = []; const re = /class="[^"]*evt-sc-tab[^"]*"[^>]*data-mode="([^"]+)"[^>]*>([^<]*)</g; let m; while ((m = re.exec(html))) out.push(m[1] + '=' + m[2].trim()); return out; };
   const paneOf = (html, k) => { const i = html.indexOf('data-pane="' + k + '"'); if (i < 0) return null; const j = html.indexOf('<div class="evt-sc-pane"', i + 10); return html.slice(i, j < 0 ? html.length : j); };
-  const cards = pane => (pane ? (pane.match(/class="evt-mc"/g) || []).length : 0);
+  const cards = pane => (pane ? (pane.match(/class="evt-mc(?: [^"]*)?"/g) || []).length : 0);   // v2238: the card also carries bg-evmc now
   // A. the 11/27 event: two cross-group Quota bets, nothing else
   let html = ''; let err = '';
   try { html = F(T, [{ data: a }, { data: b }], []) || ''; } catch (e) { err = e.message; }

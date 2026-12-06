@@ -43,7 +43,10 @@ ok(fits('wolf', 2, 'group') === false, 'not offered to a 2-player cart');
   try { const st = fn('gpsMyStatuses')(g, res.results, 'tm'); ok(Array.isArray(st), b + ': GPS statuses build'); } catch (e) { ok(false, b + ': gpsMyStatuses threw ' + e.message); }
   // 5) final standings document names Wolf
   let sum = ''; try { sum = String(fn('buildRoundSummary')(g)).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '); } catch (e) { sum = 'ERR ' + e.message; }
-  ok(/Tommy Hall Gross \d+ · Net \d+ 5 /.test(sum) && /Jeremy Waddle Gross \d+ · Net \d+ 5 /.test(sum) && /Larry Perkins Gross \d+ · Net \d+ [-\u2212]3 /.test(sum) && /Britt Hogland Gross \d+ · Net \d+ [-\u2212]7 /.test(sum), b + ': Final standings card: Tommy 5, Jeremy 5, Larry -3, Britt -7 [' + sum.slice(0, 200) + ']');
+  // v2238: a tournament cart's summary now fills its Unit totals from the cloud (fillSummaryPayoutBoard), so the static
+  // summary holds the placeholder; the same totals are checked straight off the engine instead
+  { const net = {}; try { const m = fn('computeAllGameMoney')(g); (g.players || []).forEach(p => { net[p.name] = Math.round((m.byGame || []).reduce((t, x) => t + ((x.money || {})[p.id] || 0), 0)); }); } catch (e) {}
+    ok(/Unit totals/.test(sum) && net['Tommy Hall'] === 5 && net['Jeremy Waddle'] === 5 && net['Larry Perkins'] === -3 && net['Britt Hogland'] === -7, b + ': Final standings: Unit totals section present; Tommy 5, Jeremy 5, Larry -3, Britt -7', JSON.stringify(net)); }
 });
 (async () => { try { const st = qa.state(); st.game = mk('group'); const txt = await fn('buildSettleUpText')(); ok(/Britt Hogland \u2192 Tommy Hall\s+5/.test(txt) && /Larry Perkins \u2192 Jeremy Waddle\s+3/.test(txt) && /Britt Hogland \u2192 Jeremy Waddle\s+2/.test(txt), 'Final standings text settles the Wolf exactly (' + String(txt).slice(0, 300).replace(/\n/g, ' | ') + ')'); } catch (e) { ok(false, 'settle text threw ' + e.message); }
 console.log('  ' + pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0); })();

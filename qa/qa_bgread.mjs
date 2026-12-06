@@ -93,7 +93,8 @@ for (const name of ['rls denied', 'genuinely empty']) {
 }
 
 // ---- the five readers are actually routed through it ------------------------
-for (const fn of ['t2GetDays', 't2GetGroups', 't2GetGroupMembers', 't2GetMatches', 't2GetStandings', 't2GetPlayers']) {
+// v2238: t2GetStandings was removed as dead code in v2184 (no caller), so it is no longer checked
+for (const fn of ['t2GetDays', 't2GetGroups', 't2GetGroupMembers', 't2GetMatches', 't2GetPlayers']) {
   // v1998: t2GetPlayers grew two early returns before the read (v1736 feed cache, v1946 public
   // event page), so its _bgReadList call sits ~700 chars in. Widen the window to the function body.
   const re = new RegExp('async function ' + fn + '\\([^)]*\\)\\s*\\{[\\s\\S]{0,900}?_bgReadList\\(\\(\\) =>');

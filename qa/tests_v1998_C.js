@@ -203,19 +203,20 @@ console.log('\n== 01 F-1/F-2 cross-group Nassau ==');
     a.games.nassau = { instances: [nInst('Tyler OConnor', 'Kevin Wells', 10, 'stroke', 'fbo')] };
     const n = X(T, [{ data: a }, { data: b }]).nassaus[0];
     check('early-left back: front pays Tyler', n.segments[0].winnerFirst === 'Tyler' && n.segments[0].settled);
-    check('early-left back: back is no bet (unsettled, flagged)', n.segments[1].settled === false && n.segments[1].noBet === true && /no bet/.test(n.segments[1].status), JSON.stringify(n.segments[1]));
-    check('early-left back: total pushed', n.segments[2].settled === false && /one nine/.test(n.segments[2].status), JSON.stringify(n.segments[2]));
-    check('early-left back: aNet +10 / bNet -10', n.aNet === 10 && n.bNet === -10, n.aNet);
+    // v2010 decision 4 (supersedes the v1998 'no bet' rule): a player who leaves early FORFEITS the open bets to the player who stayed
+    check('early-left back: Kevin left, so the back is a forfeit to Tyler', n.segments[1].settled === true && n.segments[1].forfeit === true && n.segments[1].winnerFirst === 'Tyler', JSON.stringify(n.segments[1]));
+    check('early-left back: total is a forfeit to Tyler too', n.segments[2].settled === true && n.segments[2].forfeit === true && n.segments[2].winnerFirst === 'Tyler', JSON.stringify(n.segments[2]));
+    check('early-left back: aNet +30 / bNet -30 (front, back, total)', n.aNet === 30 && n.bNet === -30, n.aNet);
     // in-group calcNassau on the same card agrees: Tyler +10
     const same = grp('G3', 'g3', [{ name: 'Tyler OConnor', scores: flat(18, 4) }, { name: 'Kevin Wells', scores: flat(9, 5).concat(flat(3, 3)).concat(flat(6, null)) }]);
     same.leftRound = { at: 1, byId: { G31: 12 } };
     same.games.nassau = { instances: [Object.assign(nInst('Tyler OConnor', 'Kevin Wells', 10, 'stroke', 'fbo'), { participants: ['G30', 'G31'] })] };
     const ig = fn('calcNassau')(same);
-    check('in-group agrees: Tyler +10', ig && ig.money.G30 === 10 && ig.money.G31 === -10, JSON.stringify(ig && ig.money));
+    check('in-group agrees: Tyler +30', ig && ig.money.G30 === 30 && ig.money.G31 === -30, JSON.stringify(ig && ig.money));
     // match format, early-left: Tyler won all 9 front -> front Tyler; back: Kevin 3 up thru 3 with 6 left -> not closed -> no bet.
     a.games.nassau.instances[0].format = 'match';
     const nm = X(T, [{ data: a }, { data: b }]).nassaus[0];
-    check('match early-left: back no bet, aNet +10', nm.segments[1].settled === false && nm.aNet === 10, JSON.stringify(nm.segments));
+    check('match early-left: back forfeits to Tyler, aNet +30', nm.segments[1].settled === true && nm.segments[1].forfeit === true && nm.aNet === 30, JSON.stringify(nm.segments));
     // match format, closed out early: Kevin wins 10..15 (6 up with 3 left -> closed at 15), 16-18 blank for Kevin, both finished -> back settles
     const b2 = grp('G2', 'g2', [{ name: 'Kevin Wells', scores: flat(9, 5).concat(flat(6, 3)).concat(flat(3, null)) }, { name: 'Brian Myers', scores: flat(18, 4) }]);
     const nc = X(T, [{ data: a }, { data: b2 }]).nassaus[0];
@@ -223,7 +224,9 @@ console.log('\n== 01 F-1/F-2 cross-group Nassau ==');
     // live (unfinished) rounds: back still in progress
     a.games.nassau.instances[0].format = 'stroke'; b.finishedAt = null;
     const nl = X(T, [{ data: a }, { data: b }]).nassaus[0];
-    check('live: back in progress, not flagged no-bet', nl.segments[1].settled === false && !nl.segments[1].noBet && /in progress/.test(nl.segments[1].status), JSON.stringify(nl.segments[1]));
+    check('live: Kevin has marked himself as left, so the back is already a forfeit, never a no-bet', nl.segments[1].forfeit === true && !nl.segments[1].noBet, JSON.stringify(nl.segments[1]));
+    // and a live round where nobody left is simply in progress
+    { const b3 = JSON.parse(JSON.stringify(b)); delete b3.leftRound; const n3 = X(T, [{ data: a }, { data: b3 }]).nassaus[0]; check('live, nobody left: back in progress', n3.segments[1].settled === false && !n3.segments[1].forfeit && /in progress/.test(n3.segments[1].status), JSON.stringify(n3.segments[1])); }
   }
   // F-2: segments 'fb' -> no Total bet. A 4s v C 5s front / 4s back. Expected A +10 only.
   {

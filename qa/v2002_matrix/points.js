@@ -147,7 +147,7 @@ function oBanker(g, opts) {
       let own = 0; if (pr) own = pr.pressed === true ? 1 : (pr.pressCount || 0);
       let mult;
       if (pr && pr.multiplier) mult = pr.multiplier * Math.pow(2, reps);
-      else if (cfg.par3TriplePress && g.pars[i] === 3) { const k = own + reps; mult = k > 0 ? 3 * Math.pow(2, k - 1) : 1; }
+      else if (cfg.par3TriplePress && g.pars[i] === 3) { mult = (own > 0 ? 3 * Math.pow(2, own - 1) : 1) * Math.pow(2, reps); }   // v2220 (same as qa_v2016 oracle): a player's press trebles, the banker's press-back only doubles
       else mult = Math.pow(2, own + reps);
       if (blind) mult *= 3;
       if (mode === 'all' && anyB) mult *= (triple && anyE) ? 3 : 2;

@@ -38,6 +38,8 @@ global.THREE_NINE_COURSES = { tc: NINES };
 global._pendingNineCourseId = null;
 global.window = global; global.document = { getElementById: id => els[id] || null, querySelector: () => null, querySelectorAll: () => [] };   // v1998: the block now stamps window._bgNineGpsRefresh (v1982)
 global.applyNineCombo = () => {}; global.applySingleNine = () => {};
+// v2238: the picker now escapes names it prints (escapeHtml), a plain app helper
+global.escapeHtml = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 eval(blk);
 
 const mapped = n => { const h={}; for(let i=1;i<=n;i++) h[String(i)]={mid:[1,2]}; return h; };
