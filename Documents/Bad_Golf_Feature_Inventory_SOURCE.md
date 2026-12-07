@@ -1,6 +1,6 @@
 # Bad Golf App — Complete User Documentation
-**Build Version:** v2026.11.2122
-**Documentation Date:** November 2026
+**Build Version:** v2026.11.2250
+**Documentation Date:** December 2026
 **Audience:** Non-technical users, Kevin, and support staff
 
 ---
@@ -175,6 +175,14 @@ The fix for a genuine duplicate is an **admin account merge** (see Admin → Use
 - **Friends** — your friends, the roster and the crew message board. *(This slot used to be labelled Crew. The **Live now** list lives on **Home** now, directly above Your rounds.)*
 - **More** — opens a sheet of solid, colour-coded tiles, alphabetical: **🏅 BG Badges · 🗺️ Courses · 💡 Info · ⛳ League · 🧑 Profile · 📊 Stats · 📅 Times · 🏆 Tourney**, drawn **four across in two rows**, with **🛡️ Admin** for admins only. The Badges tile carries a pill with the number of badges you haven't looked at yet. The bottom bar itself uses the same full-colour glyphs — 🏠 Home, 📋 Rounds, 🧑‍🤝‍🧑 Friends, and ✏️ Score while a round is live. **League is open to every signed-in user** — the BETA pill and the tester-only access list are both gone. Because there are now six tiles, the sheet draws them as a **3-across, two-row grid**; signed-out users still see a five-across single row without League.
 
+**The new look (December 2026).** The bottom bar was redrawn: **outline icons**, a soft **pill behind the tab you are on**, and a **flag** on the middle **Play** button. Across the app:
+
+- **No emoji at the start of a button.** Buttons read as plain words now ("Score", "Board", "Start round"); icon-only buttons, the nav bar and tile icons keep their pictures.
+- **Illustrated game icons** sit beside every game, and the 77 badges have new **medallion** art.
+- **Lists are tiles.** Your rounds, the Rounds tab, Stats round lists, Bad Golf Users, Tee Times, Tournaments, Scheduled Rounds, Game history, the league card, round setup and every game panel on the Score screen use the same white 14px-rounded tile with 48px rows, and they read the same in dark mode.
+- **One type scale on every tab**, so headings and rows are the same size wherever you are.
+- **Sheets never slide sideways** and long text wraps to fit a 320px phone.
+
 **An info dot and a sync dot sit in the bar's lower-right corner.** Tap the **i** for your build number; the dot beside it colours itself by sync status.
 
 **There is no Games tab in the bottom bar.** The 💵 Games screen still exists and every other route to it works — the units bubble and match chips on the GPS screen, the Games buttons on the Rounds list, the end-of-round summary. It was removed because the same numbers now live on the scoring sheets, and a fifth item appearing and disappearing mid-round made the bar jump under your thumb.
@@ -282,7 +290,9 @@ Free features outside the game list:
 
 The Home tab is your dashboard — your handicap, your home course, your crew's chatter, and every round you're in.
 
-**Top to bottom:** handicap & stat tiles → **🏅 Bad Golf Badges** card (your earned badges, up to 15 coins plus a "+N" coin that opens the Badges tab) → **🏠 Home course** card → **Crew card** (message board + highlights, friends only, five lines then "Show more") → **"Your rounds"** → **Account card**. *(Find a Course and the Live Holes cameras moved to the new **Courses** tab.)*
+**Top to bottom:** handicap & stat tiles → **🏅 Bad Golf Badges** card (your earned badges, up to 15 coins plus a "+N" coin that opens the Badges tab) → **🏠 Home course** card → **Crew message board** → **Friends highlights** (their own card) → **Live now** → **"Your rounds"** → **Account card**.
+
+**The Home header** carries the Bad Golf mascot logo, a **settings gear**, the **envelope** (messages and requests, with the unread count) and **your own player bubble**. On a narrow phone the logo drops to a small one under the icons. *(Find a Course and the Live Holes cameras moved to the new **Courses** tab.)*
 
 Home **paints your saved rounds immediately** from what's already on the phone, then fills in invites, tournament groups and trophies as the network answers arrive. It also redraws the moment fresher data lands, so your photo, handicap and stats are never stale on a cold open. A card that genuinely fails to load says so instead of sitting on "Loading…" forever.
 
@@ -351,19 +361,21 @@ Once set, the card collapses to a compact **"🏠 HOME COURSE / ‹name›"** ro
 A single card near the top of Home holds your crew's social feed.
 
 **💬 Crew message board · friends only**
+- **It reads like a text thread.** Each post and reply is a message bubble (yours on the right). The reply box is full width, grows as you type and stays above the keyboard
+- **Threads fold up.** Tap a thread to open or close it; a thread with replies you haven't seen is highlighted
 - Post a message straight from the box in the card; posts and replies from your friends appear below it
 - The header literally reads **"💬 Crew message board · friends only"** — it is **not** a public wall
 - **Messages arrive in real time.** The old ↻ refresh button on the board is gone because it did nothing
 - The board shows **3** top-level messages before collapsing, and replies collapse at 3 per thread with a **"Show N more replies"** toggle
 - **Edit** and **Delete** appear on messages and replies you posted — editing happens inline with Save/Cancel (Enter saves) and leaves an **(edited)** tag. Admins can edit or delete anything
-- Threads auto-delete **30 days after their last activity**, so an active conversation survives. Deleting a message that has replies removes the whole thread, after a confirmation naming the reply count
+- Threads auto-delete **5 days after their last activity** (it was 30), so an active conversation survives and the board stays fresh. Deleting a message that has replies removes the whole thread, after a confirmation naming the reply count
 - **A comment or a fist-bump that doesn't reach the server now says so.** Both used to report success and then quietly disappear — and a failed fist-bump used to add a *second* bump instead of toggling the first one off
 
-**Crew highlights** (below the board)
-- Aces, eagles, birdies, and hero moments from the last 24 hours
-- Shows **player name**, **hole**, **course**, and **photo** (if available)
-- **Fist-bump** — tap the highlight for a quick 👊 reaction
-- **Comment** — tap the comment icon and type up to 280 characters
+**Friends highlights** (their own card, below the board)
+- Aces, eagles, birdies, and hero moments from the last 24 hours, plus each friend's finished rounds
+- Shows **player name**, **hole**, **course**, and **photo** (if available); a round shows its **units as a whole number** (the same zero-sum figure as everywhere else) beside the score
+- **Comment** — tap **Comment** and type up to 280 characters. *(The Fist bump button was removed.)*
+- Tap a round to open its scorecard and games
 - Previews **7** items, with **"Show more (N)"** / **"Show fewer"** to expand up to 40
 
 > **Everything on Home is friends-only.** The old Friends only / Everyone scope dropdown was removed — crew highlights and the message board are permanently limited to you and your accepted friends.
@@ -380,6 +392,7 @@ A single card near the top of Home holds your crew's social feed.
 - Live rows carry a **red** border and tint so an in-progress round can't be confused with a finished one
 - A round you deleted disappears immediately, and a finished round can no longer masquerade as LIVE
 - A past event with a group that launched but never finished no longer shows a pulsing **"live"** pill
+- **One tile per player.** Each live round shows a tile for every player in it — photo, name, **gross** and **net** so far — so you can see who's going well at a glance
 
 **Crew round-start alerts:** when a friend starts a round with **"Alert friends"** on, you get an **in-app pop-up** and a **push notification** ("*Name* started a round at *Course, City*").
 
@@ -400,6 +413,24 @@ One list for everything you're in — live invites, scheduled rounds, open round
 > **The "🗂 Scorecard" and "📍 GPS preview" shortcuts were removed from these Home rows** — from scheduled rows and live tournament rows alike. A scheduled row now carries only Edit/View details, Edit/View settings and Leave round; a live tournament row carries only its primary action and Leave round. **Both features still exist** — the scorecard preview and the GPS course preview are still reachable from the **Rounds tab**, from the **course detail** screen, and from inside a live round. Only the Home shortcuts went away.
 
 **Loading:** only the 10 newest completed rounds draw at first. **"Show all N rounds"** builds the rest; **"Show fewer"** drops back to 10.
+
+### Round and Tournament Details Cards *(new)*
+
+**Tap a scheduled round on Home or the Rounds tab** and a details card slides up instead of the setup screen:
+
+- **Date, tee time, course and city**, then **Players** — each with his photo, **tee** and **course handicap** under the name — then the **bets** with their stakes
+- **Start round** sits above the players (**Join round now** once it is live; hidden when it is finished)
+- **Edit round** (the person who set it up) opens the setup editor straight away; **Round options** opens the older screen
+- **Save** on an edited scheduled round no longer waits on the cloud — it lands you on Rounds right away
+
+**Tap a tournament on Home or Rounds** and you get the same kind of card: date, tee time, course, **your group** and the bets.
+
+- **Start tourney** — the organizer only. It starts the day and drops him into his own scoring group's round
+- **Start group** — your own group, once the tournament has started
+- **Edit tourney** — the organizer only; opens that tournament's edit screen
+- An unanswered tee-time invite still opens its **answer** screen first
+
+**Chips at the top of Your rounds:** **All · Live · Upcoming · Complete** fill the row evenly. Completed rounds are tiles with each player's **photo** and first name on the score line; scheduled rounds have a **blue tint**, and a tournament tile shows the event's logo.
 
 ### 💵 The Games Sheet
 
@@ -650,6 +681,8 @@ The Score tab is live during a round — enter scores hole-by-hole and track sid
 
 ### Starting Somewhere Other Than Hole 1
 
+**Back 9 rounds show holes 10–18 everywhere** — the tile scorecard, the Board and the summary (they used to show 1–9 with no pars or scores). The Holes switch also offers **Start 10**.
+
 **"Start on the Back 9 (holes 10–18 first)"** is set in round setup, and it now sticks when you save it from the live round-edit screen too — it used to silently fail to apply from there.
 
 > **⚠️ If your group starts on the back nine, update the app.** Match Play could declare the match over and settle early on any round that didn't start at hole 1 — it miscounted the holes remaining. The same fault hit cross-group 1-v-1 matchups inside a tournament. Fixed, but a phone on an older build still has it.
@@ -713,6 +746,46 @@ Under the score buttons, the scorecard now opens as **one big row per player**, 
 - **On the GPS screen too.** The **Card** button on the GPS screen opens these same tiles for your group (strokes: gross to par with net under it; your own tile open). **Standard** at the top right switches to the full scorecard — in a tournament that is where **Full field / My group** lives — and **Tiles** switches back. The phone remembers which one you chose. A team-only round (a scramble) keeps the standard scorecard there.
 - **Auto-advance** (GPS / Scorecard / Off) is now the last thing at the bottom of the Score screen.
 
+### Every Scorecard Opens in Tiles *(updated)*
+
+Every scorecard and game view now **opens in Tiles**. Choosing **Standard** lasts only until you close the app, and an old saved Standard choice was cleared, so everyone starts from the same view.
+
+**Score screen extras:**
+- **You score first.** Your own row is first on the score buttons.
+- **One-time hole pop-ups.** A CTP, Long Drive or similar pop-up on a hole shows once, not every time you come back to the hole.
+- **Match play shows player bubbles** — each hole row starts with the bubble of the player who won it.
+- **Every game panel is a tile** — Banker, Wolf / Captain, Hammer (with the hole history at the bottom, newest first), Closest to the Pin and the rest.
+- **Each game's rows show the player's own figure** beside his units — his 11's score, GIRs, putts, Low Net net score, skins, greenies, CTP and Par 3 Greenie **hole numbers**, long putt, quota points. Players with equal units are sorted by the better figure, and a player who isn't in a game shows no figure for it.
+
+### Team Scorecards *(new)*
+
+Team games now have a **team scorecard** — the team's score on every hole and its total — on the Score screen's game tiles, the **Board**, the GPS **Card** sheet, the **Games** sheet and the round summary. It covers **Team match play, Team low ball, Combo Score, Shamble, Team Quota and Team 11's**. Each team's tile shows every partner's bubble and which ball counted on each hole.
+
+### Fix the Card — Wrong Par or Hole Handicap *(new)*
+
+Sometimes the app's card doesn't match the one on the cart, and a wrong hole handicap moves strokes — and bets. You can fix it for **your round** right from the Score screen.
+
+**How:**
+1. The hole line reads **"Par 4 ✎ · SI 13 ✎"**. Tap **Par** or **SI**.
+2. A **"Fix the card"** sheet slides up with two tabs: **Par** and **Hole HCP**. It opens on the one you tapped, on the hole you're on.
+3. **Par tab:** tap a hole, then tap **3, 4, 5 or 6**. The front, back and **total par** update as you go (the old total is crossed out beside the new one).
+4. **Hole HCP tab:** tap a hole, then tap its number **1–18**. A number that another hole already has **swaps** with it — "Swapped with hole 7 (now 13)" — so the card always uses each number once. A card that came in with the same number twice shows both holes in **red**, and Save stays off until it's fixed.
+5. Add a **note for Kevin** if it helps ("the card on the cart says 7 on hole 5"), then **Save for this round**. The button counts every change on both tabs.
+
+**What happens:**
+- **This round only, for everyone in it.** Strokes, net scores and every game follow the new card at once on every phone. The hole line now shows the fixed number with a highlighted chip.
+- **Kevin reviews it for the course.** The fix goes to Kevin as a **Par fix**, **Hole HCP fix** or **Par + HCP fix**. If he approves, the course's card is updated for everyone and you get a notification; if he doesn't, the course stays as it was and your round keeps your fix.
+- **Different tees:** the sheet shows your tee's card. Fixing a par also fixes any other tee that showed the same wrong number; a tee whose card really is different (a ladies' par 5 on a men's par 4) is left alone.
+- **Course handicaps don't move mid-round.** They were set when the round started. A par fix changes scoring to par, net-to-par games, stats and your posted score.
+
+**Who can fix it:**
+- **Casual rounds:** anyone playing in the round.
+- **Tournament rounds:** only the **commissioner** (and the admins he named for the event).
+- **League rounds:** only the **commissioner** or a **co-commissioner**.
+- Everyone else sees a plain "Par 4 · SI 13"; tapping it explains that only the commissioner can change the card. A finished round, or one you're only watching, can't be changed.
+
+> **Example:** the app has hole 5 as SI 13 and hole 7 as SI 7, but the cart card says the reverse. Steve taps **SI 13 ✎**, taps **7** — hole 7 becomes 13 automatically — and saves. Kevin (a 14) now gets his stroke on 5 and 7 as before, but Larry (an 8) now gets his on hole 5 instead of hole 7, for everybody's phone, immediately.
+
 ### Editing a Score Without Leaving the Card
 
 **Tap any score on the scorecard** and a small **+ / −** editor opens for that player and hole, with a **"Go to hole N"** shortcut beside it. The big number moves the instant you tap **+** or **−** — the cloud save happens behind it, so on weak course signal you'll never see the popup sit on 4 while your taps quietly count to 7. Read-only surfaces — the recap, the final-standings scorecard — are unaffected; tapping there still does nothing.
@@ -772,11 +845,11 @@ Scores you type with no signal **survive an app restart** — the record of whic
 - **Best ball uses the par of the player whose ball counted**
 - **Closest to the Pin, Greenies and the Long Drive par-3 gate are deliberately NOT per-player.** They're one shared contest, so the card's par-3 list is what counts
 
-*Per-tee data exists on a few hundred courses so far and is added by admins through the course importer — there's no in-app per-tee editor.*
+*Per-tee data exists on a few hundred courses so far and is added by admins through the course importer. A wrong par or hole handicap can be fixed for your round with **Fix the card** (above) — Kevin then reviews it for the course.*
 
 ### Pars & Stroke Index
 
-- **Par column** — fixed for each hole (set during admin course setup)
+- **Par column** — set during admin course setup; fix a wrong one for your round with **Fix the card**
 - **Stroke Index (SI) row** — 1–18 handicap strokes, shown at the bottom of the scorecard
 
 **Handicap strokes on a nine.** A 9-hole round allocates strokes over the holes you're actually playing. A 12-handicap on a nine gets **12 strokes** (2 on SI 1–3, 1 on SI 4–9) — it used to give 9. 18-hole rounds are unchanged.
@@ -1068,6 +1141,10 @@ There is now **one** share button, with **one** label, in all three places it ap
 - On a tournament round the text **always sends the combined event total**, no matter which scope is on screen
 - Final standings scales to any group size — the old 100-transfer ceiling that silently left debts unassigned is gone, and anything still outstanding is called out on screen
 
+### The Texted Round Page *(updated)*
+
+The link in a texted summary opens a round page with the **scorecard as player tiles** and the **awards (who won what) as tiles**, the same look as the app.
+
 ### Squaring Up
 
 **No units ever move through Bad Golf.** The app works out who trails who and prints the arithmetic — it never takes, holds, tracks or forwards anything of value. Square up between yourselves however you already do.
@@ -1118,11 +1195,15 @@ Small heads-up bubbles ride down the right side of the GPS screen. Tap one to ju
 - **Match play status chips** — e.g. **"vs SJ 3 UP"**, including day-level, group-level and cross-group matches inside a tournament. Status only — no units on these chips
 - **NET bubble** and game chips — tap either to jump to the Games screen
 
+**Every game shows on the GPS screen** *(new)*. Games for the whole group or the whole tournament sit on the **right** as a bubble or chip; **1-v-1s, cross bets and part-group bets** (a second Quota bet between two players, say) sit on the **left** with CTP, Greenies and your money. Each extra Quota bet shows your margin (**+2 vs Kevin**), or who is up when you're not in it (**Kevin up 1**), with the quota scaled to holes played so it starts all square. Chips are slim: a units chip shows one number, and a place chip reads **"Tied 5th"** without "of N". Games with nothing to show mid-hole (Stroke, 6's, High & Low, Animals, Marks, Hot Potato, Shamble, Junk, Snake, Ryder Cup, Scramble, Umbrella) don't add a chip.
+
 The board bubble recognises you on every device — it's resolved from your account rather than a name saved on that phone. **Back from a units bubble returns you to the same hole of the map.**
 
 ### The On-Course Scoreboard
 
 Tapping the scorecard overlay in a tournament shows **the whole field**, not just your own cart.
+
+**The GPS Card in a tournament shows the whole field as tiles** *(new)*. A **Full field / My group** switch sits at the top: Full field gives every player in the tournament his own tile (place, gross, net, open to his hole-by-hole card), My group shows just your cart. Team games show their team scorecards here too.
 
 ### Plays-Like vs. Plays-As *(PRO)*
 
@@ -1406,6 +1487,13 @@ This section details every game with rules, setup, and award logic. Four games a
 - **Birdie rule (house default):** *"Net birdies do not double. Only gross birdies. A birdie doubles only that player's own match with the banker — unless the BANKER made it, in which case every match on the board doubles."* **Counts on** defaults to gross. The auto-double setting offers: Off · **Birdie 2× / eagle 3× on that match — banker's hits every match** (default) · Anyone's birdie or eagle doubles EVERY match (2×) · Anyone's birdie doubles every match (2×), eagle triples (3×). The live banner and the board say which one fired ("banker birdie — every match" vs "birdie — that match only").
 - **A banker pick that no longer matches anyone settles nothing** — the banner says so and nothing moves on that hole until someone takes the bank again. To change a past hole's banker, scroll back to that hole and use **Change pick**.
 - **The value box** clears when you tap it (old value as placeholder), saves as you type, and flashes a green **"✓ saved"** on the player's status line.
+- **More Banker options** *(new)* — each is a short choice with a note under the box that explains it:
+  - **Par 3 rules:** **Normal** · **Mid-air triple press** (on a par 3 a player's press triples; the banker's press-back always doubles — ×2 on an unpressed game, 3 → 6 on a pressed one) · **Automatic triple** (every par 3 plays at 3×)
+  - **When can players press?** **Any hole** or **Par 3s only** (no press buttons on the other holes)
+  - **Closest to the pin takes the bank** — on a par 3 the CTP winner is the banker for the next hole, then the rotation picks up again
+  - **Banker pays double** — **Off**, **On par 3s** or **Every hole**
+  - Everything multiplies together: a double-pay par 3 with a press is worth the full product
+- **Banker in tournaments:** Banker can be a group game on a tournament cart; its **Default value per player** box stays on Configure Day.
 - **"Par 3 presses"** *(toggle, default OFF)* — on a par 3, the **first** press on a given banker-vs-player pairing **triples** the game value and every press after that doubles it. The banker's press-back counts as a press on each pairing independently: against a player who never pressed it's the first press (5 units → 15 units); against one who already pressed it doubles again (15 units → 30 units). Nobody else's math changes, and the setting is stored on the round so every phone settles the same.
 
 #### **🎰 Vegas (4 players, 2v2)**
@@ -1435,6 +1523,7 @@ This section details every game with rules, setup, and award logic. Four games a
 - **Game mode 1 — Per-point value:** settled per hole against the field; the average is always 2 points.
 - **Game mode 2 — Entry pool:** everyone puts in the entry; most points after 18 wins. **Winner takes all** (split on tie) or **80/20**. **The pool doesn't settle mid-round** — it shows points while you play and settles when the round ends.
 - **The banner shows a per-hole line**, e.g. `H15: Tyler 4 +2.00 units · Kevin 2 · Matt 0`.
+- **Plain words:** the tile shows **entry each / pot**, one line per player, and who is **leading** (or the units each is up or down) rather than "even".
 
 #### **🌙 Niners (5-3-1) — the 9-Point Game**
 - **Players:** exactly 3 (enforced)
@@ -1505,6 +1594,8 @@ A scramble off the tee, then real golf. **Everyone on the team tees off, the tea
 - **On a nine, both halves scale** — it used to use the 18-hole target of 36 while still subtracting your full 18-hole handicap.
 - **Game value:** entry pool (winner takes all / 80/20) or per-point.
 - **In a tournament:** a group's own Quota game settles when **your** round finishes.
+- **More than one Quota bet on a card** *(new)*. In setup, **"Add another Quota bet"** adds a second (third…) Quota between any players on the card — each with its own players (photo bubbles + **Select all**), stake and settle. Each gets its own Board card and tile, e.g. **"Quota: Kevin vs Roland"** with the stakes and who won; the main Quota is labelled the same way when it's head-to-head. The main Quota's players are listed above the extra bets.
+- **Quota is shown in points** everywhere during the round (not units).
 
 #### **🎯 Team Quota**
 Even teams; **team total = sum of each member's (points − quota)**. Higher total wins.
@@ -1716,6 +1807,17 @@ Just-for-fun sip trackers that ride along with any round — **no units change h
 | **🍻 19th hole tally** | Bank every offense and settle at the clubhouse | running total |
 | **💃 Sip totals & "Do the Dance"** | End-of-round summary | — |
 
+### Unit Restrictions — a Max Loss per Player *(new)*
+
+**Round setup → Unit restrictions** (same card style as Handicaps) protects a player from losing too much in one round.
+
+- **Max units a player can lose** — Off (no limit) or a number
+- Once a player hits the limit he stops paying. What he would have owed past it comes off what the winners collect, shared by how much each is up
+- **Cross bets and tournament prize pools are never capped.** In a tournament, a cart can set its own limit under **Group bets**
+- It can be changed later from **Edit settings**
+
+> **Example:** max loss 50. Larry finishes −80. He pays 50; the 30 he didn't pay comes off the winners — Kevin (+60) gives up 20 and Steve (+30) gives up 10.
+
 ### Changing a Game Mid-Round
 
 - **Unit-value changes apply retroactively to all 18 holes** — including holes already scored.
@@ -1836,6 +1938,8 @@ There's also a separate **Contact us** form for course problems and general ques
 - **🏌️ My clubs** and **📋 My shots**
 - **🏠 Home course**
 
+**Avatars — nearly 100 to choose from** *(updated)*. Edit profile → **Choose an avatar** opens a picker of illustrated golfers in the Bad Golf look: guys and women of every age and build, firefighters, police and paramedics, team fans, a tour pro, crew specials, animals (rooster, eagle, bulldog, donkey, unicorn, dogs and more), and golf moments — the chip-in, the missed putt, the bunker blast that stays in, into the pond, a money stack, a king and a queen. The same picker works for a player on a round. A new photo or avatar shows up on round tiles straight away.
+
 ### 🌗 Appearance — System / Light / Dark
 
 A plain card at the **top of the Profile tab** with three buttons: **System · Light · Dark**. The one you're on is highlighted.
@@ -1900,9 +2004,16 @@ One card covers everything Bad Golf pushes, split into what goes out and what co
 
 The Stats tab (More → Stats) is your personal dashboard — handicap, round history, club setup, tracking history, and account management.
 
-### Bad Golf Badges Card
+### Bad Golf Badges — Moved Off Stats
 
-Directly under the handicap card (only when you're viewing yourself): your earned badges, up to 15 coins plus a "+N" coin that opens the Badges tab. See [Bad Golf Badges](#bad-golf-badges).
+The Badges card is no longer on the Stats tab; your badges live on **Home** and the **Badges** tab (redesigned, with the real medallion icons). See [Bad Golf Badges](#bad-golf-badges).
+
+### The Stats Look *(updated)*
+
+- **One bright palette** across the tab
+- **Score Differential Chart** redrawn — modern, colourful, easier to read
+- **Handicap Rounds** and the "rounds counted" lists behind **Avg Score, Putts, GIR, Fairway and Sand** are **round tiles** — tap one for its scorecard and games
+- **Handicap tools** (Share, Recalculate, Copy to GHIN) are tile rows
 
 ### Compare to a Friend — Picker
 
@@ -1921,6 +2032,7 @@ The **"Compare to a friend"** dropdown on Stats (and its twin on Friends) is a p
 - The **number of differentials that count** follows the official USGA bands. **The "counting rounds" labels on screen now match the engine** — the ✓ marks on the trend chart and the *"Lowest X of Y rounds count"* subtitle were still printing the old pre-v924 table, so at **11 rounds and again at 13–19 rounds** they contradicted the index the app was actually showing (15 rounds read "Lowest 6 of 15" while the engine used the lowest 5). All three surfaces agree now
 - Hole scores are capped at **net double bogey** before the differential is calculated — par + 2 + your strokes on that hole (par + 5 if you have no course handicap yet). **Your real gross score is untouched everywhere else.**
 - **9-hole rounds are not simply doubled** — they use the WHS 2024 expected-differential formula
+- **Partial rounds count** *(new)*. A round of **10–17 holes** counts the WHS 2024 way, the same as GHIN and TheGrint: a differential for the holes you played plus your **expected score** for the rest (half your index + 1.5 strokes per nine, worked out hole by hole). Fewer than 10 holes on an 18 still doesn't count; a 9-hole round uses the 9-hole rule above. *Example: Steve played 14 holes in 65 at the Gold tees (74.9 / 132) — his differential is 6.2.*
 - **Weather-adjusted scores don't feed the index** (the 🌦️ display per round stays)
 - Rounds without a complete round or a rating/slope are skipped
 - **Rounds from a tournament that has since been deleted no longer count** — see below
@@ -2096,7 +2208,7 @@ The tab is laid out top to bottom as:
 
 Each card shows five rows and has its own **"Show all N rounds / Show fewer"**; the one search box filters all three. The tournament and league sections hide themselves when empty.
 
-Every row shows **date · course · players · final score · status**, and the **home / away** badge. **View** on a completed round opens the **💵 Games sheet**. The list paints from cache immediately and quietly refreshes a moment later.
+Every round is a **tile**: **date · course · players · final score · status**, and the **home / away** badge. The tab uses the same **All / Live / Upcoming / Complete** chips and **"Your rounds"** header as Home. **View** on a completed round opens the **💵 Games sheet**. The list paints from cache immediately and quietly refreshes a moment later.
 
 **Tournament and league cards** on this tab carry an icon strip — **Details · Board · Chat · ✏️ Edit · 🗑️ Delete**. On a league, Edit is for everyone (players get read-only settings) and Delete is creator-only; on a tournament, Edit and Delete show only for a commissioner. The lists show the latest five with **"▾ Show N more" / "▴ Show only the latest 5"**. A finished league card reads **complete** and opens to just **🏆 League Standings**.
 
@@ -2111,6 +2223,8 @@ Tap any past round card to open the **💵 Games sheet** — final scores, units
 Tap a past round anywhere — Game history, your Stats lists, Best Round, a badge, a played tee time, a friend's rounds or a Friends highlight — and its full summary opens: games, scorecard and stats. A round still being played opens live.
 
 **A round you were not in is view only.** Texting final standings, reopening and deleting are for the players in that round.
+
+**Friends can open your finished rounds.** From your card, a friend can open any of your finished rounds — scorecard and games, view only.
 
 ### Deleting a Round — Who It Affects
 
@@ -2132,7 +2246,8 @@ Delete lives on the round's Games sheet.
 ### Scheduled Rounds
 
 - The list is **personalized to you** — only scheduled rounds you're actually in, plus templates you created
-- **Tapping a scheduled round opens the same screen from Home and from Rounds**, and nothing starts until you tap Start. A tee time opens its details on **Times**; a tournament opens the event (the event hub for the commissioner). Tap a template to load the whole setup into Play
+- **Tapping a scheduled round opens the same details card from Home and from Rounds** (see [Round and Tournament Details Cards](#round-and-tournament-details-cards-new)), and nothing starts until you tap Start.
+- **Tee times save fast** and show on the Rounds list as soon as you save them A tee time opens its details on **Times**; a tournament opens the event (the event hub for the commissioner). Tap a template to load the whole setup into Play
 - **"Start round now"** on a scheduled round with a saved setup goes **straight into the round** on the Score tab — no setup screen. The Times card's **"▶ Start round"** does the same. A round with only the basics filled in still opens the setup form
 - Phantom **"SCHEDULED"** rows left behind by a duplicate launch clear themselves on the next load
 
@@ -2327,6 +2442,19 @@ Each cross bet is its own line and its own column in the per-game breakdown, nam
 
 A Quota, Stableford or 11's pool that is split spells it out — the pool, the split, any ties and what each player took — on the leaderboard, in Game Totals and on the event page.
 
+### Tournament Updates — December 2026 *(new)*
+
+- **Group bets on the setup screen.** The tournament setup checklist has a **Group bets** step, so each cart's own bets can be set before the day.
+- **Change groups after the start**, add a **+ New group**, and ties read in plain words.
+- **Round complete** on a tournament runs **Pools → Scorecard (whole field) → Games → Unit totals → Who pays who → Per-game breakdown**.
+- **Leaderboard tiles.** The tournament leaderboard, Event Leaderboard (with the **Quota board** and group tabs) and Game history are tiles; the leaderboard's scorecard tiles have a **Day 1 / Day 2** switch.
+- **Pools first.** The leaderboard and Games sheet lead with the event pools for the whole field, your own quota always shows, and Games sit above the Scorecard. Group games appear on both tabs of the Games sheet, above cross bets.
+- **TV board** shows the event pools and the Quota standings beside the scores.
+- **Head-to-head group Quota** reads **"Quota: Tyler vs Kevin"** (with "vs Kevin −6" on the GPS); a group bet with no stakes says so, and still names who won.
+- **$0 games** (Banker, Nassau, Stableford, group Quota) play for 0 and reopen as 0.
+- **Start tourney / Start group** from the tournament's details card — see [Round and Tournament Details Cards](#round-and-tournament-details-cards-new).
+- **Profile photos and the event logo** show on scheduled tournament tiles.
+
 ### Flights
 
 **Settings → 🏳️ Flights** splits the field by handicap so each flight plays for its own prizes. **One flight (everyone together) is the default**, and the row only appears once the field is **more than 8 players**. It gets a green check once flights are saved.
@@ -2497,6 +2625,8 @@ Only the commissioner (or an admin) can delete a tournament — **🗑️ Delete
 ## Leagues
 
 **More → League.** A league is a season-long competition — a group of golfers who play a scheduled series of weeks against each other or against the field, with running standings, league handicaps and units tracked automatically. Leagues live in their own tab, separate from casual rounds and tournaments.
+
+**The Leagues page opens with every league collapsed** — tap one to open it for this visit. Each league card is a stack of tiles.
 
 **Leagues are out of beta and open to every signed-in user.** There is no invite list, no access request and no BETA pill — sign in and the **League** tile is in the **More** sheet. It is the one thing on the More sheet that needs an account: a league seat is tied to a user, so a guest has nothing to attach to. Sign in and it appears.
 
@@ -2755,12 +2885,14 @@ The Friends tab is your player roster and your friend network. It's free — the
 ### Friends List
 
 - Shows all **accepted friends**
-- Tap a friend's photo for their **profile card**: handicap index & status, recent rounds & scores, **"View all rounds"**, **"Invite to next round"**, and (for guests with no email) **"📤 Invite ‹name› to claim these rounds"**
+- Tap a friend's photo for their **profile card**: a **bigger profile photo**, handicap index & status, **recent rounds as round tiles** (tap one for its scorecard and games), a **close ✕ that stays in the top-right corner** as you scroll, **"View all rounds"**, **"Invite to next round"**, and (for guests with no email) **"📤 Invite ‹name› to claim these rounds"**
 - **Add a friend:** the **"+ Add"** button opens **"Add a friend"** with a searchable crew list. Tap a player to send a request
   - Search is smooth — debounced, no strobing, results only repaint when they change, and the box has autocorrect/autocapitalise off with a search key on the keyboard
   - Where two accounts share an identical name, an unused duplicate (no rounds played and no sign-in for 60+ days) is **hidden**, so you only see the real person. A unique name is never hidden
   - The button disables on tap so you can't send two requests and two pushes
 - **Accepting and removing a friend now tell you the truth.** Accepting used to say **"Friend added"** even when the write failed, and removing a friend could silently fail and the person would reappear on the next load
+
+**Bad Golf Users** (Friends and Everyone) is a board of player tiles.
 
 ### Find a Friend
 
@@ -2956,6 +3088,17 @@ Players can ask for a missing course or report one mapped wrong. Requests move t
 
 Each card shows the requester's name and sign-in email with a Copy button. The queue has **Open / Resolved** tabs and a resolution note on every item. Only open items and items waiting on review appear in the inbox.
 
+#### 🔢 Card Fixes — Par and Hole HCP *(new)*
+
+When a player fixes a par or a hole handicap on the Score screen (**Fix the card**), the request skips step 1 and lands straight in **Kevin's Review** tab. Kevin gets a push (**"Par fix to review"**, **"Hole HCP fix to review"** or **"Par + HCP fix to review"**) and an inbox item.
+
+- **The card shows:** the course, who sent it, the round code, the tee, their note, then a block for **Pars** (each change as a chip, e.g. **5: 4 → 5**, the total, e.g. *par 71 → 72*, and the new card with the changed holes highlighted) and/or **Hole handicaps** (e.g. **5: 13 → 7 · 7: 7 → 13**, plus the new 1–18 card).
+- **Approve** writes the new pars and/or handicaps to the course's card **for everyone** — a deliberate save, the same as the Pars Editor. If the tee the player was on has its own handicap card, that tee is updated too; for pars, any tee card that showed the same wrong number is updated and a tee that legitimately differs is left alone. The player gets **"Par fix approved ✅"** (or the matching title) and a thank-you message.
+- **Reject / Send back** leaves the course alone; the player is told, and his round keeps his fix.
+- **No thank-you email** step for card fixes.
+- **Check before approving:** if the course card has a different number of holes than the fix (a 9-hole round on an 18-hole card, for example), Approve stops and asks you to use the **Pars Editor** instead.
+- **Who can send one:** anyone in a casual round; in tournaments and leagues, only the commissioner (and event admins / co-commissioners).
+
 ### ⛳ Green Mapping Queue — Tracing Greens (Kevin) *(new)*
 
 Green outlines come from map data and lidar; where a course is missing **1–3 greens** it lands in **Admin → ⛳ Green mapping queue (N)**. Tap a course and each missing hole opens straight into **Green view with the trace tool**:
@@ -3038,6 +3181,7 @@ The **Guided Verify Hub** is the step-by-step interface for mapping and completi
 - **PAR** — **tap a hole to cycle its par** (3 → 4 → 5 → 3); no keyboard needed
 - **HANDICAP / stroke index** — a typeable number box per hole (1 = hardest … 18); a **"duplicate values!"** warning shows if two holes share the same SI
 - **Save pars** persists changes and keeps existing tees
+- **Card fixes from players** arrive in the Course Request Queue's Review tab and are applied with **Approve** — see [Card Fixes](#card-fixes-par-and-hole-hcp-new)
 
 > **House convention: a nine-hole course stores stroke index 1–9, not the odd 18-hole values.** Some sources publish a nine's SI as 1,3,5…17. Imported values must be rank-compressed; writing raw values breaks handicap stroke allocation. (134 courses were carrying 18-hole values on a nine, which handed a 9-handicap 5 strokes over the nine instead of 9.)
 
@@ -3302,6 +3446,13 @@ Four admin tools are complete in code but deliberately have **no buttons**: **Re
 **The Admin tile in the More sheet is the right size.** It was being sized to a fifth of the sheet width and pinned to the left edge; it is now the same 111px tile as every other one and lines up under the first tile in the grid above.
 
 **The wager block is gone from the admin dashboard**, along with the wager branch in the Inbox invite list and the wager icon. The `wagers` table was dropped server-side. If an old admin note refers to wager rows, there are none.
+
+### December 2026 Admin Changes *(new)*
+
+- **Delete any league.** App admins get **Delete** on every league card, not just their own.
+- **Card fixes** from players (par / hole handicap) — see the Course Request Queue above.
+- **Slimmer player lists.** Saved player lists no longer carry copies of account holders' profile pictures, and other players' history is trimmed to their newest 20 rounds (your own entry is untouched); pictures are filled from profiles for display. The server trims history the same way.
+- **Admin overlays are locked sideways** — Course requests and the other full-screen admin screens no longer drift left and right on a phone.
 
 ### 11's — What an Admin Can Do *(new)*
 
@@ -3650,6 +3801,6 @@ Home used to download every event in the app for an admin. It now downloads only
 
 ---
 
-**End of Documentation — v2026.11.1489**
+**End of Documentation — v2026.11.2250**
 
 **For support or questions, contact support@officialbadgolf.com**
