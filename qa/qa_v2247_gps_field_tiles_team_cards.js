@@ -1,3 +1,4 @@
+// v2252: the wide card and the phone (one row per hole) card are both built; counts are taken per layout.
 // qa/qa_v2247_gps_field_tiles_team_cards.js -- Tyler 12/06:
 //  A. "clicked the score card from the GPS screen I could only see my group. I should be able to see the entire tourney
 //     tiles and scorecards" -> the GPS card's Tiles view has Full field / My group and opens on the whole field.
@@ -105,13 +106,13 @@ const { chromium } = require('playwright'), path = require('path');
         const nines = [...box.querySelectorAll('.bg-tc-nine')]; const team = [[], []];
         nines.forEach(N => [...N.querySelectorAll('.bg-tc-ln.bg-tc-team')].forEach((L, i) => { team[i] = team[i].concat([...L.querySelectorAll('.bg-tc-c')].slice(0, 9).map(c => c.textContent.trim())); }));
         const cr = box.getBoundingClientRect(); const clip = [...box.querySelectorAll('.bg-tc-ln, .bg-tc-c')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > cr.right + 1 || r.left < cr.left - 1); }).length;
-        return { open: !body.hidden && body.getBoundingClientRect().height > 0, team, pl: box.querySelectorAll('.bg-tc-pl').length, leg: box.querySelector('.bg-tc-leg').textContent, keep: box.querySelectorAll('.bg-tc-keep').length, toss: box.querySelectorAll('.bg-tc-toss').length, clip, over: document.documentElement.scrollWidth > innerWidth };
+        return { open: !body.hidden && body.getBoundingClientRect().height > 0, team, pl: box.querySelectorAll('.bg-tc-pl').length, leg: box.querySelector('.bg-tc-leg').textContent, keep: box.querySelectorAll('.bg-tc-wide .bg-tc-keep').length, toss: box.querySelectorAll('.bg-tc-wide .bg-tc-toss').length, keepT: box.querySelectorAll('.bg-tc-tall .bg-tc-keep').length, tossT: box.querySelectorAll('.bg-tc-tall .bg-tc-toss').length, clip, over: document.documentElement.scrollWidth > innerWidth };
       }, sel);
       const same = (shown, w) => w.every((v, i) => (v == null ? shown[i] === '–' : shown[i] === v));
       ok(R.open, tag + ': it opens');
       ok(same(R.team[0], want.A) && same(R.team[1], want.B), tag + ': each team\'s line per hole = the game\'s own engine', { shown: R.team, want: [want.A, want.B] });
       ok(R.pl === 8 && /Brewer & Colin/.test(R.leg) && /Cousin & Christian/.test(R.leg), tag + ': both partners under each team (both nines), team names in the key', { pl: R.pl, leg: R.leg });
-      if (kind === 'teamElevens') ok(R.keep === 3 && R.toss === 2 && new RegExp(want.k0 + '/11 kept').test(R.leg), tag + ': kept holes bold, tossed struck through, "kept n/11" in the key', { keep: R.keep, toss: R.toss, leg: R.leg });
+      if (kind === 'teamElevens') ok(R.keep === 3 && R.toss === 2 && R.keepT === 3 && R.tossT === 2 && new RegExp(want.k0 + '/11 kept').test(R.leg), tag + ': kept holes bold, tossed struck through, "kept n/11" in the key', { keep: R.keep, toss: R.toss, keepT: R.keepT, tossT: R.tossT, leg: R.leg });
       if (kind === 'teamQuota') ok(/pts \/ quota \d+/.test(R.leg), tag + ': each team\'s points against its quota in the key', R.leg);
       ok(R.clip === 0 && !R.over, tag + ': nothing runs out of the tile', { clip: R.clip, over: R.over });
       if (W === 390) await p.screenshot({ path: '/tmp/v2247_' + kind + '.png' });
