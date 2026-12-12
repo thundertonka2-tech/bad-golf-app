@@ -1,4 +1,5 @@
-// qa_v2260_greenie_chip_left.js -- games QA 03.
+// qa_v2260_greenie_chip_left.js -- games QA 03. UPDATED for v2263 (Tyler's decision #5): the Greenie chip shows on par 3s only;
+// when it shows it is on the left, and it is never on the right.
 // GPS chips: CTP and Greenies stay in the LEFT stack (v2218, Tyler: "Keep both on the left"). The Greenie chip was
 // left only on par 3s; on every other hole the game fell to the generic chip, which goes right for a whole-group
 // game -- so it hopped sides hole by hole. Every other game keeps its side.
@@ -32,13 +33,14 @@ const LIB = require('/home/claude/bad-golf-app/qa/qa_v2179_games_lib.js');
     return out;
   });
   R.holes.forEach(x => {
-    ok(x.L === 1 && x.R === 0, 'hole ' + x.h + ' (par ' + x.par + '): one Greenie chip, on the left', x);
+    if (x.par === 3) ok(x.L === 1 && x.R === 0, 'hole ' + x.h + ' (par 3): one Greenie chip, on the left', x);
+    else ok(x.L === 0 && x.R === 0, 'hole ' + x.h + ' (par ' + x.par + '): no Greenie chip (v2263, Tyler #5: par 3s only), and never on the right', x);
     ok(x.skinsR + x.skinsL >= 0 && x.skinsL === 0, 'hole ' + x.h + ': Skins (whole group) is not on the left', x);
   });
   ok(!R.dom.rightTitles.some(t => /greenie/i.test(String(t))), 'painted: no Greenie chip in the right stack on a par 4', R.dom.rightTitles);
-  ok(R.dom.leftN >= 1 && R.dom.leftTitles.some(t => /p3greenie|greenie/i.test(t)), 'painted: the Greenie chip is in the left stack on a par 4', R.dom);
+  ok(!R.dom.leftTitles.some(t => /p3greenie|greenie/i.test(t)), 'painted: no Greenie chip in the left stack on a par 4 (v2263: par 3s only)', R.dom);
   Object.keys(R.others).forEach(k => ok(R.others[k].R + R.others[k].L >= 1 && R.others[k].L === 0, k + ' (whole group) keeps its right-side chip', R.others[k]));
-  ok(R.part.L === 1 && R.part.R === 0, 'a part-of-the-card Greenie is a left chip, as before', R.part);
+  ok(R.part.L === 0 && R.part.R === 0, 'a part-of-the-card Greenie has no chip on a par 4 (v2263), and never a right one', R.part);
   ok(errs.length === 0, 'no page errors', errs);
   await b.close();
   fails.forEach(f => console.log('  FAIL  ' + f));

@@ -1,3 +1,4 @@
+// qa/qa_v2251_clubs_tiles.js -- UPDATED for v2263 (Tyler #12: one "more" button opens Move up / Move down / Remove).
 // qa/qa_v2251_clubs_tiles.js -- Tyler 12/07: My clubs "looks pretty dated ... tiles for each club?". One tile per club:
 // in-bag switch, editable name, up/down/remove icons, big yardage inputs, range bar. Everything still saves the same.
 //   node qa/qa_v2251_clubs_tiles.js golf-app.html
@@ -39,8 +40,10 @@ const { chromium } = require('playwright'), path = require('path');
     await p.screenshot({ path: '/tmp/v2251_clubs_' + W + '.png', fullPage: false });
     // edit: 7i max 165, move PW up, toggle 3W out, remove LW, rename Driver -> "Driver 10.5"
     await p.locator('#clubs-list .club-row').nth(2).locator('.club-max').fill('165');
-    await p.locator('#clubs-list .club-row').nth(3).locator('.club-up').click();
+    await p.locator('#clubs-list .club-row').nth(3).locator('.club-more').click(); await p.waitForTimeout(450);   // v2263 (Tyler #12): the three actions sit behind one "more" button
+    await p.locator('#clubs-list .club-row').nth(3).locator('.club-up').click(); await p.waitForTimeout(450);
     await p.locator('#clubs-list .club-row').nth(1).locator('.bg-ct-bag').click();
+    await p.locator('#clubs-list .club-row').nth(4).locator('.club-more').click(); await p.waitForTimeout(450);
     await p.locator('#clubs-list .club-row').nth(4).locator('.club-remove').click();
     await p.locator('#clubs-list .club-row').nth(0).locator('.club-label').fill('Driver 10.5');
     await p.waitForTimeout(900);
