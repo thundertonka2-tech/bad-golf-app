@@ -242,9 +242,9 @@ const t0 = () => ({ id: TID, name: 'QA v2046 cross', num_days: 1, status: 'activ
     const ctx = T.qa.ctx || null;
     let chips = null;
     try { const W = T.qa.fn('window'); W._t2CrossGps = { tid: TID, at: Date.now(), t: t, rows: rows }; chips = F('_t2MyCrossGroupStatuses')(a, a.players[0].id); } catch (e) { chips = 'x ' + e; }
-    check('C GPS chips: one per bet, mine ahead, with the gap and the opponent', Array.isArray(chips) && chips.length === 2 && chips.every(c => c.cross && c.cls === 'pos' && /▲/.test(c.text) && /Britt/.test(c.text)) && chips.some(c => /▲ 9 · /.test(c.text)) && chips.some(c => /▲ 8 · /.test(c.text)), JSON.stringify(chips));
+    check('C GPS chips: one per bet, mine ahead, with the gap and the opponent', Array.isArray(chips) && chips.length === 2 && chips.every(c => c.cross && c.cls === 'pos' && /Britt/.test(c.text)) && chips.some(c => /▲ 9 · /.test(c.text)) && chips.some(c => /^\+8 pts vs Britt$/.test(c.text)), JSON.stringify(chips));
     let chipsB = null; try { chipsB = F('_t2MyCrossGroupStatuses')(b, b.players[0].id); } catch (e) { chipsB = 'x ' + e; }
-    check('C GPS chips on the OTHER cart: same bets, behind', Array.isArray(chipsB) && chipsB.length === 2 && chipsB.every(c => c.cls === 'neg' && /▼/.test(c.text) && /Tyler/.test(c.text)), JSON.stringify(chipsB));
+    check('C GPS chips on the OTHER cart: same bets, behind', Array.isArray(chipsB) && chipsB.length === 2 && chipsB.every(c => c.cls === 'neg' && /Tyler/.test(c.text)) && chipsB.some(c => /▼ 9 · /.test(c.text)) && chipsB.some(c => /^−8 pts vs Tyler$/.test(c.text)), JSON.stringify(chipsB));
     // event Matches card
     let html = ''; try { const models = F('t2EventMatchModels')(t, rows); html = F('t2EventMatchesHtml')(models); } catch (e) { html = 'x ' + e; }
     check('C Matches card: Stroke play and Quota titles, cross-group, pending', /Stroke play/.test(html) && /Quota/.test(html) && !/Nassau/.test(html) && /cross-group/.test(html) && /pending/.test(html), html.slice(0, 600));

@@ -133,18 +133,22 @@ console.log('\n== 5. a player added after the round started ==');
   g.games.quota = { mode: 'pool', net: true, basis: 'auto', buyin: 5, payout: 'winner', _t2field: true };
   const tp = { id: 'tp-9', display_name: 'Chris Curry', handicap: 10, user_id: 'u-9', team: 'A' };
   const r = apply(T, g, tp);
-  check('added to the card with his event id and account', r && g.players.length === 4 && r.p.name === 'Chris Curry' && r.p.t2pid === 'tp-9' && r.p.uid === 'u-9' && r.p.hcp === 10 && Array.isArray(g.scores[r.p.id]) && g.scores[r.p.id].length === 18, JSON.stringify(r && r.p));
+  // v2253: a late joiner plays the COURSE handicap off his tee, like everyone launched with the day (v2065) -- was the rounded index
+  const CH = F('_t2CourseHcpAtLaunch')(10, 'Blue', g.tees, g.pars, 'Chris Curry');
+  check('his handicap is the course handicap off his tee', CH !== 10 && r.p.rawHcp === CH && r.p.eventIndex === 10, JSON.stringify([CH, r.p.rawHcp, r.p.eventIndex]));
+  check('added to the card with his event id and account', r && g.players.length === 4 && r.p.name === 'Chris Curry' && r.p.t2pid === 'tp-9' && r.p.uid === 'u-9' && r.p.hcp === CH && Array.isArray(g.scores[r.p.id]) && g.scores[r.p.id].length === 18, JSON.stringify(r && r.p));
   check('joins on hole 5 (first hole nobody has scored)', r.hole === 5 && g.joinedRound.byId[r.p.id] === 5);
   check('tee taken from the card', r.p.teeLabel === 'Blue', String(r.p.teeLabel));
   check('not active on 1-4, active from 5', !act(g, r.p.id, 1) && !act(g, r.p.id, 4) && act(g, r.p.id, 5) && act(g, r.p.id, 18));
   check('holes 1-4 are still complete for the group', holeDone(g, 1) && holeDone(g, 4) && !holeDone(g, 5));
   g.players.forEach(p => { for (let h = 4; h < 18; h++) g.scores[p.id][h] = 4; });
   check('card complete with his 14 holes: nothing for Finish to ask', blanks(g).length === 0 && allIn(g) === true, JSON.stringify(blanks(g)));
-  // quota: full 36-10 = 26, 14 of 18 holes left -> round(26*14/18) = 20
-  check('his quota is cut to the holes left (26 -> 20)', qt(g, g.games.quota, r.p) === 20, String(qt(g, g.games.quota, r.p)));
+  // quota: full 36-CH, 14 of 18 holes left -> round((36-CH)*14/18)
+  const QL = Math.round((36 - CH) * 14 / 18);
+  check('his quota is cut to the holes left', qt(g, g.games.quota, r.p) === QL, String(qt(g, g.games.quota, r.p)) + ' vs ' + QL);
   check('the others keep their full quota', qt(g, g.games.quota, g.players[0]) === 27);
   const cq = F('calcQuota')(g);
-  check('calcQuota: 14 pars = 28 pts vs 20 -> +8', cq && cq.points[r.p.id] === 28 && cq.result[r.p.id] === 8, JSON.stringify(cq && [cq.points[r.p.id], cq.result[r.p.id]]));
+  check('calcQuota: 14 pars = 28 pts vs his cut quota', cq && cq.points[r.p.id] === 28 && cq.result[r.p.id] === 28 - QL, JSON.stringify(cq && [cq.points[r.p.id], cq.result[r.p.id]]));
   check('a second add of the same player does nothing', apply(T, g, tp) === null && g.players.length === 4);
   const fin = grp('G4', 'g4', [{ name: 'A B', hcp: 1, scores: flat(18, 4) }, { name: 'C D', hcp: 1, scores: flat(18, 4) }]);
   check('a finished group is refused', typeof refuse(fin) === 'string' && apply(T, fin, tp) === null);

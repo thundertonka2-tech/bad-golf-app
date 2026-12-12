@@ -2,7 +2,7 @@
 <html lang="en" data-btnsys="on">
 <head>
 <meta charset="UTF-8">
-<!--BGVER=v2026.11.2252-->
+<!--BGVER=v2026.11.2253-->
 <!-- ^ v1140: a duplicate of the version line in the app script, parked in the first
      ~200 bytes of the file on purpose. checkForNewBuild() reads it with a 2 KB Range
      request instead of re-downloading the whole 5.3 MB app just to learn whether a
@@ -2872,6 +2872,8 @@
   body.kb-open .modal { max-height: none !important; margin: 0 auto 28px; }
   /* v1673: people-search while the keyboard is up (see _bgIsSearchField). */
   .modal-overlay.bg-searching .bg-hide-searching { display: none !important; }
+  /* v2253: the Friends / All users switch shows which one is on (both pickers) */
+  #t2ap-scope .bg-btn.primary, #roster-filter-friends.primary, #roster-filter-all.primary { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
   .modal-overlay input[id$="search"], .modal-overlay input[type="search"] { scroll-margin-top: 12px; }
   input[id$="search"], input[type="search"] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 72px); }
   .modal-overlay.bg-searching #roster-list, .modal-overlay.bg-searching #add-friend-list { max-height: max(170px, calc(var(--vvh, 60vh) - 190px)) !important; }
@@ -14343,7 +14345,7 @@ const ROSTER_DUAL_WRITE_LEGACY = false;
 // loser→survivor alias into the shared golf:player-aliases map; stats, the roster picker
 // (round / tournament / league / tee-time), leaderboards, name→uid resolvers and
 // bgAmInRound resolve through it. No stored name is rewritten anywhere (BG_USE_ALIASES).
-const BG_BUILD = 'v2026.11.2252';
+const BG_BUILD = 'v2026.11.2253';
 try { if (window.PerformanceObserver && PerformanceObserver.supportedEntryTypes && PerformanceObserver.supportedEntryTypes.indexOf('long-animation-frame') >= 0) new PerformanceObserver(function (l) { try { l.getEntries().forEach(function (e) { if (!(e.duration >= 1000)) return; var log = []; try { log = JSON.parse(localStorage.getItem('bg_freeze_log') || '[]'); } catch (x) { log = []; } if (!Array.isArray(log)) log = []; var md = ''; try { var m = document.querySelector('.modal-overlay.show'); md = m ? (m.id || 'modal') : ''; } catch (x) {} log.push({ at: new Date().toISOString(), v: BG_BUILD, ms: Math.round(e.duration), blocked: Math.round(e.blockingDuration || 0), renderAt: Math.round((e.renderStart || e.startTime) - e.startTime), modal: md, s: (e.scripts || []).slice(0, 4).map(function (s) { return [s.invoker, s.sourceFunctionName, s.sourceCharPosition, Math.round(s.duration), Math.round(s.forcedStyleAndLayoutDuration || 0)].join('|'); }) }); localStorage.setItem('bg_freeze_log', JSON.stringify(log.slice(-40))); }); } catch (x) {} }).observe({ type: 'long-animation-frame', buffered: true }); } catch (e) {}   // v2097 freeze log
 // ============================================================
 // v1840 LANGUAGES (Tyler, 10/1): "Could we just make it multi lingual and get it
@@ -42771,13 +42773,21 @@ function bgHcpPct(h, pct) {
    handicap, round, THEN subtract the lowest. chs = whole-stroke course handicaps. Returns per player
    { base: the pre-% figure (CH, or CH - lowest CH on the lowest basis), hcp: the playing handicap }.
    At 100% (or on the 'full' basis) this is identical to the old order. */
-function bgApplyHcpBasis(chs, basis, pct, noHcp) {
+/* v2253 (Tyler 12/11, Bad Golf Friday): fixedLow = { ch } -- the lowest course handicap in the WHOLE FIELD of an event
+   day. Each cart used to subtract its OWN low man, so Group 2 played off Tar Heel's 7 and Group 1 off Tyler's 6, and
+   Rich (White) and Rolo (Blue) ended up 11 strokes apart instead of 4. The lower of the two is used, so a card's
+   number never goes below zero. */
+function bgApplyHcpBasis(chs, basis, pct, noHcp, fixedLow) {
   const list = (Array.isArray(chs) ? chs : []).map(v => Number(v) || 0);
   const p = noHcp ? 0 : ((pct == null || pct === '' || !isFinite(Number(pct))) ? 100 : Number(pct));
   const low = !!(!noHcp && basis === 'lowest' && list.length);
-  const minCh = low ? Math.min.apply(null, list) : 0;
+  let minCh = low ? Math.min.apply(null, list) : 0;
   const plays = list.map(ch => bgHcpPct(ch, p));
-  const minPlay = low ? Math.min.apply(null, plays) : 0;
+  let minPlay = low ? Math.min.apply(null, plays) : 0;
+  try {
+    const _fl = (low && fixedLow && fixedLow.ch != null && isFinite(Number(fixedLow.ch))) ? Number(fixedLow.ch) : null;
+    if (_fl != null) { minCh = Math.min(minCh, _fl); minPlay = Math.min(minPlay, bgHcpPct(_fl, p)); }
+  } catch (e) {}
   return list.map((ch, i) => low
     ? { base: Math.max(0, ch - minCh), hcp: Math.max(0, plays[i] - minPlay) }
     : { base: ch, hcp: plays[i] });
@@ -46041,6 +46051,34 @@ function _bgRosterSetupAfterTap() {
     try { const m = document.getElementById('roster-modal'); if (m && m.classList.contains('show')) renderRosterList(); } catch (e) {}
   }, 1200);
 }
+/* v2253: the signed-in player's accepted friends (and himself) as normalised names, cached 60 s. Shared by the Bad
+   Golf Users picker (v618) and the event's Add players picker. null when it can't be built (guest / offline). */
+async function bgRosterFriendSet() {
+  try {
+    const now = Date.now();
+    if (!window._rosterFriendSet || (now - (window._rosterFriendSetAt || 0)) > 60000) {
+      const meId = _authUser && _authUser.id;
+      const [profiles, edges] = await Promise.all([fetchProfiles(), fetchFriendships()]);
+      try { window._rosterAllProfiles = profiles; window._rosterAllProfilesAt = now; } catch (e) {}   // v1427
+      const byId = {}; (profiles || []).forEach(pr => { if (pr) byId[pr.id] = pr; });
+      const set = new Set();
+      (edges || []).filter(e => e && e.status === 'accepted' && meId && (e.requester === meId || e.addressee === meId))
+        .map(e => byId[e.requester === meId ? e.addressee : e.requester]).filter(Boolean)
+        .forEach(pr => {
+          try {
+            if (pr.my_player) set.add(normalizeNameSegment(pr.my_player));
+            const dn = String(pr.display_name || '');
+            if (dn && dn.indexOf('@') < 0 && !/\d/.test(dn)) set.add(normalizeNameSegment(dn));
+            const fu = (typeof friendFullName === 'function') ? friendFullName(pr) : '';
+            if (fu && fu !== 'Player') set.add(normalizeNameSegment(fu));
+          } catch (e) {}
+        });
+      try { const me = await getMeName(); if (me) set.add(normalizeNameSegment(me)); } catch (e) {}
+      window._rosterFriendSet = set; window._rosterFriendSetAt = now;
+    }
+    return window._rosterFriendSet;
+  } catch (e) { return null; }
+}
 async function renderRosterList() {
   const container = $('roster-list');
   const search = ($('roster-search').value || '').toLowerCase().trim();
@@ -46067,31 +46105,7 @@ async function renderRosterList() {
   } catch (e) {}
   let friendSet = null;
   if (window._rosterPickFilter === 'friends') {
-    try {
-      const now = Date.now();
-      if (!window._rosterFriendSet || (now - (window._rosterFriendSetAt || 0)) > 60000) {
-        const meId = _authUser && _authUser.id;
-        const [profiles, edges] = await Promise.all([fetchProfiles(), fetchFriendships()]);
-        /* v1427: the avatar heal below reads _rosterAllProfiles. The Friends
-           filter never populated it, so the same player showed a photo under All
-           and initials under Friends. Same fetch, kept rather than dropped. */
-        try { window._rosterAllProfiles = profiles; window._rosterAllProfilesAt = now; } catch (e) {}
-        const byId = {}; (profiles || []).forEach(pr => { if (pr) byId[pr.id] = pr; });
-        const set = new Set();
-        (edges || []).filter(e => e && e.status === 'accepted' && meId && (e.requester === meId || e.addressee === meId))
-          .map(e => byId[e.requester === meId ? e.addressee : e.requester]).filter(Boolean)
-          .forEach(pr => {
-            try {
-              if (pr.my_player) set.add(normalizeNameSegment(pr.my_player));
-              const dn = String(pr.display_name || '');
-              if (dn && dn.indexOf('@') < 0 && !/\d/.test(dn)) set.add(normalizeNameSegment(dn));
-            } catch (e) {}
-          });
-        try { const me = await getMeName(); if (me) set.add(normalizeNameSegment(me)); } catch (e) {}
-        window._rosterFriendSet = set; window._rosterFriendSetAt = now;
-      }
-      friendSet = window._rosterFriendSet;
-    } catch (e) { friendSet = null; }
+    try { friendSet = await bgRosterFriendSet(); } catch (e) { friendSet = null; }   // v2253: one helper for both pickers
   }
   // v860 (Tyler): "All users" should mean every registered account, not just
   // people already in your saved roster -- otherwise a brand-new signup (test
@@ -46310,10 +46324,41 @@ async function renderRosterList() {
     container.innerHTML = `<div class="help-text" style="text-align:center;padding:20px">No saved players yet. After your first round, names will appear here automatically.</div>`;
     return;
   }
+  /* v2253 (Kevin 12/11: "I was trying to do it in rounds and it would not let me add a guest"): while the search box has
+     the keyboard up, the "Add a player (guest / non-user)" button is folded away (bg-hide-searching), so searching for a
+     new guest ended on "No matches." with no way forward. A search that finds nobody by that exact name now offers to add
+     him, name filled in. */
+  const _guestRowHtml = (function () {
+    try {
+      const raw = String(($('roster-search') || {}).value || '').trim();
+      if (!raw || raw.length < 2) return '';
+      const nk = normalizeNameSegment(raw);
+      if (filtered.some(p => normalizeNameSegment(p.name || (((p.firstName || '') + ' ' + (p.lastName || '')).trim())) === nk)) return '';
+      return '<button type="button" class="bg-btn bg-btn--full full" id="roster-add-from-search" style="margin:6px 0 4px">➕ Add “' + escapeHtml(raw) + '” as a guest</button>';
+    } catch (e) { return ''; }
+  })();
+  const _wireGuestRow = () => {
+    try {
+      const b = document.getElementById('roster-add-from-search'); if (!b) return;
+      b.onclick = () => {
+        const raw = String(($('roster-search') || {}).value || '').trim();
+        const parts = raw.split(/\s+/);
+        const f = document.getElementById('roster-add-form'); if (!f) return;
+        try { _bgRosterAddClear(); } catch (e) {}
+        f.style.display = 'block';
+        const fi = document.getElementById('roster-add-first'), li = document.getElementById('roster-add-last'), hi = document.getElementById('roster-add-hcp');
+        if (fi) fi.value = parts[0] || ''; if (li) li.value = parts.slice(1).join(' ');
+        try { const ovl = document.getElementById('roster-modal'); if (ovl) ovl.classList.remove('bg-searching'); } catch (e) {}
+        try { if (hi) hi.focus(); f.scrollIntoView({ block: 'center' }); } catch (e) {}
+        try { showToast('Add a handicap if you know it, then Save player'); } catch (e) {}
+      };
+    } catch (e) {}
+  };
   if (filtered.length === 0) {
-    container.innerHTML = (friendSet && friendSet.size && !search)
+    container.innerHTML = ((friendSet && friendSet.size && !search)
       ? `<div class="help-text" style="text-align:center;padding:12px">No friends in your saved players yet — tap <b>All users</b> to see everyone.</div>`
-      : `<div class="help-text" style="text-align:center;padding:12px">No matches.</div>`;
+      : `<div class="help-text" style="text-align:center;padding:12px">No matches.${(friendSet && friendSet.size) ? ' Not a friend yet? Tap <b>All users</b>.' : ''}</div>`) + _guestRowHtml;
+    _wireGuestRow();
     return;
   }
 
@@ -46556,6 +46601,7 @@ async function renderRosterList() {
     }; }
     container.appendChild(row);
   });
+  try { if (_guestRowHtml) { const _gw = document.createElement('div'); _gw.innerHTML = _guestRowHtml; container.appendChild(_gw.firstChild); _wireGuestRow(); } } catch (e) {}   // v2253
   try { if (_keepTop) container.scrollTop = _keepTop; } catch (e) {}   // v664
   // v686: GUEST pills need the accounts set (_bgUserNames), which loads async.
   // If it wasn't ready when we drew the rows, re-render ONCE it arrives so the
@@ -46667,7 +46713,7 @@ function bgQuotaExtraBubbleInfo(g, myId) {
 function bgQuotaSideChips(g, myId) {
   const out = [];
   try {
-    if (!g || !g.games) return out;
+    if (!g || !(g.games || g.groupGames)) return out;
     let ic = '\u{1F3AF}'; try { ic = bgGameIcon('quota') || ic; } catch (e) {}
     const views = [];
     try {
@@ -46679,6 +46725,22 @@ function bgQuotaSideChips(g, myId) {
       }
     } catch (e) {}
     try { (bgQuotaExtras(g) || []).forEach(x => views.push(x)); } catch (e) {}
+    /* v2253 (Tyler 12/11): in an event a cart's OWN Quota bets live in g.groupGames -- Kevin's "Quota: Rolo vs Kevin". The
+       chip read only g.games, and the group pass's copy was dropped as a duplicate of the field Quota bubble, so the
+       head-to-head showed nowhere on the GPS screen. Same chips, read off the cart's own games. */
+    try {
+      const gv = (!g._noGroupGames && typeof bgGroupGamesView === 'function') ? bgGroupGamesView(g) : null;
+      if (gv && gv.games) {
+        const c2 = gv.games.quota;
+        const l2 = (c2 && !gv.games.teamQuota) ? bgQuotaMainLabel(gv) : '';
+        if (l2) {
+          const ids2 = Array.isArray(c2.participants) ? c2.participants : [];
+          const ps2 = (g.players || []).filter(p => p && ids2.indexOf(p.id) >= 0);
+          if (ps2.length >= 2) views.push({ key: 'grp:quota', cfg: c2, view: gv, players: ps2, label: l2 });
+        }
+        (bgQuotaExtras(gv) || []).forEach(x => views.push(Object.assign({}, x, { key: 'grp:' + x.key })));
+      }
+    } catch (e) {}
     if (!views.length) return out;
     views.forEach(x => {
       const I = _bgQuotaReadOne(g, x, myId);
@@ -46740,7 +46802,7 @@ function bgQuotaMainLabel(g) {
 }
 /* Board: the main Quota card says who is in it when it is not the whole card, and each extra bet gets its own card
    in the same shape (points, points vs quota) right after it. */
-function bgQuotaBoardCards(g, results, gr) {
+function bgQuotaBoardCards(g, results, gr, opts) {   // v2253: opts.extrasOnly -- just the extra bets (a cart's own, tagged "your group")
   if (!g || !gr) return;
   const icon = () => { try { return (typeof bgGameIconHas === 'function' && bgGameIconHas('quota')) ? bgGameIconTagged('quota', 20, '') + ' ' : ''; } catch (e) { return ''; } };
   const holesN = (typeof roundHoles === 'function' ? roundHoles(g) : 18) || 18;
@@ -46758,8 +46820,8 @@ function bgQuotaBoardCards(g, results, gr) {
     const any = ps.some(p => thruOf(p) > 0);
     if (any) valEl.textContent = lead ? (displayFirst(lead, g.players) + (done ? ' won (by ' + by + (by === 1 ? ' pt' : ' pts') + ')' : ' ' + bgQuotaPtsTxt(by))) : (done ? 'Tied' : 'Even');   // v2228: points
   };
-  const mq = bgQuotaMainLabel(g);
-  const cards = Array.prototype.slice.call(gr.children);
+  const mq = (opts && opts.extrasOnly) ? '' : bgQuotaMainLabel(g);
+  const cards = (opts && opts.extrasOnly) ? [] : Array.prototype.slice.call(gr.children);
   let anchor = null;
   cards.forEach(c => { try { const l = c.querySelector(':scope > .head .lbl'); if (!l || l.querySelector('.bg-grp-tag')) return; if (/^\W*Quota$/.test((l.textContent || '').trim()) || l.querySelector('[data-gk="quota"]')) { anchor = c; if (mq) { const cfg = g.games.quota; const ps = (g.players || []).filter(p => (cfg.participants || []).indexOf(p.id) >= 0); dress(l, c.querySelector(':scope > .head .val'), mq, cfg, ps, results && results.quota); } } } catch (e) {} });
   const xs = bgQuotaExtras(g);
@@ -46773,6 +46835,7 @@ function bgQuotaBoardCards(g, results, gr) {
     div.innerHTML = '<div class="head"><span class="lbl"></span><span class="val">points vs quota</span></div>'
       + ps.map(p => { const pts = r.points[p.id] || 0, res = r.result[p.id] || 0; return '<div class="sub">' + displayFull(p) + ': ' + pts + ' pts (' + (res > 0 ? '+' : '') + res + ')</div>'; }).join('');
     dress(div.querySelector('.lbl'), div.querySelector('.val'), x.label, x.cfg, x.players, r);
+    if (opts && opts.extrasOnly) { try { const _tg = document.createElement('span'); _tg.className = 'bg-grp-tag'; _tg.style.cssText = 'font-weight:400;color:var(--text-muted);font-size:11px'; _tg.textContent = ' (your group)'; div.querySelector('.lbl').appendChild(_tg); } catch (e) {} }
     if (after && after.parentNode === gr) gr.insertBefore(div, after.nextSibling); else gr.appendChild(div);
     after = div;
   });
@@ -49628,7 +49691,10 @@ function gatherSetup() {
   // With noHandicaps, pct=0 zeroes everyone out — pure gross game.
   // v2002 (DECISIONS "Lowest" basis): WHS order via bgApplyHcpBasis - % on each course handicap, round,
   // then subtract the lowest (was: subtract, then %). 1 vs 3 at 80% now plays 0 vs 1, not 0 vs 2.
-  const _basisOut = bgApplyHcpBasis(players.map(p => p.hcp), hcpBasis, hcpPct, false);
+  // v2253: a live event card keeps playing off the FIELD's low man (hcpRules.fieldLow), not just this cart's.
+  let _fieldLowG = null;
+  try { const _gr = (state.editingLiveRound && state.game && state.game.t2 && state.game.hcpRules) ? state.game.hcpRules.fieldLow : null; if (_gr && hcpBasis === 'lowest' && !noHandicaps) _fieldLowG = { ch: _gr.ch, n: _gr.n }; } catch (e) { _fieldLowG = null; }
+  const _basisOut = bgApplyHcpBasis(players.map(p => p.hcp), hcpBasis, hcpPct, false, _fieldLowG);
   players.forEach((p, i) => {
     p.rawHcp = (p.index != null) ? p.index : p.hcp; // index drives re-prefill/display
     // v919: keep the PRE-percentage base on the player so a per-game allowance
@@ -49638,6 +49704,7 @@ function gatherSetup() {
     p.hcp = _basisOut[i].hcp;
   });
   const hcpRules = { basis: hcpBasis, pct: hcpPct, noPar3Strokes, noHandicaps };
+  if (_fieldLowG) hcpRules.fieldLow = _fieldLowG;   // v2253
   // v1164: tournament max score per hole (off / par+2 / par+3 / par×2 / fixed N)
   try {
     const _msm = $('max-score-mode') ? $('max-score-mode').value : 'off';
@@ -63198,7 +63265,7 @@ function bgElevensGames(g) {
       if (!cfg) return;
       const field = !!(fc && bgElevensIsField(g, fc));
       const sides = bgElevensSides(g, cfg, a[1]);
-      if (sides.length >= (field ? 1 : 2)) out.push({ key: a[0], team: a[1], label: a[2], cfg: cfg, sides: sides, field: field });
+      if (sides.length >= (field ? 1 : 2)) out.push({ key: a[0], team: a[1], label: a[2], cfg: cfg, sides: sides, field: field, grpOnly: !fc });   // v2253: grpOnly = the cart's own game (g.groupGames)
     });
   } catch (e) {}
   return out;
@@ -63362,6 +63429,10 @@ function bgElevensBoardHtml(g) {
   let html = '';
   try {
     bgElevensGames(g).forEach(G => {
+      /* v2253 (Tyler 12/11 screenshot: two 11's cards, "20 per player" and "20 per player · your group"): a cart's own
+         11's is painted by the Board's group pass (bgGroupGamesView, tagged "your group"). The round's own pass picked it
+         up from g.groupGames as well. Leave it to the group pass. */
+      try { if (G.grpOnly && !g._noGroupGames && typeof bgGroupGamesView === 'function' && bgGroupGamesView(g)) return; } catch (e) {}
       const cards = G.sides.map(s => { const c = bgElevensCard(g, G.cfg, s, !!g.finishedAt); c._side = s; return c; }).sort((a, b) => (b.kept - a.kept) || (a.total - b.total));
       cards.forEach((c, i) => { const p = cards[i - 1]; c._pl = (p && p.kept === c.kept && p.total === c.total) ? p._pl : i + 1; });
       cards.forEach(c => { c._tie = cards.filter(x => x._pl === c._pl).length > 1; });
@@ -67238,7 +67309,13 @@ function _t2MyCrossGroupStatuses(g, myId) {
         const opp = L.first(oppKey, n.aKey === myKey ? n.bFirst : n.aFirst);
         if (n.xkind) {   // v2045: Stroke / Quota cross bet -- who is ahead and by how much
           const sg = (n.segments || [])[0] || null, ldK = sg ? (sg.leaderKey || sg.winnerKey) : null, up = ldK === myKey;
-          const tx = (!sg || !sg.played) ? ('– · ' + opp) : (!ldK ? ('AS · ' + opp) : ((up ? '▲ ' : '▼ ') + (sg.gap != null ? sg.gap : '') + ' · ' + opp));
+          let tx = (!sg || !sg.played) ? ('– · ' + opp) : (!ldK ? ('AS · ' + opp) : ((up ? '▲ ' : '▼ ') + (sg.gap != null ? sg.gap : '') + ' · ' + opp));
+          /* v2253 (Kevin 12/9 + Tyler 12/11: "it still shows up as a match on the GPS"): a Quota bet against another group
+             read like match play ("▲ 3 · Rolo", "AS · Rolo"). Points, the way every other Quota chip reads. */
+          if (n.xkind === 'quota') {
+            const _gp = (sg && sg.gap != null && isFinite(Number(sg.gap))) ? Math.abs(Number(sg.gap)) : 0;
+            tx = (!sg || !sg.played) ? ('– vs ' + opp) : (!ldK || !_gp ? ('Even vs ' + opp) : (((typeof bgQuotaPtsTxt === 'function') ? bgQuotaPtsTxt(up ? _gp : -_gp) : ((up ? '+' : '−') + _gp + ' pts')) + ' vs ' + opp));
+          }
           out.push({ label: bgGameIcon(n.xkind === 'quota' ? 'quota' : 'stroke'), text: tx, cls: !ldK ? 'even' : (up ? 'pos' : 'neg'), cross: true, pending: !!n.pending });
           return;
         }
@@ -70527,6 +70604,14 @@ function renderBoard() {
   };   // end _bgPaintGameCards (v1811, audit D4)
   _bgPaintGameCards(g, results, false);
   try { bgQuotaBoardCards(g, results, gr); } catch (e) {}   // v2206
+  /* v2253: a cart's own extra Quota bets in an event (Kevin: "Tyler vs Kevin" beside "Rolo vs Kevin") get their cards too */
+  try {
+    const _gvq = (!g._noGroupGames && typeof bgGroupGamesView === 'function') ? bgGroupGamesView(g) : null;
+    if (_gvq && _gvq.games && Array.isArray(_gvq.games.quotaMore) && _gvq.games.quotaMore.length) {
+      const _gq = {}; Object.keys(results || {}).forEach(k => { if (typeof k === 'string' && k.indexOf('grp:') === 0) _gq[k.slice(4)] = results[k]; });
+      bgQuotaBoardCards(_gvq, _gq, gr, { extrasOnly: true });
+    }
+  } catch (e) {}
   try { _bgGtWatch(); clearTimeout(_bgGT.t); _bgGT.t = setTimeout(function () { bgGtPaint(false); }, 0); } catch (e) {}   // v2103
   try { bgBoardScPaint(); } catch (e) {}   // v2106
   try { _bgStWatch(); bgSettleTilesDress(); } catch (e) {}   // v2109
@@ -89541,7 +89626,11 @@ async function t2SetPlayerHcp(playerId, hcp) {
 // This takes the form's players, matches them to the event roster by name, and
 // writes any changed handicap through t2SetPlayerHcp (which in turn pushes it into
 // every launched, unfinished round). Only writes when the number actually changed.
-async function t2SyncSetupHcpsToEvent(tid, setupPlayers) {
+/* v2253: card = the live round's players / tees / pars BEFORE the edit (live-edit callers only). On a live event card the
+   box holds the COURSE handicap, not the index -- the auto-save wrote Rolo's 23 over his 19 index (Kevin 11 over 9,
+   Tyler 6 over 4) the moment Kevin opened the round's settings. A box that shows the card's own number back is not a
+   change; a new number becomes the index that plays to it on his tee. */
+async function t2SyncSetupHcpsToEvent(tid, setupPlayers, card) {
   try {
     if (!tid || !supa || !Array.isArray(setupPlayers) || !setupPlayers.length) return 0;
     const ev = await t2GetPlayers(tid).catch(() => []);
@@ -89557,8 +89646,18 @@ async function t2SyncSetupHcpsToEvent(tid, setupPlayers) {
             : (sp.baseHcp != null && !isNaN(Number(sp.baseHcp))) ? Number(sp.baseHcp)
             : (sp.hcp != null && !isNaN(Number(sp.hcp))) ? Number(sp.hcp) : null;
       if (v == null) continue;
-      v = t2ClampHcp(v);
       const cur = (tp.handicap != null && tp.handicap !== '') ? t2ClampHcp(tp.handicap) : null;
+      const _cps = (card && Array.isArray(card.players)) ? card.players : null;
+      if (_cps) {
+        const cp = _cps.find(x => x && ((sp.id && x.id === sp.id) || _t2NameKey(x.name || '') === _t2NameKey(sp.name)));
+        if (!cp) continue;
+        const _curCh = Math.round(Number(cp.rawHcp != null ? cp.rawHcp : cp.hcp) || 0);
+        if (Math.round(v) === _curCh) continue;
+        let _nx = null; try { _nx = _t2IndexForCourseHcp(Math.round(v), cp.teeLabel, card.tees, card.pars, cp.name); } catch (e) { _nx = null; }
+        if (_nx == null) continue;
+        v = _nx;
+      } else if (cur != null && Math.round(cur) === Math.round(v) && Math.round(v) === v) continue;   // v2253: the form showed the index rounded (18.6 as 19) -- not a change
+      v = t2ClampHcp(v);
       if (cur === v) continue;
       try { if (await t2SetPlayerHcp(tp.id, v)) n++; } catch (e) {}
     }
@@ -89581,9 +89680,21 @@ async function t2PushHcpToLiveRounds(playerId, hcp) {
       if (!g || g.finishedAt || !Array.isArray(g.players)) continue;
       const p = g.players.find(x => x && x.t2pid === playerId);
       if (!p) continue;
-      const h = Math.round(Number(hcp));
-      if (p.hcp === h && p.rawHcp === h && p.baseHcp === h) continue;
-      p.hcp = h; p.rawHcp = h; p.baseHcp = h;
+      /* v2253 (Tyler 12/11): this wrote the INDEX straight onto the card as hcp = rawHcp = baseHcp -- no tee, and no
+         off-the-low. One edit on Group 1's card put Rolo, Kevin and Tyler back on full handicaps (23 / 11 / 6) while
+         Group 2 stayed off the low. The index now becomes the course handicap off his tee, and the card's rules
+         (allowance %, off the low man of the field) are applied to the whole card again. */
+      const _ix = Number(hcp);
+      let h = Math.round(_ix);
+      try { h = _t2CourseHcpAtLaunch(_ix, p.teeLabel, g.tees, g.pars, p.name); } catch (e) {}
+      if (p.rawHcp === h && p.eventIndex === _ix) continue;
+      p.rawHcp = h; p.eventIndex = _ix;
+      try {
+        const _r = g.hcpRules || {};
+        const _pct = _r.noHandicaps ? 0 : (_r.pct != null ? (Number(_r.pct) || 0) : 100);
+        const _bo = bgApplyHcpBasis(g.players.map(x => Number(x && (x.rawHcp != null ? x.rawHcp : x.hcp)) || 0), _r.basis, _pct, !!_r.noHandicaps, _r.fieldLow || null);
+        g.players.forEach((x, i) => { if (!x) return; x.baseHcp = _bo[i].base; x.hcp = _bo[i].hcp; });
+      } catch (e) { p.hcp = h; p.baseHcp = h; }
       try { state._configEditedAt = Date.now(); } catch (e) {}   // local players win the merge for 60s
       try { await bgT2SaveRoundPatch(g, { players: g.players }); } catch (e) {}   // v1998 (05 F-2): the commissioner is rarely on the cart he is editing
       try { if (state.game && state.game.code === code) renderScoreEntry(); } catch (e) {}
@@ -97790,6 +97901,7 @@ async function openT2AddPlayerPicker(t, onDone, known) {
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><h2 style="margin:0;flex:1;min-width:0">Add players</h2><span id="t2ap-count" class="t2ap-count"></span><button class="bg-btn bg-btn--ghost bg-btn--icon" id="t2ap-x" aria-label="Close" style="line-height:1">✕</button></div>' +
     '<p class="help-text bg-hide-searching" style="margin:0 0 8px">Tap a player to add them — tap again to take them off. Saved as you go.</p>' +
     '<input type="text" id="t2ap-search" data-no-draft placeholder="🔍 Search users…" autocomplete="off" style="width:100%;margin-bottom:8px">' +   /* v1924: data-no-draft -- a search box always starts empty */
+    '<div id="t2ap-scope" style="display:flex;gap:6px;margin-bottom:8px"><button type="button" class="bg-btn bg-btn--sm small" data-sc="friends" style="flex:1">⭐ Friends</button><button type="button" class="bg-btn bg-btn--sm small" data-sc="all" style="flex:1">All users</button></div>' +   /* v2253 (Kevin): the Friends / All users switch the round picker has */
     '<div id="t2ap-rows" style="flex:1;overflow-y:auto;min-height:60px"></div>' +
     '<div class="actions" style="margin-top:10px"><button class="bg-btn" id="t2ap-guest" style="flex:1">+ Guest</button><button id="t2ap-done" class="bg-btn bg-btn--primary primary" style="flex:2">Done</button></div></div>';
   document.body.appendChild(ov);
@@ -97834,7 +97946,7 @@ async function openT2AddPlayerPicker(t, onDone, known) {
       crewAvatarHtml(r, false) +
       '<div style="flex:1;min-width:0;overflow:hidden"><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500">' + t2esc(r.name) + guestPillHtml(r.name, r) + testPillHtml(r.name) + (h != null && h !== '' ? ' <span class="small-text" style="color:var(--text-muted)">(HCP ' + h + ')</span>' : '') + '</div></div>' +
       checkHtml(isOn(r.name)) + '</div>';
-  }).join('') : (_loading ? '<div class="help-text" style="padding:8px 2px">Loading players…</div>' : '<div class="help-text" style="padding:8px 2px">No one matches — use “+ Guest”.</div>');
+  }).join('') : (_loading ? '<div class="help-text" style="padding:8px 2px">Loading players…</div>' : ((_scope === 'friends' && !curQ()) ? '<div class="help-text" style="padding:8px 2px">No friends here yet — tap <b>All users</b>, search, or use “+ Guest”.</div>' : '<div class="help-text" style="padding:8px 2px">No one matches — use “+ Guest”.</div>'));
   // v1962: repaint ONE row (the tapped one) instead of the whole list.
   const paintRow = (name) => {
     try {
@@ -97846,9 +97958,21 @@ async function openT2AddPlayerPicker(t, onDone, known) {
     } catch (e) {}
   };
   const curQ = () => { const sv = ov.querySelector('#t2ap-search'); return sv ? sv.value.trim().toLowerCase() : ''; };
+  /* v2253 (Kevin 12/11: "in tournament there is no friends button when selecting players ... it makes it much easier just
+     to click on the people you play with a lot than trying to scroll through everybody"). Same switch and same remembered
+     choice as the round's Bad Golf Users picker. Friends = your accepted friends, you, and whoever is already in the event;
+     a search always looks through everybody. */
+  let _scope = 'friends', _fset = null;
+  try { _scope = window._rosterPickFilter || localStorage.getItem('golf:roster-pick-filter') || 'friends'; } catch (e) { _scope = 'friends'; }
+  if (_scope !== 'all') _scope = 'friends';
+  const paintScope = () => { try { ov.querySelectorAll('#t2ap-scope [data-sc]').forEach(b => b.classList.toggle('primary', b.getAttribute('data-sc') === _scope)); } catch (e) {} };
+  const inScope = (r) => {
+    if (_scope !== 'friends' || !_fset || !_fset.size) return true;
+    try { const nk = normalizeNameSegment(String(r.name || '')); return _fset.has(nk) || !!inEvent(r.name); } catch (e) { return true; }
+  };
   const paint = () => {
     const q = curQ();
-    const arr = q ? list.filter(r => (r.name || '').toLowerCase().includes(q)) : list;
+    const arr = q ? list.filter(r => (r.name || '').toLowerCase().includes(q)) : list.filter(inScope);
     const st = rowsEl.scrollTop; rowsEl.innerHTML = rowHtml(arr); rowsEl.scrollTop = st; wire(); paintCount();
   };
   const _od = (typeof t2IsOneDay === 'function') && t2IsOneDay(t);
@@ -97891,6 +98015,15 @@ async function openT2AddPlayerPicker(t, onDone, known) {
     });
   };
   const wire = () => { rowsEl.querySelectorAll('.t2ap-row').forEach(row => row.onclick = () => toggle(row.getAttribute('data-name'), row.getAttribute('data-hcp'))); };
+  try {   // v2253: Friends / All users
+    ov.querySelectorAll('#t2ap-scope [data-sc]').forEach(b => b.onclick = () => {
+      _scope = b.getAttribute('data-sc') === 'all' ? 'all' : 'friends';
+      try { window._rosterPickFilter = _scope; localStorage.setItem('golf:roster-pick-filter', _scope); } catch (e) {}
+      paintScope(); rowsEl.scrollTop = 0; paint();
+    });
+    paintScope();
+    (async () => { try { _fset = (typeof bgRosterFriendSet === 'function') ? await bgRosterFriendSet() : null; if (document.body.contains(ov)) paint(); } catch (e) {} })();
+  } catch (e) {}
   paint();
   { const search = ov.querySelector('#t2ap-search'); let _st = null; if (search) search.oninput = () => { clearTimeout(_st); _st = setTimeout(paint, 120); }; }   // v1962: debounced
   const gb = ov.querySelector('#t2ap-guest'); if (gb) gb.onclick = async () => {
@@ -98644,6 +98777,11 @@ async function t2ResyncLaunchedGroupsForDay(t, dayId, dayNumber, kind, onlyGroup
       }
       if (changed) {
         g.updatedAt = Date.now();
+        /* v2253 (Tyler 12/11: "Kevin set up a 1v1 quota match vs me and the same vs Roland but only Roland's showed up").
+           The save merged with the cloud copy first, and the cloud wins on games / groupGames unless THIS phone has just
+           edited settings -- so a commissioner adding a bet to a cart he is not scoring had his edit thrown away by the
+           card's own old copy. This IS a settings edit. */
+        try { state._configEditedAt = Date.now(); } catch (e) {}
         const ok = await saveGame(g);
         if (ok) result.updated++;
       }
@@ -99061,6 +99199,29 @@ function _t2CourseHcpAtLaunch(index, teeLabel, tees, pars, name) {
     return (typeof ch === 'number' && isFinite(ch)) ? ch : bgHcpRound(nine ? idx / 2 : idx);
   } catch (e) { return Math.round(Number(index) || 0); }
 }
+/* v2253: the inverse of _t2CourseHcpAtLaunch -- the handicap INDEX (one decimal) that plays to course handicap `ch`
+   on this player's tee. A number typed on a live event card is a course handicap; the event list stores the index. */
+function _t2IndexForCourseHcp(ch, teeLabel, tees, pars, name) {
+  try {
+    const target = Math.round(Number(ch)); if (!isFinite(target)) return null;
+    const f = x => _t2CourseHcpAtLaunch(x, teeLabel, tees, pars, name);
+    let x = target;
+    try {
+      const list = Array.isArray(tees) ? tees : [];
+      const te = list.find(t => t && t.label === teeLabel) || (list.length === 1 ? list[0] : null);
+      const gender = (typeof bgSetupGender === 'function') ? bgSetupGender(name) : 'M';
+      const rs = te ? pickTeeRS(te, gender) : null;
+      const nH = (Array.isArray(pars) ? pars.filter(v => v != null).length : 18) || 18;
+      const par = (pars || []).reduce((a, b) => a + (Number(b) || 0), 0);
+      if (rs && rs.slope && rs.rating != null) x = (target - (Number(rs.rating) - par)) * 113 / Number(rs.slope) * (nH === 9 ? 2 : 1);
+      else if (nH === 9) x = target * 2;
+    } catch (e) {}
+    x = Math.round(x * 10) / 10;
+    for (let i = 0; i < 60 && f(x) < target; i++) x = Math.round((x + 0.1) * 10) / 10;
+    for (let i = 0; i < 60 && f(x) > target; i++) x = Math.round((x - 0.1) * 10) / 10;
+    return f(x) === target ? x : target;
+  } catch (e) { return null; }
+}
 async function t2LaunchDayRounds(courseId) {
   document.getElementById('t2-course-modal').classList.remove('show');
   const ctx = _t2StartCtx; _t2StartCtx = null;
@@ -99225,6 +99386,29 @@ async function t2LaunchDayRounds(courseId) {
   let _fieldKeys = null;    // v2058: everyone still on the event roster, for the group-games remap
   try { _fieldKeys = new Set((players || []).map(p => normalizeNameSegment(String((p && p.display_name) || ''))).filter(Boolean)); } catch (e) { _fieldKeys = null; }
   const _noFitGroups = [];  // v1802 (H6): carts whose size breaks one of the day's games
+  /* v2253 (Tyler 12/11): "Kevin selected to play off the lowest handicap ... Rich and Roland were the same handicap but
+     with Roland on Blue and Rich on White it made a 10 stroke difference." Off the low man is measured against the
+     lowest course handicap in the WHOLE FIELD for the day (every group, launched or not, each off his own tee), not
+     each cart's own low man. Stamped on every card as hcpRules.fieldLow so a later edit, a handicap fix or a late
+     player uses the same number. */
+  let _t2FieldLow = null;
+  try {
+    const _r0 = _t2DayHcpRules(t, ctx.dayNumber, pars) || {};
+    if (!_r0.noHandicaps && _r0.basis === 'lowest' && !(typeof t2IsBracket === 'function' && t2IsBracket(t))) {
+      let _memAll = {}; try { _memAll = await t2GetMembersForGroups(groups); } catch (e) { _memAll = {}; }
+      const _chs = [];
+      Object.keys(_memAll || {}).forEach(gid => (_memAll[gid] || []).forEach(m => {
+        try {
+          const tp = pById[m.tournament_player_id]; if (!tp) return;
+          const _ix = parseFloat(tp.handicap);
+          const _tl = dayTees[m.tournament_player_id] || (tees.length === 1 ? tees[0].label : null);
+          const ch = _t2CourseHcpAtLaunch(isFinite(_ix) ? _ix : 0, _tl, tees, pars, tp.display_name);
+          if (isFinite(Number(ch))) _chs.push(Number(ch));
+        } catch (e) {}
+      }));
+      if (_chs.length) _t2FieldLow = { ch: Math.min.apply(null, _chs), n: _chs.length };
+    }
+  } catch (e) { _t2FieldLow = null; }
   for (const grp of _eligibleGroups) {
     const mem = (_membersByGroupForLaunch[grp.id] || []).slice();
     mem.sort((a, b) => (a.slot || 0) - (b.slot || 0));
@@ -99261,10 +99445,11 @@ async function t2LaunchDayRounds(courseId) {
     let _dayRules = _t2DayHcpRules(t, ctx.dayNumber, pars);
     // v1155: a gross bracket plays every game on the cart with no strokes.
     try { if (t2IsBracket(t) && bgBracketCfg(t).handicaps === false) _dayRules = Object.assign({}, _dayRules || {}, { noHandicaps: true }); } catch (e) {}
+    if (_t2FieldLow && _dayRules && _dayRules.basis === 'lowest' && !_dayRules.noHandicaps) _dayRules = Object.assign({}, _dayRules, { fieldLow: { ch: _t2FieldLow.ch, n: _t2FieldLow.n } });   // v2253
     (function () {
       const _pct = _dayRules.noHandicaps ? 0 : (_dayRules.pct != null ? (Number(_dayRules.pct) || 0) : 100);
       // v2002 (DECISIONS "Lowest" basis): WHS order, the same helper gatherSetup uses.
-      const _bo = bgApplyHcpBasis(gp.map(p => p.hcp), _dayRules.basis, _pct, !!_dayRules.noHandicaps);
+      const _bo = bgApplyHcpBasis(gp.map(p => p.hcp), _dayRules.basis, _pct, !!_dayRules.noHandicaps, _dayRules.fieldLow || null);   // v2253: the field's low man
       gp.forEach((p, i) => {
         p.baseHcp = _bo[i].base;
         p.hcp = _bo[i].hcp;
@@ -100795,22 +100980,9 @@ function t2LateAddRefusal(g) {
 function t2LateBuildPlayer(t, g, tp) {
   const parts = String((tp && tp.display_name) || 'Player').trim().split(/\s+/);
   const first = parts[0] || 'Player', last = parts.slice(1).join(' ') || '';
-  const h = Math.round(parseFloat(tp && tp.handicap) || 0);
+  const _ixRaw = parseFloat(tp && tp.handicap); const _ix = isFinite(_ixRaw) ? _ixRaw : 0;
   const rules = g.hcpRules || {};
   const pct = rules.noHandicaps ? 0 : (rules.pct != null ? (Number(rules.pct) || 0) : 100);
-  let base = h, hcp = h;
-  try {
-    if (!rules.noHandicaps && rules.basis === 'lowest') {
-      // off the low man: measured against the card's raw handicaps; the players already on the
-      // card keep the strokes they started with.
-      const raws = (g.players || []).map(p => Number(p && p.rawHcp) || 0).concat([h]);
-      const bo = bgApplyHcpBasis(raws, 'lowest', pct, false);
-      base = bo[bo.length - 1].base; hcp = bo[bo.length - 1].hcp;
-    } else {
-      const bo = bgApplyHcpBasis([h], rules.basis, pct, !!rules.noHandicaps);
-      base = bo[0].base; hcp = bo[0].hcp;
-    }
-  } catch (e) { base = h; hcp = h; }
   let tee = null;
   try {
     const pt = (t && t.settings && t.settings.playerTees) || {};
@@ -100825,10 +100997,24 @@ function t2LateBuildPlayer(t, g, tp) {
       if (best) tee = best;
     }
   } catch (e) { tee = null; }
+  // v2253: his course handicap off his tee (the way t2LaunchDayRounds seats everyone else -- this used the rounded index),
+  // then off the low man of the field when the day plays that way. The players already on the card keep their strokes.
+  let h = Math.round(_ix); try { h = _t2CourseHcpAtLaunch(_ix, tee, g.tees, g.pars, tp && tp.display_name); } catch (e) {}
+  let base = h, hcp = h;
+  try {
+    if (!rules.noHandicaps && rules.basis === 'lowest') {
+      const raws = (g.players || []).map(p => Number(p && p.rawHcp) || 0).concat([h]);
+      const bo = bgApplyHcpBasis(raws, 'lowest', pct, false, rules.fieldLow || null);
+      base = bo[bo.length - 1].base; hcp = bo[bo.length - 1].hcp;
+    } else {
+      const bo = bgApplyHcpBasis([h], rules.basis, pct, !!rules.noHandicaps);
+      base = bo[0].base; hcp = bo[0].hcp;
+    }
+  } catch (e) { base = h; hcp = h; }
   return {
     id: 't2p' + ((g.players || []).length) + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
     firstName: first, lastName: last, name: combineName(first, last),
-    hcp: hcp, rawHcp: h, baseHcp: base, playsGross: false,
+    hcp: hcp, rawHcp: h, baseHcp: base, eventIndex: _ix, playsGross: false,
     teeLabel: tee, uid: (tp && tp.user_id) || null, t2pid: (tp && tp.id) || null, joinedLate: true
   };
 }
@@ -117242,6 +117428,7 @@ function bgGtAll(g) {
     const gg = (g && g.groupGames) || {};
     all.forEach(T => {
       const m = /^grp:(?:u-)?([a-zA-Z]+)/.exec(String(T.key || '')); if (!m || !gg[m[1]]) return;
+      if (m[1] === 'quota' && !/^grp:(?:u-)?quota(?:-\d+)?$/.test(String(T.key || ''))) return;   // v2253: an extra Quota bet's own card ("Quota: Tyler vs Kevin") is not the group's main Quota
       const ids = gg[m[1]].participants; if (!Array.isArray(ids) || ids.length !== 2 || (g.players || []).length <= 2) return;
       const ps = ids.map(id => (g.players || []).find(p => p && p.id === id)); if (ps.some(p => !p)) return;
       let me = null; try { me = (typeof gpsResolveMyId === 'function') ? gpsResolveMyId(g) : null; } catch (e) { me = null; }
@@ -133770,7 +133957,8 @@ function applyLiveEditMerge(g, setup) {
   { const _oldR = g.hcpRules || {}; g.hcpRules = setup.hcpRules;
     // v1719: the launch stamps (hcp18 / holes / set) are not on the form; a live edit of an
     // event round used to drop them, which is how PITCH84 lost hcp18. Carry them over.
-    try { if ((g.t2 && g.t2.tournamentId) || (g.lg && g.lg.sid)) ['hcp18', 'holes', 'set'].forEach(k => { if (_oldR[k] !== undefined && g.hcpRules[k] === undefined) g.hcpRules[k] = _oldR[k]; }); } catch (e) {} }
+    try { if ((g.t2 && g.t2.tournamentId) || (g.lg && g.lg.sid)) ['hcp18', 'holes', 'set'].forEach(k => { if (_oldR[k] !== undefined && g.hcpRules[k] === undefined) g.hcpRules[k] = _oldR[k]; }); } catch (e) {}
+    try { if (g.t2 && g.t2.tournamentId && _oldR.fieldLow && g.hcpRules.basis === 'lowest' && !g.hcpRules.noHandicaps && g.hcpRules.fieldLow === undefined) g.hcpRules.fieldLow = _oldR.fieldLow; } catch (e) {} }   // v2253
   g.unranked = setup.unranked || false;
   g.trackPutts = setup.trackPutts || false;
   g.trackGirs = setup.trackGirs || false;
@@ -134008,13 +134196,14 @@ function liveEditAutoSaveNow() {
       }
     }
   } catch (e) {}
+  const _preEditCard = (function () { try { return JSON.parse(JSON.stringify({ players: g.players, tees: g.tees, pars: g.pars })); } catch (e) { return null; } })();   // v2253
   try { applyLiveEditMerge(g, setup); } catch (e) { return; }
   (async () => { try { await saveGame(g); } catch (e) { console.warn('auto-save failed', e); } })();
   // v1163: auto-save path too — only when the handicap set actually changed.
   try {
     if (g && g.t2 && g.t2.tournamentId) {
       const _sig = (setup.players || []).map(p => _t2NameKey(p.name) + '=' + (p.rawHcp != null ? p.rawHcp : (p.baseHcp != null ? p.baseHcp : p.hcp))).join('|');
-      if (_sig !== window._t2HcpSyncSig) { window._t2HcpSyncSig = _sig; t2SyncSetupHcpsToEvent(g.t2.tournamentId, setup.players).catch(() => {}); }
+      if (_sig !== window._t2HcpSyncSig) { window._t2HcpSyncSig = _sig; if (_preEditCard) t2SyncSetupHcpsToEvent(g.t2.tournamentId, setup.players, _preEditCard).catch(() => {}); }   // v2253: compared with the card as it was
     }
   } catch (e) {}
   flashAutoSaved();
@@ -135953,6 +136142,7 @@ async function init() {
 
     // Merge new config into the running round (shared with the auto-saver). Keeps
     // players + their scores intact, reuses IDs, and cleans up switched-off games.
+    const _preEditCard2 = (function () { try { return JSON.parse(JSON.stringify({ players: g.players, tees: g.tees, pars: g.pars })); } catch (e) { return null; } })();   // v2253
     applyLiveEditMerge(g, setup);
     /* v1467: a changed start hole has to MOVE the scorer, or the round re-opens on the
        old hole and the fix above looks exactly like the bug it fixed. Land on the first
@@ -135964,7 +136154,7 @@ async function init() {
       }
     } catch (e) {}
     // v1163: a handicap changed inside a tournament round is the event's handicap too.
-    try { if (g && g.t2 && g.t2.tournamentId) t2SyncSetupHcpsToEvent(g.t2.tournamentId, setup.players).catch(() => {}); } catch (e) {}
+    try { if (g && g.t2 && g.t2.tournamentId && _preEditCard2) t2SyncSetupHcpsToEvent(g.t2.tournamentId, setup.players, _preEditCard2).catch(() => {}); } catch (e) {}   // v2253
 
     // The merge above already updated state.game in memory, so the scoring screen
     // can render the new settings immediately. Return to it NOW and push the two
