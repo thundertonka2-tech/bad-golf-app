@@ -44,7 +44,7 @@ const path = require('path'), fs = require('fs');
         // 1. texted standings
         const text = await buildCombinedSettleUpText(T, pay, { allowProvisional: true }); out.texts.text = text;
         const tx = {}; const ti = text.indexOf('RESULTS'); if (ti >= 0) text.slice(ti).split('\n').slice(1).every(l => { const m = /^\s+(.+?)\s+([+\-]?\d+(?:\.\d+)?)$/.exec(l); if (!m) return false; tx[m[1]] = Number(m[2]); return true; });
-        out.surfaces.text = tx; out.notes.textProv = /PROVISIONAL/.test(text);
+        out.surfaces.text = tx; out.notes.textProv = /PROVISIONAL|(The day|Play) is over \u2014 \d+ of \d+ groups? never finished/.test(text);   // v2263 (Tyler decision 2): a past day says what is true instead of PROVISIONAL
         const flowsOf = (root) => { const f = {}; [...root.querySelectorAll('.settle-row')].forEach(r => { const a = N((r.querySelector('.from') || {}).title || (r.querySelector('.from') || {}).textContent), z = N((r.querySelector('.to') || {}).title || (r.querySelector('.to') || {}).textContent), v = num((r.querySelector('.amt') || {}).textContent); if (v == null) return; f[a] = (f[a] || 0) - v; f[z] = (f[z] || 0) + v; }); return f; };
         const etRows = (root) => { const m = {}; [...root.querySelectorAll('.bg-et-row')].forEach(r => { const nm = N((r.querySelector('.bg-et-nm') || {}).textContent); const v = num((r.querySelector('.bg-et-amt') || {}).textContent); if (nm) m[nm] = v; }); return m; };
         // 2. Event Leaderboard -- Tournament tab

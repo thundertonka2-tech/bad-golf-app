@@ -18,6 +18,10 @@ const el = doc.createElement('div'); el.id = 'bgevp'; doc.body.appendChild(el);
 const S = { tid: 'ev', key: 'k', tab: 'board', el: el, timer: null, inApp: true, data: { name: 'QA event', num_days: 1, days: [{ date: '2026-11-18', course: 'QA' }], rounds: rounds, settings: {}, photos: [] } };
 w.__setEvp(S);
 (async () => {
+  // v2263 (Tyler decision 29): the tab opens in tiles; the table these checks read is the Standard view
+  await w.__fn('_bgEvpRender')(false);
+  ok('default view is tiles (three player tiles, no table) with a Standard switch', el.querySelectorAll('.evp-lbt .bg-fs-row').length === 3 && !el.querySelector('.evp-row.lb') && !!el.querySelector('#evp-lb-view'));
+  try { w.sessionStorage.setItem('bg_evp_lb_view', 'standard'); } catch (e) {}
   await w.__fn('_bgEvpRender')(false);
   const rows = [...el.querySelectorAll('.evp-row.lb')];
   const cells = r => [...r.children].map(c => c.textContent.trim());

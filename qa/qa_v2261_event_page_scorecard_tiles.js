@@ -33,7 +33,7 @@ const { chromium } = require('playwright'), path = require('path');
       el.querySelector('#rb-sc-view').click(); await wait(60); out.std = snap();
       await _bgEvpRender(false); await wait(100); out.stdKept = snap();
       el.querySelector('#rb-sc-view').click(); await wait(60); out.back = snap();
-      S.tab = 'board'; await _bgEvpRender(false); out.board = { rows: el.querySelectorAll('.evp-row.lb').length, tiles: !!el.querySelector('#rb-sc-tiles') };
+      S.tab = 'board'; await _bgEvpRender(false); out.board = { rows: el.querySelectorAll('.evp-row.lb').length + el.querySelectorAll('.evp-lbt .bg-fs-row').length, tiles: !!el.querySelector('#rb-sc-tiles') };   // v2263: the Leaderboard's own tiles, or the table in Standard view
       S.tab = 'card'; await _bgEvpRender(false); await wait(100);
       return out;
     });
@@ -43,7 +43,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(R.std.table && !R.std.tiles && R.std.sw === 'Tiles', tag + ' Standard brings the table back', R.std);
     ok(R.stdKept.table && !R.stdKept.tiles, tag + ' the choice survives the page refreshing itself', R.stdKept);
     ok(R.back.tiles && !R.back.table, tag + ' Tiles switches back', R.back);
-    ok(R.board.rows >= 6 && !R.board.tiles, tag + ' the Leaderboard tab is unchanged', R.board);
+    ok(R.board.rows >= 5 && !R.board.tiles, tag + ' the Leaderboard tab is unchanged', R.board);
     ok(R.first.over <= 0, tag + ' the page does not drag sideways in tiles', R.first);
     ok(!errs.length, tag + ' no page errors', errs);
     if (SHOT && W === 390) await p.screenshot({ path: SHOT, type: 'jpeg', quality: 85 });
