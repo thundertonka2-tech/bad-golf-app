@@ -54,6 +54,13 @@
       _flushToken();
       try { if (window.supa && window.supa.auth && window.supa.auth.onAuthStateChange) window.supa.auth.onAuthStateChange(function () { _flushToken(); }); } catch (e) {}
       Push.addListener('registrationError', function (e) { console.warn('push reg error', e); });
+      // v2259: a finish push that arrives while the app is open -> read the round right away.
+      Push.addListener('pushNotificationReceived', function (n) {
+        try {
+          var d = (n && n.data) || {};
+          if ((d.type || '') === 'round_summary' && d.round_code && typeof window.bgOnFinishPushReceived === 'function') window.bgOnFinishPushReceived(d.round_code);
+        } catch (e) {}
+      });
       // Tapped a notification -> deep link by notification type. (v1464: the
       // wager feature was removed in v1461, so the old default branch called a
       // function that no longer exists and the tap silently did nothing. Legacy
@@ -63,6 +70,17 @@
           var data = (ev && ev.notification && ev.notification.data) || {};
           var type = data.type || '';
           var code = data.round_code || data.wager_round_code;
+          // v2259: "🏁 Kevin finished the round" -- open the results (closes the round out on a
+          // phone that still had it live). The app may still be booting, so wait for it.
+          if (type === 'round_summary' && code) {
+            var _ft = 0;
+            (function _goF() {
+              try { if (typeof window.bgOpenFinishFromPush === 'function') return window.bgOpenFinishFromPush(code); } catch (e) {}
+              if (++_ft > 30) { try { if (typeof window.openCrewRound === 'function') window.openCrewRound(code); } catch (e) {} return; }
+              setTimeout(_goF, 500);
+            })();
+            return;
+          }
           if (type === 'round_complete') {
             if (code && typeof window.openCrewRound === 'function') return window.openCrewRound(code);
             if (typeof window.switchTab === 'function') return window.switchTab('stats');
