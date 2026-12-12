@@ -62,7 +62,7 @@ const { chromium } = require('playwright'), path = require('path');
     const A = R.cards[0] || {}, B = R.cards[1] || {};
     ok(R.cards.length === 2 && A.hdTile && A.radius >= 12 && A.mon === _mon(D.d1) && A.day === _day(D.d1) && A.nm === 'Buffalo Creek Golf Club' && A.big === '7:00 AM', 'A1 ' + tag + ' event tile: green date block, name, first tee big', A);
     { const _vis = A.strip.filter(s => s.h > 0), _small = W < 360;   // v2263 (Tyler decision 16): under 360px Delete lives inside Edit
-      ok(A.strip.length === 5 && _vis.every(s => s.svg && s.h >= 50) && _vis.map(s => s.t).join() === (_small ? 'Details,Board,Chat,Edit' : 'Details,Board,Chat,Edit,Delete'), 'A2 ' + tag + (_small ? ' four icon tiles with line icons (Delete is inside Edit on small phones)' : ' five icon tiles with line icons'), A.strip); }
+      ok(A.strip.length === 5 && _vis.every(s => s.svg && s.h >= 50) && _vis.map(s => s.t).join() === (_small ? 'Details,Leaderboard,Chat,Edit' : 'Details,Leaderboard,Chat,Edit,Delete'), 'A2 ' + tag + (_small ? ' four icon tiles with line icons (Delete is inside Edit on small phones)' : ' five icon tiles with line icons'), A.strip); }
     ok(A.invite && A.invite.tile && A.invite.t === 'Invite all players' && A.invite.svg === 2 && A.invite.h >= 50, 'A3 ' + tag + ' Invite all players is a tile row', A.invite);
     ok(A.wl && A.wl.tile && /Event page/.test(A.wl.t) && /No app needed/.test(A.wl.t) && A.wl.open && A.wl.share && A.wl.h < 90, 'A4 ' + tag + ' Event page is one tile row with Open and Share', A.wl);
     ok(B.wl && B.wl.tile && /Event page/.test(B.wl.t) && /Make link/.test(B.wl.t) && B.wl.h < 90, 'A4b ' + tag + ' no link yet: the same tile row with Make link', B.wl);
@@ -87,3 +87,4 @@ const { chromium } = require('playwright'), path = require('path');
   console.log(fails.length ? ('FAILED ' + (n - fails.length) + '/' + n) : ('ALL ' + n + '/' + n + ' CHECKS PASSED'));
   process.exit(fails.length ? 1 : 0);
 })();
+// v2271 words: test-only fix -- the card strip reads "Leaderboard" (Tyler 12/12).

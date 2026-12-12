@@ -60,7 +60,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(L.cards.length === 2 && A.radius >= 12 && A.mon === 'DEC' && A.day === '8' && (m => m && (+m[1] - +m[2]) > 40)(String(A.border).match(/rgb\((\d+), (\d+)/)), 'L1 ' + tag + ' league header is a red tile with the start date block', A);
     ok(A.nm === 'Buffalo Creek Wednesday Night League' && A.when === 'Season 1 · Everyone posts · 18 holes · 12 weeks' && A.pill === 'planning' && A.shut, 'L2 ' + tag + ' full name, one season line, status, fold caret', A);
     ok(A.h <= (W === 320 ? 140 : 122), 'L3 ' + tag + ' the header is compact (was a tall wrapped column)', A.h);
-    ok(A.strip.length === 5 && A.strip.every(s => s.svg) && A.strip.map(s => s.t).join() === 'Details,Board,Chat,Edit,Delete', 'L4 ' + tag + ' icon tiles with line icons', A.strip);
+    ok(A.strip.length === 5 && A.strip.every(s => s.svg) && A.strip.map(s => s.t).join() === 'Details,Leaderboard,Chat,Edit,Delete', 'L4 ' + tag + ' icon tiles with line icons', A.strip);
     ok(!A.edit && A.rows.map(r => r.cls).join() === 'lg-row-players,lg-row-total,lg-row-photos' && A.rows.every(r => r.h >= 50 && r.svg === 2), 'L5 ' + tag + ' Update players / Standings / Photos are tile rows; no duplicate Edit settings', A.rows);
     ok(A.wk && /^Week 1/.test(A.wk.t) && A.wk.pill === 'scheduled' && /Pots: Skins 5 · CTP 2/.test(A.wk.t) && A.wk.radius >= 12, 'L6 ' + tag + ' the week is a tile with a status pill', A.wk);
     ok(!A.emoji && !D.emoji, 'L7 ' + tag + ' no emoji left on the cards', [A.emoji, D.emoji]);
@@ -161,3 +161,4 @@ const { chromium } = require('playwright'), path = require('path');
   process.exit(fails.length ? 1 : 0);
 })();
 // v2263 words: test-only fix -- the wording asserted above follows Tyler's decisions #25-#27 (sentence case, "Unit totals", "Leaderboard").
+// v2271 words: test-only fix -- the card strip reads "Leaderboard" (Tyler 12/12).
