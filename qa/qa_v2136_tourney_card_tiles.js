@@ -8,19 +8,24 @@ const { chromium } = require('playwright'), path = require('path');
   const FILE = path.resolve(process.argv[2] || 'golf-app.html');
   const b = await chromium.launch(); const fails = []; let n = 0;
   const ok = (c, name, d) => { n++; if (!c) fails.push(name + (d !== undefined ? '   ' + JSON.stringify(d).slice(0, 900) : '')); };
+  // v2260 QA (test only): the play dates were fixed (12/6, 12/12, 12/13). Once 12/6 had passed the upcoming event sorted
+  // AFTER the live one and every "first card / second card" check read the wrong card. Dates now follow today.
+  const _ymd = k => { const d = new Date(); d.setDate(d.getDate() + k); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const D = { d1: _ymd(3), d21: _ymd(9), d22: _ymd(10) };
+  const _mon = s => new Date(s + 'T12:00:00').toLocaleDateString('en-US', { month: 'short' }).toUpperCase(), _day = s => String(+s.slice(8));
   for (const [W, dark] of [[390, false], [320, true]]) {
     const tag = W + 'px' + (dark ? ' dark' : '');
     const ctx = await b.newContext({ viewport: { width: W, height: 900 }, isMobile: !process.env.QA_DESK, hasTouch: !process.env.QA_DESK }); await ctx.route(/supabase\.co/, r => r.abort());
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
     await p.goto('file://' + FILE); await p.waitForTimeout(2300);
     await p.addStyleTag({ content: '#edit-name-modal,#auth-modal{display:none!important}' });
-    await p.evaluate(async (dark) => {
+    await p.evaluate(async ([dark, D]) => {
       if (dark) document.documentElement.setAttribute('data-theme', 'dark');
       _authUser = { id: 'me' }; isSignedIn = () => true; supa = {}; try { localStorage.setItem(KEY_ME, 'Tyler OConnor'); } catch (e) {}
       const EV = [
         { id: 'e1', name: 'Buffalo Creek Golf Club', status: 'scheduled', num_days: 1, created_at: '2026-12-01T10:00:00Z', created_by: 'me', commissioner_id: 'me', settings: { pageKey: 'ABCDEFGHJKLMNP' } },
         { id: 'e2', name: 'Kerbo Weekend', status: 'live', num_days: 2, created_at: '2026-11-20T10:00:00Z', created_by: 'me', commissioner_id: 'me', settings: {} } ];
-      const DAYS = [{ id: 'd1', tournament_id: 'e1', day_number: 1, play_date: '2026-12-06', status: 'scheduled' }, { id: 'd21', tournament_id: 'e2', day_number: 1, play_date: '2026-12-12', status: 'complete' }, { id: 'd22', tournament_id: 'e2', day_number: 2, play_date: '2026-12-13', status: 'scheduled' }];
+      const DAYS = [{ id: 'd1', tournament_id: 'e1', day_number: 1, play_date: D.d1, status: 'scheduled' }, { id: 'd21', tournament_id: 'e2', day_number: 1, play_date: D.d21, status: 'complete' }, { id: 'd22', tournament_id: 'e2', day_number: 2, play_date: D.d22, status: 'scheduled' }];
       t2ListMine = async () => EV.map(x => Object.assign({}, x)); getEventImgs = async () => ({});
       _bgRead = async () => ({ ok: true, data: DAYS.map(x => Object.assign({}, x)) });
       t2CanManage = () => true; try { t2AllGroupsFinished = async () => false; } catch (e) {}
@@ -35,7 +40,7 @@ const { chromium } = require('playwright'), path = require('path');
       window._t2Expanded = new Set(['e1', 'e2']); window._t2UserCollapsed = new Set(); window._t2GrpOpen = {}; window._t2ShowPast = true;
       try { switchTab('tourneys'); } catch (e) {}
       await Promise.race([renderT2List(), new Promise(r => setTimeout(r, 6000))]); await new Promise(r => setTimeout(r, 600));
-    }, dark);
+    }, [dark, D]);
     await p.waitForFunction(() => document.querySelectorAll('#t2-list .bg-t2x').length === 2 && document.querySelectorAll('#t2-list details.bg-t2x-g').length >= 3, null, { timeout: 15000 }).catch(() => {});
     const R = await p.evaluate(() => {
       const N = s => String(s || '').replace(/\s+/g, ' ').trim(); const host = document.getElementById('t2-list'); const hr = host.getBoundingClientRect();
@@ -55,7 +60,7 @@ const { chromium } = require('playwright'), path = require('path');
       return { cards: cards.map(one), over: document.documentElement.scrollWidth > innerWidth + 1 };
     });
     const A = R.cards[0] || {}, B = R.cards[1] || {};
-    ok(R.cards.length === 2 && A.hdTile && A.radius >= 12 && A.mon === 'DEC' && A.day === '6' && A.nm === 'Buffalo Creek Golf Club' && A.big === '7:00 AM', 'A1 ' + tag + ' event tile: green date block, name, first tee big', A);
+    ok(R.cards.length === 2 && A.hdTile && A.radius >= 12 && A.mon === _mon(D.d1) && A.day === _day(D.d1) && A.nm === 'Buffalo Creek Golf Club' && A.big === '7:00 AM', 'A1 ' + tag + ' event tile: green date block, name, first tee big', A);
     ok(A.strip.length === 5 && A.strip.every(s => s.svg && s.h >= 50) && A.strip.map(s => s.t).join() === 'Details,Board,Chat,Edit,Delete', 'A2 ' + tag + ' five icon tiles with line icons', A.strip);
     ok(A.invite && A.invite.tile && A.invite.t === 'Invite all players' && A.invite.svg === 2 && A.invite.h >= 50, 'A3 ' + tag + ' Invite all players is a tile row', A.invite);
     ok(A.wl && A.wl.tile && /Event page/.test(A.wl.t) && /No app needed/.test(A.wl.t) && A.wl.open && A.wl.share && A.wl.h < 90, 'A4 ' + tag + ' Event page is one tile row with Open and Share', A.wl);
@@ -65,7 +70,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(A.groups[0].big === '7:00 AM' && A.groups[1].big === '7:10 AM', 'B2 ' + tag + ' tee time big on each group', A.groups.map(g => g.big));
     ok(A.groups[0].av === 3 && A.groups[0].names === 'Tyler OConnor · Josh Varnado · Steve Miller' && /Your group/.test(A.groups[0].t), 'B3 ' + tag + ' picture circles plus full names', A.groups[0]);
     ok(A.start && A.collapse, 'B4 ' + tag + ' Start tournament and Collapse still there', A);
-    ok(B.lbl === 'Days' && B.days.length === 2 && B.days[0].t === 'Day 1' && B.days[0].date === '12' && /Live/.test(B.days[0].pill) && B.days[1].date === '13' && /Scheduled/.test(B.days[1].pill) && B.days[1].big === '9:00 AM', 'C1 ' + tag + ' multi-day: day tiles with date, status, first tee', B.days);
+    ok(B.lbl === 'Days' && B.days.length === 2 && B.days[0].t === 'Day 1' && B.days[0].date === _day(D.d21) && /Live/.test(B.days[0].pill) && B.days[1].date === _day(D.d22) && /Scheduled/.test(B.days[1].pill) && B.days[1].big === '9:00 AM', 'C1 ' + tag + ' multi-day: day tiles with date, status, first tee', B.days);
     const g = B.groups; const fin = g.find(x => /Group 1/.test(x.t) && /Finished/.test(x.t)), live = g.find(x => /Group 2/.test(x.t));
     ok(fin && fin.big === '84 Gross' && live && live.big === '12 Hole', 'C2 ' + tag + ' finished group shows my gross; a group out there shows the hole it is on', g.map(x => [x.t, x.big]));
     ok(A.clip === 0 && B.clip === 0 && !R.over, 'D1 ' + tag + ' nothing runs off the screen', { a: A.clip, b: B.clip, over: R.over });

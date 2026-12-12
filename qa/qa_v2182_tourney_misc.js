@@ -47,7 +47,7 @@ const L = require('./qa_v2179_tourney_lib.js'); const S = require('./qa_v2179_to
     ok(r.rows.length === 8 && r.rows.every(x => x.includes('Tied — entries returned')) && /Tournament prize pool Tied — entries returned/.test(r.tiles), 'Q15 tied cup: the Tournament prize pool reads "Tied — entries returned" (table and tiles)', r); }
   { const { r } = await run('evB', 390, false, bdFn);
     const ram = r.rows.find(x => x[0] === 'Rambo') || [];
-    ok(ram[ram.length - 1] === '+51', 'Known: provisional evB Per-game breakdown Total for Rambo = +51 (Unit totals), was +50', ram); }
+    ok(ram[ram.length - 1] === '+40', 'Known: evB Per-game breakdown Total for Rambo = +40 (Unit totals; +51 before v2260, when the Quota pool never settled on a past day with a cart stuck at 9)', ram); }
   // Q16a
   { const { r } = await run('evA', 390, false, `_t2Current = T; t2CanManage = () => true; const st = showToast; showToast = () => {}; await openT2DayConfig(1); await wait(1500); let s = null; try { s = gatherSetup(); } catch (e) {} showToast = st;
       return { holes: s && s.games && s.games.ctp && s.games.ctp.holes, shown: [...document.querySelectorAll('#ctp-holes-row .junk-chip')].filter(c => c.style.display !== 'none').length };`);

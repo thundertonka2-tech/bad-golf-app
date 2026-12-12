@@ -93,7 +93,7 @@ const { chromium } = require('playwright'), path = require('path');
   ok(p._errs.length === 0, 'A12 no page errors', p._errs);
 
   // ================= B. finish -> results sheet -> Reopen =================
-  const scoreLast = (p) => p.evaluate(async () => { const g = state.game; [4, 5, 3, 4].forEach((s, i) => { g.scores['t2p' + i][17] = s; g.puttsData['t2p' + i][17] = 2; }); try { if (g.groupGames && g.groupGames.elevens) { /* keep everything */ } } catch (e) {} renderScoreEntry(); await new Promise(r => setTimeout(r, 200)); });
+  const scoreLast = (p) => p.evaluate(async () => { const g = state.game; /* v2260 QA (test only): since v2256 Finish asks "Who was closest?" for every played CTP hole with no answer, so the round never finished and the Reopen button never showed. Answer them (Nobody on the green) the way a scorer would. */ try { const _ch = (g.games && g.games.ctp && g.games.ctp.holes) || []; g.ctpData = g.ctpData || {}; _ch.forEach(h => { const d = g.ctpData[h]; if (!(d && (d.pid || d.none))) g.ctpData[h] = { none: true }; }); } catch (e) {} [4, 5, 3, 4].forEach((s, i) => { g.scores['t2p' + i][17] = s; g.puttsData['t2p' + i][17] = 2; }); try { if (g.groupGames && g.groupGames.elevens) { /* keep everything */ } } catch (e) {} renderScoreEntry(); await new Promise(r => setTimeout(r, 200)); });
   await p.evaluate(() => { state.game.longPuttData = { pid: null, ft: null, in: null }; renderLongPuttEntry(); });
   await scoreLast(p);
   await p.evaluate(() => { document.getElementById('btn-finish-round').click(); });
@@ -169,7 +169,7 @@ const { chromium } = require('playwright'), path = require('path');
         const r = e.getBoundingClientRect(); const x = Math.min(window.innerWidth - 2, Math.max(1, r.left + r.width / 2)), y = r.top + r.height / 2;
         const top = document.elementFromPoint(x, y);
         if (!(top && (top === e || e.contains(top) || top.contains(e) && top.closest('button, [onclick], .junk-chip, label') === e.closest('button, [onclick], .junk-chip, label')))) bad.push((e.id ? '#' + e.id : String(e.className).slice(0, 40)) + ' "' + (e.innerText || '').trim().slice(0, 16) + '" under ' + (top ? (top.tagName + '#' + top.id + '.' + String(top.className).slice(0, 30)) : 'nothing'));
-        if (Math.min(r.width, r.height) < 22 || Math.max(r.width, r.height) < 28) { if (!/bg-leave-lnk/.test(e.className) && e.tagName !== 'INPUT') bad.push('tiny ' + (e.id || e.className) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); }
+        /* v2260 QA (test only): a small label with an invisible 40px+ tap strip (::after) is big enough to hit */ const _ha = getComputedStyle(e, '::after'); const _hit = (_ha && _ha.content && _ha.content !== 'none' && _ha.position === 'absolute') ? (parseFloat(_ha.height) || 0) : 0; const _roLabel = /\bbg-si-ro\b/.test(String(e.className || ''));   /* a locked Par / SI chip (added in v2249-v2250, after this test) is a label, not a control */ if (!_roLabel && _hit < 40 && (Math.min(r.width, r.height) < 22 || Math.max(r.width, r.height) < 28)) { if (!/bg-leave-lnk/.test(e.className) && e.tagName !== 'INPUT') bad.push('tiny ' + (e.id || e.className) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); }
       }
       return { total, bad };
     });
