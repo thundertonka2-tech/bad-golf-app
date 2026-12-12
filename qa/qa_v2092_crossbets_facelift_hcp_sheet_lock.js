@@ -140,7 +140,7 @@ const { chromium } = require('playwright'), path = require('path');
     const p = await mk(390, 'dark'); await openXb(p, { empty: true, player: true }); const S = await xs(p);
     ok(/No cross bets set for this day yet/.test(S.empty) && S.bets.length === 0, 'B26 an event with no cross bets says so in the card', S.empty);
     const sub = await p.evaluate(() => document.querySelector('#t2-xbets-ov .bg-xb-sub').innerText);
-    ok(/between you and players in other groups/.test(sub), 'B27 a player (not the commissioner) gets the player wording', sub);
+    ok(/between players in different groups/.test(sub), 'B27 a player (not the commissioner) reads the same line as the organizer (v2263: any player sets bets between any players)', sub);
     await tapIn(p, pl('Kevin Wells')); await tapIn(p, '#t2xb-save'); await p.waitForTimeout(400);
     const R = await p.evaluate(() => window.__rpc.slice()); const add = R.find(r => r[0] === 'bg_t2_crossbets_add');
     ok(!!add && add[1].p_bets.length === 1 && add[1].p_bets[0].kind === 'match' && Number(add[1].p_bets[0].value) === 5 && add[1].p_bets[0].net === true, 'B28 the default bet (Match play, 5, net) saves in two taps', add && add[1].p_bets);
