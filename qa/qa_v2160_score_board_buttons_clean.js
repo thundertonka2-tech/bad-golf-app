@@ -35,7 +35,7 @@ const { chromium } = require('playwright'), path = require('path');
     }, dark);
     ok(R.emoji.length === 0, 'A ' + tag + ' no emoji left on the Board buttons', R.emoji);
     const L = Object.fromEntries(R.look.map(x => [x.id, x]));
-    ok(L['btn-bets-breakdown'].t === 'Game Totals' && L['btn-text-settle'].t === 'Text Final Standings' && L['btn-board-edit-settings'].t === 'Edit round settings' && L['btn-board-edit-scorecard'].t === 'Edit scorecard' && L['btn-finish-round'].t === 'Finish round', 'B ' + tag + ' plain labels, including one set by code later', R.look);
+    ok(L['btn-bets-breakdown'].t === 'Unit totals' && L['btn-text-settle'].t === 'Text final standings' && L['btn-board-edit-settings'].t === 'Edit round settings' && L['btn-board-edit-scorecard'].t === 'Edit scorecard' && L['btn-finish-round'].t === 'Finish round', 'B ' + tag + ' plain labels, including one set by code later', R.look);
     ok(R.look.filter(x => !x.hidden).every(x => x.r >= 12 && x.h >= 46), 'C ' + tag + ' tile look: 14px corners, 48px', R.look);
     ok(R.iconOnly !== '' && R.iconOnly != null, 'D ' + tag + ' an icon-only button keeps its icon', R.iconOnly);
     if (W === 390) await p.evaluate(() => { switchTab('board'); document.getElementById('btn-bets-breakdown').scrollIntoView({ block: 'start' }); });
@@ -47,3 +47,4 @@ const { chromium } = require('playwright'), path = require('path');
   fails.forEach(f => console.log('  FAIL  ' + f));
   console.log((fails.length ? 'FAILED ' : 'PASSED ') + (n - fails.length) + '/' + n); process.exit(fails.length ? 1 : 0);
 })();
+// v2263 words: test-only fix -- the wording asserted above follows Tyler's decisions #25-#27 (sentence case, "Unit totals", "Leaderboard").

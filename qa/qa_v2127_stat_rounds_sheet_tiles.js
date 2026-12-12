@@ -25,7 +25,7 @@ const { chromium } = require('playwright'), path = require('path');
       let opened = null; bgOpenPastRound = (c) => { opened = c; };
       const read = () => { const ov = document.getElementById('stat-rounds-ov'); const sheet = ov.firstElementChild; const Rc = e => e.getBoundingClientRect();
         const tiles = [...ov.querySelectorAll('.bg-rt')].map(t => ({ cls: t.className, crs: t.querySelector('.bg-rt-cn').textContent, big: (t.querySelector('.bg-rt-gn') || {}).textContent, lbl: (t.querySelector('.bg-rt-gl') || {}).textContent, sub: (t.querySelector('.bg-rt-sub') || {}).textContent || '', ha: (t.querySelector('.bg-rt-ha title') || {}).textContent || '', day: (t.querySelector('.bg-rt-day') || {}).textContent, inside: Rc(t).right <= Rc(sheet).right + 0.5 }));
-        return { tiles, title: getComputedStyle([...sheet.querySelectorAll('div')].find(d => d.textContent === 'Avg Score' && !d.children.length) || sheet).fontSize, sx: sheet.scrollWidth > sheet.clientWidth + 1 }; };
+        return { tiles, title: getComputedStyle([...sheet.querySelectorAll('div')].find(d => d.textContent === 'Avg score' && !d.children.length) || sheet).fontSize, sx: sheet.scrollWidth > sheet.clientWidth + 1 }; };
       const out = {};
       await openStatRounds('Tyler OConnor', 'score'); out.score = read();
       document.querySelector('#stat-rounds-ov .bg-rt-main').click(); out.opened = opened;
@@ -55,3 +55,4 @@ const { chromium } = require('playwright'), path = require('path');
   fails.forEach(f => console.log('  x ' + f));
   process.exit(fails.length ? 1 : 0);
 })();
+// v2263 words: test-only fix -- the wording asserted above follows Tyler's decisions #25-#27 (sentence case, "Unit totals", "Leaderboard").

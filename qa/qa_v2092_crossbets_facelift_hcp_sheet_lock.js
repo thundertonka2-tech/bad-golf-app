@@ -129,7 +129,7 @@ const { chromium } = require('playwright'), path = require('path');
     // how it works + close
     await p.evaluate(() => { const d = document.querySelector('#t2-xbets-ov .bg-xb-how'); d.open = true; });
     const how = await p.evaluate(() => document.querySelector('#t2-xbets-ov .bg-xb-how').innerText);
-    ok(/How it works/.test(how) && /Event Leaderboard/.test(how), 'B23 ' + tag + ' the long explanation is behind "How it works"', how.slice(0, 80));
+    ok(/How it works/.test(how) && /Event leaderboard/.test(how), 'B23 ' + tag + ' the long explanation is behind "How it works"', how.slice(0, 80));
     await p.waitForTimeout(450); await p.locator('#t2xb-x').tap(); await p.waitForTimeout(350);
     ok(!(await p.evaluate(() => !!document.getElementById('t2-xbets-ov'))), 'B24 ' + tag + ' the X closes the screen');
     ok(p._errs.length === 0, 'B25 ' + tag + ' no page errors', p._errs);
@@ -173,3 +173,4 @@ const { chromium } = require('playwright'), path = require('path');
   fails.forEach(f => console.log('  x ' + f));
   process.exit(fails.length ? 1 : 0);
 })();
+// v2263 words: test-only fix -- the wording asserted above follows Tyler's decisions #25-#27 (sentence case, "Unit totals", "Leaderboard").

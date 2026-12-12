@@ -62,7 +62,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     ok(R.secs.length >= 8 && R.secs.every(draws), tag + ' I1 Info: every group / section icon box is an outline sprite icon (no emoji)', R.secs);
     const map = {}; R.secs.forEach(s => { map[s.ttl] = s.href; });
     ok(map['Single games'] === '#bn2-user' && map['Team games'] === '#bn2-crew' && map['Junk'] === '#bn2-cards' && map['Extras'] === '#bn2-target' && map['Handicap rules'] === '#bn2-book' && map['How handicaps work'] === '#bn2-chart' && map['Tournaments'] === '#bn2-trophy', tag + ' I2 Info: the right icon per section', map);
-    ok(R.docs.length >= 4 && R.docs.every(draws) && R.docs.some(d => d.t === 'User Documentation') && R.docs.some(d => d.t === 'Admin Documentation'), tag + ' I3 Info: documentation / legal links lead with an outline icon, no emoji', R.docs);
+    ok(R.docs.length >= 4 && R.docs.every(draws) && R.docs.some(d => d.t === 'User documentation') && R.docs.some(d => d.t === 'Admin documentation'), tag + ' I3 Info: documentation / legal links lead with an outline icon, no emoji', R.docs);
     ok(R.tiles.n >= 3 && R.tiles.ours === 0, tag + ' I4 Info: the game tiles inside a group are left alone (their icon is not part of Q30)', R.tiles);
     ok(!R.missing.length, tag + ' I5 every #bn- / #bn2- sprite reference resolves', R.missing);
     ok(!errs.length, tag + ' Z no page errors', errs);
@@ -73,3 +73,4 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
   console.log((fails.length ? 'FAILED ' : 'PASSED ') + (n - fails.length) + '/' + n); process.exit(fails.length ? 1 : 0);
   function draws(i) { return i && i.svg && i.sym && /^#bn2-/.test(i.href) && i.w >= 14 && i.h >= 14 && i.fill === 'none' && i.stroke !== 'none' && !/rgba\(0, 0, 0, 0\)/.test(i.stroke) && i.sw >= 1.5 && !i.emo; }
 })();
+// v2263 words: test-only fix -- the wording asserted above follows Tyler's decisions #25-#27 (sentence case, "Unit totals", "Leaderboard").

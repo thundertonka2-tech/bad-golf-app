@@ -72,7 +72,7 @@ const { chromium } = require('playwright'), path = require('path'), http = requi
     ok(S.pinGone && S.adopted && S.preview, 'E2 ' + tag + ' a picture changed on another device afterwards is adopted here (the pin steps aside)', S);
     // ---------- F. the card title ----------
     S = await p.evaluate(() => { const c = document.getElementById('crew-friends-count'); const h = c && c.parentElement; const t = h ? h.textContent.replace(/\s+/g, ' ').trim() : ''; return { t, body: /Friend requests <span id="crew-friends-count"/.test(document.body.innerHTML) }; });
-    ok(/Find a Friend/.test(S.t) && !/Friend requests/.test(S.t) && !S.body, 'F1 ' + tag + ' the card reads "Find a Friend"', S);
+    ok(/Find a friend/.test(S.t) && !/Friend requests/.test(S.t) && !S.body, 'F1 ' + tag + ' the card reads "Find a Friend"', S);
     ok(errs.length === 0, 'Z ' + tag + ' no page errors', errs);
     await ctx.close();
   }
@@ -81,3 +81,4 @@ const { chromium } = require('playwright'), path = require('path'), http = requi
   console.log(fails.length ? ('FAILED ' + (n - fails.length) + '/' + n) : ('ALL ' + n + '/' + n + ' CHECKS PASSED'));
   process.exit(fails.length ? 1 : 0);
 })();
+// v2263 words: test-only fix -- the wording asserted above follows Tyler's decisions #25-#27 (sentence case, "Unit totals", "Leaderboard").

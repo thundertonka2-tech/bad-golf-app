@@ -39,7 +39,7 @@ const { chromium } = require('playwright'), path = require('path');
       cards[0].click(); out.open1 = opened; cats[0].querySelector('.bgb-w:last-child').click(); out.open2 = opened;
       return out;
     })()`);
-    ok(/Bad Golf Badges/.test(R.hdr) && /8 of 77/.test(R.hdr) && /3 NEW/.test(R.hdr), tag + ': header "8 of 77 · 3 NEW"', R.hdr);
+    ok(/Bad Golf badges/.test(R.hdr) && /8 of 77/.test(R.hdr) && /3 NEW/.test(R.hdr), tag + ': header "8 of 77 · 3 NEW"', R.hdr);
     ok(R.recent.length === 8 && R.recent[0].nm === 'Hero Tax' && R.recent[1].nm === 'Wooden Spoon' && R.recent.every(x => x.coin), tag + ': recently earned newest first, real coins', R.recent.map(x => x.nm));
     ok(R.recent[1].when === 'Nov 21 · 3×' && R.recent[0].isNew && !R.recent.find(x => x.nm === 'Snowman Season').isNew, tag + ': date · count, NEW only while unseen', R.recent.map(x => [x.nm, x.when, x.isNew]));
     ok(R.recent.some(x => x.nm === 'Tee Times' && /Level III/.test(x.when)), tag + ': levelled badge shows its level', R.recent.map(x => x.when));
@@ -59,3 +59,4 @@ const { chromium } = require('playwright'), path = require('path');
   fails.forEach(f => console.log('  x ' + f));
   process.exit(fails.length ? 1 : 0);
 })();
+// v2263 words: test-only fix -- the wording asserted above follows Tyler's decisions #25-#27 (sentence case, "Unit totals", "Leaderboard").

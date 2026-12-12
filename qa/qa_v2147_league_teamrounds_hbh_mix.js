@@ -145,7 +145,7 @@ const { chromium } = require('playwright'), path = require('path');
       return { big: IT(c.querySelector('.bg-mix-hd .bg-t2x-big')), sub: N(c.querySelector('.bg-mix-sub').textContent), title: N(c.querySelector('h3').textContent), tiles, segs, emoji: /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(c.textContent),
         clip: [...c.querySelectorAll('*')].filter(e => { const q = e.getBoundingClientRect(); return q.width && (q.right > hr.right + 1 || q.left < hr.left - 1); }).length, wrap: [...c.querySelectorAll('.bg-mix-t small')].some(x => x.scrollWidth > x.clientWidth + 1) };
     });
-    ok(M && !M.err && !M.none && M.title === 'Scoring Mix' && M.big === '53% Par or better' && M.sub === '36 holes played' && !M.emoji, 'M1 ' + tag + ' title, holes, par-or-better big, no emoji', M);
+    ok(M && !M.err && !M.none && M.title === 'Scoring mix' && M.big === '53% Par or better' && M.sub === '36 holes played' && !M.emoji, 'M1 ' + tag + ' title, holes, par-or-better big, no emoji', M);
     ok(M.tiles && M.tiles.length === 5 && M.tiles.map(t => t.t).join('|') === 'Eagle+ 1 3%|Birdie 3 8%|Par 15 42%|Bogey 13 36%|Double+ 4 11%', 'M2 ' + tag + ' a tile per result with count and %', M.tiles);
     ok(M.segs && M.segs.length === 5 && M.segs.every(s => s.r >= 5) && new Set(M.segs.map(s => s.bg)).size === 5 && M.segs[2].w > M.segs[0].w * 5, 'M3 ' + tag + ' rounded segmented bar, five distinct app colours', M.segs);
     ok(M.tiles.every(t => t.top && t.top !== 'rgba(0, 0, 0, 0)') && M.clip === 0 && !M.wrap, 'M4 ' + tag + ' coloured tile tops, fits with no clipping', { tiles: M.tiles, clip: M.clip, wrap: M.wrap });
@@ -160,3 +160,4 @@ const { chromium } = require('playwright'), path = require('path');
   console.log((fails.length ? 'FAILED ' : 'PASSED ') + (n - fails.length) + '/' + n);
   process.exit(fails.length ? 1 : 0);
 })();
+// v2263 words: test-only fix -- the wording asserted above follows Tyler's decisions #25-#27 (sentence case, "Unit totals", "Leaderboard").

@@ -69,7 +69,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       out.mix = [...card.querySelectorAll('.bg-mix-t')].map(t => cr(getComputedStyle(t.querySelector('em')).color, getComputedStyle(t).backgroundColor));
       out.body = cr(getComputedStyle(card.querySelector('#qa-body')).color, surf); out.muted = cr(getComputedStyle(card.querySelector('#qa-muted')).color, surf);
       const pb = card.querySelector('#qa-pb'); out.pb = cr(getComputedStyle(pb).color, getComputedStyle(pb).backgroundColor); card.remove();
-      out.arrow = [...document.querySelectorAll('button')].filter(x => /Enter a Past Round/.test(x.textContent) && x.querySelector('span[aria-hidden="true"]')).map(x => cr(getComputedStyle(x.querySelector('span[aria-hidden="true"]')).color, getComputedStyle(x).backgroundColor));
+      out.arrow = [...document.querySelectorAll('button')].filter(x => /Enter a past round/.test(x.textContent) && x.querySelector('span[aria-hidden="true"]')).map(x => cr(getComputedStyle(x.querySelector('span[aria-hidden="true"]')).color, getComputedStyle(x).backgroundColor));
       try { _bgEvpCss(); } catch (e) {}
       const ev = mk(document.body, '<div id="bgevp"><div class="evp-wrap"><div class="evp-card"><div class="evp-urow"><span class="v pos">+95</span><span class="v neg">−25</span></div></div></div></div>'); await W8(120);
       const evBg = getComputedStyle(ev.querySelector('.evp-card')).backgroundColor, evBg2 = /rgba\(0, 0, 0, 0\)/.test(evBg) ? getComputedStyle(ev).backgroundColor : evBg;
@@ -101,3 +101,4 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
   fails.forEach(f => console.log('  - ' + f));
   process.exit(fails.length ? 1 : 0);
 })();
+// v2263 words: test-only fix -- the wording asserted above follows Tyler's decisions #25-#27 (sentence case, "Unit totals", "Leaderboard").

@@ -8,7 +8,7 @@
 //
 // Covers: the settings-hub row set and its router, the setup-wizard step router and
 // its guards, the tee-time write path (incl. RLS write-honesty), auto-stagger,
-// the standalone Tee Times screen, and the v1056 per-game breakdown invariant.
+// the standalone Tee times screen, and the v1056 per-game breakdown invariant.
 'use strict';
 const path = require('path');
 const { loadApp } = require(path.join(__dirname, 'app.js'));
@@ -194,15 +194,15 @@ function seedEvent(opts) {
 
   const ROWS = [
     ['date', 'Date'], ['course', 'Courses'], ['players', 'Players'], ['tees', 'Tees'],
-    ['carts', 'Cart Configuration'], ['teetimes', 'Tee Times'], ['games', 'Games'],
-    ['sidebets', 'Side Games'], ['eventpots', 'Event Prize pools'], ['admins', 'Assign Admins'],   // v1998: labels renamed in the de-gambling pass (Side Bets -> Side Games, Event Pots -> Event Prize pools)
-    ['scorer', 'Assign Scorekeepers'],
+    ['carts', 'Cart configuration'], ['teetimes', 'Tee times'], ['games', 'Games'],
+    ['sidebets', 'Side games'], ['eventpots', 'Event Prize pools'], ['admins', 'Assign admins'],   // v1998: labels renamed in the de-gambling pass (Side Bets -> Side games, Event Pots -> Event Prize pools)
+    ['scorer', 'Assign scorekeepers'],
   ];
   ROWS.forEach(([act, label]) => {
     check('hub row present: ' + label, hub.includes('data-act="' + act) && hub.includes(label), 'act=' + act);
   });
-  check('Tee Times is distinct from the tee-BOX row', hub.includes('Tee Times') && hub.includes('Each player') , 'both labels present');
-  check('Tee Times row sits under Cart Configuration', hub.indexOf('data-act="teetimes') > hub.indexOf('data-act="carts'), 'ordering');
+  check('Tee times is distinct from the tee-BOX row', hub.includes('Tee times') && hub.includes('Each player') , 'both labels present');
+  check('Tee times row sits under Cart configuration', hub.indexOf('data-act="teetimes') > hub.indexOf('data-act="carts'), 'ordering');
   check('Start tournament still offered while scheduled', hub.includes('t2sh-start'));
 
   // ── 2. Hub router ───────────────────────────────────────────────
@@ -220,7 +220,7 @@ function seedEvent(opts) {
   check('t2StepAction is defined', typeof step === 'function');
 
   clearSpy(); step('teetimes', 1, '', 'day-1');
-  check('step "teetimes" opens the Tee Times screen', spy().some(s => s.fn === 'openT2TeeTimes'), JSON.stringify(spy()));
+  check('step "teetimes" opens the Tee times screen', spy().some(s => s.fn === 'openT2TeeTimes'), JSON.stringify(spy()));
   check('  ...with the right day + dayId', spy().some(s => s.fn === 'openT2TeeTimes' && s.args[0] === 1 && s.args[1] === 'day-1'));
 
   clearSpy(); step('teetimes', 1, '', '');
@@ -318,7 +318,7 @@ function seedEvent(opts) {
   await qa.fn('t2EditGroupTeeTime')('grp-2', '9:20 AM');
   check('cancelling the edit writes nothing', DB.writes.length === before, 'writes+' + (DB.writes.length - before));
 
-  // ── 7. The Tee Times screen itself ──────────────────────────────
+  // ── 7. The Tee times screen itself ──────────────────────────────
   section('7. TEE TIMES SCREEN — what the director sees');
   seedEvent({ days: 1 });
   DB.tournament_groups[0].tee_time = '8:00 AM';
@@ -328,7 +328,7 @@ function seedEvent(opts) {
   clearSpy();
   try { await qa.fn('openT2TeeTimes')(1, 'day-1'); } catch (e) { console.log('   screen threw: ' + e.message); }
   const tt = anyHtml();
-  check('screen rendered', tt.includes('Tee Times'), 'len=' + tt.length);
+  check('screen rendered', tt.includes('Tee times'), 'len=' + tt.length);
   check('  ...lists every group', tt.includes('Group 1') && tt.includes('Group 2'));
   check('  ...shows the time already set', tt.includes('8:00 AM'));
   check('  ...offers Set time on the group with none', tt.includes('Set time'));
@@ -341,7 +341,7 @@ function seedEvent(opts) {
 
   seedEvent({ noGroups: true }); clearSpy();
   try { await qa.fn('openT2TeeTimes')(1, 'day-1'); } catch (e) {}
-  check('screen with no groups points at Cart Configuration', /Cart Configuration/i.test(anyHtml()), 'empty-state copy');
+  check('screen with no groups points at Cart configuration', /Cart configuration/i.test(anyHtml()), 'empty-state copy');
 
   // ── 8. Multi-day ────────────────────────────────────────────────
   section('8. MULTI-DAY — day scoping');
@@ -353,8 +353,8 @@ function seedEvent(opts) {
   try { await qa.fn('renderT2SettingsHub')(T3); } catch (e) {}
   const hub3 = anyHtml();
   check('hub shows a day chip per day', (hub3.match(/t2sh-day/g) || []).length >= 3, 'chips=' + (hub3.match(/t2sh-day/g) || []).length);
-  check('Tee Times row is scoped to the selected day', hub3.includes('data-act="teetimes|2"'), 'row act');
-  check('  ...and is labelled with the day', /Tee Times.*Day 2/s.test(hub3) || hub3.includes('Tee Times &middot; Day 2') || hub3.includes('Tee Times · Day 2'), 'label');
+  check('Tee times row is scoped to the selected day', hub3.includes('data-act="teetimes|2"'), 'row act');
+  check('  ...and is labelled with the day', /Tee times.*Day 2/s.test(hub3) || hub3.includes('Tee times &middot; Day 2') || hub3.includes('Tee times · Day 2'), 'label');
 
   clearSpy();
   try { await qa.fn('openT2TeeTimes')(2, 'day-2'); } catch (e) {}
@@ -411,8 +411,8 @@ function seedEvent(opts) {
   check('the event summary settle-up button exists', src.includes('summary-text-combined'));
   check('the Bets sheet settle-up button exists', src.includes('id="rb-share"'));
 
-  // v1998: the de-gambling pass renamed the button 'Text settle-up' -> 'Text Final Standings' on every surface.
-  check('v1109: one name on every surface', (src.match(/Text Final Standings/g) || []).length >= 3);
+  // v1998: the de-gambling pass renamed the button 'Text settle-up' -> 'Text final standings' on every surface.
+  check('v1109: one name on every surface', (src.match(/Text final standings/g) || []).length >= 3);
   check('v1109: the old labels are gone',
     !src.includes('with images') && !src.includes('Text this breakdown'));
 
@@ -494,3 +494,4 @@ function seedEvent(opts) {
   fails.forEach(f => console.log('  - ' + f));
   process.exit(1);
 })().catch(e => { console.error('\nHARNESS ERROR: ' + e.stack); process.exit(1); });
+// v2263 words: test-only fix -- the wording asserted above follows Tyler's decisions #25-#27 (sentence case, "Unit totals", "Leaderboard").

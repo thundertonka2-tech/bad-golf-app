@@ -42,7 +42,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     ok(['Skins', 'Quota', 'Stableford', "11's"].every(x => S.names.indexOf(x) >= 0) && new Set(S.keys).size === S.keys.length, 'A2 ' + tag + ' Skins, Quota, Stableford and 11\'s each have their own tile (unique keys)', S.names);
     ok(S.open.length === 0 && S.rowH.every(h => h >= 56), 'A3 ' + tag + ' they start closed; every tile header is a full tap target', { open: S.open, h: S.rowH });
     ok(S.tabs === 0, 'A4 ' + tag + ' the scorecard tiles carry no game tabs', S.tabs);
-    ok(/^⏱ 1h 30m · live$/.test(String(S.time[0]).trim()), 'A5 ' + tag + ' the round time is on the Score screen', S.time);
+    ok(/^(⏱ )?1h 30m · live$/.test(String(S.time[0]).trim()), 'A5 ' + tag + ' the round time is on the Score screen', S.time);
     for (let i = 0; i < S.n; i++) { const r = p.locator('#score-game-tiles .bg-gt-row').nth(i); await r.scrollIntoViewIfNeeded(); await r.tap(); await p.waitForTimeout(420); }
     S = await snap(p, 'score');
     ok(S.open.length === S.n, 'A6 ' + tag + ' a tap opens each tile', S.open);
@@ -73,7 +73,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     ok(B.n === B.srcN && B.listShown && !B.srcShown && B.open.length === B.n, 'C1 ' + tag + ' Game results shows the tiles (all open) and the old text is hidden', { n: B.n, list: B.listShown, src: B.srcShown, open: B.open.length });
     ok(B.clip.length === 0 && !B.over && B.parity.every(x => x && x.length === 0), 'C2 ' + tag + ' same numbers as the Standard view, nothing clipped', { clip: B.clip, parity: B.parity });
     let sv = await sw(); ok(sv.t === 'Standard' && sv.shown && sv.h >= 44, 'C3 ' + tag + ' a "Standard" button sits on the Game results title', sv);
-    ok(/^⏱ 1h 30m · live$/.test(String(B.time[1]).trim()), 'C4 ' + tag + ' the round time is still on the leaderboard', B.time);
+    ok(/^(⏱ )?1h 30m · live$/.test(String(B.time[1]).trim()), 'C4 ' + tag + ' the round time is still on the leaderboard', B.time);
     await p.locator('#bg-gt-switch').tap(); await p.waitForTimeout(450); B = await snap(p, 'board'); sv = await sw();
     ok(!B.listShown && B.srcShown && sv.t === 'Tiles' && (await p.evaluate(() => sessionStorage.getItem('bg_gt_view'))) === 'standard', 'C5 ' + tag + ' tap Standard: the old Game results text, the button reads "Tiles", and it is remembered', { list: B.listShown, src: B.srcShown, sv });
     await p.locator('#bg-gt-switch').tap(); await p.waitForTimeout(450); B = await snap(p, 'board');

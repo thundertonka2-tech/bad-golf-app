@@ -42,7 +42,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(R.nBars === 20 && R.green === 8 && R.rx >= 3 && R.gradOk, 'C1 ' + tag + ' rounded gradient bars, 8 green counting', R);
     ok(R.area && R.line && R.pill, 'C2 ' + tag + ' shaded handicap line with the index pill', R);
     ok(R.key === 'Counting rounds Other rounds Handicap' && !R.legacyLegend, 'C3 ' + tag + ' HTML key under the chart', R.key);
-    ok(R.hrTitle === 'Handicap Rounds' && R.kpis.length === 3 && /Index/.test(R.kpis[0]) && /^8 of 20 Counting/.test(R.kpis[1]), 'H1 ' + tag + ' Handicap Rounds: summary tiles', R.kpis);
+    ok(R.hrTitle === 'Handicap rounds' && R.kpis.length === 3 && /Index/.test(R.kpis[0]) && /^8 of 20 Counting/.test(R.kpis[1]), 'H1 ' + tag + ' Handicap Rounds: summary tiles', R.kpis);
     ok(R.nRows === 20 && R.nC === 8 && R.rowR >= 12 && !R.emoji, 'H2 ' + tag + ' a tile per round, 8 green counting, no emoji/check marks', R);
     ok(/Buffalo Creek/.test(R.first) && /Gross \d+ · Net \d+/.test(R.first) && /Diff/.test(R.first) && /Rolls off next/.test(R.last), 'H3 ' + tag + ' date block, course, Gross / Net, Diff big, rolls-off chip', [R.first, R.last]);
     ok(R.clip.length === 0, 'Z1 ' + tag + ' nothing runs off the screen', R.clip);
@@ -54,3 +54,4 @@ const { chromium } = require('playwright'), path = require('path');
   fails.forEach(f => console.log('  FAIL  ' + f));
   console.log((fails.length ? 'FAILED ' : 'PASSED ') + (n - fails.length) + '/' + n); process.exit(fails.length ? 1 : 0);
 })();
+// v2263 words: test-only fix -- the wording asserted above follows Tyler's decisions #25-#27 (sentence case, "Unit totals", "Leaderboard").
