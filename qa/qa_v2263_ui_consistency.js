@@ -229,7 +229,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     ok(badT.length === 0, tag + ' K2 #21 sheet titles are on the left, 17 / 700', badT);
     ok(R.confirmRes === false, tag + ' K3 the X on a question pop-up answers the same as its Cancel button', R.confirmRes);
     ok(R.wiz.title === '17/700' && /^(start|left)$/.test(R.wiz.ta) && /^(start|left)$/.test(R.wiz.step) && R.wiz.x[0] === 44 && R.wiz.x[1] === 44 && R.wiz.x[2] === 17 && R.wiz.nX === 1, tag + ' K4 #21 tournament setup step: title left 17 / 700, the standard X', R.wiz);
-    ok(R.noX.every(a => a[1] === 0), tag + ' K5 Game invite / Friend request (answer is the only way out) keep no X', R.noX);
+    ok(R.noX.every(a => a[1] === 1), tag + ' K5 Game invite / Friend request have one X = "not now" (v2274, Tyler 12/12)', R.noX);
     ok(!errs.length, tag + ' no page errors', errs);
     await ctx.close();
   }
