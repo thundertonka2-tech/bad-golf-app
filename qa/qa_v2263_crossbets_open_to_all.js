@@ -289,7 +289,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       const TID = 'dbebe150-acc7-4dc9-ae66-42ea1bc7e036';
       const other = JSON.parse(JSON.stringify(G)); other.code = 'CADDIE11'; other.t2 = Object.assign({}, other.t2, { group: 2, groupId: 'grp-2' });
       const nn = ['Britt Hogland', 'Larry Perkins', 'Tommy Hall']; other.players.forEach((pp, i) => { const old = pp.id; pp.id = 'o' + i; pp.name = nn[i]; pp.firstName = nn[i].split(' ')[0]; pp.lastName = nn[i].split(' ')[1]; pp.puid = 'opu' + i; if (other.scores && other.scores[old]) { other.scores[pp.id] = other.scores[old]; delete other.scores[old]; } });
-      other.games = {}; other.groupGames = null;
+      other.games = {}; other.groupGames = null; try { other.updatedAt = Date.now(); state.game.updatedAt = Date.now(); } catch (e) {} /* v2271 (Tyler 12/12 decisions 1-4): a cart that is still playing was touched today -- a cart last touched on an earlier day is now closed out */
       const names = state.game.players.map(x => x.name).concat(nn);
       const pl = names.map((nm, i) => ({ id: 'tp' + i, display_name: nm, handicap: 10, user_id: nm === 'Kevin Wells' ? '96c81a63-a969-483f-acd4-887758ee1053' : 'u' + i }));
       const T = { id: TID, name: 'Bad Golf Friday', status: 'live', num_days: 1, commissioner_id: '577b3347-c4ca-4a07-bba1-ff5a7174c3e4', settings: { type: 'individual', crossBets: {} } };

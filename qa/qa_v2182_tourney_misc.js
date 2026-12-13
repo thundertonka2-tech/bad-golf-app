@@ -57,10 +57,10 @@ const L = require('./qa_v2179_tourney_lib.js'); const S = require('./qa_v2179_to
     const q3 = r.find(x => /Kevin, Tim, Paul/.test(x[0])) || [], s2 = r.find(x => /Rambo vs Rolo/.test(x[0])) || [];
     ok(q3[1] === 'cross bet · 5 from each player' && /per stroke/.test(s2[1] || ''), 'Q16b 3-player cross Quota: "5 from each player"; 2-player bets unchanged', r); }
   // Q16c
-  { const { r } = await run('evE', 390, false, `const pay = await t2ComputeCombinedPayouts(T); const sc = pay.byGame.find(x => x.key === 'Scramble (field)'); return { sc: sc ? { pending: sc.pending } : null, html: N(_t2BreakdownTableHtml(pay.byGame, pay.rows)) };`, { mut: s => { s.days[2].groups[1].stage = 'thru9'; } });
+  { const { r } = await run('evE', 390, false, `E.rows.forEach(x => { if (!x.data.finishedAt) x.data.updatedAt = Date.now(); }); /* v2271 (Tyler 12/12 decisions 1-4): a cart that is still playing was touched today -- a cart last touched on an earlier day is now closed out */ const pay = await t2ComputeCombinedPayouts(T); const sc = pay.byGame.find(x => x.key === 'Scramble (field)'); return { sc: sc ? { pending: sc.pending } : null, html: N(_t2BreakdownTableHtml(pay.byGame, pay.rows)) };`, { mut: s => { s.days[2].groups[1].stage = 'thru9'; } });
     ok(r.sc && r.sc.pending === true && /Scramble \(field\)(<[^>]+>)*still live/.test(r.html), 'Q16c an unfinished Scramble pool shows as "still live"', r.sc); }
   // Q16d
-  { const { r } = await run('evB', 390, false, `const pay = await t2ComputeCombinedPayouts(T); return (await buildCombinedSettleUpText(T, pay, { allowProvisional: true })).split('\\n').filter(l => /STANDINGS/.test(l));`);
+  { const { r } = await run('evB', 390, false, `E.rows.forEach(x => { if (!x.data.finishedAt) x.data.updatedAt = Date.now(); }); /* v2271 (Tyler 12/12 decisions 1-4): a cart that is still playing was touched today -- a cart last touched on an earlier day is now closed out */ const pay = await t2ComputeCombinedPayouts(T); return (await buildCombinedSettleUpText(T, pay, { allowProvisional: true })).split('\\n').filter(l => /STANDINGS/.test(l));`);
     ok(JSON.stringify(r) === '["STANDINGS (PROVISIONAL)"]', 'Q16d provisional text heading: STANDINGS (PROVISIONAL)', r); }
   { const { r } = await run('evA', 390, false, `const pay = await t2ComputeCombinedPayouts(T); return (await buildCombinedSettleUpText(T, pay, { allowProvisional: true })).split('\\n').filter(l => /STANDINGS/.test(l));`);
     ok(JSON.stringify(r) === '["FINAL STANDINGS"]', 'Q16d a finished event still says FINAL STANDINGS', r); }

@@ -36,8 +36,9 @@ const L = require('./qa_v2263_tourney_lib.js'); const path = require('path'); co
   T.ok(r1.rowsSame && !/^ERR/.test(r1.text) && r1.lines.length > 6, 'building the text does not touch the payout rows', r1.lines.length);
   // 1b. the same day with a cross bet that can never finish (one of its players is on the stuck cart): it is named
   const r1b = await run(evB('T-s1b'), 'past');
-  T.ok(r1b.pending.includes('Cross-group games') && warn(r1b) === '\u26a0\ufe0f The day is over \u2014 1 of 3 groups never finished. Not settled yet: ' + r1b.pending.join(', ') + '.', 'an open cross bet is named: "Not settled yet: Cross-group games."', warn(r1b));
-  T.ok(head(r1b) === 'STANDINGS (PROVISIONAL)' && !/PROVISIONAL \u2014/.test(r1b.text), 'with a bet still open the list keeps the heading STANDINGS (PROVISIONAL)', head(r1b));
+  // v2271 (Tyler 12/12 decision 4): that bet is closed out as it stands once the day is over, so nothing is left to name
+  T.ok(!r1b.pending.includes('Cross-group games') && warn(r1b) === '\u26a0\ufe0f The day is over \u2014 1 of 3 groups never finished.', 'v2271: the cross bet against the stuck cart is closed out -- nothing is listed as not settled', [r1b.pending, warn(r1b)]);
+  T.ok(head(r1b) === 'FINAL STANDINGS' && !/PROVISIONAL/.test(r1b.text), 'v2271: and the list is headed FINAL STANDINGS', head(r1b));
 
   // 2. the same event while it is still today: unchanged
   const r2 = await run(evB('T-s1', true), 'today');
@@ -67,7 +68,7 @@ const L = require('./qa_v2263_tourney_lib.js'); const path = require('path'); co
       const E = __qaBuild(spec); __qaInstall(E, spec.me); const pay = await t2ComputeCombinedPayouts(E.T); let text = ''; try { text = await buildCombinedSettleUpText(E.T, pay, { allowProvisional: true }); } catch (e) { text = 'ERR ' + e; }
       return { lines: text.split('\n'), text, allFinished: pay.allFinished, open: (typeof bgT2OpenPots === 'function') ? bgT2OpenPots(pay, E.rows, E.T) : null, over: (typeof bgT2EventPlayOver === 'function') ? bgT2EventPlayOver(E.rows) : null }; }, s);
     T.ok(r.allFinished === false && !!r.over && r.over.over === true, 'team cup, one cart thru 9, past day: the day is over', [r.allFinished, r.over]);
-    T.ok(Array.isArray(r.open) && r.open.includes('Team Quota'), 'team cup: the A-vs-B Team Quota pool that has not paid is listed as open (it carries no pending mark of its own)', r.open);
+    T.ok(Array.isArray(r.open) && !r.open.includes('Team Quota') && !r.open.includes('Tournament prize pool'), 'v2271 (Tyler 12/12 decisions 1 + 2): on a past day the A-vs-B Team Quota and the prize pool have paid -- neither is listed as open', r.open);
     T.ok(Array.isArray(r.open) && (r.open.length ? (warn(r).includes('Not settled yet: ' + r.open.join(', ') + '.') && head(r) === 'STANDINGS (PROVISIONAL)') : (head(r) === 'FINAL STANDINGS' && !/Not settled yet/.test(warn(r)))), 'team cup: open pools are named and the list is only called final when nothing is open', [r.open, warn(r), head(r)]); }
 
   // 6b. an event of several days says "Play is over" (day 2's second group never teed off; both days are past)

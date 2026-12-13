@@ -15,6 +15,7 @@ function grp(code, gid, specs, opts) {
   const g = L.mkRound(code, specs, Object.assign({ t2: true, groupId: gid, pars: flat(18, 4), sis: SIS }, opts || {}));
   g.players.forEach((p, i) => { p.hcp = specs[i].hcp; p.rawHcp = specs[i].hcp; p.baseHcp = specs[i].hcp; });
   g.t2.group = (opts && opts.group) || 1;
+  if (!g.finishedAt) g.updatedAt = Date.now();   // v2271 (Tyler 12/12 decision 4): a cart still playing was touched today
   return g;
 }
 const two = (bScores, bHcp, bOpts) => {

@@ -28,7 +28,7 @@ function cart(ci, names, hcps, o) {
              match: { value: 3, net: true, participants: ids.slice(2, 4), participantNames: nms.slice(2, 4), pair: nms.slice(2, 4) },
              stableford: { value: 1, net: true, participants: ids, participantNames: nms },
              quota: { value: 1, basis: 'auto', participants: ids, participantNames: nms } },
-    cellAt: { scores: {} }, createdAt: START + ci, updatedAt: START, finishedAt: o.holes != null && o.holes < 18 ? null : START + 20000000 + ci,
+    cellAt: { scores: {} }, createdAt: START + ci, updatedAt: ((o.holes != null && o.holes < 18) ? Date.now() : START) /* v2271 (Tyler 12/12 decisions 1-4): a cart that is still playing was touched today -- a cart last touched on an earlier day is now closed out */, finishedAt: o.holes != null && o.holes < 18 ? null : START + 20000000 + ci,
     t2: { tournamentId: TID, day: 1, groupId: 'grp-' + ci, group: ci + 1, dayGameKeys: [] } };
 }
 const NA = ['Tyler OConnor', 'Kevin Wells', 'Rolo Castillo', 'Heath Stanley'], NB = ['Chris Curry', 'Steve Miller', 'Josh Varnado', 'Fred Hall'];

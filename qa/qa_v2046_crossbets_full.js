@@ -66,7 +66,7 @@ function mkCart(ci, spec) {
   });
   const g = { code, players, scores, pars, sis, tees: [{ label: 'Blue', rating: 72.2, slope: 127 }],
     hcpRules: { pct: 100, basis: 'full', hcp18: true, holes: nH, noHandicaps: false, noPar3Strokes: false }, course: 'QA Course', courseId: 'qa-course',
-    games: {}, cellAt: { scores: {} }, createdAt: 1786800000000 + ci, updatedAt: 1786800000000, finishedAt: spec.state === 'live' ? null : (1786820000000 + ci),
+    games: {}, cellAt: { scores: {} }, createdAt: 1786800000000 + ci, updatedAt: (spec.state === 'live' ? Date.now() : 1786800000000) /* v2271 (Tyler 12/12 decision 4): a cart still playing was touched today */, finishedAt: spec.state === 'live' ? null : (1786820000000 + ci),
     t2: { tournamentId: TID, day: 1, groupId: 'grp-' + ci, group: ci + 1, dayGameKeys: [] } };
   if (nH === 9) { g.holes = 9; g.nineMode = spec.mode; }
   if (spec.mode === 'all18' && spec.start && spec.start !== 1) g.startHole = spec.start;

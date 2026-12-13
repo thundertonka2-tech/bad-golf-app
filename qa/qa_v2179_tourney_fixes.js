@@ -45,7 +45,7 @@ const L = require('./qa_v2179_tourney_lib.js'); const S = require('./qa_v2179_to
       ok(r.some(x => /^Match: Tyler vs Tim\|cross bet · 10 · net$/.test(x)), '06 ' + tag + ' a staked cross bet keeps its terms', r); }
   }
   // 09 + 10 -- event B (one cart thru 9): settled cross bets are not "still live"; nobody carries another pair's bet; a $0 match says its result
-  { const { r } = await run('evB', 390, false, `state.game = raw[0].data; _t2BoardFilterScope[raw[0].code] = 'total'; switchTab('board'); renderBoard(); await wait(2600);
+  { const { r } = await run('evB', 390, false, `raw.forEach(x => { if (!x.data.finishedAt) x.data.updatedAt = Date.now(); }); /* v2271 (Tyler 12/12 decisions 1-4): a cart that is still playing was touched today -- a cart last touched on an earlier day is now closed out */ state.game = raw[0].data; _t2BoardFilterScope[raw[0].code] = 'total'; switchTab('board'); renderBoard(); await wait(2600);
       const cards = {}; [...document.querySelectorAll('#money-breakdown .bg-bd-card')].forEach(c => { cards[N(c.querySelector('.bg-bd-nm').textContent)] = [...c.querySelectorAll('.bg-bd-ln')].map(l => N(l.textContent)); });
       switchTab('score'); renderScoreEntry(); await wait(900); const t = [...document.querySelectorAll('#score-game-tiles .bg-gt-card')].find(x => /Match: Tyler vs Heath/.test(x.textContent));
       if (t && !t.classList.contains('bg-gt-open')) { t.querySelector('.bg-gt-row').click(); await wait(200); }

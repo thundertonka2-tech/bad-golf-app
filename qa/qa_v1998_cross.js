@@ -18,6 +18,7 @@ function grp(code, gid, specs, opts) {
   const nH = opts.holes || 18;
   const g = L.mkRound(code, specs, Object.assign({ t2: true, groupId: gid, pars: flat(18, 4), sis: SIS }, opts));
   g.players.forEach((p, i) => { p.hcp = specs[i].hcp; p.rawHcp = specs[i].hcp; p.baseHcp = specs[i].hcp; });
+  if (!g.finishedAt) g.updatedAt = Date.now();   // v2271 (Tyler 12/12 decision 4): a cart still playing was touched today
   return g;
 }
 const mInst = (n1, n2, pid, v, net) => ({ value: v, net: net !== false, pair: [n1, n2], participants: [pid], participantNames: [n1, n2] });
@@ -93,12 +94,12 @@ console.log('\n== Case 3: leaver / early finish ==');
   check('c3 nassau aNet = +30 (F 10 + B 10 + T 10)', n.aNet === 30, 'aNet=' + n.aNet);
   check('c3 1v1: a leaver not closed out loses -> Tyler by forfeit', r.matches[0].winnerFirst === 'Tyler' && r.matches[0].settled && r.matches[0].forfeit, r.matches[0].status);
   // c3b: Kevin's cart still live, but Kevin has left and Tyler finished every shared hole -> the forfeit already stands
-  b.finishedAt = null;
+  b.finishedAt = null; b.updatedAt = Date.now();   // v2271: still playing = touched today
   const r2 = X(T, [{ data: a }, { data: b }]);
   check('c3b live group: leaver forfeit settles once the opponent has finished', r2.matches[0].settled && r2.matches[0].forfeit, r2.matches[0].status);
   check('c3b live group: back goes to Tyler by forfeit', r2.nassaus[0].segments[1].settled && r2.nassaus[0].segments[1].forfeit);
   // c3c: Tyler has NOT finished yet (stopped after 15, his cart live) -> nothing beyond the front settles until he does
-  const a3 = JSON.parse(JSON.stringify(a)); a3.finishedAt = null; a3.scores[a3.players[0].id] = a3.scores[a3.players[0].id].map((v, k) => k < 15 ? v : null);
+  const a3 = JSON.parse(JSON.stringify(a)); a3.finishedAt = null; a3.updatedAt = Date.now(); a3.scores[a3.players[0].id] = a3.scores[a3.players[0].id].map((v, k) => k < 15 ? v : null);
   const r3 = X(T, [{ data: a3 }, { data: b }]);
   check('c3c opponent still playing: match not settled yet', r3.matches[0].settled === false, r3.matches[0].status);
   check('c3c opponent still playing: back not settled yet', r3.nassaus[0].segments[1].settled === false, JSON.stringify(r3.nassaus[0].segments[1]));

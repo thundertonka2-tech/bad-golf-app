@@ -90,7 +90,7 @@ console.log('\n== 4. alongside other bets, in progress, removed, duplicates ==')
   check('a removed game is gone', r.nassauGroups.length === 0 && r.dropped.length === 0);
   const half = flat(18, 5).map((v, i) => i < 9 ? v : null);
   [a, b] = carts({ britt: half, brian: half });
-  try { delete b.finishedAt; b.finished = false; } catch (e) {}
+  try { delete b.finishedAt; b.finished = false; b.updatedAt = Date.now(); /* v2271 (Tyler 12/12 decision 4): still playing = touched today */ } catch (e) {}
   r = run(ev({ s3: bet('stroke', [T, S, BR]) }), a, b); const G = r.nassauGroups[0];
   check('other cart through 9 only: in progress, nobody paid yet', G && G.pending && !G.settled && Object.values(G.money).every(x => x === 0) && G.played === 9 && r.pendingAny, JSON.stringify(G && [G.pending, G.money, G.played]));
   [a, b] = carts();
