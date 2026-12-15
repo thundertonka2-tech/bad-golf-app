@@ -115,22 +115,20 @@ export function gamesIndex(all) {
 }
 
 // Long-form pages built from the other reference sections (Leagues, Tournaments, Handicaps).
-function sectionPage({ path, sections, title, h1, lede, description, cta, shots = [], tiles = [], guide }, tr) {
-  const parts = sections.flatMap(s => bySection(s, tr ? RAW_TR : RAW));
+function sectionPage({ path, sections, title, h1, lede, description, cta, shots = [], guide }) {
   const body = `<section class="page wide"><div class="wrap">
   ${crumbs([{ name: 'Home', path: '/' }, { name: h1, path }])}
   <h1>${esc(h1)}</h1>
   <p class="lede">${lede}</p>
   ${shots.filter(Boolean).length ? `<div class="phones page-phones${shots.filter(Boolean).length > 1 ? ' pair' : ''}">${shots.join('')}</div>` : ''}
-  ${tr && tiles.length ? `<div class="rows two">${tiles.map(([k, h, p]) => `<div class="row">${icon(k)}<div><b>${esc(h)}</b><span>${esc(p)}</span></div></div>`).join('')}</div>` : ''}
-  ${tr ? parts.map(p => secHead(p.slug, gameIcon(p, 44), p.name) + tileize(p.html)).join('') : GUIDES[guide].map(([id, ic, h, list]) => secHead(id, icon(ic, 44), h) + `<div class="tiles c${cols(list)}">${list.map(guideTile).join('')}</div>`).join('')}
+  ${GUIDES[guide].map(([id, ic, h, list]) => secHead(id, icon(ic, 44), h) + `<div class="tiles c${cols(list)}">${list.map(guideTile).join('')}</div>`).join('')}
   ${ctaBox(cta[0], cta[1])}
 </div></section>`;
   return page({ path, title, description, body, jsonld: [breadcrumbLd([{ name: 'Home', path: '/' }, { name: h1, path }])] });
 }
 
 export const leaguesPage = tr => sectionPage({
-  guide: 'leagues', path: '/leagues/', sections: ['Leagues'],
+  guide: 'leagues', path: '/leagues/',
   title: 'Golf League App — Run Your Weekly League in Bad Golf App',
   h1: 'Run your golf league in Bad Golf App',
   lede: 'A golf league app for the commissioner who is tired of the spreadsheet. Create a season, invite the players, and Bad Golf App builds the weekly matchups, flights, handicaps, standings, side games and playoffs. Everyone scores on their own phone; the standings update as the cards come in.',
@@ -140,7 +138,7 @@ export const leaguesPage = tr => sectionPage({
 }, tr);
 
 export const tournamentsPage = tr => sectionPage({
-  guide: 'tournaments', path: '/tournaments/', sections: ['Tournaments'],
+  guide: 'tournaments', path: '/tournaments/',
   title: 'Golf Tournament App — Buddies Trips & Events | Bad Golf App',
   h1: 'Run a golf tournament or buddies trip in Bad Golf App',
   lede: 'One-day or multi-day events with groups, pairings and tee times, field pools, cross games between carts and a live leaderboard the whole field can watch. Built for buddies trips, member-guests, charity scrambles and the annual grudge match.',
@@ -156,7 +154,7 @@ export const tournamentsPage = tr => sectionPage({
 }, tr);
 
 export const handicapsPage = tr => sectionPage({
-  guide: 'handicaps', path: '/handicaps/', sections: ['How handicaps work', 'Handicap rules'],
+  guide: 'handicaps', path: '/handicaps/',
   title: 'How Handicaps Work in Bad Golf App — Index & Strokes',
   h1: 'How handicaps work in Bad Golf App',
   lede: 'Bad Golf App keeps a handicap index from the rounds you post, turns it into a course handicap for the tees you play, and hands out strokes hole by hole by stroke index. Here is exactly how the math works and the settings your group can change.',

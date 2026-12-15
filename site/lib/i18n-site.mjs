@@ -21,7 +21,7 @@ const decode = s => s.replace(/&(amp|lt|gt|quot|#39|#x27|nbsp|rsquo|lsquo|ldquo|
 const encText = s => s.replace(/&(?![a-zA-Z][a-zA-Z0-9]{1,31};|#\d{1,7};|#x[0-9a-fA-F]{1,6};)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const encAttr = s => encText(s).replace(/"/g, '&quot;');
 const norm = s => s.replace(/\s+/g, ' ').trim();
-const HAS_WORD = /[A-Za-z]{2,}/;
+const HAS_WORD = /[A-Za-z]{2,}|\b\d+['\u2019]s\b/;
 const TR_ATTRS = ['alt', 'title', 'aria-label', 'placeholder'];
 const META_NAMES = /^(description|og:title|og:description|twitter:title|twitter:description)$/;
 

@@ -1,5 +1,5 @@
-// Tile text for /leagues/, /tournaments/ and /handicaps/ (English). Facts come from the in-app "Games explained"
-// reference (games.json); keep the two in step. The translated pages build their tiles from games-translated.json.
+// Tile text for /leagues/, /tournaments/ and /handicaps/. Facts come from the in-app "Games explained"
+// reference (games.json); keep the two in step. Every line also needs its translation in site/i18n/{es,ko,ja,zh}.json, or it shows in English.
 // section: [id, icon, heading, tiles]; tile: [icon, title, text]; 4th value 'sm' = small value tile.
 export const GUIDES = {
   leagues: [
