@@ -36,7 +36,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
   const exp = { ko: { 'OUT': '전반', 'HIO': '홀인원', 'NEW': '신규', 'ft': '피트', 'AS': '동률', '7 FW (50%)': '7 페어웨이 (50%)', 'Lifetime units': '누적 유닛' },
                 ja: { 'OUT': 'OUT', 'HIO': 'ホールインワン', 'NEW': '新着', 'ft': 'フィート', 'AS': 'タイ', '7 FW (50%)': '7 フェアウェイ (50%)', 'Lifetime units': '通算ユニット' } };
   for (const L of ['ko', 'ja']) for (const s in exp[L]) ok(T[L][s] === exp[L][s], 'R1 ' + L + ': "' + s + '" -> "' + exp[L][s] + '"', T[L][s]);
-  ok(/^Nassau 동률 · /.test(T.ko['Nassau AS · 2 up']) && /^Nassau タイ · /.test(T.ja['Nassau AS · 2 up']), 'R2 the Nassau "AS" pattern translates in ko / ja', [T.ko['Nassau AS · 2 up'], T.ja['Nassau AS · 2 up']]);
+  ok(/^낫소 동률 · /.test(T.ko['Nassau AS · 2 up']) && /^ナッソータイ · /.test(T.ja['Nassau AS · 2 up']), 'R2 the Nassau "AS" pattern translates in ko / ja', [T.ko['Nassau AS · 2 up'], T.ja['Nassau AS · 2 up']]);
   const EMO = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
   for (const L of ['es', 'ko', 'ja', 'zh']) {
     const bad = Object.keys(T[L]).filter(s => !['OUT', 'ft', 'AS', 'HIO', 'NEW', '7 FW (50%)', 'Nassau AS · 2 up'].includes(s) && (T[L][s] === s || EMO.test(T[L][s])));

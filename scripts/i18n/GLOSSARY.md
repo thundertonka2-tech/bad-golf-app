@@ -13,9 +13,9 @@ Recreational golfers playing with friends, leagues and charity outings. Friendly
 | zh | Simplified Chinese (mainland) | concise, **你** (not 您) |
 
 ## Rules
-1. **Game, format, side-game, junk and badge NAMES stay in English** exactly as written (Tyler, 2026-10-01). Only their explanations are translated.
-   Nassau, Skins, Wolf, Lone Wolf, Captain (Wolf), Vegas, Dynamic Vegas, Banker, Hammer, Snake, Junk, Greenie, Par 3 Greenie, Sandy, Barkie, Polie, Arnie, Chip-In, Rolo, GIR (name), Hero Tax, Splix 6's, 6's (Round Robin), Sixes, Niners, Stableford, Quota (Points), Team Quota, Scramble, Shamble, Best Ball, Team low ball, Low Ball, High & Low, Hot Potato, Animals, Umbrella, Marks, Pot of Gold, Birdie Bump, Bingo Bango Bongo, Ryder Cup, Match play / Stroke play (as format names), Team match play, Combo Score, Long Drive, Long Putt, Closest to the Pin, CTP, Huckle, Snowman, Iron Man, Tournament Skins, Fewest Putts Pool, GIR Pool, Long Putt Pool, Low Net Pool, Most GIRs Pool, Sim Games, Alternate Shot, Round Robin, Press / Auto Press (as rule names), Sip-time pop-ups, Sips-of-water mode, Bag Tags, every badge name.
-   You may add a short translated gloss in a description, never replace the name.
+1. **Game NAMES are translated** (Tyler, 2026-12-15; replaces the 2026-10-01 "stay in English" rule). Use the exact names in
+   `game_names.py`, and run it after adding strings. Stay in English: Rolo, Sandy, Arnie (also people's names), GIR, HCP,
+   and badge names (Snowman, Iron Man, ...).
 2. **Brand** stays English: Bad Golf, Bad Golf App, "Bad Golf, Better Times", KRWellsGolf LLC, Simplistic Fishing, Apple, Google, App Store, Google Play, GHIN, USGA, Supabase.
 3. **De-gambled wording — critical for App Store review.** Never introduce betting/money words. The English already says *units*, *prize pool*, *gives*, *Unit Totals*, *entry*. Keep them neutral:
 

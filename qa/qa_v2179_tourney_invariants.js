@@ -1,7 +1,7 @@
 // qa/qa_v2179_tourney_invariants.js -- v2179 overnight QA (tourney): every units surface agrees, event by event.
 // Six synthetic events (qa_v2179_tourney_specs.js) + the real Bad Golf Wednesday fixture. For each one:
-//   engine (t2ComputeCombinedPayouts) == texted standings == Event Leaderboard units tiles == its Who pays who ==
-//   Board (Tournament total) per-game breakdown == Round complete Unit totals == its Who pays who == Games sheet total;
+//   engine (t2ComputeCombinedPayouts) == texted standings == Event Leaderboard units tiles == its Final units ==
+//   Board (Tournament total) per-game breakdown == Round complete Unit totals == its Final units == Games sheet total;
 //   the event sums to 0; provisional notes while a group is out; no NaN/undefined; ordinals read right.
 //   node qa/qa_v2179_tourney_invariants.js golf-app.html          (QA_ONLY=evA,evB to run a subset)
 const L = require('./qa_v2179_tourney_lib.js'); const S = require('./qa_v2179_tourney_specs.js');
@@ -98,7 +98,7 @@ const path = require('path'), fs = require('fs');
         const bad = Object.keys(bf).filter(f => !isNaN(bf[f]) && (R.surfaces.boardBd[f] == null || Math.abs(R.surfaces.boardBd[f] - bf[f]) > 0.5));
         ok(Object.keys(R.surfaces.boardBd).length && !bad.length, tag + ' Board Per-game breakdown totals == engine', { bad: bad.map(f => [f, bf[f], R.surfaces.boardBd[f]]), raw: R.boardBdRaw }); }
       if (R.surfaces.sheet && Object.keys(R.surfaces.sheet).length) same(R.surfaces.sheet, 'Games sheet Tournament total');
-      const flowOk = (f, label) => { const bad = names.filter(k => Math.abs((f[k] || 0) - W0[k]) > 0.5); ok(!bad.length, tag + ' ' + label + ': Who pays who nets to each player\'s units', bad.map(k => [k, W0[k], f[k] || 0])); };
+      const flowOk = (f, label) => { const bad = names.filter(k => Math.abs((f[k] || 0) - W0[k]) > 0.5); ok(!bad.length, tag + ' ' + label + ': Final units nets to each player\'s units', bad.map(k => [k, W0[k], f[k] || 0])); };
       flowOk(R.flows.evlb, 'Event Leaderboard'); flowOk(R.flows.board, 'Board'); if (R.flows.summary) flowOk(R.flows.summary, 'Round complete');
       const prov = !R.allFinished;
       ok(R.notes.textProv === prov && R.notes.evlbProv === prov, tag + ' provisional notes ' + (prov ? 'shown' : 'absent') + ' (text, leaderboard) -- ' + R.fin, R.notes);
@@ -109,7 +109,7 @@ const path = require('path'), fs = require('fs');
       }
       ok(R.groupTabs.every(gt => gt.sc), tag + ' every group tab on the leaderboard opens to its card', R.groupTabs.map(g => [g.c, g.sc, g.txt.slice(0, 80)]));
       if (R.sumHeads) { const dup = R.sumHeads.filter((h, i) => R.sumHeads.indexOf(h) !== i); ok(!dup.length, tag + ' Round complete: no duplicate sections', R.sumHeads);
-        const order = ['Pools', 'Scorecard', 'Games', 'Unit totals', 'Who pays who', 'Per-game breakdown'].map(h => R.sumHeads.findIndex(x => x.indexOf(h) === 0)).filter(i => i >= 0);
+        const order = ['Pools', 'Scorecard', 'Games', 'Unit totals', 'Final units', 'Per-game breakdown'].map(h => R.sumHeads.findIndex(x => x.indexOf(h) === 0)).filter(i => i >= 0);
         ok(order.every((v, i) => !i || v > order[i - 1]), tag + ' Round complete: sections in the leaderboard order', R.sumHeads); }
       ok(!errs.length, tag + ' no page errors', errs);
       if (process.env.QA_DUMP) console.log(tag, JSON.stringify({ W0, s: R.surfaces, heads: R.evlbHeads, sum: R.sumHeads, segs: R.evlbSegs }).slice(0, 3000));
