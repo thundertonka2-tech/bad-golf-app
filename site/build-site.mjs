@@ -11,7 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from './lib/layout.mjs';
 import { HOME_AVATARS, home, features, download, getRedirect, notFound } from './lib/pages-static.mjs';
-import { trGame, gameList, gamePage, gamesIndex, leaguesPage, tournamentsPage, handicapsPage } from './lib/pages-games.mjs';
+import { tidy, trGame, gameList, gamePage, gamesIndex, leaguesPage, tournamentsPage, handicapsPage } from './lib/pages-games.mjs';
 import { coursePage, statePage, coursesIndex, coursePath, stateSlug, searchJs, STATES } from './lib/pages-courses.mjs';
 import { SITE_LANGS, translatePage, alternatesFor, switcherHtml, extractStrings } from './lib/i18n-site.mjs';
 
@@ -27,7 +27,7 @@ const COURSES = path.resolve(opt('--courses', 'site-data/courses.json'));
 const _tags = new Map();
 const tagOf = u => { if (!_tags.has(u)) { const f = path.join(OUT, u); _tags.set(u, fs.existsSync(f) ? crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8) : ''); } return _tags.get(u); };
 const stamp = html => html.replace(/((?:src|srcset|href)=")(\/(?:img\/[^"?#\s]+|site\.css|course-search\.js))"/g, (m, a, u) => { const t = tagOf(u); return t ? `${a}${u}?v=${t}"` : m; });
-const write = (rel, content) => { if (/\.html$/.test(rel)) content = stamp(content); const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); };
+const write = (rel, content) => { if (/\.html$/.test(rel)) content = stamp(tidy(content)); const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); };
 const copyDir = (src, dst) => { fs.mkdirSync(dst, { recursive: true }); for (const e of fs.readdirSync(src, { withFileTypes: true })) { const s = path.join(src, e.name), d = path.join(dst, e.name); e.isDirectory() ? copyDir(s, d) : fs.copyFileSync(s, d); } };
 
 const t0 = Date.now();

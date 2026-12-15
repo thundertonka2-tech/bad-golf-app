@@ -292,13 +292,10 @@ export function download() {
     <div class="qr"><img src="/img/qr-appstore.svg" alt="QR code for Bad Golf App on the App Store" width="170" height="170"><b>App Store</b><small>iPhone, iPad and Apple Watch</small></div>
     <div class="qr"><img src="/img/qr-play.svg" alt="QR code for Bad Golf App on Google Play" width="170" height="170"><b>Google Play</b><small>Android phones and tablets</small></div>
   </div>
-  <div class="prose" style="margin-top:32px">
-    <h2>Printing the code for your clubhouse or league</h2>
-    <p>Right-click any QR code above and save it as an image; they are vector files that print sharp at any size. The "Any phone" code points at <strong>officialbadgolf.com/get</strong>, which sends each phone to its own store, so one code works for the whole league sheet.</p>
-    <h2>Using Bad Golf App in a browser</h2>
-    <p>The full app also runs in a browser at <a href="${APP_URL}">officialbadgolf.com/app</a>. Invite links open the native app when it is installed and fall back to the web version when it is not, so nobody in your group is left out.</p>
-    <h2>Need help?</h2>
-    <p>Email <a href="mailto:support@officialbadgolf.com">support@officialbadgolf.com</a> or see the <a href="/support.html">support page</a>. The <a href="/Bad_Golf_Player_Guide.pdf">Player Guide</a> walks through every screen.</p>
+  <div class="tiles" style="margin-top:32px">
+    <div class="tile"><b class="tt">Printing the code for your clubhouse or league</b><span class="tx">Right-click any QR code above and save it as an image; they are vector files that print sharp at any size. The "Any phone" code points at <strong>officialbadgolf.com/get</strong>, which sends each phone to its own store, so one code works for the whole league sheet.</span></div>
+    <div class="tile"><b class="tt">Using Bad Golf App in a browser</b><span class="tx">The full app also runs in a browser at <a href="${APP_URL}">officialbadgolf.com/app</a>. Invite links open the native app when it is installed and fall back to the web version when it is not, so nobody in your group is left out.</span></div>
+    <div class="tile"><b class="tt">Need help?</b><span class="tx">Email <a href="mailto:support@officialbadgolf.com">support@officialbadgolf.com</a> or see the <a href="/support.html">support page</a>. The <a href="/Bad_Golf_Player_Guide.pdf">Player Guide</a> walks through every screen.</span></div>
   </div>
 </div></section>`;
   return page({ path: '/download/', title: 'Download Bad Golf App — Free for iPhone & Android', description: 'Get the free Bad Golf App on the App Store or Google Play. QR codes for your clubhouse, league sheet or group chat.', body, jsonld: [appLd, breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Download', path: '/download/' }])] });

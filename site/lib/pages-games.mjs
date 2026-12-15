@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import { page, esc, ctaBox, breadcrumbLd, crumbs, SITE, icon } from './layout.mjs';
 import { shot } from './shots.mjs';
 import { GAMES } from '../content/games-meta.mjs';
+import { GUIDES } from '../content/guides.mjs';
 
 const RAW = JSON.parse(fs.readFileSync(new URL('../content/games.json', import.meta.url)));
 // slug -> the app's icon file (assets/game-icons/<key>.webp)
@@ -32,6 +33,41 @@ export function gameList() {
   });
 }
 
+// Reference text (<p> blocks with "<strong>Label:</strong> ..." and "• item<br>" lists) -> tiles. The words are left as
+// they are, because the translations are looked up by them; tidy() below drops the leftover bullets, dashes and colons
+// after the page has been translated.
+export function tileize(html) {
+  const out = []; let open = false;
+  const start = () => { if (!open) { out.push('<div class="tiles">'); open = true; } }, stop = () => { if (open) { out.push('</div>'); open = false; } };
+  const plain = h => h.replace(/<[^>]+>/g, '').trim();
+  const tile = raw => {
+    const m = raw.trim().replace(/^(?:•|&bull;)\s*(?=<strong>)/, '').match(/^<strong>([\s\S]*?)<\/strong>([\s\S]*)$/);
+    const named = m && plain(m[1]).length <= 62;
+    const t = named ? m[1] : '', x = named ? m[2] : raw.trim(); const n = plain(x).length;
+    start(); out.push(`<div class="tile${n > 330 ? ' wide' : n < 70 && named ? ' sm' : ''}">${t ? `<b class="tt">${t}</b>` : ''}${plain(x) ? `<span class="tx">${x}</span>` : ''}</div>`);
+  };
+  const ps = [...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(m => m[1].trim());
+  const isList = p => /^(?:•|&bull;)/.test(p);
+  ps.forEach((p, i) => {
+    if (isList(p)) { p.split(/<br\s*\/?>\s*(?=•|&bull;)/).forEach(tile); return; }
+    if (ps[i + 1] && isList(ps[i + 1]) && plain(p).length < 130) {   // "Par 3 options: ..." above a list = a small heading
+      stop(); const m = p.match(/^<strong>([\s\S]*?)<\/strong>([\s\S]*)$/);
+      out.push(m ? `<h3 class="tile-h"><b class="tt">${m[1]}</b>${plain(m[2]) ? `<span class="tx">${m[2]}</span>` : ''}</h3>` : `<p class="tile-note">${p}</p>`); return;
+    }
+    tile(p);
+    if (ps[i + 1] && !isList(ps[i + 1]) && i > 0 && isList(ps[i - 1])) return;
+  });
+  stop(); return out.join('');
+}
+// the older translated reference text still carries emoji; the site uses the app's icons instead
+const noEmoji = html => /class="tiles/.test(html) ? html.replace(/(?:\p{Emoji_Presentation}|\p{Emoji}\uFE0F)\uFE0F?\u20E3?(?:\u200D\p{Emoji}\uFE0F?)*\s?/gu, '') : html;
+export const tidy = html => noEmoji(html).replace(/(<b class="tt">)([\s\S]*?)\s*[:：]\s*(<\/b>)/g, '$1$2$3')
+  .replace(/(<span class="tx">)\s*(?:(?:•|&bull;)\s*)?(?:[—–]\s*|[=:：]\s*)?([a-zà-ÿ]?)/g, (m, a, c) => a + c.toUpperCase());
+const guideTile = ([ic, t, x, size]) => `<div class="tile${size ? ' ' + size : ''}${ic ? ' has-ic' : ''}">${ic ? icon(ic, size ? 36 : 44) : ''}<div><b class="tt">${esc(t)}</b><span class="tx">${esc(x)}</span></div></div>`;
+// columns on a wide screen, so no tile is left alone on the last row
+const cols = l => { const n = l.filter(t => t[3] === 'sm').length || l.length; return l[0][3] === 'sm' ? (n === 5 ? 5 : 4) : (n % 3 === 1 ? 2 : 3); };
+const secHead = (id, ic, h) => `<h2 class="h-ic tile-sec" id="${id}">${ic}<span>${esc(h)}</span></h2>`;
+
 const stripTags = h => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const firstPara = html => { const m = html.match(/<p>\s*<strong>How it works:<\/strong>\s*([\s\S]*?)<\/p>/); return m ? stripTags(m[1]) : stripTags(html).slice(0, 220); };
 
@@ -51,15 +87,13 @@ export function gamePage(g, all) {
     { '@type': 'Question', name: `How many players do you need for ${g.name}?`, acceptedAnswer: { '@type': 'Answer', text: g.players ? `${g.name} works best with ${g.players}.` : `${g.name} works with any number of players.` } },
     { '@type': 'Question', name: `Is there an app that scores ${g.name}?`, acceptedAnswer: { '@type': 'Answer', text: `Yes. Bad Golf App is free for iPhone and Android that scores ${g.name} and 40+ other games automatically on a shared live scorecard.` } }
   ] };
-  const body = `<section class="page"><div class="wrap">
+  const body = `<section class="page wide"><div class="wrap">
   ${crumbs([{ name: 'Home', path: '/' }, { name: 'Games', path: '/games/' }, { name: g.name, path }])}
   <h1 class="h-ic">${gameIcon(g, 64)}<span>${esc(g.name)}</span></h1>
   <p>${g.players ? `<span class="badge">${esc(g.players)}</span>` : ''}<span class="badge ${g.side ? 'gold' : 'green'}">${GROUPS.find(x => x[0] === g.group)[2]}</span></p>
   ${g.intro ? `<p class="lede">${esc(g.intro)}</p>` : ''}
-  <div class="prose">
-    <h2>How ${esc(g.name)} works</h2>
-    ${g.html}
-  </div>
+  <h2 class="tile-sec">How ${esc(g.name)} works</h2>
+  ${tileize(g.html)}
   ${ctaBox(`Score ${g.name} automatically`, `Bad Golf App keeps the ${g.name} tally for your whole group on one live scorecard. Free on iPhone and Android.`)}
   <div class="related"><h2>More games like this</h2><div class="chips">${rel.map(r => `<a class="chip" href="/games/${r.slug}/">${gameIcon(r, 24)}${esc(r.name)}</a>`).join('')}<a class="chip more" href="/games/">All games</a></div></div>
 </div></section>`;
@@ -81,22 +115,22 @@ export function gamesIndex(all) {
 }
 
 // Long-form pages built from the other reference sections (Leagues, Tournaments, Handicaps).
-function sectionPage({ path, sections, title, h1, lede, description, cta, shots = [], tiles = [] }, tr) {
+function sectionPage({ path, sections, title, h1, lede, description, cta, shots = [], tiles = [], guide }, tr) {
   const parts = sections.flatMap(s => bySection(s, tr ? RAW_TR : RAW));
-  const body = `<section class="page"><div class="wrap">
+  const body = `<section class="page wide"><div class="wrap">
   ${crumbs([{ name: 'Home', path: '/' }, { name: h1, path }])}
   <h1>${esc(h1)}</h1>
   <p class="lede">${lede}</p>
   ${shots.filter(Boolean).length ? `<div class="phones page-phones${shots.filter(Boolean).length > 1 ? ' pair' : ''}">${shots.join('')}</div>` : ''}
-  ${tiles.length ? `<div class="rows">${tiles.map(([k, h, p]) => `<div class="row">${icon(k)}<div><b>${esc(h)}</b><span>${esc(p)}</span></div></div>`).join('')}</div>` : ''}
-  <div class="prose">${parts.map(p => `<h2 class="h-ic" id="${p.slug}">${gameIcon(p, 40)}<span>${esc(p.name)}</span></h2>${p.html}`).join('')}</div>
+  ${tr && tiles.length ? `<div class="rows two">${tiles.map(([k, h, p]) => `<div class="row">${icon(k)}<div><b>${esc(h)}</b><span>${esc(p)}</span></div></div>`).join('')}</div>` : ''}
+  ${tr ? parts.map(p => secHead(p.slug, gameIcon(p, 44), p.name) + tileize(p.html)).join('') : GUIDES[guide].map(([id, ic, h, list]) => secHead(id, icon(ic, 44), h) + `<div class="tiles c${cols(list)}">${list.map(guideTile).join('')}</div>`).join('')}
   ${ctaBox(cta[0], cta[1])}
 </div></section>`;
   return page({ path, title, description, body, jsonld: [breadcrumbLd([{ name: 'Home', path: '/' }, { name: h1, path }])] });
 }
 
 export const leaguesPage = tr => sectionPage({
-  path: '/leagues/', sections: ['Leagues'],
+  guide: 'leagues', path: '/leagues/', sections: ['Leagues'],
   title: 'Golf League App — Run Your Weekly League in Bad Golf App',
   h1: 'Run your golf league in Bad Golf App',
   lede: 'A golf league app for the commissioner who is tired of the spreadsheet. Create a season, invite the players, and Bad Golf App builds the weekly matchups, flights, handicaps, standings, side games and playoffs. Everyone scores on their own phone; the standings update as the cards come in.',
@@ -106,7 +140,7 @@ export const leaguesPage = tr => sectionPage({
 }, tr);
 
 export const tournamentsPage = tr => sectionPage({
-  path: '/tournaments/', sections: ['Tournaments'],
+  guide: 'tournaments', path: '/tournaments/', sections: ['Tournaments'],
   title: 'Golf Tournament App — Buddies Trips & Events | Bad Golf App',
   h1: 'Run a golf tournament or buddies trip in Bad Golf App',
   lede: 'One-day or multi-day events with groups, pairings and tee times, field pools, cross games between carts and a live leaderboard the whole field can watch. Built for buddies trips, member-guests, charity scrambles and the annual grudge match.',
@@ -122,7 +156,7 @@ export const tournamentsPage = tr => sectionPage({
 }, tr);
 
 export const handicapsPage = tr => sectionPage({
-  path: '/handicaps/', sections: ['How handicaps work', 'Handicap rules'],
+  guide: 'handicaps', path: '/handicaps/', sections: ['How handicaps work', 'Handicap rules'],
   title: 'How Handicaps Work in Bad Golf App — Index & Strokes',
   h1: 'How handicaps work in Bad Golf App',
   lede: 'Bad Golf App keeps a handicap index from the rounds you post, turns it into a course handicap for the tees you play, and hands out strokes hole by hole by stroke index. Here is exactly how the math works and the settings your group can change.',
