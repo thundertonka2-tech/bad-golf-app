@@ -12,10 +12,7 @@ export const shot = (name, alt, cls = '', eager = false) => {
 <div class="phone ${cls}"><span class="btns" aria-hidden="true"><i class="a"></i><i class="vu"></i><i class="vd"></i><i class="p"></i></span><div class="screen"><picture>${webp}<img src="/img/screens/${name}.jpg" alt="${alt}" width="600" height="1304" loading="${eager ? 'eager' : 'lazy'}"></picture></div></div>`;
 };
 
-// A watch screen (410x502) inside a CSS watch body. The screens follow the watch app's own layout
-// (HoleMapView.swift / DistanceView.swift) with the demo round on Texas Star hole 7.
-export const watch = (name, alt, cls = '', eager = false) => {
-  if (!fs.existsSync(path.join(SCREENS, `${name}.jpg`))) return '';
-  return `
-<div class="watch ${cls}"><i class="strap up" aria-hidden="true"></i><i class="strap dn" aria-hidden="true"></i><i class="crown" aria-hidden="true"></i><i class="key" aria-hidden="true"></i><div class="case"><picture><source srcset="/img/screens/${name}.webp" type="image/webp"><img src="/img/screens/${name}.jpg" alt="${alt}" width="410" height="502" loading="${eager ? 'eager' : 'lazy'}"></picture></div></div>`;
-};
+// The Apple Watch pictures are finished cut-outs (watch, strap and screen in one 600x1040 transparent webp), so they
+// always look like a watch. Screens follow the watch app's own layout (HoleMapView.swift / DistanceView.swift).
+export const watch = (name, alt, cls = '', eager = false) => fs.existsSync(path.join(SCREENS, `${name}.webp`))
+  ? `<img class="watch ${cls}" src="/img/screens/${name}.webp" alt="${alt}" width="300" height="520" loading="${eager ? 'eager' : 'lazy'}">` : '';

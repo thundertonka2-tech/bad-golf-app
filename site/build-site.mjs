@@ -6,6 +6,7 @@
 // courses/ (one page per state + per course), sitemap.xml + sitemaps/, robots.txt, 404.html,
 // site.css, img/, course-search.js. No dependencies beyond Node 18+.
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from './lib/layout.mjs';
@@ -20,7 +21,13 @@ const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 const OUT = path.resolve(opt('--out', 'dist'));
 const COURSES = path.resolve(opt('--courses', 'site-data/courses.json'));
 
-const write = (rel, content) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); };
+// Browsers keep /site.css and pictures for a while, so right after a deploy a visitor could get the new page with the old
+// stylesheet and old screenshots. Every CSS, script and image link carries a tag made from the file's contents: when the
+// file changes the link changes, and the old copy can never be used.
+const _tags = new Map();
+const tagOf = u => { if (!_tags.has(u)) { const f = path.join(OUT, u); _tags.set(u, fs.existsSync(f) ? crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8) : ''); } return _tags.get(u); };
+const stamp = html => html.replace(/((?:src|srcset|href)=")(\/(?:img\/[^"?#\s]+|site\.css|course-search\.js))"/g, (m, a, u) => { const t = tagOf(u); return t ? `${a}${u}?v=${t}"` : m; });
+const write = (rel, content) => { if (/\.html$/.test(rel)) content = stamp(content); const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); };
 const copyDir = (src, dst) => { fs.mkdirSync(dst, { recursive: true }); for (const e of fs.readdirSync(src, { withFileTypes: true })) { const s = path.join(src, e.name), d = path.join(dst, e.name); e.isDirectory() ? copyDir(s, d) : fs.copyFileSync(s, d); } };
 
 const t0 = Date.now();
@@ -58,14 +65,12 @@ const add = (loc, priority = 0.5, changefreq = 'monthly', lastmod = null) => url
 const dayOf = v => { if (v == null || v === '') return null; const d = new Date(typeof v === 'string' && /^\d+$/.test(v) ? +v : v); return isNaN(d) || d > new Date() ? null : d.toISOString().slice(0, 10); };
 
 // ---- static pages
-const topSlugs = ['skins', 'nassau', 'wolf-captain', 'vegas', 'banker', 'quota', 'stableford', 'match-play', '11s', 'hammer', 'bingo-bango-bongo', 'scramble', 'shamble', 'ryder-cup', 'par-3-greenie', 'closest-to-the-pin', 'snake', 'umbrella'];
-const topGames = topSlugs.map(s => games.find(g => g.slug === s)).filter(Boolean);
-write('index.html', home({ courseCount: usCount, gameCount: games.length, topGames, stateCount })); add('/', 1.0, 'weekly');
+write('course-search.js', searchJs);
+write('index.html', home({ courseCount: usCount, gameCount: games.length, games, stateCount })); add('/', 1.0, 'weekly');
 write('features/index.html', features({ courseCount: usCount, gameCount: games.length })); add('/features/', 0.8);
 write('download/index.html', download()); add('/download/', 0.9);
 write('get/index.html', getRedirect());
 write('404.html', notFound());
-write('course-search.js', searchJs);
 
 // ---- games
 write('games/index.html', gamesIndex(games)); add('/games/', 0.9, 'weekly');

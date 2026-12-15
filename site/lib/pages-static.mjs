@@ -1,7 +1,7 @@
 import { page, storeButtons, esc, appLd, orgLd, APPSTORE, PLAY, APP_URL, SITE, ctaBox, breadcrumbLd, crumbs, icon } from './layout.mjs';
 
 import { shot, watch } from './shots.mjs';
-import { gameIcon } from './pages-games.mjs';
+import { gameIcon, gameBoard } from './pages-games.mjs';
 // Art from the app itself; build-site.mjs copies these avatars (and every badge) into /img/.
 export const HOME_AVATARS = ['bg03', 'bg04', 'bg22', 'bg60', 'bg12', 'bg57', 'bg09', 'bg63', 'bg82', 'bg15'];
 const HOME_BADGES = ['snowman', 'ace', 'wolf', 'sandy', 'snake', 'streakbird'];
@@ -37,7 +37,7 @@ const FAQ = [
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 
 // v2000 (audit WEB-12/13): courseCount is the U.S.-state count; shorter titles/descriptions below.
-export function home({ courseCount, gameCount, topGames, stateCount }) {
+export function home({ courseCount, gameCount, games, stateCount }) {
   const n = courseCount.toLocaleString();
   const row = (k, h, p) => `<div class="row">${icon(k)}<div><b>${h}</b><span>${p}</span></div></div>`;
   const body = `
@@ -75,15 +75,15 @@ export function home({ courseCount, gameCount, topGames, stateCount }) {
   <div class="sec-head center"><h2>Every game you're playing, live on the GPS screen.</h2><p>You already look at the map before every shot. Now it tells you where you stand, too.</p></div>
   <div class="gps-stage">
     <div class="gps-side left"><h3>On the left: just you</h3>
-      <div class="pill">${icon('match', 30)}<span><b>Match play</b><small>2 up on Luis</small></span></div>
-      <div class="pill">${icon('nassau', 30)}<span><b>Nassau</b><small>4 up on the front</small></span></div>
-      <div class="pill">${icon('ctp', 30)}<span><b>Closest to the Pin</b><small>On the par 3s you pick</small></span></div>
+      <div class="pill">${icon('match', 46)}<span><b>Match play</b><small>2 up on Luis</small><em>One on one, hole by hole.</em></span></div>
+      <div class="pill">${icon('nassau', 46)}<span><b>Nassau</b><small>4 up on the front</small><em>Front, back and overall.</em></span></div>
+      <div class="pill">${icon('ctp', 46)}<span><b>Closest to the Pin</b><small>On the par 3s you pick</small><em>Tap it to log who was closest.</em></span></div>
     </div>
     ${S.gpsBig}
     <div class="gps-side right"><h3>On the right: the whole group</h3>
-      <div class="pill">${icon('skins', 30)}<span><b>Skins</b><small>2 skins, up 2</small></span></div>
-      <div class="pill">${icon('junk', 30)}<span><b>Junk</b><small>Up 4</small></span></div>
-      <div class="pill">${icon('quota', 30)}<span><b>Quota</b><small>In 1st place</small></span></div>
+      <div class="pill">${icon('skins', 46)}<span><b>Skins</b><small>2 skins, up 2</small><em>Skins won and units so far.</em></span></div>
+      <div class="pill">${icon('junk', 46)}<span><b>Junk</b><small>Up 4</small><em>Sandies, polies, chip-ins and more.</em></span></div>
+      <div class="pill">${icon('quota', 46)}<span><b>Quota</b><small>In 1st place</small><em>Your spot against everyone else.</em></span></div>
     </div>
   </div>
   <p class="gps-foot">Front, middle and back yardages, plays-like distances, lay-ups and carries. On more than 10,000 courses the green is drawn in slope colors, and when you move the pin the whole group sees it.</p>
@@ -122,10 +122,9 @@ export function home({ courseCount, gameCount, topGames, stateCount }) {
 </div></section>
 
 <section class="sec alt" id="games"><div class="wrap">
-  <div class="sec-head"><h2>Every game your group already plays.</h2><p>And a few it should. New this season: 11's, Team 11's and par 3 options for Banker.</p></div>
-  <div class="game-tiles">${topGames.map(g => `<a href="/games/${g.slug}/">${gameIcon(g, 52)}<span>${esc(g.name)}</span></a>`).join('')}</div>
-  <p class="more-link"><a class="btn btn-outline" href="/games/">All ${gameCount} games and their rules</a></p>
-</div></section>
+  <div class="sec-head"><h2>Every game your group already plays.</h2><p>All ${gameCount} of them, scored as you go. Tap any game for the rules.</p></div>
+  ${gameBoard(games)}
+  </div></section>
 
 <section class="sec" id="leagues"><div class="wrap split">
   <div>
