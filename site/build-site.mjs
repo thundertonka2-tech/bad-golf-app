@@ -9,8 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from './lib/layout.mjs';
-import { home, features, download, getRedirect, notFound } from './lib/pages-static.mjs';
-import { gameList, gamePage, gamesIndex, leaguesPage, tournamentsPage, handicapsPage } from './lib/pages-games.mjs';
+import { HOME_AVATARS, home, features, download, getRedirect, notFound } from './lib/pages-static.mjs';
+import { trGame, gameList, gamePage, gamesIndex, leaguesPage, tournamentsPage, handicapsPage } from './lib/pages-games.mjs';
 import { coursePage, statePage, coursesIndex, coursePath, stateSlug, searchJs, STATES } from './lib/pages-courses.mjs';
 import { SITE_LANGS, translatePage, alternatesFor, switcherHtml, extractStrings } from './lib/i18n-site.mjs';
 
@@ -26,6 +26,10 @@ const copyDir = (src, dst) => { fs.mkdirSync(dst, { recursive: true }); for (con
 const t0 = Date.now();
 fs.mkdirSync(OUT, { recursive: true });
 copyDir(path.join(here, 'static'), OUT);
+// The app's own art, so the website always matches the current build.
+for (const [from, to] of [['assets/game-icons', 'img/games'], ['assets/badges', 'img/badges']]) { const s = path.join(here, '..', from); if (fs.existsSync(s)) copyDir(s, path.join(OUT, to)); }
+fs.mkdirSync(path.join(OUT, 'img/avatars'), { recursive: true });
+for (const n of HOME_AVATARS) { const s = path.join(here, '..', 'avatars', n + '.jpg'); if (fs.existsSync(s)) fs.copyFileSync(s, path.join(OUT, 'img/avatars', n + '.jpg')); }
 
 // ---- data
 const data = JSON.parse(fs.readFileSync(COURSES, 'utf8'));
@@ -54,7 +58,7 @@ const add = (loc, priority = 0.5, changefreq = 'monthly', lastmod = null) => url
 const dayOf = v => { if (v == null || v === '') return null; const d = new Date(typeof v === 'string' && /^\d+$/.test(v) ? +v : v); return isNaN(d) || d > new Date() ? null : d.toISOString().slice(0, 10); };
 
 // ---- static pages
-const topSlugs = ['skins', 'nassau', 'wolf-captain', 'vegas', 'banker', 'stableford', 'quota', 'match-play', 'scramble', 'shamble', 'hammer', 'bingo-bango-bongo', 'ryder-cup', 'par-3-greenie', 'snake', 'closest-to-the-pin', 'umbrella'];
+const topSlugs = ['skins', 'nassau', 'wolf-captain', 'vegas', 'banker', 'quota', 'stableford', 'match-play', '11s', 'hammer', 'bingo-bango-bongo', 'scramble', 'shamble', 'ryder-cup', 'par-3-greenie', 'closest-to-the-pin', 'snake', 'umbrella'];
 const topGames = topSlugs.map(s => games.find(g => g.slug === s)).filter(Boolean);
 write('index.html', home({ courseCount: usCount, gameCount: games.length, topGames, stateCount })); add('/', 1.0, 'weekly');
 write('features/index.html', features({ courseCount: usCount, gameCount: games.length })); add('/features/', 0.8);
@@ -107,10 +111,12 @@ for (const st of Object.keys(byState)) {
   for (const p of ['/support.html', '/privacy.html', '/terms.html', '/delete-account.html']) if (pages.includes(p)) add(p, 0.3, 'yearly');
   const local = new Set(pages);
   const LEGAL = new Set(['/terms.html', '/privacy.html']);
+  const trSrc = { '/leagues/': leaguesPage(true), '/tournaments/': tournamentsPage(true), '/handicaps/': handicapsPage(true) };
+  games.forEach(g => { trSrc[`/games/${g.slug}/`] = gamePage(trGame(g), games); });
   const ext = opt('--extract-i18n', null);
   if (ext) {
     const all = new Set();
-    for (const p of pages) extractStrings(fs.readFileSync(srcOf(p), 'utf8')).forEach(s => all.add(s));
+    for (const p of pages) extractStrings(trSrc[p] || fs.readFileSync(srcOf(p), 'utf8')).forEach(s => all.add(s));
     fs.writeFileSync(ext, JSON.stringify([...all], null, 1));
     console.log(`extracted ${all.size} strings from ${pages.length} pages -> ${ext}`);
   }
@@ -128,7 +134,7 @@ for (const st of Object.keys(byState)) {
     const dict = JSON.parse(fs.readFileSync(dp, 'utf8'));
     const misses = new Set();
     for (const p of pages) {
-      const html = fs.readFileSync(srcOf(p), 'utf8');
+      const html = trSrc[p] || fs.readFileSync(srcOf(p), 'utf8');
       const r = translatePage(html, { dict, lang: L.code, pathMap: h => { const b = h.split('#')[0]; return local.has(b) ? '/' + L.code + h : null; }, alternates: alternatesFor(p, SITE) });
       r.misses.forEach(m => misses.add(m));
       let out = r.html.replace('<div class="fine">', switcherHtml(p, L.code) + '<div class="fine">');

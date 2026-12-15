@@ -9,6 +9,9 @@ export const TAGLINE = 'Bad Golf, Better Times';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const attr = esc;
+// The app's own illustrated icons (assets/game-icons/*.webp), copied to /img/games/ by build-site.mjs.
+// 2026-12-15: the site shows these instead of emoji, same as the app.
+export const icon = (key, size = 44) => `<img class="gicon" src="/img/games/${key}.webp" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">`;
 export const slugify = s => String(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 // Official store badges: Apple's "Download on the App Store" SVG (Apple marketing tools) and
@@ -50,7 +53,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : ''}
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="/site.css">
 ${ld}
 ${extraHead}

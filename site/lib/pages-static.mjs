@@ -1,162 +1,207 @@
-import { page, storeButtons, esc, appLd, orgLd, APPSTORE, PLAY, APP_URL, SITE, ctaBox, breadcrumbLd, crumbs } from './layout.mjs';
+import { page, storeButtons, esc, appLd, orgLd, APPSTORE, PLAY, APP_URL, SITE, ctaBox, breadcrumbLd, crumbs, icon } from './layout.mjs';
 
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-const SCREENS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'static', 'img', 'screens');
-// A real iPhone screenshot inside the CSS iPhone frame (see site.css "phone mockups").
-// Drop `<name>.jpg` (and optionally `<name>.webp`) into site/static/img/screens/ — the
-// build only renders a phone whose screenshot file exists, so a missing shot never 404s.
-const shot = (name, alt, cls = '') => {
-  if (!fs.existsSync(path.join(SCREENS, `${name}.jpg`))) return '';
-  const webp = fs.existsSync(path.join(SCREENS, `${name}.webp`)) ? `<source srcset="/img/screens/${name}.webp" type="image/webp">` : '';
-  return `
-<div class="phone ${cls}"><span class="btns" aria-hidden="true"><i class="a"></i><i class="vu"></i><i class="vd"></i><i class="p"></i></span><div class="screen"><picture>${webp}<img src="/img/screens/${name}.jpg" alt="${alt}" width="520" height="1126" loading="${cls ? 'lazy' : 'eager'}"></picture></div></div>`;
+import { shot, watch } from './shots.mjs';
+import { gameIcon } from './pages-games.mjs';
+// Art from the app itself; build-site.mjs copies these avatars (and every badge) into /img/.
+export const HOME_AVATARS = ['bg03', 'bg04', 'bg22', 'bg60', 'bg12', 'bg57', 'bg09', 'bg63', 'bg82', 'bg15'];
+const HOME_BADGES = ['snowman', 'ace', 'wolf', 'sandy', 'snake', 'streakbird'];
+const S = {
+  watchHero: watch('watch-map', 'Bad Golf App on Apple Watch: satellite map of hole 7 with 267 yards to the target, then 235 to the pin', 'hero-watch', true),
+  watchMap: watch('watch-map', 'Bad Golf App on Apple Watch: satellite map of hole 7 with 267 yards to the target, then 235 to the pin'),
+  watchYards: watch('watch-yards', 'Bad Golf App on Apple Watch: 152 yards to the middle, 138 front, 166 back, plays 157, 7 iron'),
+  cards: shot('cards', 'Bad Golf App scorecard: Casey is tied for first at 1 over with 2 skins, with his hole-by-hole card open and Luis below', 'mid', true),
+  games: shot('games', 'Bad Golf App game tiles: Skins, Nassau, Match play, Closest to Pin, Junk and Quota, each with its live status', 'side-l', true),
+  gps: shot('gps', 'Bad Golf App GPS screen on hole 7: front, middle and back yardages with live game standings on both sides of the map', 'side-r', true),
+  gpsBig: shot('gps', 'Bad Golf App GPS screen: the hole from above with yardages, a lay-up, and bubbles for match play, Nassau, skins, junk and Quota', 'big'),
+  home: shot('home', 'Bad Golf App home screen: handicap index 11.8 and dropping, season stats and friends playing live right now'),
+  gamesPair: shot('games', 'Bad Golf App game tiles above the scorecard'),
+  dark: shot('dark', 'Bad Golf App scorecard in dark mode', 'second'),
+  tourney: shot('tourney', 'Bad Golf App tournament leaderboard: every player in the field as a tile with score to par, net and holes played'),
+  summary: shot('summary', 'Bad Golf App tournament summary: whole-field skins, long putt and closest to the pin with the winners of each', 'second'),
+  league: shot('league', 'Bad Golf App league standings: each player with a won-lost-tied record, points and percentage'),
+  friends: shot('friends', 'Bad Golf App Friends and Foes: the three players who give you the most units and the three who take them')
 };
-const phoneGps = shot('gps', 'Bad Golf App GPS screen: front, middle and back yardages, plays-like distances with club suggestions, wind, and the live Nassau standing on hole 1');
-const phoneBoard = shot('home', 'Bad Golf App home screen: handicap index 2.9 trending better, rounds, average score, best round, putts per round, GIR and fairway percentages', 'tilt');
-const phoneLeague = shot('league', 'Bad Golf App league screen: the season standings and this week\'s matchups', 'lazy');
-const phoneTourney = shot('tourney', 'Bad Golf App tournament summary: skins, closest to the pin, low net, most greens in regulation and fewest putts prize pools with the winners of each');
 
 const FAQ = [
   ['Is Bad Golf App free?', 'Yes. Bad Golf App is free to download and free to play on iPhone, iPad and Android. Create rounds, invite your group, use GPS and run leagues and tournaments at no cost.'],
   ['How does scoring the games work?', 'Every game is scored in units. Set the units when you create the round, play, and at the end the Unit Totals card shows where everyone finished. Bad Golf App just keeps score.'],
-  ['Which golf games can Bad Golf App score?', 'More than 40, including Skins, Nassau, Wolf, Vegas, Banker, Stableford, Quota, Match play, Best ball, Scramble, Ryder Cup, Bingo Bango Bongo, Hammer and side games like greenies, sandies, snake and closest to the pin. Every game has a rules page under Games.'],
+  ['Which golf games can Bad Golf App score?', 'More than 40, including Skins, Nassau, Wolf, Vegas, Banker, Stableford, Quota, 11\'s, Match play, Best ball, Scramble, Ryder Cup, Bingo Bango Bongo, Hammer and side games like greenies, sandies, snake and closest to the pin. Every game has a rules page under Games.'],
   ['How do my friends join a round?', 'Start a round, tap Invite and send the link by text. Friends with the app land straight in the round; friends without it are taken to the download page and then into the round. Everyone scores on their own phone and the card stays in sync.'],
   ['Which courses does Bad Golf App have?', 'Bad Golf App has more than 11,000 courses across the United States with scorecards, tee ratings and slope, and GPS-mapped greens. Green outlines with slope colors are live on more than 10,000 of them. If your course is missing you can add it inside the app in a couple of minutes.'],
   ['Does Bad Golf App show the slope of the greens?', 'Yes. On more than 10,000 courses the GPS screen draws the green and colors it from today\'s pin: red means the putt goes up, blue means down, green means level. Move the pin and the whole group sees it. It works on the Apple Watch too.'],
   ['Can I look at a course before I play it?', 'Yes. Preview any course without starting a round: hole-by-hole satellite maps from the tee, a flyover, the scorecard and the greens. You can preview before you even create an account, and the app reminds you to take a look before a tee time.'],
+  ['Can I run a tournament in Bad Golf App?', 'Yes. Build one-day or multi-day events with groups, tee times and field pools, add cross games between carts, and share a live leaderboard by link or on a TV. At the end, the Tournament Summary shows every pool and its winner.'],
+  ['What languages does Bad Golf App support?', 'Five: English, Spanish, Korean, Japanese and Chinese. Choose yours the first time you open the app or change it any time in settings. Players in the same round can each use their own language.'],
   ['Can Bad Golf App run my golf league?', 'Yes. Create a league season, invite players, and the app builds the schedule, matchups, flights, handicaps, standings and playoffs, week by week.'],
 ];
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 
 // v2000 (audit WEB-12/13): courseCount is the U.S.-state count; shorter titles/descriptions below.
 export function home({ courseCount, gameCount, topGames, stateCount }) {
+  const n = courseCount.toLocaleString();
+  const row = (k, h, p) => `<div class="row">${icon(k)}<div><b>${h}</b><span>${p}</span></div></div>`;
   const body = `
 <section class="hero"><div class="wrap">
-  <div>
-    <span class="kicker">Free on iPhone, iPad &amp; Android</span>
+  <div class="hero-copy">
     <h1>The golf app for your regular group.</h1>
-    <p class="lead">One shared live scorecard, GPS yardages and green slopes on every hole, real handicaps and all <span>${gameCount}</span>+ side games you already play, scored automatically. No napkin math at the 19th hole.</p>
+    <p class="lead">One live scorecard, GPS on every hole, real handicaps and <span>${gameCount}</span> games that score themselves. On your phone and your Apple Watch.</p>
     <div class="actions">${storeButtons()}</div>
     <p class="try-demo"><a href="/app/?demo=1">Try a demo round in your browser &rarr;</a> <span>No sign-up. Nothing is saved.</span></p>
-    <p class="fine">Bad Golf, Better Times. ${courseCount.toLocaleString()} U.S. courses mapped. No subscription.</p>
   </div>
-  <div class="hero-art"><div class="phones">${phoneGps}${phoneBoard}</div></div>
+  <div class="hero-art"><div class="phones trio">${S.games}${S.cards}${S.gps}${S.watchHero}</div></div>
 </div></section>
 
-<div class="strip"><div class="wrap">
-  <span><b>${(Math.floor(courseCount / 1000) * 1000).toLocaleString()}+</b> courses with scorecards &amp; GPS</span>
-  <span><b>${gameCount}+</b> games scored for you</span>
-  <span><b>${stateCount}</b> states covered</span>
-  <span><b>Free</b> no subscription, no ads</span>
+<div class="wrap"><div class="stat-tiles">
+  <div><b>${n}</b><span>U.S. courses mapped</span></div>
+  <div><b>${gameCount}</b><span>games scored for you</span></div>
+  <div><b>5</b><span>languages</span></div>
+  <div><b>Free</b><span>no subscription, no ads</span></div>
 </div></div>
 
-<section class="sec" id="features"><div class="wrap">
-  <div class="sec-head"><div class="eyebrow">What it does</div><h2>Everything your Saturday group argues about, handled.</h2><p>Bad Golf App was built for the guys and gals who play together every week and want the games, the handicaps and the bragging rights kept straight without a spreadsheet.</p></div>
-  <div class="grid">
-    <div class="feat"><div class="ico">📋</div><h3>One live scorecard</h3><p>Everyone scores on their own phone and the card stays in sync across the group in real time. Watch the other cart's birdie land before they brag about it.</p></div>
-    <div class="feat"><div class="ico">📍</div><h3>GPS on every hole</h3><p>Front, middle and back yardages on a satellite view, with mapped greens on <span>${courseCount.toLocaleString()}</span> courses and green outlines with slope colors on 10,000+ of them. Move today's pin and the whole group sees it.</p></div>
-    <div class="feat"><div class="ico">👀</div><h3>Preview any course</h3><p>Hole-by-hole maps from the tee, a flyover, the scorecard and the greens before you tee off. No round needed, no account needed. Standing at the course? It's already on your Home screen.</p></div>
-    <div class="feat"><div class="ico">🐺</div><h3>${gameCount}+ games, scored automatically</h3><p>Skins, Nassau, Wolf, Vegas, Banker, Stableford, Quota, greenies, sandies, snake and more. Set them up once, the app keeps every tally and shows unit totals at the end.</p></div>
-    <div class="feat"><div class="ico">📈</div><h3>Real handicaps</h3><p>A handicap index calculated from your posted rounds, applied per tee and per hole by stroke index, with a percentage option for your group's own rules.</p></div>
-    <div class="feat"><div class="ico">🏅</div><h3>Leagues that run themselves</h3><p>Create a season, invite the field, and the app builds matchups, flights, weekly cards, standings and playoffs. Commissioners get their Thursdays back.</p></div>
-    <div class="feat"><div class="ico">🏆</div><h3>Tournaments &amp; events</h3><p>Member-guest, buddies trip, charity scramble: multi-day events with groups, pairings, field-wide side games and a live event leaderboard.</p></div>
-    <div class="feat"><div class="ico">📊</div><h3>Stats and badges</h3><p>Fairways, greens, putts, handicap history and 75 badges for the bad shots and the great ones. Yes, there is one for the snowman.</p></div>
-    <div class="feat dark"><div class="ico">⌚</div><h3>Apple Watch caddie</h3><p>Score the whole group, see the satellite hole map, aim anywhere, read the green's slope and move the pin, all from your wrist. The phone stays in the pocket.</p></div>
+<section class="sec" id="scorecards"><div class="wrap split">
+  <div>
+    <h2>A scorecard you can read in the sun.</h2>
+    <p class="lede">Every player is a tile: place, score to par, net and strokes. Tap one and the full card opens. Everyone scores on their own phone, and the whole group stays in sync.</p>
+    <div class="rows">
+      ${row('stroke', 'Player tiles', 'Ranked live as scores go in, with a dot on every hole where a player gets a stroke.')}
+      ${row('quota', 'A tile for every game', 'Skins, Nassau, Quota and the rest each get a tile under the scorecard. Open it to see where everyone stands.')}
+      ${row('hcpBasics', 'Standard view', 'Prefer the classic grid? It is one tap away on every card.')}
+    </div>
+  </div>
+  <div class="phones pair">${S.gamesPair}${S.dark}</div>
+</div></section>
+
+<section class="sec gps-band" id="gps"><div class="wrap">
+  <div class="sec-head center"><h2>Every game you're playing, live on the GPS screen.</h2><p>You already look at the map before every shot. Now it tells you where you stand, too.</p></div>
+  <div class="gps-stage">
+    <div class="gps-side left"><h3>On the left: just you</h3>
+      <div class="pill">${icon('match', 30)}<span><b>Match play</b><small>2 up on Luis</small></span></div>
+      <div class="pill">${icon('nassau', 30)}<span><b>Nassau</b><small>4 up on the front</small></span></div>
+      <div class="pill">${icon('ctp', 30)}<span><b>Closest to the Pin</b><small>On the par 3s you pick</small></span></div>
+    </div>
+    ${S.gpsBig}
+    <div class="gps-side right"><h3>On the right: the whole group</h3>
+      <div class="pill">${icon('skins', 30)}<span><b>Skins</b><small>2 skins, up 2</small></span></div>
+      <div class="pill">${icon('junk', 30)}<span><b>Junk</b><small>Up 4</small></span></div>
+      <div class="pill">${icon('quota', 30)}<span><b>Quota</b><small>In 1st place</small></span></div>
+    </div>
+  </div>
+  <p class="gps-foot">Front, middle and back yardages, plays-like distances, lay-ups and carries. On more than 10,000 courses the green is drawn in slope colors, and when you move the pin the whole group sees it.</p>
+  <p class="credit">Satellite imagery: Esri</p>
+</div></section>
+
+<section class="sec alt" id="watch"><div class="wrap split">
+  <div class="watches">${S.watchYards}${S.watchMap}</div>
+  <div>
+    <h2>Leave the phone in the cart. Your Apple Watch has it.</h2>
+    <p class="lede">A caddie and a scorecard on your wrist, in step with everyone's phones.</p>
+    <div class="rows">
+      ${row('ctp', 'Yardages at a glance', 'Front, middle and back, what it plays like in the wind, and a club to match.')}
+      ${row('longDrive', 'Satellite hole map', 'Tap anywhere to aim. See the number to that spot and what is left to the pin.')}
+      ${row('longPutt', 'Read the green', "Slope colors on your wrist. Turn the crown to move today's pin for the whole group.")}
+      ${row('lgRunning', 'Score everyone', 'Strokes, putts, fairways and penalties for the whole group, plus live units and the leaderboard.')}
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="tournaments"><div class="wrap">
+  <div class="sec-head"><h2>Run the whole tournament from your phone.</h2><p>The buddies trip, the member-guest, the Saturday shootout. Set it up in minutes, then watch the field score itself.</p></div>
+  <div class="split from-top">
+    <div class="phones pair">${S.tourney}${S.summary}</div>
+    <div>
+      <div class="rows">
+        ${row('t2FieldPools', 'Field pools', 'Skins, Quota, Low Net, Most GIRs, Fewest Putts, Long Drive and more, scored across every group.')}
+        ${row('t2CrossBets', 'Cross games', 'Play a match, a Nassau, Stroke play or Quota against someone in another cart. Any player can add one.')}
+        ${row('t2GroupBets', 'Group games', 'Each cart still gets its own Nassau, Banker or Wolf on top of the field games.')}
+        ${row('t2PlayDay', 'One leaderboard, everywhere', 'Live on every phone, on a link anyone can open, and on the clubhouse TV.')}
+        ${row('t2What', 'Tournament Summary', 'Every pool and its winner on one screen when the last group is in.')}
+      </div>
+      <p class="more-link"><a class="btn btn-primary" href="/tournaments/">How tournaments work</a></p>
+    </div>
   </div>
 </div></section>
 
 <section class="sec alt" id="games"><div class="wrap">
-  <div class="sec-head"><div class="eyebrow">Games</div><h2>Every game your group already plays.</h2><p>Pick the games when you set up the round. Bad Golf App tracks presses, carry-overs, multipliers and points hole by hole, then shows everyone's unit totals at the end.</p></div>
-  <div class="chips">${topGames.map(g => `<a class="chip" href="/games/${g.slug}/">${g.emoji ? g.emoji + ' ' : ''}${esc(g.name)}</a>`).join('')}<a class="chip more" href="/games/">All ${gameCount} games →</a></div>
+  <div class="sec-head"><h2>Every game your group already plays.</h2><p>And a few it should. New this season: 11's, Team 11's and par 3 options for Banker.</p></div>
+  <div class="game-tiles">${topGames.map(g => `<a href="/games/${g.slug}/">${gameIcon(g, 52)}<span>${esc(g.name)}</span></a>`).join('')}</div>
+  <p class="more-link"><a class="btn btn-outline" href="/games/">All ${gameCount} games and their rules</a></p>
 </div></section>
 
-<section class="sec" id="leagues"><div class="wrap${phoneLeague ? ' split' : ''}">
+<section class="sec" id="leagues"><div class="wrap split">
   <div>
-    <div class="eyebrow" style="color:var(--brand);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;margin-bottom:8px">Leagues</div>
-    <h2>Run your league night in Bad Golf App.</h2>
-    <p class="lede">Weekly leagues are where scorekeeping goes to die. Bad Golf App takes the whole job: the schedule, the sub, the guy who missed week four, the playoff bracket.</p>
-    <ul class="check">
-      <li>Individual, team and scramble seasons with flights</li>
-      <li>Automatic matchups, weekly cards and standings</li>
-      <li>League handicaps that update every week</li>
-      <li>Side games for the whole field, every week</li>
-      <li>Playoffs, absences and subs handled</li>
-    </ul>
-    <a class="btn btn-primary" href="/leagues/">How leagues work</a>
+    <h2>League night without the spreadsheet.</h2>
+    <p class="lede">Create the season, invite the field, and the app handles the week: matchups, cards, handicaps and standings.</p>
+    <div class="rows">
+      ${row('lgWhat', 'Individual, team or scramble', 'With flights if you want them.')}
+      ${row('lgWeeks', 'Absences and subs', 'The guy who missed week four is already handled.')}
+      ${row('lgScoring', 'League handicaps', 'Updated every week from the cards that came in.')}
+      ${row('t2What', 'Playoffs', 'The top of the table goes through and the app sets the matchups.')}
+    </div>
+    <p class="more-link"><a class="btn btn-primary" href="/leagues/">How leagues work</a></p>
   </div>
-  ${phoneLeague ? `<div style="display:flex;justify-content:center">${phoneLeague}</div>` : ''}
+  <div class="phones">${S.league}</div>
 </div></section>
 
-<section class="sec alt" id="tournaments"><div class="wrap split">
-  <div style="order:1;display:flex;justify-content:center">${phoneTourney}</div>
-  <div style="order:2">
-    <div class="eyebrow" style="color:var(--brand);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;margin-bottom:8px">Tournaments &amp; events</div>
-    <h2>The buddies trip, the member-guest, the charity scramble.</h2>
-    <p class="lede">Build a multi-day event in minutes and let the field score itself. Every cart group plays on its own live card while the event leaderboard and the field-wide side games update on everyone's phone.</p>
-    <ul class="check">
-      <li>Team cup or individual formats, one day or a whole weekend</li>
-      <li>Automatic groups, pairings, tee times and scorekeepers</li>
-      <li>Field-wide skins, closest to the pin, long drive, low net, most GIRs and fewest putts</li>
-      <li>A live event leaderboard the whole field can watch</li>
-      <li>One Tournament Summary at the end, with a tap to text the final standings</li>
-    </ul>
-    <a class="btn btn-primary" href="/tournaments/">How tournaments work</a>
-  </div>
-</div></section>
-
-<section class="sec" id="friends-foes"><div class="wrap split">
+<section class="sec alt" id="friends"><div class="wrap split">
+  <div class="phones">${S.friends}</div>
   <div>
-    <div class="eyebrow" style="color:var(--brand);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;margin-bottom:8px">Friends &amp; Foes</div>
     <h2>Find out who really owns you.</h2>
-    <p class="lede">Every game you play with your group adds up. Bad Golf App works out who gives you the most units and who takes them, round after round, and lets you put your stats next to any friend's.</p>
-    <ul class="check">
-      <li>Your top three friends and your top three foes, from every game you've played together</li>
-      <li>Head-to-head compare: handicap, scoring average and best round, gross and net</li>
-      <li>A friends leaderboard you can sort by units, scoring average, rounds or handicap</li>
-      <li>Every player's profile with putts, greens, fairways and badges</li>
-    </ul>
-    <a class="btn btn-primary" href="/app/?demo=1">See it in the demo</a>
-  </div>
-  <div class="ff-mock" aria-label="Example Friends and Foes card from the Bad Golf App">
-    <div class="ff-card">
-      <div class="ff-h">😇 Friends &amp; 😈 Foes</div>
-      <div class="ff-sub">Who gives you units and who takes them</div>
-      <div class="ff-seg fr"><div class="ff-t">😇 Friends</div><div class="ff-s">They give you the most</div><div class="ff-row"><span class="ff-av" style="background:#16806f">J</span><div class="ff-main"><div class="ff-top"><span>Jake</span><b>51</b></div><div class="ff-bar"><i class="g" style="width:100%"></i></div></div></div><div class="ff-row"><span class="ff-av" style="background:#7a4fc0">D</span><div class="ff-main"><div class="ff-top"><span>Dave</span><b>37</b></div><div class="ff-bar"><i class="g" style="width:73%"></i></div></div></div><div class="ff-row"><span class="ff-av" style="background:#1f4f8a">R</span><div class="ff-main"><div class="ff-top"><span>Ray</span><b>36</b></div><div class="ff-bar"><i class="g" style="width:71%"></i></div></div></div></div>
-      <div class="ff-seg fo"><div class="ff-t">😈 Foes</div><div class="ff-s">You give them the most</div><div class="ff-row"><span class="ff-av" style="background:#1f4f8a">M</span><div class="ff-main"><div class="ff-top"><span>Mike</span><b>48</b></div><div class="ff-bar"><i class="r" style="width:100%"></i></div></div></div><div class="ff-row"><span class="ff-av" style="background:#1f4f8a">R</span><div class="ff-main"><div class="ff-top"><span>Ray</span><b>10</b></div><div class="ff-bar"><i class="r" style="width:21%"></i></div></div></div><div class="ff-row"><span class="ff-av" style="background:#4b5bc4">L</span><div class="ff-main"><div class="ff-top"><span>Luis</span><b>5</b></div><div class="ff-bar"><i class="r" style="width:10%"></i></div></div></div></div>
+    <p class="lede">Friends &amp; Foes adds up every game you've played together and shows who gives you the most units and who takes them.</p>
+    <div class="avatars" aria-hidden="true">${HOME_AVATARS.map(a => `<img src="/img/avatars/${a}.jpg" alt="" width="64" height="64" loading="lazy">`).join('')}</div>
+    <div class="rows">
+      ${row('gtkParticipants', 'More than 90 avatars', 'Golfers, animals and a few characters you will recognize from your own group. Or use your own photo.')}
+      ${row('marks', '77 badges', 'For the great stuff and the bad stuff. Yes, there is one for the snowman.')}
+      ${row('hcpStored', 'Head-to-head stats', 'Put your handicap, average and best round next to any friend.')}
     </div>
-    <div class="ff-card">
-      <div class="ff-h" style="font-size:.8rem;letter-spacing:.06em;text-transform:uppercase">⚖️ Compare to a friend</div>
-      <div class="ff-cmp ff-cmp-h"><b class="you">You</b><span></span><b class="them">Mike</b></div>
-      <div class="ff-cmp"><b class="you">10.3</b><span>Handicap</span><b class="them">2.7</b></div>
-      <div class="ff-cmp"><b class="you">85 <small>(net 75)</small></b><span>Avg score</span><b class="them">78 <small>(net 76)</small></b></div>
-      <div class="ff-cmp"><b class="you">80 <small>(net 70)</small></b><span>Best</span><b class="them">72 <small>(net 70)</small></b></div>
-    </div>
+    <div class="badges" aria-hidden="true">${HOME_BADGES.map(b => `<img src="/img/badges/${b}.webp" alt="" width="72" height="72" loading="lazy">`).join('')}</div>
   </div>
 </div></section>
 
-<section class="sec alt" id="courses"><div class="wrap">
-  <div class="sec-head"><div class="eyebrow">Courses</div><h2>${courseCount.toLocaleString()} courses, scorecards included.</h2><p>Every course in Bad Golf App comes with its scorecard, tee ratings and slope, and GPS-mapped greens. Look up your home course before you download.</p></div>
+<section class="sec" id="more"><div class="wrap">
+  <div class="sec-head"><h2>And the rest of the bag.</h2></div>
+  <div class="rows two">
+    ${row('hcpMath', 'Real handicaps', 'An index from your posted rounds, applied per tee and per hole, with a percentage setting for your group.')}
+    ${row('hcpTees', 'Preview any course', 'Hole maps from the tee, a flyover, the scorecard and the greens. No round or account needed.')}
+    ${row('hcpWeather', 'Light or dark', 'Follow your phone, or pick the one that is easier on your eyes.')}
+    ${row('lgJoin', 'Tee times and invites', 'Schedule the round with its games, text the link, and start it with one tap on the day.')}
+    ${row('gtkLeaves', 'Message board', 'Talk trash with your friends in the app. Messages clear after 5 quiet days.')}
+    ${row('lgRunning', 'Unit restrictions', 'Set the most units any one player can lose, so a bad day stays a funny one.')}
+  </div>
+  <p class="more-link"><a class="btn btn-outline" href="/features/">See every feature</a></p>
+</div></section>
+
+<section class="sec alt" id="languages"><div class="wrap">
+  <div class="sec-head"><h2>Plays in five languages.</h2><p>Pick your language the first time you open the app, or change it later in settings. Everyone in the group can use a different one on the same round.</p></div>
+  <div class="lang-tiles">
+    <a href="/" hreflang="en" lang="en"><b>English</b><span>Scorecard</span></a>
+    <a href="/es/" hreflang="es" lang="es"><b>Español</b><span>Tarjeta</span></a>
+    <a href="/ko/" hreflang="ko" lang="ko"><b>한국어</b><span>스코어카드</span></a>
+    <a href="/ja/" hreflang="ja" lang="ja"><b>日本語</b><span>スコアカード</span></a>
+    <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans"><b>中文</b><span>记分卡</span></a>
+  </div>
+</div></section>
+
+<section class="sec" id="courses"><div class="wrap">
+  <div class="sec-head"><h2>Is your course in there? Probably.</h2><p>${n} U.S. courses in ${stateCount} states, with scorecards, tee ratings, slope and mapped greens.</p></div>
   <div class="search" id="course-search"><label class="sr" for="cs">Search courses</label><input id="cs" type="search" placeholder="Search a course or city…" autocomplete="off"><div class="results"></div></div>
   <p style="margin-top:16px"><a href="/courses/">Browse courses by state →</a></p>
+</div></section>
+
+<section class="sec alt" id="faq"><div class="wrap narrow">
+  <div class="sec-head"><h2>Questions from the first tee.</h2></div>
+  <div class="faq">${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 </div></section>
 
 <section class="sec" id="download"><div class="wrap">
   <div class="dl">
     <div>
-      <h2>Get Bad Golf. It's free.</h2>
+      <h2>Get Bad Golf App. It's free.</h2>
       <p>Download it, add your group, and your next round scores itself. Scan the code with your phone camera or tap a store button.</p>
       ${storeButtons()}
       <p style="margin-top:18px;font-size:.9rem">Already have it? <a href="${APP_URL}" style="color:#fff;text-decoration:underline">Open the web version</a>.</p>
     </div>
     <div class="qr"><img src="/img/qr-get.svg" alt="QR code linking to the Bad Golf App download page" width="170" height="170"><b>Scan to download</b><small>officialbadgolf.com/get</small></div>
   </div>
-</div></section>
-
-<section class="sec alt" id="faq"><div class="wrap">
-  <div class="sec-head"><div class="eyebrow">FAQ</div><h2>Questions from the first tee.</h2></div>
-  <div class="grid">${FAQ.map(([q, a]) => `<div class="feat"><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('')}</div>
 </div></section>`;
   // Legacy-link forwarder. Until v1686 the app lived at the bare root, so invite
   // links already in people's texts look like officialbadgolf.com/?join=CODE, and
@@ -187,32 +232,54 @@ export function home({ courseCount, gameCount, topGames, stateCount }) {
 }
 
 export function features({ courseCount, gameCount }) {
-  const rows = [
-    ['📋', 'Shared live scorecard', 'Start a round, invite the group by text, and everyone enters scores on their own phone. The card syncs across the group in real time, including guests without an account. Track putts, fairways, greens and penalties if you want the stats, or just the score if you don\'t.'],
-    ['📍', 'GPS rangefinder', `Satellite view of the hole with front, middle and back yardages to the green, plus lay-up and carry numbers on holes that have them mapped. Greens are mapped on ${courseCount.toLocaleString()} courses, and you can map a missing course yourself from the app.`],
-    ['🟢', 'Green view with slope', 'On more than 10,000 courses the green is drawn on the map and colored from today\'s pin: red putts go up, blue go down, green is level, with arrows for the fall line. Tap the flag to move the pin and everyone in your group sees it, with yardages to the new spot.'],
-    ['👀', 'Course preview and flyover', 'Look at any course without starting a round: every hole from the tee, a flyover, the scorecard and the greens. A card on Home shows the course you are standing at, a reminder arrives before your tee time, and you can preview before you create an account.'],
-    ['🔁', 'Play it your way', 'Full 18, start on the back, front or back nine only, a nine played twice, or pick any starting hole and play all 18 from there. Every game type, and every tournament day, supports every option.'],
-    ['🐺', `${gameCount}+ games and side games`, 'Main games like Skins, Nassau (with Huckle presses), Wolf, Vegas, Banker, Hammer, Stableford, Quota, Match play, Team match play, Best ball, Combo Score, Ryder Cup, Scramble, Shamble, Split Sixes, Niners, Bingo Bango Bongo, Umbrella and Pot of Gold, plus junk and side pools: greenies, sandies, barkies, rolos, snake, chip-ins, closest to the pin, long putt, long drive, birdie bump and more. Each one is configurable and scored in units.'],
-    ['🧾', 'Unit totals, not spreadsheets', 'At the end of the round the Board shows every game, every hole and a per-player unit total. Bad Golf App just keeps score.'],
-    ['📈', 'Handicaps', 'A handicap index from your posted rounds, tee-aware course handicaps, strokes applied per hole by stroke index, and a handicap percentage setting for groups that play 80% or 90%. Temporary handicaps for new players until they have enough rounds.'],
-    ['🏅', 'Leagues', 'Seasons with weekly matchups, flights, team or individual formats, scramble leagues, absences and subs, league handicaps, standings, prize pools and playoffs. The commissioner runs the week from their phone.'],
-    ['🏆', 'Tournaments and events', 'Multi-day events with pairings, cart groups, tee times, field-wide side games (closest to the pin, long drive, low net pool) and an event leaderboard that everyone can watch live. Organizers can move players in or out of the side games after the event has started.'],
-    ['📊', 'Stats', 'Scoring average, best round, greens, fairways, putts per round, scoring mix and your handicap history, all from the rounds you actually play.'],
-    ['🎖️', '75 badges', 'Earned for the great stuff and the bad stuff: first birdie, sandy save, hero tax, double par, snowman. A badge pops up mid-round when you earn it, if you want it to.'],
-    ['⌚', 'Apple Watch', 'A caddie and a scorecard on your wrist: score the whole group with putts, fairways and penalties, see live units and the leaderboard, a satellite hole map with tap-to-aim and distance arcs, green view with slope and a crown-moved pin, shot tracking and a drive estimate.'],
-    ['😈', 'Friends & Foes', 'See who gives you the most units and who takes them, worked out from every game you have played together, then compare your stats head to head with any friend.'],
-    ['👥', 'Friends and crew', 'Keep your regular group in one place, see who is playing today, and rank your friends by units, scoring average, rounds or handicap.'],
-    ['🗺️', 'Course library', `${courseCount.toLocaleString()} U.S. courses with scorecards, tee ratings and slope. Missing one? Add it in the app and map the greens yourself in a few minutes.`],
+  const n = courseCount.toLocaleString();
+  const groups = [
+    ['On the course', [
+      ['stroke', 'Live tile scorecard', 'Every player is a tile with place, score to par, net and strokes. Tap to open the full card, or switch to the Standard grid. Everyone scores on their own phone and the card syncs in real time, guests included.'],
+      ['skins', 'Game tiles', 'Each game in the round has its own tile under the scorecard with the live status, and opens to show where everyone stands.'],
+      ['gir', 'GPS rangefinder', `Satellite view of the hole with front, middle and back yardages, plays-like distances, lay-ups and carries. Greens are mapped on ${n} courses, and you can map a missing one yourself.`],
+      ['nassau', 'Every game on the GPS screen', 'Your matches sit on the left, whole-group and tournament games on the right. Tap a bubble to jump to that game.'],
+      ['longPutt', 'Green view with slope', 'On more than 10,000 courses the green is drawn on the map and colored from today\'s pin: red putts go up, blue go down, green is level. Move the pin and everyone in your group sees it.'],
+      ['gtkEndEarly', 'Apple Watch', 'Score the whole group with putts, fairways and penalties, see live units and the leaderboard, aim on a satellite hole map, read the green and move the pin with the crown.'],
+      ['hcpTees', 'Course preview and flyover', 'Look at any course without starting a round: every hole from the tee, a flyover, the scorecard and the greens. You can preview before you create an account.'],
+      ['sixes', 'Play it your way', 'Full 18, start on the back, front or back nine only, a nine played twice, or any starting hole. The screen stays awake while the round is live.']
+    ]],
+    ['Games', [
+      ['wolf', `${gameCount} games and side games`, 'Skins, Nassau with Huckle presses, Wolf, Vegas, Banker, Hammer, Stableford, Quota, 11\'s, Match play, Ryder Cup, Scramble, Shamble, Pot of Gold and more, plus greenies, sandies, barkies, snake and the rest of the junk.'],
+      ['quota', 'Several Quota games on one card', 'Run one for the whole group and one-on-ones inside it, all at the same time.'],
+      ['banker', 'Banker your way', 'Automatic triple on par 3s, presses on par 3s only, closest to the pin takes the bank, and more. Every option has a plain-English note under it.'],
+      ['ctp', 'Nothing gets forgotten', 'After the last score on a closest-to-the-pin hole, the app asks who was closest, with a Measure button if it is tight.'],
+      ['lgRunning', 'Unit restrictions', 'Set the most units any one player can lose in a round or a tournament cart.'],
+      ['hcpBasics', 'Unit totals, not spreadsheets', 'At the end you see every game, every hole and one unit total per player. Bad Golf App just keeps score.']
+    ]],
+    ['Tournaments and leagues', [
+      ['t2FieldPools', 'Field pools', 'Skins, Quota, Stableford, Low Net, Most GIRs, Fewest Putts, Closest to the Pin, Long Putt and Long Drive across every group in the event.'],
+      ['t2CrossBets', 'Cross games', 'A match, Nassau, Stroke play or Quota against players in other groups. Any player can add one, even during the round.'],
+      ['t2PlayDay', 'Live leaderboard and TV board', 'The whole field on every phone, on a link anyone can open, and full screen on the clubhouse TV.'],
+      ['t2Setup', 'Setup that walks you through it', 'Players, groups, tee times, games and scorekeepers, one step at a time. Move players between groups even after the event has started.'],
+      ['lgWhat', 'Leagues', 'Weekly matchups, flights, team or individual formats, scramble leagues, absences and subs, league handicaps, standings and playoffs.']
+    ]],
+    ['Your game and your group', [
+      ['hcpMath', 'Handicaps', 'An index from your posted rounds, course handicaps per tee, strokes per hole by stroke index, and a percentage setting. A star marks every round that counts toward your index.'],
+      ['hcpStored', 'Stats', 'Scoring average, best round, greens, fairways, putts, scoring mix and your handicap history, all from the rounds you actually play.'],
+      ['t2GroupBets', 'Friends & Foes', 'See who gives you the most units and who takes them, worked out from every game you have played together, then compare stats head to head.'],
+      ['gtkParticipants', 'Friends and Recents', 'Add a friend with one tap on their photo. Recents lists the people you have played with in the last 30 days.'],
+      ['marks', '77 badges', 'Earned for the great stuff and the bad stuff: first birdie, sandy save, hero tax, double par, snowman.'],
+      ['animals', 'More than 90 avatars', 'Illustrated golfers, first responders and animals, or your own photo. They show on every scorecard and leaderboard.'],
+      ['gtkLeaves', 'Message board', 'Text-style conversations with your friends that clear after 5 quiet days.'],
+      ['t2Invite', 'Five languages', 'English, Spanish, Korean, Japanese and Chinese. Everyone in the round can use their own.'],
+      ['hcpWeather', 'Light or dark', 'Follow your phone, or pick the one that is easier on your eyes.']
+    ]]
   ];
   const body = `<section class="page wide"><div class="wrap">
   ${crumbs([{ name: 'Home', path: '/' }, { name: 'Features', path: '/features/' }])}
   <h1>Everything in Bad Golf App</h1>
   <p class="lede" style="max-width:46rem">Built for the group that plays together every week. Free, on iPhone, iPad and Android.</p>
-  <div class="grid" style="margin-top:28px">${rows.map(([i, h, p]) => `<div class="feat"><div class="ico">${i}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>
+  <div class="phones pair page-phones">${S.home}${S.games.replace('side-l', 'second').replace('eager', 'lazy')}${S.watchMap}</div>
+  ${groups.map(([t, rows]) => `<h2 class="group-h">${esc(t)}</h2><div class="rows two">${rows.map(([k, h, p]) => `<div class="row">${icon(k)}<div><b>${esc(h)}</b><span>${esc(p)}</span></div></div>`).join('')}</div>`).join('')}
   ${ctaBox('Ready to play?', 'Free download. Invite your group by text and your next round scores itself.')}
 </div></section>`;
-  return page({ path: '/features/', title: 'Bad Golf App Features — Scorecard, GPS, Handicaps & Leagues', description: `Every feature in the free Bad Golf App: live shared scorecard, GPS, ${gameCount}+ side games scored automatically, handicaps, leagues, tournaments and stats.`, body, jsonld: [breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Features', path: '/features/' }])] });
+  return page({ path: '/features/', title: 'Bad Golf App Features — Scorecard, GPS, Handicaps & Leagues', description: `Every feature in the free Bad Golf App: live tile scorecard, GPS, ${gameCount} games scored automatically, handicaps, leagues, tournaments and stats.`, body, jsonld: [breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Features', path: '/features/' }])] });
 }
 
 export function download() {
