@@ -37,12 +37,12 @@ const L = require('./qa_v2179_tourney_lib.js'); const S = require('./qa_v2179_to
           heads: [...ov.querySelectorAll('h3')].map(h => N(h.textContent)) };`);
       ok(r.bb && r.bb.includes('MC Donk') && r.bb.includes('Tim Payne'), '04 ' + tag + ' Tournament Summary: the Birdie Bump tie names MC Donk & Tim Payne', r.bb);
       ok(r.q && r.q.length === 2 && r.q[0] === "1st MC Donk" && r.q[1] === "2nd Tim Payne" && JSON.stringify(r.qi) === '["MD","TP"]', '05 ' + tag + ' Quota pool row: one bubble per place (MD, TP), not one "1P" bubble', [r.q, r.qi]);
-      ok(r.heads.includes('Who pays who') && !r.heads.includes('Unit Totals'), '07 ' + tag + ' Event Leaderboard: the transfer cards are headed Who pays who', r.heads); }
+      ok(r.heads.includes('Who gives who') && !r.heads.includes('Unit Totals'), '07 ' + tag + ' Event Leaderboard: the transfer cards are headed Who gives who', r.heads); }
     // 06 -- a $0 cross bet tile reads "no stakes"
     { const { r } = await run('evA', W, dark, `state.game = raw[0].data; switchTab('score'); renderScoreEntry(); await wait(900);
         return [...document.querySelectorAll('#score-game-tiles .bg-gt-card')].map(x => N(x.querySelector('.bg-gt-name').textContent) + '|' + N((x.querySelector('.bg-gt-terms') || {}).textContent));`);
-      ok(r.some(x => /^Quota: Kevin vs Rolo\|cross bet · no stakes$/.test(x)) && !r.some(x => /cross bet · 0\b/.test(x)), '06 ' + tag + ' $0 cross bet: "cross bet · no stakes" (not "0 flat")', r);
-      ok(r.some(x => /^Match: Tyler vs Tim\|cross bet · 10 · net$/.test(x)), '06 ' + tag + ' a staked cross bet keeps its terms', r); }
+      ok(r.some(x => /^Quota: Kevin vs Rolo\|cross game · no units$/.test(x)) && !r.some(x => /cross game · 0\b/.test(x)), '06 ' + tag + ' $0 cross bet: "cross game · no units" (not "0 flat")', r);
+      ok(r.some(x => /^Match: Tyler vs Tim\|cross game · 10 · net$/.test(x)), '06 ' + tag + ' a staked cross game keeps its terms', r); }
   }
   // 09 + 10 -- event B (one cart thru 9): settled cross bets are not "still live"; nobody carries another pair's bet; a $0 match says its result
   { const { r } = await run('evB', 390, false, `raw.forEach(x => { if (!x.data.finishedAt) x.data.updatedAt = Date.now(); }); /* v2271 (Tyler 12/12 decisions 1-4): a cart that is still playing was touched today -- a cart last touched on an earlier day is now closed out */ state.game = raw[0].data; _t2BoardFilterScope[raw[0].code] = 'total'; switchTab('board'); renderBoard(); await wait(2600);
@@ -52,9 +52,9 @@ const L = require('./qa_v2179_tourney_lib.js'); const S = require('./qa_v2179_to
       const t2 = [...document.querySelectorAll('#score-game-tiles .bg-gt-card')].find(x => /Match: Tyler vs Heath/.test(x.textContent));
       return { cards, match: t2 ? N(t2.innerText) : null };`);
     const kev = r.cards.Kevin || [], ram = r.cards.Rambo || [];
-    ok(!kev.some(l => /Heath vs Tyler|Rambo vs Rolo/.test(l)) && kev.some(l => /^Quota: Kevin, Tim, Paul.*not settled/.test(l)), '09 breakdown: Kevin carries only his own open bet (not other pairs\' bets)', kev);
-    ok(ram.some(l => /^Stroke play: Rambo vs Rolo ?\+1$/.test(l)), '09 breakdown: the settled Rambo v Rolo bet is not "still live"', ram);
-    ok(r.match && /Heath won \(6&4\) · no units on this bet/.test(r.match) && !/Nothing to show yet/.test(r.match), '10 $0 cross match tile: the result, no units -- not "Nothing to show yet"', r.match); }
+    ok(!kev.some(l => /Heath vs Tyler|Rambo vs Rolo/.test(l)) && kev.some(l => /^Quota: Kevin, Tim, Paul.*not settled/.test(l)), '09 breakdown: Kevin carries only his own open game (not other pairs\' games)', kev);
+    ok(ram.some(l => /^Stroke play: Rambo vs Rolo ?\+1$/.test(l)), '09 breakdown: the settled Rambo v Rolo game is not "still live"', ram);
+    ok(r.match && /Heath won \(6&4\) · no units on this game/.test(r.match) && !/Nothing to show yet/.test(r.match), '10 $0 cross match tile: the result, no units -- not "Nothing to show yet"', r.match); }
   // 08 -- GPS chips for the field games
   { const { r } = await run('evA', 390, false, `const g = raw[0].data, g2 = raw[1].data; state.game = g; supa = supa || {};
       window._t2FieldLead = {}; window._t2FieldLead[T.id] = { _inflight: true, at: Date.now() };   // the first read is in flight

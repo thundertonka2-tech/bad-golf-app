@@ -107,7 +107,7 @@ ROUNDS.forEach(g => check(g.code + ': Greenie (field, 5, #4 #8 #12 #17) and Quot
 check('Greenie field list = the 13 (Michael and Hunter out)', ROUNDS.every(g => g.games.ctp.fieldNames && g.games.ctp.fieldNames.length === 13 && g.games.ctp.fieldNames.indexOf('Michael Wells') < 0 && g.games.ctp.fieldNames.indexOf('Hunter Rives') < 0), JSON.stringify(C[1].games.ctp.fieldNames));
 check('Group 1 card: Quota participants = Kevin only; Michael and Hunter not in the pool', C[1].games.quota.participants.length === 1 && C[1].games.quota.participants[0] === byName(C[1], 'Kevin Wells').id, JSON.stringify(C[1].games.quota.participants));
 check('Group 1 card: own game = the match Michael v Hunter, net, 0 units', C[1].groupGames && C[1].groupGames.match && C[1].groupGames.match.value === 0 && C[1].groupGames.match.net === true && C[1].groupGames.match.instances[0].participants.join() === [byName(C[1], 'Michael Wells').id, byName(C[1], 'Hunter Rives').id].join(), JSON.stringify(C[1].groupGames));
-check('the cross bet Kevin v Rolo does not land on either card (they are apart: carts 1 and 4)', !C[1].games.quota.crossBet && !(C[4].games.quota && C[4].games.quota.crossBet) && !C[1].games.match && !C[4].games.match, JSON.stringify([Object.keys(C[1].games), Object.keys(C[4].games)]));
+check('the cross game Kevin v Rolo does not land on either card (they are apart: carts 1 and 4)', !C[1].games.quota.crossBet && !(C[4].games.quota && C[4].games.quota.crossBet) && !C[1].games.match && !C[4].games.match, JSON.stringify([Object.keys(C[1].games), Object.keys(C[4].games)]));
 check('Groups 2, 3, 4: no cart game of their own', [2, 3, 4].every(n => !C[n].groupGames));
 {
   const qt = {}; ROUNDS.forEach(g => g.players.forEach(p => { qt[p.name] = QT(g, g.games.quota, p); }));
@@ -118,14 +118,14 @@ check('Groups 2, 3, 4: no cart game of their own', [2, 3, 4].every(n => !C[n].gr
 // ---- the rule Kevin hit: a cross bet must carry units -------------------------------------------------
 console.log('\n== 2. "a match between the two of us for zero dollars" (v2068: allowed) ==');
 const z = XBUILD({ kind: 'match', names: ['Kevin Wells', 'Tyler OConnor'], value: 0, net: true, per: false, format: 'match', segments: 'o', mode: 'pairs', by: 'Kevin Wells' });
-check('cross bet Kevin v Tyler at 0 builds (match, net, overall, 0 units)', z && z.bets && z.bets.length === 1 && z.bets[0].kind === 'match' && z.bets[0].value === 0 && z.bets[0].net === true, JSON.stringify(z));
+check('cross game Kevin v Tyler at 0 builds (match, net, overall, 0 units)', z && z.bets && z.bets.length === 1 && z.bets[0].kind === 'match' && z.bets[0].value === 0 && z.bets[0].net === true, JSON.stringify(z));
 check('a blank amount is still refused', typeof XBUILD({ kind: 'match', names: ['Kevin Wells', 'Tyler OConnor'], value: '', net: true, by: 'Kevin Wells' }) === 'string');
 check('a negative amount is still refused', typeof XBUILD({ kind: 'match', names: ['Kevin Wells', 'Tyler OConnor'], value: -5, net: true, by: 'Kevin Wells' }) === 'string');
-check('the same bet at 5 still builds', (function () { const z5 = XBUILD({ kind: 'match', names: ['Kevin Wells', 'Tyler OConnor'], value: 5, net: true, per: false, format: 'match', segments: 'o', mode: 'pairs', by: 'Kevin Wells' }); return z5 && z5.bets && z5.bets[0].value === 5; })());
+check('the same game at 5 still builds', (function () { const z5 = XBUILD({ kind: 'match', names: ['Kevin Wells', 'Tyler OConnor'], value: 5, net: true, per: false, format: 'match', segments: 'o', mode: 'pairs', by: 'Kevin Wells' }); return z5 && z5.bets && z5.bets[0].value === 5; })());
 check('the in-round cross-bet sheet takes 0 too (Stroke / Quota)', (function () { const r = F('bgXbetBuildMany')({ players: [{ name: 'Kevin Wells' }] }, { kind: 'stroke', names: ['Kevin Wells', 'Tyler OConnor'], others: [{ name: 'Tyler OConnor', card: 'X' }], value: 0, net: true, per: false, by: 'Kevin Wells' }); return r && r.bets && r.bets[0].value === 0; })());
-check('label: a 0-unit bet reads "bragging rights", not "0 flat"', /bragging rights/.test(F('bgT2CrossBetLabel')(z.bets[0]).terms) && !/0 flat/.test(F('bgT2CrossBetLabel')({ kind: 'stroke', names: ['A B', 'C D'], value: 0 }).terms), JSON.stringify(F('bgT2CrossBetLabel')(z.bets[0])));
+check('label: a 0-unit game reads "bragging rights", not "0 flat"', /bragging rights/.test(F('bgT2CrossBetLabel')(z.bets[0]).terms) && !/0 flat/.test(F('bgT2CrossBetLabel')({ kind: 'stroke', names: ['A B', 'C D'], value: 0 }).terms), JSON.stringify(F('bgT2CrossBetLabel')(z.bets[0])));
 check('(server rule, migration v2068_crossbets_zero_units: value < 0 -> bad_value; 0 accepted)', true);
-note('A 0-unit cross bet is allowed from v2068 (Kevin v Tyler, match, bragging rights). Group games could already be 0.');
+note('A 0-unit cross game is allowed from v2068 (Kevin v Tyler, match, bragging rights). Group games could already be 0.');
 
 // ---- play the round -------------------------------------------------------------------------------------
 console.log('\n== 3. eighteen holes for all fifteen ==');
@@ -167,11 +167,11 @@ check('Groups 2-4 Boards move nothing (Greenie and Quota are field pools)', ['WE
 }
 
 // ---- cross bets ------------------------------------------------------------------------------------------
-console.log('\n== 5. cross bets ==');
+console.log('\n== 5. cross games ==');
 const ev = EVENT();
 const X = CROSS(ev, ROUNDS.map(g => ({ data: g })));
 const kq = (X.nassaus || []).find(m => m.xkind === 'quota' && /kevin/i.test(m.aKey + m.bKey) && /rolo/i.test(m.aKey + m.bKey));   // a Stroke / Quota cross bet rides in out.nassaus with xkind
-check('the Kevin v Rolo Quota cross bet is found and settled, 20 net, from the Cross bets step; the removed Hunter v Michael bet is not', !!kq && kq.settled && kq.value === 20 && kq.net === true && kq.src === 'xbets:event' && c2(kq.aNet + kq.bNet) === 0 && !(X.matches || []).some(m => /hunter/i.test(m.aKey + m.bKey)) && X.nassaus.length === 1 && X.matches.length === 1, JSON.stringify({ n: X.nassaus.length, m: X.matches.length, kq: kq }));
+check('the Kevin v Rolo Quota cross game is found and settled, 20 net, from the Cross games step; the removed Hunter v Michael game is not', !!kq && kq.settled && kq.value === 20 && kq.net === true && kq.src === 'xbets:event' && c2(kq.aNet + kq.bNet) === 0 && !(X.matches || []).some(m => /hunter/i.test(m.aKey + m.bKey)) && X.nassaus.length === 1 && X.matches.length === 1, JSON.stringify({ n: X.nassaus.length, m: X.matches.length, kq: kq }));
 check('nothing dropped, no conflicts', (X.dropped || []).length === 0 && (X.conflicts || []).length === 0, JSON.stringify([X.dropped, X.conflicts]));
 {
   const km = (X.matches || []).find(m => /kevin/i.test(m.aKey + m.bKey) && /tyler/i.test(m.aKey + m.bKey));
@@ -209,7 +209,7 @@ check('Quota pool: Michael and Hunter are not in it, not charged', !!fq && !(nk(
   if (W.length >= 2) W.forEach(k => { exp[k] += 260 / W.length; }); else { exp[W[0]] += 208; S.forEach(k => { exp[k] += 52 / S.length; }); }
   check('money: 80% (208) to the winner, 20% (52) to second (split on a tie), everyone -20 entry', Object.keys(exp).every(k => c2(fq.money[k]) === c2(exp[k])), JSON.stringify([fq.money, exp]));
   note('Quota pool: ' + st.slice(0, 4).map(x => x.first + ' ' + (x.result > 0 ? '+' : '') + x.result).join(', ') + ' …');
-  const hp = HOWPAID(qd); check('"how it paid" lines explain the pool (Pool 260 = 13 x 20 entry, pays 80 / 20)', hp.length >= 3 && /Pool 260 = 13 × 20 entry · pays 80 \/ 20/.test(hp[0]), JSON.stringify(hp));
+  const hp = HOWPAID(qd); check('"how it paid" lines explain the pool (Pool 260 = 13 x 20 entry, splits 80 / 20)', hp.length >= 3 && /Pool 260 = 13 × 20 entry · splits 80 \/ 20/.test(hp[0]), JSON.stringify(hp));
   hp.forEach(l => note('  ' + l));
 }
 
@@ -224,12 +224,12 @@ console.log('\n== 7. the event payout ==');
   const cols = (pay.byGame || []).map(g => g.key);
   note('payout columns: ' + cols.join(' | '));
   const moving = (pay.byGame || []).filter(g => Object.values(g.money || {}).some(v => Math.abs(v) > 0.005)).map(g => g.key);
-  check('units move in exactly: Closest to Pin, Quota (field), the cross bet -- nothing else (the 0 match moves nothing)', moving.length === 3 && moving.some(k => /closest/i.test(k)) && moving.some(k => /quota/i.test(k) && !/cross/i.test(k)) && moving.some(k => /cross/i.test(k)), moving.join(' | '));
+  check('units move in exactly: Closest to Pin, Quota (field), the cross game -- nothing else (the 0 match moves nothing)', moving.length === 3 && moving.some(k => /closest/i.test(k)) && moving.some(k => /quota/i.test(k) && !/cross/i.test(k)) && moving.some(k => /cross/i.test(k)), moving.join(' | '));
   const nameNet = {}; pay.rows.forEach(r => { nameNet[nk(r.name)] = c2(r.net); });
   check('Michael and Hunter: 0 for the day (no pools, a 0-unit match)', nameNet[nk('Michael Wells')] === 0 && nameNet[nk('Hunter Rives')] === 0, JSON.stringify([nameNet[nk('Michael Wells')], nameNet[nk('Hunter Rives')]]));
   {
     const each = {}; pay.rows.forEach(r => { each[r.id] = c2((pay.byGame || []).reduce((a, g) => a + ((g.money || {})[r.id] || 0), 0)); });
-    check('every player: total = Greenie + Quota pool + cross bet', pay.rows.every(r => Math.abs(each[r.id] - c2(r.net)) < 0.011), JSON.stringify(pay.rows.map(r => [r.first, c2(r.net), each[r.id]])));
+    check('every player: total = Greenie + Quota pool + cross game', pay.rows.every(r => Math.abs(each[r.id] - c2(r.net)) < 0.011), JSON.stringify(pay.rows.map(r => [r.first, c2(r.net), each[r.id]])));
     const kv = kq ? kq.aNet : 0;
     const exp = {}; pay.rows.forEach(r => { const k = nk(r.name); exp[k] = c2(cn(r.name) + (fq.money[k] || 0) + (k === nk('Kevin Wells') ? kv : k === nk('Rolo Castillo') ? -kv : 0)); });
     check('every player: total = the three engines summed here', pay.rows.every(r => Math.abs(nameNet[nk(r.name)] - exp[nk(r.name)]) < 0.011), JSON.stringify(pay.rows.map(r => [r.first, nameNet[nk(r.name)], exp[nk(r.name)]])));
@@ -254,7 +254,7 @@ console.log('\n== 7. the event payout ==');
   console.log('\n== 9. the event page ==');
   const tPage = { id: TID, name: ev.name, num_days: 1, status: 'live', settings: { dayGames: SETTINGS.dayGames, groupGames: SETTINGS.groupGames, dayHcpRules: SETTINGS.dayHcpRules, dayCourses: SETTINGS.dayCourses, type: 'oneday', crossBets: SETTINGS.crossBets } };
   const XP = CROSS(tPage, ROUNDS.map(g => ({ data: g })));
-  check('event page Matches: the Kevin v Rolo quota bet and the Kevin v Tyler pride match, nothing for the removed Hunter v Michael bet', XP.nassaus.length === 1 && XP.nassaus[0].xkind === 'quota' && XP.matches.length === 1 && XP.matches[0].value === 0, JSON.stringify(Object.keys(XP).map(k => [k, Array.isArray(XP[k]) ? XP[k].length : XP[k]])));
+  check('event page Matches: the Kevin v Rolo quota game and the Kevin v Tyler pride match, nothing for the removed Hunter v Michael game', XP.nassaus.length === 1 && XP.nassaus[0].xkind === 'quota' && XP.matches.length === 1 && XP.matches[0].value === 0, JSON.stringify(Object.keys(XP).map(k => [k, Array.isArray(XP[k]) ? XP[k].length : XP[k]])));
 
   console.log('\n--- what the day looks like ---');
   NOTES.forEach(n => console.log('  ' + n));

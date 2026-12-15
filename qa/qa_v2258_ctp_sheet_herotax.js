@@ -25,12 +25,12 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     }, { G, extra, pickIdx, dark });
     // hole 8 (par 3): Rolo 5 (double), Kevin 4 (bogey), Tyler 3 (par)
     const A = await run({ heroTax: true, parReq: true }, 0);
-    ok(/Hero Tax on/.test(A.rule) && /^💸 Hero Tax: Rolo made double — pays 5 to every other player in the field\.$/.test(A.verdict) && /bg-ctp-tax/.test(A.cls) && !A.over, tag + ': Hero Tax on, Rolo closest with a double: the sheet says he pays 5 to everyone', A);
+    ok(/Hero Tax on/.test(A.rule) && /^💸 Hero Tax: Rolo made double — gives 5 to every other player in the field\.$/.test(A.verdict) && /bg-ctp-tax/.test(A.cls) && !A.over, tag + ': Hero Tax on, Rolo closest with a double: the sheet says he pays 5 to everyone', A);
     if (SH) await p.locator('#bg-ctp-sheet .modal').screenshot({ path: SH + '_tax_' + W + (dark ? '_dark' : '') + '.png' });
     const B = await run({ heroTax: true, parReq: true }, 2);
     ok(/^✅ Tyler made par — wins the hole\.$/.test(B.verdict) && /bg-ctp-ok/.test(B.cls), tag + ': Tyler closest with par: wins the hole', B);
     const C = await run({ parReq: true }, 1);
-    ok(/^Par or better to collect/.test(C.rule) && /Kevin made bogey — par or better to collect, so the hole pays nothing\./.test(C.verdict), tag + ': par-or-better only: a bogey pays nothing (no tax)', C);
+    ok(/^Par or better to win it/.test(C.rule) && /Kevin made bogey — par or better to win it, so the hole scores nothing\./.test(C.verdict), tag + ': par-or-better only: a bogey pays nothing (no tax)', C);
     const D = await run({ mode: 'pool', heroTax: true }, 0);
     ok(!D.rule && !D.verdict, tag + ': one pool for the round: no rule line, no verdict (the pool has neither)', D);
     const E2 = await run({}, 0);

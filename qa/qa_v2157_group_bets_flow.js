@@ -14,7 +14,7 @@ const { chromium } = require('playwright'), path = require('path');
       t2GetDays = async () => [{ id: 'd1', day_number: 1 }];
       t2GetGroups = async () => [{ id: 'g1', group_number: 1 }, { id: 'g2', group_number: 2 }];
       t2GetMembersForGroups = async () => ({ g1: [{ tournament_player_id: 'a' }, { tournament_player_id: 'b' }], g2: [{ tournament_player_id: 'c' }, { tournament_player_id: 'd' }] });
-      t2GetPlayers = async () => [{ id: 'a', display_name: 'Tyler OConnor' }, { id: 'b', display_name: 'Kevin Wells' }, { id: 'c', display_name: 'Apple Test' }, { id: 'd', display_name: 'Big Bets' }];
+      t2GetPlayers = async () => [{ id: 'a', display_name: 'Tyler OConnor' }, { id: 'b', display_name: 'Kevin Wells' }, { id: 'c', display_name: 'Apple Test' }, { id: 'd', display_name: 'Big Games' }];
       const calls = []; const hub = [];
       openT2GroupGamesConfig = async (tid, gid, day, o) => { calls.push([tid, gid, day, !!(o && o.fromHub)]); };
       renderT2SettingsHub = (t) => { hub.push(t && t.id); };
@@ -38,7 +38,7 @@ const { chromium } = require('playwright'), path = require('path');
       }
       return { rows, over, calls, closed, out };
     });
-    ok(R.rows.length === 2 && /Group 1 Set/.test(R.rows[0].t) && /Skins/.test(R.rows[0].t) && /No group bets yet/.test(R.rows[1].t) && R.rows.every(r => r.h >= 50) && !R.over, 'A ' + W + ' the sheet: a tile per group, set / not set', R.rows);
+    ok(R.rows.length === 2 && /Group 1 Set/.test(R.rows[0].t) && /Skins/.test(R.rows[0].t) && /No group games yet/.test(R.rows[1].t) && R.rows.every(r => r.h >= 50) && !R.over, 'A ' + W + ' the sheet: a tile per group, set / not set', R.rows);
     ok(R.closed && R.calls.length === 1 && R.calls[0].join() === 'T1,g2,1,true', 'B ' + W + ' tapping Group 2 opens its games screen from the checklist', R.calls);
     ok(/hub=T1/.test(R.out['btn-setup-back']), 'C ' + W + ' Back on that screen saves and returns to the checklist', R.out);
     ok(errs.length === 0, 'Z ' + W + ' no page errors', errs);

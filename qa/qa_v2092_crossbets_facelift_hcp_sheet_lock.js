@@ -74,38 +74,38 @@ const { chromium } = require('playwright'), path = require('path');
     let S = await xs(p);
     ok(S.tiles === 8 && S.picked.join() === 'Tyler OConnor' && S.tilesOn.join() === 'Tyler OConnor', 'B2 ' + tag + ' one tile per player; you are pre-picked and your tile is lit', { tiles: S.tiles, picked: S.picked, on: S.tilesOn });
     ok(S.nativeShown === 0, 'B3 ' + tag + ' no dropdowns are showing any more', S.nativeShown);
-    ok(S.bets.length === 2 && /Tyler v Britt/.test(S.bets[0]) && /Match play/.test(S.bets[0]) && /5 · net/.test(S.bets[0]) && /set by Tyler/.test(S.bets[0]) && /Gregory v Kevin v Bo/.test(S.bets[1]) && /Nassau/.test(S.bets[1]) && S.rm === 2, 'B4 ' + tag + ' the bets set so far are cards: who, game, terms, who set it, and a remove button', S.bets);
+    ok(S.bets.length === 2 && /Tyler v Britt/.test(S.bets[0]) && /Match play/.test(S.bets[0]) && /5 · net/.test(S.bets[0]) && /set by Tyler/.test(S.bets[0]) && /Gregory v Kevin v Bo/.test(S.bets[1]) && /Nassau/.test(S.bets[1]) && S.rm === 2, 'B4 ' + tag + ' the games set so far are cards: who, game, terms, who set it, and a remove button', S.bets);
     ok(S.groups['t2xb-kind'].opts.length === 4 && S.groups['t2xb-kind'].on.join() === 'match' && /Match play/.test(S.groups['t2xb-kind'].opts[0]) && /Holes up and down/i.test(S.groups['t2xb-kind'].opts[0]), 'B5 ' + tag + ' the game is four tiles (title + one line), Match play lit to start', S.groups['t2xb-kind']);
     ok(!S.groups['t2xb-seg'].shown && !S.groups['t2xb-carry'].shown && !S.groups['t2xb-fmt'].shown && !S.groups['t2xb-pay'].shown && !S.groups['t2xb-mode'].shown && S.groups['t2xb-net'].shown, 'B6 ' + tag + ' Match play shows only Scores under the game', Object.keys(S.groups).filter(k => S.groups[k].shown));
     ok(S.saveDis && /Pick at least two|two players/i.test(S.sum + S.save + 'Pick at least two'), 'B7 ' + tag + ' with one player picked the Add button is off', { sum: S.sum, save: S.save });
     // pick an opponent
     await tapIn(p, pl('Britt Hogland')); S = await xs(p);
-    ok(S.picked.slice().sort().join() === 'Britt Hogland,Tyler OConnor' && S.tilesOn.length === 2 && /1 bet: Tyler v Britt/.test(S.sum) && S.save === 'Add 1 bet' && !S.saveDis, 'B8 ' + tag + ' tapping a player tile ticks him; the summary and the button follow', { picked: S.picked, sum: S.sum, save: S.save });
+    ok(S.picked.slice().sort().join() === 'Britt Hogland,Tyler OConnor' && S.tilesOn.length === 2 && /1 game: Tyler v Britt/.test(S.sum) && S.save === 'Add 1 game' && !S.saveDis, 'B8 ' + tag + ' tapping a player tile ticks him; the summary and the button follow', { picked: S.picked, sum: S.sum, save: S.save });
     await p.waitForTimeout(380); await tapIn(p, pl('Britt Hogland')); S = await xs(p); ok(S.picked.join() === 'Tyler OConnor' && S.tilesOn.length === 1, 'B9 ' + tag + ' tapping again unticks him', S.picked);
     await p.waitForTimeout(380); await tapIn(p, pl('Britt Hogland')); await tapIn(p, pl('Kevin Wells'));
     // nassau
     await tapIn(p, '.bg-xb-opt[data-v="nassau"]'); S = await xs(p);
     ok(S.kind === 'nassau' && S.groups['t2xb-kind'].on.join() === 'nassau' && S.groups['t2xb-seg'].shown && S.groups['t2xb-carry'].shown && S.groups['t2xb-mode'].shown && !S.groups['t2xb-pay'].shown, 'B10 ' + tag + ' the Nassau tile switches the game and brings its options (three players: the "three or more" choice too)', { kind: S.kind, shown: Object.keys(S.groups).filter(k => S.groups[k].shown) });
     await tapIn(p, '[data-xb-for="t2xb-carry"] .bg-xb-opt[data-v="on"]'); await tapIn(p, '[data-xb-for="t2xb-seg"] .bg-xb-opt[data-v="fb"]'); await tapIn(p, '[data-xb-for="t2xb-mode"] .bg-xb-opt[data-v="pairs"]'); S = await xs(p);
-    ok(S.sel.carry === 'on' && S.sel.seg === 'fb' && S.sel.mode === 'pairs' && S.groups['t2xb-carry'].on.join() === 'on' && S.groups['t2xb-fmt'].shown && /3 bets/.test(S.sum) && S.save === 'Add 3 bets', 'B11 ' + tag + ' option tiles set the same values the dropdowns did (carry on, front & back, each pair) and the count follows', { sel: S.sel, sum: S.sum });
+    ok(S.sel.carry === 'on' && S.sel.seg === 'fb' && S.sel.mode === 'pairs' && S.groups['t2xb-carry'].on.join() === 'on' && S.groups['t2xb-fmt'].shown && /3 games/.test(S.sum) && S.save === 'Add 3 games', 'B11 ' + tag + ' option tiles set the same values the dropdowns did (carry on, front & back, each pair) and the count follows', { sel: S.sel, sum: S.sum });
     await tapIn(p, '[data-xb-for="t2xb-fmt"] .bg-xb-opt[data-v="match"]'); await tapIn(p, '[data-xb-for="t2xb-net"] .bg-xb-opt[data-v="gross"]');
     // units stepper
     await tapIn(p, '.bg-xb-step', 1); await tapIn(p, '.bg-xb-step', 1); await tapIn(p, '.bg-xb-step', 0); S = await xs(p);
     ok(S.val === '6' && S.sel.fmt === 'match' && S.sel.net === 'gross', 'B12 ' + tag + ' the units stepper goes up and down (5 → 7 → 6); Scores and "decided by" tiles take', { val: S.val, sel: S.sel });
     for (let i = 0; i < 9; i++) await p.evaluate(() => document.querySelectorAll('#t2-xbets-ov .bg-xb-step')[0].click());
-    S = await xs(p); ok(S.val === '0', 'B13 ' + tag + ' units stop at 0 (a 0-unit bet is bragging rights, never negative)', S.val);
+    S = await xs(p); ok(S.val === '0', 'B13 ' + tag + ' units stop at 0 (a 0-unit game is bragging rights, never negative)', S.val);
     await p.evaluate(() => { const i = document.getElementById('t2xb-val'); i.value = '4'; i.dispatchEvent(new Event('input', { bubbles: true })); });
     // save
     await tapIn(p, '#t2xb-save'); await p.waitForTimeout(500);
     let R = await p.evaluate(() => window.__rpc.slice());
     const add = R.find(r => r[0] === 'bg_t2_crossbets_add');
-    ok(!!add && add[1].p_tid === 't1' && add[1].p_day === 1 && add[1].p_bets.length === 3 && add[1].p_bets.every(bt => bt.kind === 'nassau' && Number(bt.value) === 4 && bt.net === false && bt.segments === 'fb' && bt.carry === true && bt.format === 'match' && bt.names.length === 2), 'B14 ' + tag + ' Add sends the same bets as before: 3 pair Nassaus, 4 a side, gross, front & back, carry on, match play', add && add[1].p_bets);
+    ok(!!add && add[1].p_tid === 't1' && add[1].p_day === 1 && add[1].p_bets.length === 3 && add[1].p_bets.every(bt => bt.kind === 'nassau' && Number(bt.value) === 4 && bt.net === false && bt.segments === 'fb' && bt.carry === true && bt.format === 'match' && bt.names.length === 2), 'B14 ' + tag + ' Add sends the same games as before: 3 pair Nassaus, 4 a side, gross, front & back, carry on, match play', add && add[1].p_bets);
     S = await xs(p);
-    ok(S.bets.length === 5 && S.picked.join() === 'Tyler OConnor' && S.rm === 5, 'B15 ' + tag + ' the new bets join the cards and the picks reset to just you', { bets: S.bets.length, picked: S.picked });
+    ok(S.bets.length === 5 && S.picked.join() === 'Tyler OConnor' && S.rm === 5, 'B15 ' + tag + ' the new games join the cards and the picks reset to just you', { bets: S.bets.length, picked: S.picked });
     // remove
     await p.evaluate(() => { document.getElementById('t2xb-scroll').scrollTop = 0; }); await tapIn(p, '#t2xb-list .t2xb-rm', 0); await p.waitForTimeout(400);
     R = await p.evaluate(() => window.__rpc.slice()); const rmv = R.find(r => r[0] === 'bg_t2_crossbets_remove'); S = await xs(p);
-    ok(!!rmv && rmv[1].p_id === 'xb1' && S.bets.length === 4, 'B16 ' + tag + ' the remove button on a card removes that bet', { rmv: rmv && rmv[1], bets: S.bets.length });
+    ok(!!rmv && rmv[1].p_id === 'xb1' && S.bets.length === 4, 'B16 ' + tag + ' the remove button on a card removes that game', { rmv: rmv && rmv[1], bets: S.bets.length });
     // quota: no Scores, "per point"
     await tapIn(p, '.bg-xb-opt[data-v="quota"]'); S = await xs(p);
     ok(S.kind === 'quota' && !S.groups['t2xb-net'].shown && S.groups['t2xb-pay'].shown && S.groups['t2xb-pay'].opts.some(o => /Per point of the gap/.test(o)), 'B17 ' + tag + ' Quota hides Scores and its pay tile reads "Per point of the gap"', S.groups['t2xb-pay']);
@@ -138,12 +138,12 @@ const { chromium } = require('playwright'), path = require('path');
   // empty day + a player (not the commissioner)
   {
     const p = await mk(390, 'dark'); await openXb(p, { empty: true, player: true }); const S = await xs(p);
-    ok(/No cross bets set for this day yet/.test(S.empty) && S.bets.length === 0, 'B26 an event with no cross bets says so in the card', S.empty);
+    ok(/No cross games set for this day yet/.test(S.empty) && S.bets.length === 0, 'B26 an event with no cross games says so in the card', S.empty);
     const sub = await p.evaluate(() => document.querySelector('#t2-xbets-ov .bg-xb-sub').innerText);
-    ok(/between players in different groups/.test(sub), 'B27 a player (not the commissioner) reads the same line as the organizer (v2263: any player sets bets between any players)', sub);
+    ok(/between players in different groups/.test(sub), 'B27 a player (not the commissioner) reads the same line as the organizer (v2263: any player sets games between any players)', sub);
     await tapIn(p, pl('Kevin Wells')); await tapIn(p, '#t2xb-save'); await p.waitForTimeout(400);
     const R = await p.evaluate(() => window.__rpc.slice()); const add = R.find(r => r[0] === 'bg_t2_crossbets_add');
-    ok(!!add && add[1].p_bets.length === 1 && add[1].p_bets[0].kind === 'match' && Number(add[1].p_bets[0].value) === 5 && add[1].p_bets[0].net === true, 'B28 the default bet (Match play, 5, net) saves in two taps', add && add[1].p_bets);
+    ok(!!add && add[1].p_bets.length === 1 && add[1].p_bets[0].kind === 'match' && Number(add[1].p_bets[0].value) === 5 && add[1].p_bets[0].net === true, 'B28 the default game (Match play, 5, net) saves in two taps', add && add[1].p_bets);
     await p.context().close();
   }
 
@@ -164,7 +164,7 @@ const { chromium } = require('playwright'), path = require('path');
     const sum = await p.evaluate(() => document.getElementById('xb-count').innerText);
     await p.locator('#xb-save').tap(); await p.waitForTimeout(400);
     const sv = await p.evaluate(() => window.__saved);
-    ok(/1 bet: Tyler v Britt/.test(sum) && Array.isArray(sv) && sv.length === 1 && sv[0].kind === 'quota' && sv[0].per === true && Number(sv[0].value) === 4, 'C2 ...and its taps build the same bet (Quota, per point, 4)', { sum, sv });
+    ok(/1 game: Tyler v Britt/.test(sum) && Array.isArray(sv) && sv.length === 1 && sv[0].kind === 'quota' && sv[0].per === true && Number(sv[0].value) === 4, 'C2 ...and its taps build the same game (Quota, per point, 4)', { sum, sv });
     ok(p._errs.length === 0, 'C3 no page errors', p._errs);
     await p.context().close();
   }

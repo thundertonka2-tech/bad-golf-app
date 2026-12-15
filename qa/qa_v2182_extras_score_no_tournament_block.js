@@ -45,7 +45,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     ok(codes.length >= 3 && codes.every(c => !R[c].block && !/whole field|vs quota|Full standings/i.test(R[c].banners)), tag + ' no Tournament block on any group\'s Score screen', codes.map(c => [c, R[c].block, R[c].banners.slice(0, 80)]));
     ok(R.PINE27.tiles[0] === 'Quota pool' && R.PINE27.tiles.length >= 2, tag + ' the game tiles are all still there (Quota pool first)', R.PINE27.tiles);
     ok(R.PINE27.lb, tag + ' View leaderboard is still on the Score screen', R.PINE27);
-    ok(/Cross bet with other groups/.test(R.PINE27.banners), tag + ' the cross-bet action link (not a status block) stays', R.PINE27.banners);
+    ok(/Cross game with other groups/.test(R.PINE27.banners), tag + ' the cross-bet action link (not a status block) stays', R.PINE27.banners);
     ok(R.on.block, tag + ' _bgStatusBanners still brings the old block back', R.on);
     ok(!R.casual.block && R.casual.banners === '' && ['Quota', 'Stableford', 'Skins'].every(x => R.casual.tiles.some(t => t.indexOf(x) === 0)), tag + ' casual round: no text status above the tiles', R.casual);
     await p.screenshot({ path: SHOT + '/v2182_score_no_tournament_block_' + W + (dark ? '_dark' : '') + '.png' });

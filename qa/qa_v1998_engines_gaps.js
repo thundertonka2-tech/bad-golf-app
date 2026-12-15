@@ -120,14 +120,14 @@ console.log('\n== Nassau: formats, segments, huckles, leaver ==');
   g2.games = { nassau: Object.assign({}, inst2, { instances: [inst2] }) };
   const r2 = F('calcNassau')(g2);
   log('nassau early finish:', r2 && r2.matches[0]);
-  check('nassau early-finished round: unfinished back/overall = no bet, front pays (A +10)', r2 && r2.money[a2] === 10 && /no bet/.test(r2.matches[0].back), JSON.stringify(r2 && r2.money));
+  check('nassau early-finished round: unfinished back/overall = no result, front pays (A +10)', r2 && r2.money[a2] === 10 && /no result/.test(r2.matches[0].back), JSON.stringify(r2 && r2.money));
   // 9-hole round
   const g9 = mk('NS9', [{ name: 'A A', hcp: 0, scores: flat(9, 4) }, { name: 'B B', hcp: 0, scores: flat(9, 5) }], { noHandicaps: true, holes: 9 });
   const [a9, b9] = ids(g9);
   const inst9 = { value: 10, net: false, format: 'stroke', segments: 'fbo', pair: ['A A', 'B B'], participants: [a9, b9], participantNames: ['A A', 'B B'] };
   g9.games = { nassau: Object.assign({}, inst9, { instances: [inst9] }) };
   const m9 = byGame(g9, 'nassau');
-  check('nassau 9-hole: one bet only (A +10)', m9 && m9[a9] === 10 && m9[b9] === -10, JSON.stringify(m9));
+  check('nassau 9-hole: one game only (A +10)', m9 && m9[a9] === 10 && m9[b9] === -10, JSON.stringify(m9));
   // Group-mode (3 players) with carry: front tie, back decided -> 2 units
   const g3 = mk('NS3', [{ name: 'A A', hcp: 0, scores: flat(9, 4).concat(flat(9, 4)) }, { name: 'B B', hcp: 0, scores: flat(9, 4).concat(flat(9, 5)) }, { name: 'C C', hcp: 0, scores: flat(9, 5).concat(flat(9, 5)) }], { noHandicaps: true });
   const [ga, gb, gc] = ids(g3);
@@ -312,7 +312,7 @@ console.log('\n== Low Net pool with a leaver; team games ==');
   g.games = { lowNetPool: Object.assign({ value: 10 }, P(g)), girPool: Object.assign({ value: 5 }, P(g)), puttsPool: Object.assign({ value: 5 }, P(g)) };
   g.trackPutts = true; g.puttsData = {}; ids(g).forEach(i => g.puttsData[i] = flat(18, 2)); g.puttsData[c] = flat(4, 1).concat(flat(14, null));
   const m = byGame(g, 'lowNetPool'); log('low net w/ leaver', m);
-  check('low net pool: leaver pays buy-in, cannot win (A +30, C -10)', m && m[a] === 30 && m[c] === -10 && m[b] === -10, JSON.stringify(m));
+  check('low net pool: leaver pays entry, cannot win (A +30, C -10)', m && m[a] === 30 && m[c] === -10 && m[b] === -10, JSON.stringify(m));
   const mp = byGame(g, 'puttsPool'); log('fewest putts w/ leaver', mp);
   check('fewest putts pool: leaver (4 holes, 4 putts) cannot win', !mp || mp[c] <= 0, JSON.stringify(mp));
   // Team lowball / team match / team quota pool

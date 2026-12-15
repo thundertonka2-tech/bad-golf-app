@@ -96,35 +96,35 @@ const { chromium } = require('playwright'), path = require('path');
     const tick = async nm => { const l = p.locator('#t2-xbets-ov .bg-xb-pl', { hasText: nm }).first(); await l.scrollIntoViewIfNeeded(); await l.tap(); await p.waitForTimeout(120); };
     await tick('Kevin Wells');   // Tyler (me) starts ticked
     S = await st();
-    ok(S.kind === 'match' && !S.matchOff && /^1 bet: Tyler v Kevin/.test(S.sum) && !S.dis, 'B3 ' + tag + ' two ticked on Match play: one match, can be added', S);
+    ok(S.kind === 'match' && !S.matchOff && /^1 game: Tyler v Kevin/.test(S.sum) && !S.dis, 'B3 ' + tag + ' two ticked on Match play: one match, can be added', S);
     await tick('Bo Peterson');
     S = await st();
-    ok(S.kind === 'match' && /two players/i.test(S.sum) && S.dis && /two players only/i.test(S.matchTxt), 'B4 ' + tag + ' a third tick while Match play is lit: no bets, the screen says Match play is for two players, Add is off', S);
+    ok(S.kind === 'match' && /two players/i.test(S.sum) && S.dis && /two players only/i.test(S.matchTxt), 'B4 ' + tag + ' a third tick while Match play is lit: no games, the screen says Match play is for two players, Add is off', S);
     await p.evaluate(() => document.querySelector('#t2-xbets-ov #t2xb-save').click()); await p.waitForTimeout(200);
     ok((await p.evaluate(() => window.__rpc.filter(r => r[0] === 'bg_t2_crossbets_add').length)) === 0, 'B5 ' + tag + ' and nothing is sent to the server');
     // pick Stroke play: three pairs offered; Match play is now greyed and a tap on it does nothing
     const optTap = async v => { const o = p.locator('#t2-xbets-ov .bg-xb-opts[data-xb-for="t2xb-kind"] .bg-xb-opt[data-v="' + v + '"]'); await o.scrollIntoViewIfNeeded(); await o.tap(); await p.waitForTimeout(450); };
     await optTap('stroke'); S = await st();
-    ok(S.kind === 'stroke' && /^One Stroke play game, winner takes: Tyler v Bo v Kevin/.test(S.sum) && /^Add 1 bet/.test(S.btn) && S.matchOff, 'B6 ' + tag + ' Stroke play with three ticked: ONE game (v2098); Match play is greyed out', S);
+    ok(S.kind === 'stroke' && /^One Stroke play game, winner takes: Tyler v Bo v Kevin/.test(S.sum) && /^Add 1 game/.test(S.btn) && S.matchOff, 'B6 ' + tag + ' Stroke play with three ticked: ONE game (v2098); Match play is greyed out', S);
     await p.evaluate(() => { const o = document.querySelector('#t2-xbets-ov .bg-xb-opts[data-xb-for="t2xb-kind"] .bg-xb-opt[data-v="match"]'); const r = o.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); (e || o).click(); }); await p.waitForTimeout(300); S = await st();
     ok(S.kind === 'stroke' && /^One Stroke play game/.test(S.sum), 'B7 ' + tag + ' tapping the greyed Match play changes nothing', S);
     await tick('Bo Peterson'); S = await st();
     ok(!S.matchOff && /holes up and down/i.test(S.matchTxt), 'B8 ' + tag + ' back to two players: Match play is offered again', S);
     await optTap('match'); S = await st();
-    ok(S.kind === 'match' && /^1 bet/.test(S.sum) && !S.dis, 'B9 ' + tag + ' and it can be picked', S);
+    ok(S.kind === 'match' && /^1 game/.test(S.sum) && !S.dis, 'B9 ' + tag + ' and it can be picked', S);
     // remove: the row leaves at once although the server takes 2.5 s
     await p.evaluate(() => { document.querySelector('#t2-xbets-ov #t2xb-scroll').scrollTop = 0; });
     const before = S.list; const t0 = Date.now();
     await p.locator('#t2-xbets-ov #t2xb-list .t2xb-rm').first().tap(); await p.waitForTimeout(350);
     S = await st();
-    ok(before === 2 && S.list === 1 && Date.now() - t0 < 1500, 'B10 ' + tag + ' remove: the bet is off the list right away (server still answering)', { before, now: S.list, ms: Date.now() - t0 });
+    ok(before === 2 && S.list === 1 && Date.now() - t0 < 1500, 'B10 ' + tag + ' remove: the game is off the list right away (server still answering)', { before, now: S.list, ms: Date.now() - t0 });
     await p.waitForTimeout(2600); S = await st();
     ok(S.list === 1 && (await p.evaluate(() => window.__rpc.filter(r => r[0] === 'bg_t2_crossbets_remove').length)) === 1, 'B11 ' + tag + ' it stays gone once the server says yes; one call sent', S);
     // the server refuses the next one: it comes back
     await p.evaluate(() => { window.__rmOk = false; });
     await p.locator('#t2-xbets-ov #t2xb-list .t2xb-rm').first().tap(); await p.waitForTimeout(350);
     const mid = (await st()).list; await p.waitForTimeout(2700); S = await st();
-    ok(mid === 0 && S.list === 1, 'B12 ' + tag + ' if the server refuses, the bet comes back on the list', { mid, after: S.list });
+    ok(mid === 0 && S.list === 1, 'B12 ' + tag + ' if the server refuses, the game comes back on the list', { mid, after: S.list });
     if (W === 390) { await p.evaluate(() => { document.querySelector('#t2-xbets-ov #t2xb-scroll').scrollTop = 150; }); await p.screenshot({ path: '/tmp/v2097_xb_390.png' }); }
     const M = await p.evaluate(() => { const m = document.querySelector('#t2-xbets-ov .modal'), sc = document.querySelector('#t2xb-scroll'), f = document.querySelector('#t2-xbets-ov .bg-xb-foot').getBoundingClientRect(), mr = m.getBoundingClientRect(); return { one: m.scrollHeight <= m.clientHeight + 1, inner: sc.scrollHeight > sc.clientHeight, gap: Math.round(mr.bottom - f.bottom), done: document.querySelector('#t2xb-close').innerText.trim(), inView: mr.bottom <= innerHeight && mr.top >= 0 }; });
     ok(M.one && M.inner && M.gap <= 24 && M.inView, 'B14 ' + tag + ' one scroll bar only (the list); the buttons sit at the bottom of the sheet, no dead space under them', M);

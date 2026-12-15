@@ -45,7 +45,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       const clip = [...ov.querySelectorAll('.modal *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > m.right + 1 || r.left < m.left - 1); }).length;
       return { rows: rows.map(r => r.querySelector('.t2-step-lbl').childNodes[0].textContent.trim()), h: rows.map(r => Math.round(r.getBoundingClientRect().height)), where: ov.querySelector('.bg-redit-where').textContent, sameLook: rows.every(r => r.classList.contains('t2-step-btn')), clip, over: document.documentElement.scrollWidth > innerWidth, fits: m.width <= innerWidth && m.bottom <= innerHeight };
     });
-    ok(C && C.rows.join('|') === 'Edit my group|Edit tournament|Cross bets', tag + ': the commissioner gets Edit my group / Edit tournament / Cross bets (v2263)', C);
+    ok(C && C.rows.join('|') === 'Edit my group|Edit tournament|Cross games', tag + ': the commissioner gets Edit my group / Edit tournament / Cross games (v2263)', C);
     if (C) {
       ok(C.sameLook && C.h.every(h => h >= 56), tag + ': rows are the tournament editor\'s tiles, big enough to tap', C.h);
       ok(/Bad Golf Friday · Group 1/.test(C.where), tag + ': says which event and group', C.where);
@@ -95,7 +95,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     await p.evaluate(() => { const b = document.getElementById('btn-edit-settings-score'); b.style.display = ''; b.click(); });
     await p.waitForTimeout(300);
     const N = await p.evaluate(() => { const ov = document.getElementById('bg-redit-ov'); const r = { ov: !!ov, calls: window.__calls.slice(), rows: ov ? [...ov.querySelectorAll('.bg-redit-b')].map(x => x.querySelector('.t2-step-lbl').childNodes[0].textContent.trim()).join('|') : '' }; if (ov) ov.remove(); return r; });
-    ok(N.ov && N.calls.length === 0 && N.rows === 'Edit my group|Cross bets', tag + ': a player who does not run the event gets Edit my group + Cross bets, no Edit tournament (v2263)', N);
+    ok(N.ov && N.calls.length === 0 && N.rows === 'Edit my group|Cross games', tag + ': a player who does not run the event gets Edit my group + Cross games, no Edit tournament (v2263)', N);
     ok(!errs.length, tag + ': no page errors', errs);
     await ctx.close();
   }

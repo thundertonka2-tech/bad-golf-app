@@ -176,7 +176,7 @@ function seedEvent(opts) {
 }
 
 (async function run() {
-  console.log('Bad Golf — v2157 group bets in setup QA');
+  console.log('Bad Golf — v2157 group games in setup QA');
   console.log('file: ' + FILE + '   build: ' + (qa.fn('BG_BUILD') || '?'));
   const tick = () => new Promise(r => setTimeout(r, 5));
 
@@ -186,9 +186,9 @@ function seedEvent(opts) {
   ev('_t2Current = null'); clearSpy();
   try { await qa.fn('renderT2SettingsHub')(Q); } catch (e) { console.log('   render threw: ' + e.message); }
   let hub = anyHtml();
-  check('a Group bets row is on the checklist', hub.indexOf('data-act="groupbets|1"') > 0);
-  check('it sits right before Cross bets', hub.indexOf('data-act="groupbets|1"') < hub.indexOf('data-act="crossbets|1"') && hub.indexOf('data-act="groupbets|1"') > hub.indexOf('data-act="games|1"'));
-  check('nothing set yet -> it says what it is', /Group bets[\s\S]{0,400}Each group&rsquo;s own games/.test(hub));
+  check('a Group games row is on the checklist', hub.indexOf('data-act="groupbets|1"') > 0);
+  check('it sits right before Cross games', hub.indexOf('data-act="groupbets|1"') < hub.indexOf('data-act="crossbets|1"') && hub.indexOf('data-act="groupbets|1"') > hub.indexOf('data-act="games|1"'));
+  check('nothing set yet -> it says what it is', /Group games[\s\S]{0,400}Each group&rsquo;s own games/.test(hub));
   check('it never blocks Start (6 of 6 still means ready)', /t2qs-progtxt">\d+ of \d+ needed/.test(hub));
 
   Q.settings.groupGames = { 'grp-1': { skins: { value: 5 }, nassau: { value: 10 } } };
@@ -201,7 +201,7 @@ function seedEvent(opts) {
   ev('_t2Current = null'); clearSpy();
   try { await qa.fn('renderT2SettingsHub')(C); } catch (e) {}
   hub = anyHtml();
-  check('the classic list has a Group bets row too', hub.indexOf('data-act="groupbets|1"') > 0);
+  check('the classic list has a Group games row too', hub.indexOf('data-act="groupbets|1"') > 0);
 
   section('3. THE GROUP PICKER');
   const P = seedEvent({ days: 1 }); P.settings.groupGames = { 'grp-1': { skins: { value: 5 }, nassau: { value: 10 } } };
@@ -210,7 +210,7 @@ function seedEvent(opts) {
   const pk = lastHtml();
   check('one row per group', (pk.match(/class="[^"]*t2gb-row/g) || []).length === 2, (pk.match(/t2gb-row/g) || []).length);
   check('Group 1 lists its players and its games', /Group 1[\s\S]*Tyler OConnor, Kevin Wells, Colton Reed, Steve Miller[\s\S]*Skins · Nassau/.test(pk));
-  check('Group 2 says nothing is set yet', /Group 2[\s\S]*No group bets yet/.test(pk));
+  check('Group 2 says nothing is set yet', /Group 2[\s\S]*No group games yet/.test(pk));
   check('the set group carries a Set tag', /Group 1 <span class="bg-pill bg-pill-final"[^>]*>Set<\/span>/.test(pk));
   const NG = seedEvent({ days: 1, noGroups: true }); clearSpy();
   try { await qa.fn('openT2GroupBetsPicker')(NG, 1, () => {}); } catch (e) {}

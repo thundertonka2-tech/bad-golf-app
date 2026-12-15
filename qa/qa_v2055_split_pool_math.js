@@ -40,7 +40,7 @@ check('money unchanged: Steve +156 net, the three +(-5.33) net, others -20, zero
 console.log('\n== 2. the plain-English lines ==');
 const lines = HOW(d);
 check('four lines', lines.length === 5, JSON.stringify(lines));
-check('pool line', /^Pool 220 = 11 × 20 entry · pays 80 \/ 20$/.test(lines[0]), lines[0]);
+check('pool line', /^Pool 220 = 11 × 20 entry · splits 80 \/ 20$/.test(lines[0]), lines[0]);
 check('1st line', /^1st 80% = 176 → Steve Miller \(0 vs quota\)$/.test(lines[1]), lines[1]);
 check('2nd line: split 3 ways, tied at -1, 14.67 each, the three names', /^2nd 20% = 44, split 3 ways \(tied at −1\) = 14\.67 each → Kevin Wells, Fred Hall, Tommy Hall$/.test(lines[2]), lines[2]);
 check('everyone else −20', /^Everyone else −20 \(entry\)$/.test(lines[3]), lines[3]);

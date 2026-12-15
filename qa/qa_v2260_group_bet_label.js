@@ -14,7 +14,7 @@ const L = require('./qa_v2260_lib.js'); const path = require('path'), fs = requi
     const r = await p.evaluate(async ([spec, game]) => {
       const E = __qaBuild(spec); __qaInstall(E, spec.me); const T = E.T; const N = s => String(s || '').replace(/\s+/g, ' ').trim();
       const pay = await t2ComputeCombinedPayouts(T);
-      const col = pay.byGame.find(x => new RegExp('^' + game + ' \\((group bet|your group)\\)$').test(x.key));
+      const col = pay.byGame.find(x => new RegExp('^' + game + ' \\((group game|your group)\\)$').test(x.key));
       const g1 = E.rows.find(r => r.data.t2.group === 1 && r.data.t2.day === 1).data; const own = computeAllGameMoney(g1);
       const ownRow = (own.byGame || []).find(x => /^grp:/.test(x.key) && new RegExp('^' + game).test(x.label));
       // the column on the tournament total = the group's own figures, re-keyed by name
@@ -27,8 +27,8 @@ const L = require('./qa_v2260_lib.js'); const path = require('path'), fs = requi
         colSum: col ? Object.keys(col.money).reduce((a, x) => a + col.money[x], 0) : null, nonZero: col ? Object.keys(col.money).filter(x => Math.abs(col.money[x]) > 0.005).length : 0, sum: pay.rows.reduce((a, r) => a + r.net, 0), text: /your group/i.test(text) };
     }, [spec, game]);
     const tag = k + ': ';
-    ok(r.col === game + ' (group bet)', tag + 'the tournament breakdown column is "' + game + ' (group bet)"', r.keys);
-    ok(!r.keys.some(x => /your group/i.test(x)) && !r.heads.some(x => /your group/i.test(x)) && r.heads.some(x => x.indexOf(game + ' (group bet)') === 0), tag + 'no "(your group)" on the whole-tournament breakdown', r.heads);
+    ok(r.col === game + ' (group game)', tag + 'the tournament breakdown column is "' + game + ' (group game)"', r.keys);
+    ok(!r.keys.some(x => /your group/i.test(x)) && !r.heads.some(x => /your group/i.test(x)) && r.heads.some(x => x.indexOf(game + ' (group game)') === 0), tag + 'no "(your group)" on the whole-tournament breakdown', r.heads);
     ok(!r.text, tag + 'nor in the texted standings', r.text);
     ok(r.ownLabel === game + ' (your group)', tag + 'the group\'s own Board view (Group total) still says "(your group)"', r.ownLabel);
     ok(r.same && r.nonZero >= 2 && r.nonZero <= grpN && r.others.every(v => v === 0) && Math.abs(r.colSum) < 1e-9, tag + 'same units under the renamed column: the group\'s own figures, zero for other carts, zero-sum', [r.same, r.nonZero, r.others, r.colSum]);
@@ -36,8 +36,8 @@ const L = require('./qa_v2260_lib.js'); const path = require('path'), fs = requi
   }
   const want = { es: '{0} (juego de grupo)', ko: '{0} (조 게임)', ja: '{0}（組のゲーム）', zh: '{0}（组内游戏）' }; const BAD = /apuesta|apostar|베팅|내기|賭|赌|下注/;
   for (const lang of Object.keys(want)) { let d = null; try { d = JSON.parse(fs.readFileSync(path.join(path.dirname(FILE), 'i18n', lang + '.json'), 'utf8')); } catch (e) {}
-    const hit = d && (d.p.find(a => a[0] === '{0} (group bet)') || [])[1];
-    ok(hit === want[lang] && !BAD.test(hit) && !!d.x['(group bet)'], lang + '.json translates "{0} (group bet)" with no betting word', hit);
+    const hit = d && (d.p.find(a => a[0] === '{0} (group game)') || [])[1];
+    ok(hit === want[lang] && !BAD.test(hit) && !!d.x['(group game)'], lang + '.json translates "{0} (group game)" with no betting word', hit);
     ok(!!d && !!d.p.find(a => a[0] === '{0} (your group)') && d.n === Object.keys(d.x).length + d.p.length, lang + '.json keeps "(your group)" and its count is in step', d && d.n); }
   ok(!errs.length, 'no page errors', errs);
   await ctx.close(); await b.close();

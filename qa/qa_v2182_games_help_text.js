@@ -31,11 +31,11 @@ const { chromium } = require('playwright'), path = require('path');
     }, dark);
     // Low Net Pool
     ok(/own handicap slider/.test(R.lownet) && /replaces the round\'s percentage/.test(R.lownet) && /0% plays the pool gross/.test(R.lownet) && !/whatever the round/.test(R.lownet), tag + ' Low Net "?": its own slider, replaces the round %, 0% = gross', R.lownet);
-    ok(/9-hole round/.test(R.lownet) && /everyone ties, the entries simply go back/.test(R.lownet) && /leaves the round still pays/.test(R.lownet), tag + ' Low Net "?": nine, all-tie, leaver rules', R.lownet);
+    ok(/9-hole round/.test(R.lownet) && /everyone ties, the entries simply go back/.test(R.lownet) && /leaves the round still puts in/.test(R.lownet), tag + ' Low Net "?": nine, all-tie, leaver rules', R.lownet);
     ok(/Handicap for Low Net Pool/.test(R.iLownet) && !/whatever the round/.test(R.iLownet) && /entries just go back/.test(R.iLownet), tag + ' Low Net Info tab matches', R.iLownet);
     ok(R.lnTie === null, tag + ' engine: an all-way Low Net tie moves nothing (entries back)', R.lnTie);
     // Wolf
-    ok(/3 or more players/.test(R.wolf) && /2x/.test(R.wolf) && /3x/.test(R.wolf) && /per man/.test(R.wolf) && /tied hole pays nothing/.test(R.wolf) && /Net \(the default/.test(R.wolf), tag + ' Wolf "?": players, 2x/3x, per man, ties, Net/Gross', R.wolf);
+    ok(/3 or more players/.test(R.wolf) && /2x/.test(R.wolf) && /3x/.test(R.wolf) && /per man/.test(R.wolf) && /tied hole scores nothing/.test(R.wolf) && /Net \(the default/.test(R.wolf), tag + ' Wolf "?": players, 2x/3x, per man, ties, Net/Gross', R.wolf);
     ok(/2 v 2/.test(R.iWolf) && !/1v1 against the other two/.test(R.iWolf) && /Net \(the default/.test(R.iWolf) && !/Setup options: Units per hole\.$/.test(R.iWolf), tag + ' Wolf Info tab: 2 v 2 (not "1v1"), Net/Gross listed', R.iWolf);
     // hole 1: A&B (4) beat C&D (5) per man: C, D give 2 each, A, B take 2 each. hole 2 Lone Wolf (wolf = 2nd in order = b, 5) vs a 4 -> b gives 4 to each of 3
     ok(R.wolf2 && R.wolf2.a === 2 + 4 && R.wolf2.b === 2 - 12 && R.wolf2.c === -2 + 4 && R.wolf2.d === -2 + 4, tag + ' engine: 2 v 2 pays per man, Lone Wolf 2x against each', R.wolf2);

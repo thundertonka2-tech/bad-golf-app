@@ -5,7 +5,7 @@
 //   node qa_v2278_one_day_team_quota_day_over.js golf-app.html
 const D = require('./qa_v2271_dayover_lib.js'); const path = require('path');
 (async () => {
-  const T = D.runner('qa_v2278_one_day_team_quota_day_over'); const o = await D.open(path.resolve(process.argv[2] || 'golf-app.html')); const LBL = 'Team Quota (group bet)';
+  const T = D.runner('qa_v2278_one_day_team_quota_day_over'); const o = await D.open(path.resolve(process.argv[2] || 'golf-app.html')); const LBL = 'Team Quota (group game)';
   await D.golden(T, o.run, o.p);
   // one-day event, two carts of 2 v 2, each cart its own Team Quota pool of 10 a player
   const fx = (st, seed, id) => { const s = D.S.evD(); s.settings.type = 'oneday'; delete s.settings.tourneyPot; delete s.settings.tourneyBestBall; const c = s.settings.dayGames[1].teamQuota; s.settings.dayGames = { 1: {} };

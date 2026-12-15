@@ -59,22 +59,22 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
   // ================= W. the setter's 15 minutes =================
   for (const [W, theme] of [[390, 'light'], [320, 'dark']]) await sect('W @' + W, async () => {
     const tag = '@' + W + ' ' + theme; const p = await mk(W, theme);
-    await install(p, {}); ok(await open(p), 'W1 ' + tag + ' the Cross bets screen opens for a player');
+    await install(p, {}); ok(await open(p), 'W1 ' + tag + ' the Cross games screen opens for a player');
     let R = await rows(p);
-    ok(R['Tyler-Britt'] && R['Tyler-Britt'].rm && !R['Tyler-Britt'].ed && R['Tyler-Britt'].line === 'You set this — you can remove it for 12 more min', 'W2 ' + tag + ' a bet he set 3 minutes ago between two other players: Remove is there (no Change), with "you can remove it for 12 more min"', R['Tyler-Britt']);
-    ok(R['Hunter-Kevin'] && !R['Hunter-Kevin'].rm && !R['Hunter-Kevin'].ed && !R['Hunter-Kevin'].line, 'W3 ' + tag + ' a bet he set 16 minutes ago: nothing', R['Hunter-Kevin']);
-    ok(R['Tyler-Kevin'] && !R['Tyler-Kevin'].rm && !R['Tyler-Kevin'].line, 'W4 ' + tag + ' a bet with no window stamp from the server (change not applied yet / older bet): nothing, as today', R['Tyler-Kevin']);
+    ok(R['Tyler-Britt'] && R['Tyler-Britt'].rm && !R['Tyler-Britt'].ed && R['Tyler-Britt'].line === 'You set this — you can remove it for 12 more min', 'W2 ' + tag + ' a game he set 3 minutes ago between two other players: Remove is there (no Change), with "you can remove it for 12 more min"', R['Tyler-Britt']);
+    ok(R['Hunter-Kevin'] && !R['Hunter-Kevin'].rm && !R['Hunter-Kevin'].ed && !R['Hunter-Kevin'].line, 'W3 ' + tag + ' a game he set 16 minutes ago: nothing', R['Hunter-Kevin']);
+    ok(R['Tyler-Kevin'] && !R['Tyler-Kevin'].rm && !R['Tyler-Kevin'].line, 'W4 ' + tag + ' a game with no window stamp from the server (change not applied yet / older game): nothing, as today', R['Tyler-Kevin']);
     ok(R['Bo-Christopher'] && !R['Bo-Christopher'].rm && !R['Bo-Christopher'].line, 'W5 ' + tag + ' someone else\'s fresh bet: nothing', R['Bo-Christopher']);
-    ok(R['Gregory-Bo'] && R['Gregory-Bo'].rm && R['Gregory-Bo'].ed && !R['Gregory-Bo'].line, 'W6 ' + tag + ' a bet he set AND is in: his usual Change + Remove, no countdown line', R['Gregory-Bo']);
+    ok(R['Gregory-Bo'] && R['Gregory-Bo'].rm && R['Gregory-Bo'].ed && !R['Gregory-Bo'].line, 'W6 ' + tag + ' a game he set AND is in: his usual Change + Remove, no countdown line', R['Gregory-Bo']);
     const L = await p.evaluate(() => { const ov = document.getElementById('t2-xbets-ov'), m = ov.querySelector('.modal').getBoundingClientRect(); const s = ov.querySelector('.bg-xb-setter'); if (!s) return null; s.scrollIntoView({ block: 'center' }); const r = s.getBoundingClientRect(), rm = s.closest('.bg-xb-bet').querySelector('.t2xb-rm').getBoundingClientRect(); return { in: r.left >= m.left - 1 && r.right <= m.right + 1 && rm.right <= m.right + 1, rmW: Math.round(rm.width), rmH: Math.round(rm.height), fs: parseFloat(getComputedStyle(s).fontSize), over: document.documentElement.scrollWidth > innerWidth + 1, sc: document.getElementById('t2xb-scroll').scrollWidth > document.getElementById('t2xb-scroll').clientWidth + 1 }; });
     ok(L && L.in && L.rmW >= 44 && L.rmH >= 44 && L.fs >= 12 && !L.over && !L.sc, 'W7 ' + tag + ' the line and the 44px Remove sit inside the sheet; nothing drags sideways', L);
     if (W === 390) { await p.evaluate(() => { document.getElementById('t2xb-scroll').scrollTop = 0; }); await shot(p, '10_setter_can_remove_for_15_min_after', '#t2-xbets-ov .modal'); }
     // the server says the window has passed (this phone's clock is slow)
     await tapRm(p, 'Christopher v Kevin'); R = await rows(p); let T = await p.evaluate(() => window.__toasts.slice(-1)[0]);
-    ok(/15 minutes to remove a bet you set are up/.test(T || '') && R['Christopher-Kevin'], 'W8 ' + tag + ' the server refuses (window passed): plain words, the bet stays on the list', { T, there: !!R['Christopher-Kevin'] });
+    ok(/15 minutes to remove a game you set are up/.test(T || '') && R['Christopher-Kevin'], 'W8 ' + tag + ' the server refuses (window passed): plain words, the game stays on the list', { T, there: !!R['Christopher-Kevin'] });
     // inside the window: removed
     await tapRm(p, 'Tyler v Britt'); R = await rows(p); const srv = await p.evaluate(() => ({ off: window.__srv.T.settings.crossBets[1].a.off === true, rpc: window.__rpc.slice() }));
-    ok(!R['Tyler-Britt'] && srv.off && srv.rpc.some(x => x[1] === 'a'), 'W9 ' + tag + ' inside the window Remove takes the bet off', { srv, left: Object.keys(R) });
+    ok(!R['Tyler-Britt'] && srv.off && srv.rpc.some(x => x[1] === 'a'), 'W9 ' + tag + ' inside the window Remove takes the game off', { srv, left: Object.keys(R) });
     if (W === 390) {
       // the minutes run out while the screen is open
       await install(p, {}); await open(p);
@@ -89,7 +89,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
   });
   await sect('W organizer', async () => {
     const p = await mk(390, 'light'); await install(p, { me: 'org' }); await open(p); const R = await rows(p);
-    ok(Object.keys(R).length === 6 && Object.values(R).every(x => x.rm && x.ed && !x.line), 'W12 the organizer: Change + Remove on every bet as before, no countdown line', R);
+    ok(Object.keys(R).length === 6 && Object.values(R).every(x => x.rm && x.ed && !x.line), 'W12 the organizer: Change + Remove on every game as before, no countdown line', R);
     await p.context().close();
   });
 
@@ -114,15 +114,15 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
   await sect('G sheet', async () => {
     const p = await mk(390, 'light');
     let r = await round(p, { uid: PLY, groups: 1 });
-    ok(!r.sheet && r.calls.join() === 'group:BUNKER86', 'G1 one group that day, a player taps Edit: straight to his group editor (no sheet, no Cross bets)', r);
+    ok(!r.sheet && r.calls.join() === 'group:BUNKER86', 'G1 one group that day, a player taps Edit: straight to his group editor (no sheet, no Cross games)', r);
     r = await round(p, { uid: MGR, groups: 1 });
     ok(r.sheet && r.rows === 'Edit my group|Edit tournament', 'G2 one group that day, the organizer: Edit my group + Edit tournament only', r);
     r = await round(p, { uid: PLY, groups: 2 });
-    ok(r.sheet && r.rows === 'Edit my group|Cross bets', 'G3 two groups: the player still gets Edit my group + Cross bets', r);
+    ok(r.sheet && r.rows === 'Edit my group|Cross games', 'G3 two groups: the player still gets Edit my group + Cross games', r);
     r = await round(p, { uid: MGR, groups: 2 });
-    ok(r.sheet && r.rows === 'Edit my group|Edit tournament|Cross bets', 'G4 two groups: the organizer still gets all three', r);
+    ok(r.sheet && r.rows === 'Edit my group|Edit tournament|Cross games', 'G4 two groups: the organizer still gets all three', r);
     r = await round(p, { uid: PLY, groups: 'fail' });
-    ok(r.sheet && r.rows === 'Edit my group|Cross bets', 'G5 the groups could not be read (no signal): the option stays', r);
+    ok(r.sheet && r.rows === 'Edit my group|Cross games', 'G5 the groups could not be read (no signal): the option stays', r);
     ok(p._errs.length === 0, 'G6 no page errors', p._errs);
     await p.context().close();
   });
@@ -143,11 +143,11 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       return { xb: !!xb && xb.getBoundingClientRect().height > 0, none: !!sec.querySelector('.bg-rd-xbnone'), heads: [...sec.querySelectorAll('.bg-rd-h')].map(x => x.textContent), bets: sec.querySelectorAll('.bg-rd-bet').length, over: document.documentElement.scrollWidth > innerWidth + 1 };
     }, { groups, withBets });
     let D = await card(1, false);
-    ok(!D.xb && !D.none && D.heads.indexOf('Cross bets') < 0 && !D.over, 'G7 ' + tag + ' details card, one group that day: no Cross bets button, no empty Cross bets section', D);
+    ok(!D.xb && !D.none && D.heads.indexOf('Cross games') < 0 && !D.over, 'G7 ' + tag + ' details card, one group that day: no Cross games button, no empty Cross games section', D);
     D = await card(1, true);
-    ok(!D.xb && D.bets === 1 && D.heads.indexOf('Cross bets') >= 0, 'G8 ' + tag + ' one group, but a bet is already on the event: it stays listed, still no button', D);
+    ok(!D.xb && D.bets === 1 && D.heads.indexOf('Cross games') >= 0, 'G8 ' + tag + ' one group, but a game is already on the event: it stays listed, still no button', D);
     D = await card(2, false);
-    ok(D.xb && D.none && D.heads.indexOf('Cross bets') >= 0, 'G9 ' + tag + ' two groups: the Cross bets button is there as before', D);
+    ok(D.xb && D.none && D.heads.indexOf('Cross games') >= 0, 'G9 ' + tag + ' two groups: the Cross games button is there as before', D);
     ok(p._errs.length === 0, 'G10 ' + tag + ' no page errors', p._errs);
     await p.context().close();
   });

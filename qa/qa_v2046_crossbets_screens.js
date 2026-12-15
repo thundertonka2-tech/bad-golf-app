@@ -36,7 +36,7 @@ const tiles = (G) => { const d = doc.createElement('div'); doc.body.appendChild(
 // 1. the entry button
 let bn = banners();
 const addBtn = bn.querySelector('.bg-xbet-add');
-ok('event card shows the cross-bet button', !!addBtn && /Cross bet with other groups/.test(addBtn.textContent) && /Stroke play · Quota/.test(addBtn.textContent));
+ok('event card shows the cross-bet button', !!addBtn && /Cross game with other groups/.test(addBtn.textContent) && /Stroke play · Quota/.test(addBtn.textContent));
 ok('the button is not a <button> with inline style (commit guard)', addBtn && addBtn.tagName === 'SPAN' && addBtn.getAttribute('role') === 'button');
 { const plain = Object.assign({}, A, { t2: null }); const d = doc.createElement('div'); fn('bgXbetButton')(plain, d); ok('a regular (non-event) round has no cross-bet button', !d.querySelector('.bg-xbet-add')); }
 { const finished = Object.assign({}, A, { finishedAt: 1 }); const d = doc.createElement('div'); fn('bgXbetButton')(finished, d); ok('a finished card has no cross-bet button', !d.querySelector('.bg-xbet-add')); }
@@ -53,7 +53,7 @@ const tick = (n, on) => { const b = boxes().find(x => x.getAttribute('data-name'
 const fire = () => ov.dispatchEvent(new w.Event('change', { bubbles: true }));
 const count = () => ov.querySelector('#xb-count').textContent;
 tick('Tyler OConnor'); tick('Britt Hogland'); fire();
-ok('2 players: 1 bet', /^1 bet: Tyler v Britt/.test(count()), count());
+ok('2 players: 1 game', /^1 game: Tyler v Britt/.test(count()), count());
 tick('Kevin Wells'); fire();
 ok('v2098: 3 players on 3 cards: ONE game of three', /^One Stroke play game, winner takes: Tyler v Britt v Kevin/.test(count()) || /^One Quota game, winner takes: Tyler v Britt v Kevin/.test(count()), count());
 tick('Steve Miller'); fire();
@@ -72,7 +72,7 @@ ok('builder buttons carry no inline style (commit guard)', [...ov.querySelectorA
   await ov.querySelector('#xb-save').onclick();
   const ids = Object.keys(A.xbets || {});
   const b1 = ids.length === 1 ? A.xbets[ids[0]] : null;
-  ok('Save writes one bet on MY card', !!b1 && b1.kind === 'stroke' && b1.names.join('|') === 'Tyler OConnor|Britt Hogland' && b1.value === 5 && b1.net === false && b1.per === true && b1.savedAt > 0, JSON.stringify(A.xbets));
+  ok('Save writes one game on MY card', !!b1 && b1.kind === 'stroke' && b1.names.join('|') === 'Tyler OConnor|Britt Hogland' && b1.value === 5 && b1.net === false && b1.per === true && b1.savedAt > 0, JSON.stringify(A.xbets));
   ok('...and saves the round once', w.__rec.saves.length === 1 && w.__rec.saves[0].code === 'CA', String(w.__rec.saves.length));
   ok('builder closes', !doc.getElementById('bg-xbet-ov'));
   // blank units refused, nothing written (v2068: 0 is allowed -- bragging rights -- so the refusal case is a blank box)
@@ -86,40 +86,40 @@ ok('builder buttons carry no inline style (commit guard)', [...ov.querySelectorA
   ok('same pair, same game again: not saved twice', Object.keys(A.xbets).length === 1);
   ov.querySelector('#xb-kind').value = 'quota'; ov.querySelector('#xb-pay').value = 'flat'; ov.querySelector('#xb-val').value = '20'; fire();
   await ov.querySelector('#xb-save').onclick();
-  ok('same pair, Quota: saved as a second bet', Object.keys(A.xbets).length === 2 && Object.values(A.xbets).some(b => b.kind === 'quota' && b.value === 20 && b.per === false && b.net === true), JSON.stringify(A.xbets));
+  ok('same pair, Quota: saved as a second game', Object.keys(A.xbets).length === 2 && Object.values(A.xbets).some(b => b.kind === 'quota' && b.value === 20 && b.per === false && b.net === true), JSON.stringify(A.xbets));
   // everyone against everyone with a player who has not started: Tyler, Kevin, Chris
   bn = banners(); reseed(); fn('bgXbetOpen')(A); ov = doc.getElementById('bg-xbet-ov');
   boxes().forEach(b => { b.checked = false; }); tick('Tyler OConnor'); tick('Kevin Wells'); tick('Chris Curry'); ov.querySelector('#xb-val').value = '10'; fire();
   await ov.querySelector('#xb-save').onclick();
-  ok('v2098: 3 players incl. one not started: ONE more bet saved, with all three names', Object.keys(A.xbets).length === 3 && Object.values(A.xbets).some(b => b.names.length === 3), JSON.stringify(Object.values(A.xbets).map(b => b.names)));
+  ok('v2098: 3 players incl. one not started: ONE more game saved, with all three names', Object.keys(A.xbets).length === 3 && Object.values(A.xbets).some(b => b.names.length === 3), JSON.stringify(Object.values(A.xbets).map(b => b.names)));
 
   // 4. the banners on both carts (engine result of what was just saved)
   reseed();
   bn = banners();
   const txt = bn.textContent; let tl = tiles(A); const ttxt = tl.textContent;
-  ok('my card: the banners no longer list the bets (v2105)', !/\(cross-group\)/.test(txt), txt.slice(0, 300));
+  ok('my card: the banners no longer list the games (v2105)', !/\(cross-group\)/.test(txt), txt.slice(0, 300));
   ok('my card: Stroke play tile, per stroke, gross, with the live status', /Stroke play: Tyler vs Britt/.test(ttxt) && /5 per stroke/.test(ttxt) && /gross/.test(ttxt) && /Tyler leads \(by 12\) thru 12/.test(ttxt), ttxt.slice(0, 500));
   ok('my card: Quota tile, flat', /Quota: Tyler vs Britt/.test(ttxt) && /20 flat/.test(ttxt), ttxt.slice(0, 700));
   ok('my card: the per-stroke tile carries running units (12 strokes x 5 = 60)', /\+60/.test(ttxt) && /-60/.test(ttxt) && /if it ended now/.test(ttxt), ttxt.slice(0, 700));
-  ok('my card: the bet against the not-started player says it is waiting', /waiting for Chris/.test(txt), txt.slice(-500));
-  ok('my card: each of my bets has a Remove button in its tile', tl.querySelectorAll('[data-gt-xrm]').length >= 2, String(tl.querySelectorAll('[data-gt-xrm]').length));
+  ok('my card: the game against the not-started player says it is waiting', /waiting for Chris/.test(txt), txt.slice(-500));
+  ok('my card: each of my games has a Remove button in its tile', tl.querySelectorAll('[data-gt-xrm]').length >= 2, String(tl.querySelectorAll('[data-gt-xrm]').length));
   { w.__setGame(B); const d = tiles(B);
-    ok('the OTHER card draws the same two bets with the same status', /Stroke play: Tyler vs Britt/.test(d.textContent) && /Quota: /.test(d.textContent) && /Tyler leads \(by 12\) thru 12/.test(d.textContent), d.textContent.slice(0, 500));
-    ok('the OTHER card cannot remove a bet it did not set', d.querySelectorAll('[data-gt-xrm]').length === 0);
-    ok('the OTHER card does not see bets it is not in', !/Kevin/.test(d.textContent.replace(/Cross bet with other groups.*/, '')), d.textContent.slice(0, 400));
+    ok('the OTHER card draws the same two games with the same status', /Stroke play: Tyler vs Britt/.test(d.textContent) && /Quota: /.test(d.textContent) && /Tyler leads \(by 12\) thru 12/.test(d.textContent), d.textContent.slice(0, 500));
+    ok('the OTHER card cannot remove a game it did not set', d.querySelectorAll('[data-gt-xrm]').length === 0);
+    ok('the OTHER card does not see games it is not in', !/Kevin/.test(d.textContent.replace(/Cross game with other groups.*/, '')), d.textContent.slice(0, 400));
     w.__setGame(A); }
 
   // 5. remove
   const rmId = Object.keys(A.xbets).find(id => A.xbets[id].kind === 'quota' && A.xbets[id].names.join('|') === 'Tyler OConnor|Britt Hogland');
   w.eval('uiConfirm = async () => true;');
   await fn('bgXbetRemove')(A, rmId);
-  ok('remove marks the bet off (kept as a tombstone so the other phone drops it too)', A.xbets[rmId].off === true && A.xbets[rmId].offAt > 0);
+  ok('remove marks the game off (kept as a tombstone so the other phone drops it too)', A.xbets[rmId].off === true && A.xbets[rmId].offAt > 0);
   reseed(); bn = banners(); tl = tiles(A);
-  ok('removed bet is gone from the tiles, the stroke bet stays', !/Quota: Tyler vs Britt/.test(tl.textContent) && /Stroke play: Tyler vs Britt/.test(tl.textContent), tl.textContent.slice(0, 400));
+  ok('removed game is gone from the tiles, the stroke game stays', !/Quota: Tyler vs Britt/.test(tl.textContent) && /Stroke play: Tyler vs Britt/.test(tl.textContent), tl.textContent.slice(0, 400));
   w.eval('uiConfirm = async () => false;');
   const keep = Object.keys(A.xbets).find(id => !A.xbets[id].off);
   await fn('bgXbetRemove')(A, keep);
-  ok('answering Keep leaves the bet alone', !A.xbets[keep].off);
+  ok('answering Keep leaves the game alone', !A.xbets[keep].off);
 
   console.log('\n' + checks + ' checks, ' + (fails ? fails + ' FAILED' : 'ALL v2046 CROSS-BET SCREEN CHECKS PASSED') + '  (' + path.basename(FILE) + ')');
   process.exit(fails ? 1 : 0);

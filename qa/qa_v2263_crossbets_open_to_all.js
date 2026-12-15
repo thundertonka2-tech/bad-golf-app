@@ -99,21 +99,21 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
   try {
     const p = await mk(390, 'light');
     await install(p, { started: [1, 2] });
-    ok(await open(p), 'E1 a player (not the organizer) opens Cross bets');
+    ok(await open(p), 'E1 a player (not the organizer) opens Cross games');
     let S = await xs(p);
     ok(S && !S._none && S.tiles === 8 && S.kinds.join() === 'match,nassau,stroke,quota', 'E2 every player of the field is a tile (both groups, his own group mates too) and all four games are offered', S && { tiles: S.tiles, kinds: S.kinds });
-    ok(S.bets.length === 2 && !(S.bets[0] || {}).rm && !(S.bets[0] || {}).ed && (S.bets[1] || {}).rm && (S.bets[1] || {}).ed, 'E3 change / remove show on the bet he is IN (set by someone else), not on a bet between two other players', S.bets);
-    ok(/Any player in the event can add a bet between any players/.test(S.how) && /players in different groups/.test(S.sub) && !/between you and/.test(S.sub + S.how), 'E4 the words say any player, any players (no more "between you and...")', { sub: S.sub });
+    ok(S.bets.length === 2 && !(S.bets[0] || {}).rm && !(S.bets[0] || {}).ed && (S.bets[1] || {}).rm && (S.bets[1] || {}).ed, 'E3 change / remove show on the game he is IN (set by someone else), not on a game between two other players', S.bets);
+    ok(/Any player in the event can add a game between any players/.test(S.how) && /players in different groups/.test(S.sub) && !/between you and/.test(S.sub + S.how), 'E4 the words say any player, any players (no more "between you and...")', { sub: S.sub });
     // a bet between two OTHER players, one from each group
     await tapIn(p, pl('Gregory Jackson')); await tapIn(p, pl('Hunter Montgomery')); await tapIn(p, pl('Kevin Brewer'));
     for (const k of ['match', 'nassau', 'stroke', 'quota']) {
       await tapIn(p, '[data-xb-for="t2xb-kind"] .bg-xb-opt[data-v="' + k + '"]'); S = await xs(p);
-      ok(S.kind === k && !S.saveDis && S.save === 'Add 1 bet' && /1 bet: Hunter v Kevin/.test(S.sum) && !/Tick yourself/.test(S.sum), 'E5 ' + k + ': a player can set a bet he is not in (Hunter v Kevin B.)', { sum: S.sum, save: S.save, dis: S.saveDis });
+      ok(S.kind === k && !S.saveDis && S.save === 'Add 1 game' && /1 game: Hunter v Kevin/.test(S.sum) && !/Tick yourself/.test(S.sum), 'E5 ' + k + ': a player can set a game he is not in (Hunter v Kevin B.)', { sum: S.sum, save: S.save, dis: S.saveDis });
     }
     await shot(p, '01_editor_player_any_players_after', '#t2-xbets-ov .modal');
     await tapIn(p, '#t2xb-save'); await p.waitForTimeout(300);
     let A = await rpc(p, 'bg_t2_crossbets_add'); S = await xs(p);
-    ok(A.length === 1 && A[0].p_bets.length === 1 && A[0].p_bets[0].kind === 'quota' && A[0].p_bets[0].names.join() === 'Hunter Montgomery,Kevin Brewer' && A[0].p_bets[0].by === 'Gregory Jackson', 'E6 Save sends that one bet with who set it', A[0]);
+    ok(A.length === 1 && A[0].p_bets.length === 1 && A[0].p_bets[0].kind === 'quota' && A[0].p_bets[0].names.join() === 'Hunter Montgomery,Kevin Brewer' && A[0].p_bets[0].by === 'Gregory Jackson', 'E6 Save sends that one game with who set it', A[0]);
     ok(S && S.bets.length === 3 && /Hunter v Kevin/.test((S.bets[2] || {}).t || "") && /set by Gregory/.test((S.bets[2] || {}).t || "") && !(S.bets[2] || {}).rm && !(S.bets[2] || {}).ed, 'E7 it joins the list, "set by Gregory" -- and he cannot change or remove it (he is not in it)', S && S.bets);
     // change the bet he is in
     await tapIn(p, '#t2xb-list .t2xb-ed', 0); S = await xs(p);
@@ -122,18 +122,18 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     await tapIn(p, '.bg-xb-step', 1); await tapIn(p, '.bg-xb-step', 1); await tapIn(p, '[data-xb-for="t2xb-kind"] .bg-xb-opt[data-v="stroke"]'); await tapIn(p, '[data-xb-for="t2xb-pay"] .bg-xb-opt[data-v="per"]');
     await tapIn(p, '#t2xb-save'); await p.waitForTimeout(300);
     let C = await rpc(p, 'bg_t2_crossbets_change'); S = await xs(p);
-    ok(C.length === 1 && C[0].p_id === 'xb2' && C[0].p_bet.kind === 'stroke' && C[0].p_bet.value === 4 && C[0].p_bet.per === true && !('names' in C[0].p_bet) && !('carry' in C[0].p_bet), 'E9 Save changes sends the new game and terms for that bet id (players are not part of a change)', C[0]);
-    ok(S.bets.length === 3 && /Gregory v Kevin/.test((S.bets[1] || {}).t || "") && /Stroke play/.test((S.bets[1] || {}).t || "") && /4 per stroke/.test((S.bets[1] || {}).t || "") && /set by Kevin/.test((S.bets[1] || {}).t || "") && S.save !== 'Save changes' && S.locked === 0, 'E10 the list shows the changed bet (still "set by Kevin") and the form is back to adding', S.bets);
+    ok(C.length === 1 && C[0].p_id === 'xb2' && C[0].p_bet.kind === 'stroke' && C[0].p_bet.value === 4 && C[0].p_bet.per === true && !('names' in C[0].p_bet) && !('carry' in C[0].p_bet), 'E9 Save changes sends the new game and terms for that game id (players are not part of a change)', C[0]);
+    ok(S.bets.length === 3 && /Gregory v Kevin/.test((S.bets[1] || {}).t || "") && /Stroke play/.test((S.bets[1] || {}).t || "") && /4 per stroke/.test((S.bets[1] || {}).t || "") && /set by Kevin/.test((S.bets[1] || {}).t || "") && S.save !== 'Save changes' && S.locked === 0, 'E10 the list shows the changed game (still "set by Kevin") and the form is back to adding', S.bets);
     // remove a bet he is in but did not set
     await tapIn(p, '#t2xb-list .t2xb-rm', 0); await p.waitForTimeout(300);
     let R = await rpc(p, 'bg_t2_crossbets_remove'); S = await xs(p);
-    ok(R.length === 1 && R[0].p_id === 'xb2' && S.bets.length === 2 && !S.bets.some(x => /Gregory v Kevin/.test(x.t)), 'E11 a player in the bet removes it even though someone else set it', { R, bets: S.bets });
+    ok(R.length === 1 && R[0].p_id === 'xb2' && S.bets.length === 2 && !S.bets.some(x => /Gregory v Kevin/.test(x.t)), 'E11 a player in the game removes it even though someone else set it', { R, bets: S.bets });
     // same group, card already started: said up front
     await tapIn(p, '[data-xb-for="t2xb-kind"] .bg-xb-opt[data-v="match"]'); await tapIn(p, pl('Hunter Montgomery')); S = await xs(p);
     ok(S.picked.slice().sort().join() === 'Gregory Jackson,Hunter Montgomery' && S.saveDis && /same group/.test(S.sum) && /group game/.test(S.sum), 'E12 two players on the same started card: "same group -- set it as a group game", Add is off (it is never saved and dropped)', { sum: S.sum, dis: S.saveDis });
     await shot(p, '03_editor_same_group_said_up_front_after', '#t2-xbets-ov .modal');
     await tapIn(p, pl('Britt Hogland')); await tapIn(p, '[data-xb-for="t2xb-kind"] .bg-xb-opt[data-v="nassau"]'); await tapIn(p, '[data-xb-for="t2xb-mode"] .bg-xb-opt[data-v="pairs"]'); S = await xs(p);
-    ok(!S.saveDis && S.save === 'Add 2 bets' && /Not included \(same group/.test(S.sum) && /Gregory v Hunter/.test(S.sum.split('Not included')[1] || ''), 'E13 three players, each pair its own Nassau: the same-card pair is left out and named, the two cross pairs stay', { sum: S.sum, save: S.save });
+    ok(!S.saveDis && S.save === 'Add 2 games' && /Not included \(same group/.test(S.sum) && /Gregory v Hunter/.test(S.sum.split('Not included')[1] || ''), 'E13 three players, each pair its own Nassau: the same-card pair is left out and named, the two cross pairs stay', { sum: S.sum, save: S.save });
     ok(p._errs.length === 0, 'E14 no page errors', p._errs);
     await p.context().close();
   } catch (e) { ok(false, 'section stopped: ' + String(e && e.message || e).split('\n')[0].slice(0, 160)); }
@@ -147,21 +147,21 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     await p.evaluate(() => document.getElementById('t2-xbets-ov').remove());
     await open(p, { from: 'edit', closeOnSave: true }); await tapIn(p, pl('Kevin Wells')); await tapIn(p, '[data-xb-for="t2xb-kind"] .bg-xb-opt[data-v="stroke"]'); await tapIn(p, '#t2xb-save'); await p.waitForTimeout(400);
     const Z = await p.evaluate(() => ({ open: !!document.getElementById('t2-xbets-ov'), after: window.__after, toast: window.__toasts.slice(-1)[0] }));
-    ok(!Z.open && Z.after === 1 && /1 cross bet saved/.test(Z.toast), 'E16 opened from Edit / the details card, a save closes the screen and returns to the caller', Z);
+    ok(!Z.open && Z.after === 1 && /1 cross game saved/.test(Z.toast), 'E16 opened from Edit / the details card, a save closes the screen and returns to the caller', Z);
     await p.context().close();
   } catch (e) { ok(false, 'section stopped: ' + String(e && e.message || e).split('\n')[0].slice(0, 160)); }
   // who may not: signed-out, not in the event; the organizer may do everything
   try {
     const p = await mk(390, 'light');
     await install(p, { me: null }); let o = await open(p); let T = await toasts(p);
-    ok(!o && /Sign in to set a cross bet/.test(T.join('|')), 'E17 signed-out: "Sign in to set a cross bet", nothing opens', T);
+    ok(!o && /Sign in to set a cross game/.test(T.join('|')), 'E17 signed-out: "Sign in to set a cross game", nothing opens', T);
     await install(p, { me: 'u99' }); o = await open(p); T = await toasts(p);
     ok(!o && /not on this event’s roster/.test(T.join('|')), 'E18 signed in but not in the event: told so, nothing opens', T);
     await install(p, { me: 'org', started: [1, 2] }); o = await open(p); let S = await xs(p);
-    ok(o && S.bets.length === 2 && S.bets.every(x => x.rm && x.ed), 'E19 the organizer can change and remove every bet', S && S.bets);
+    ok(o && S.bets.length === 2 && S.bets.every(x => x.rm && x.ed), 'E19 the organizer can change and remove every game', S && S.bets);
     await tapIn(p, '#t2xb-list .t2xb-ed', 0); await tapIn(p, '.bg-xb-step', 1); await tapIn(p, '#t2xb-save'); await p.waitForTimeout(300);
     const C = await rpc(p, 'bg_t2_crossbets_change'); S = await xs(p);
-    ok(C.length === 1 && C[0].p_id === 'xb1' && C[0].p_bet.value === 6 && /Tyler v Britt/.test((S.bets[0] || {}).t || "") && /6 · net/.test((S.bets[0] || {}).t || ""), 'E20 the organizer changes a bet he is not in (5 -> 6)', { C, bets: S.bets });
+    ok(C.length === 1 && C[0].p_id === 'xb1' && C[0].p_bet.value === 6 && /Tyler v Britt/.test((S.bets[0] || {}).t || "") && /6 · net/.test((S.bets[0] || {}).t || ""), 'E20 the organizer changes a game he is not in (5 -> 6)', { C, bets: S.bets });
     await p.context().close();
   } catch (e) { ok(false, 'section stopped: ' + String(e && e.message || e).split('\n')[0].slice(0, 160)); }
   // the server has not had the update yet: clear words, nothing written, nothing shown as saved
@@ -170,16 +170,16 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     await install(p, { server: 'old', started: [1, 2] }); await open(p);
     await tapIn(p, pl('Gregory Jackson')); await tapIn(p, pl('Hunter Montgomery')); await tapIn(p, pl('Kevin Brewer')); await tapIn(p, '[data-xb-for="t2xb-kind"] .bg-xb-opt[data-v="stroke"]'); await tapIn(p, '#t2xb-save'); await p.waitForTimeout(300);
     let S = await xs(p), T = await toasts(p);
-    ok(S.bets.length === 2 && /needs an app update on the server/.test(T.slice(-1)[0] || '') && /ask the organizer/.test(T.slice(-1)[0] || ''), 'E21 old server, a bet he is not in: plain words (needs the server update / ask the organizer), nothing added', { T: T.slice(-2), bets: S.bets.length });
+    ok(S.bets.length === 2 && /needs an app update on the server/.test(T.slice(-1)[0] || '') && /ask the organizer/.test(T.slice(-1)[0] || ''), 'E21 old server, a game he is not in: plain words (needs the server update / ask the organizer), nothing added', { T: T.slice(-2), bets: S.bets.length });
     await tapIn(p, '#t2xb-list .t2xb-ed', 0); await tapIn(p, '.bg-xb-step', 1); await tapIn(p, '#t2xb-save'); await p.waitForTimeout(300); S = await xs(p); T = await toasts(p);
-    ok(/Changing a bet needs an app update on the server/.test(T.slice(-1)[0] || '') && /2 a side/.test((S.bets[1] || {}).t || ""), 'E22 old server, change: plain words, the bet is unchanged', { T: T.slice(-1), bet: S.bets[1] });
+    ok(/Changing a game needs an app update on the server/.test(T.slice(-1)[0] || '') && /2 a side/.test((S.bets[1] || {}).t || ""), 'E22 old server, change: plain words, the game is unchanged', { T: T.slice(-1), bet: S.bets[1] });
     await tapIn(p, '#t2xb-close'); await tapIn(p, '#t2xb-list .t2xb-rm', 0); await p.waitForTimeout(300); S = await xs(p); T = await toasts(p);
-    ok(S.bets.length === 2 && /ask the organizer to remove it/.test(T.slice(-1)[0] || ''), 'E23 old server, removing a bet someone else set: the bet comes back on the list with plain words', { T: T.slice(-1), n: S.bets.length });
+    ok(S.bets.length === 2 && /ask the organizer to remove it/.test(T.slice(-1)[0] || ''), 'E23 old server, removing a game someone else set: the game comes back on the list with plain words', { T: T.slice(-1), n: S.bets.length });
     // a stale phone: the bet was removed on another phone while this screen was open
     await p.evaluate(() => { window.__srv.mode = 'new'; window.__srv.T.settings.crossBets[1].xb2.off = true; });
     await tapIn(p, '#t2xb-list .t2xb-ed', 0); await tapIn(p, '.bg-xb-step', 1); await tapIn(p, '#t2xb-save'); await p.waitForTimeout(300); T = await toasts(p);
     const srvBet = await p.evaluate(() => window.__srv.T.settings.crossBets[1].xb2);
-    ok(/That bet was removed/.test(T.slice(-1)[0] || '') && srvBet.off === true && srvBet.value === 2, 'E24 a stale screen cannot bring back or overwrite a bet another phone removed', { T: T.slice(-1), srvBet });
+    ok(/That game was removed/.test(T.slice(-1)[0] || '') && srvBet.off === true && srvBet.value === 2, 'E24 a stale screen cannot bring back or overwrite a game another phone removed', { T: T.slice(-1), srvBet });
     await p.context().close();
   } catch (e) { ok(false, 'section stopped: ' + String(e && e.message || e).split('\n')[0].slice(0, 160)); }
   // a fresh screen shows what the server holds now (another phone added a bet after this event was loaded)
@@ -188,7 +188,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     await install(p, {});
     await p.evaluate(() => { window.__srv.T.settings.crossBets[1].zz9 = { kind: 'quota', names: ['Bo Peterson', 'Tyler OConnor'], value: 3, net: true, by: 'Bo Peterson', byUid: 'u5', savedAt: 99 }; });
     await open(p); await p.waitForTimeout(300); const S = await xs(p);
-    ok(S.bets.length === 3 && /Bo v Tyler/.test((S.bets[2] || {}).t || ""), 'E25 the list is re-read when the screen opens: a bet added on another phone is there', S.bets);
+    ok(S.bets.length === 3 && /Bo v Tyler/.test((S.bets[2] || {}).t || ""), 'E25 the list is re-read when the screen opens: a game added on another phone is there', S.bets);
     await p.context().close();
   } catch (e) { ok(false, 'section stopped: ' + String(e && e.message || e).split('\n')[0].slice(0, 160)); }
   // long field + phone layout
@@ -251,32 +251,32 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     // a player who is not the organizer
     await round(p, { uid: PLY, dark, stubXb: true }); await pencil(p); await p.waitForTimeout(300);
     let C = await sheet(p);
-    ok(C && C.rows.join('|') === 'Edit my group|Cross bets', 'S1 ' + tag + ' a player (not the organizer) taps Edit: the sheet opens with Edit my group + Cross bets', C || await p.evaluate(() => window.__calls));
+    ok(C && C.rows.join('|') === 'Edit my group|Cross games', 'S1 ' + tag + ' a player (not the organizer) taps Edit: the sheet opens with Edit my group + Cross games', C || await p.evaluate(() => window.__calls));
     if (C) {
       ok(C.h.every(h => h >= 56) && C.fits && !C.over && C.clip === 0 && C.head, 'S2 ' + tag + ' same tile rows as the organizer\'s sheet, fits the phone, one header', C);
-      ok(/other groups/.test(C.subs[1]) && C.lefts.every(x => Math.abs(x - C.lefts[0]) <= 1) && !C.emoji, 'S3 ' + tag + ' the Cross bets row says what it is and lines up with the row above it (no emoji)', C);
+      ok(/other groups/.test(C.subs[1]) && C.lefts.every(x => Math.abs(x - C.lefts[0]) <= 1) && !C.emoji, 'S3 ' + tag + ' the Cross games row says what it is and lines up with the row above it (no emoji)', C);
       if (W === 390) await shot(p, '05_edit_sheet_player_after', '#bg-redit-ov .modal');
       await p.locator('#bg-redit-ov [data-act="crossbets"]').tap(); await p.waitForTimeout(250);
       const X = await p.evaluate(() => ({ calls: window.__calls.slice(), gone: !document.getElementById('bg-redit-ov') }));
-      ok(X.gone && X.calls.length === 1 && /^xb:dbebe150-acc7-4dc9-ae66-42ea1bc7e036:1:/.test(X.calls[0]) && /"closeOnSave":true/.test(X.calls[0]), 'S4 ' + tag + ' Cross bets opens the event\'s Cross bets screen for this day (and it will close on Save)', X);
+      ok(X.gone && X.calls.length === 1 && /^xb:dbebe150-acc7-4dc9-ae66-42ea1bc7e036:1:/.test(X.calls[0]) && /"closeOnSave":true/.test(X.calls[0]), 'S4 ' + tag + ' Cross games opens the event\'s Cross games screen for this day (and it will close on Save)', X);
       await pencil(p); await p.waitForTimeout(250); await p.locator('#bg-redit-ov [data-act="group"]').tap(); await p.waitForTimeout(250);
       const Y = await p.evaluate(() => window.__calls.slice(-1)[0]);
       ok(Y === 'group:BUNKER86', 'S5 ' + tag + ' Edit my group still opens his group\'s editor', Y);
     }
     // the organizer: three rows
     await round(p, { uid: MGR, dark, stubXb: true }); await pencil(p); await p.waitForTimeout(300); C = await sheet(p);
-    ok(C && C.rows.join('|') === 'Edit my group|Edit tournament|Cross bets' && C.fits && !C.over, 'S6 ' + tag + ' the organizer gets Edit my group / Edit tournament / Cross bets', C);
+    ok(C && C.rows.join('|') === 'Edit my group|Edit tournament|Cross games' && C.fits && !C.over, 'S6 ' + tag + ' the organizer gets Edit my group / Edit tournament / Cross games', C);
     if (W === 390 && C) await shot(p, '06_edit_sheet_organizer_after', '#bg-redit-ov .modal');
     // opened from the GPS gear: Cancel and "after Cross bets" both go back to the map
     await p.evaluate(async () => { window.__back = 0; document.querySelectorAll('#bg-redit-ov').forEach(x => x.remove()); bgRoundEditOpen(state.game, () => { window.__calls.push('group'); }, { onCancel: () => { window.__back++; } }); await new Promise(r => setTimeout(r, 200)); });
     await p.locator('#bg-redit-ov [data-act="crossbets"]').tap(); await p.waitForTimeout(200);
     const GB = await p.evaluate(() => { if (typeof window.__xbAfter === 'function') window.__xbAfter(); return window.__back; });
-    ok(GB === 1, 'S7 ' + tag + ' opened from the GPS gear, closing Cross bets goes back to the map (the same way Cancel does)', GB);
+    ok(GB === 1, 'S7 ' + tag + ' opened from the GPS gear, closing Cross games goes back to the map (the same way Cancel does)', GB);
     // unchanged: regular round, signed-out, spectator
     for (const [what, o] of [['a regular (non-tournament) round', { uid: PLY, regular: true }], ['a signed-out player', { uid: null }], ['a spectator (view-only)', { uid: PLY, viewOnly: true }]]) {
       await round(p, Object.assign({ dark, stubXb: true }, o));
       const r = await p.evaluate(async () => { let ran = 0; await bgRoundEditOpen(state.game, () => { ran++; }); await new Promise(r => setTimeout(r, 150)); return { ran, sheet: !!document.getElementById('bg-redit-ov') }; });
-      ok(r.ran === 1 && !r.sheet, 'S8 ' + tag + ' ' + what + ': Edit goes straight to the group editor, no sheet, no Cross bets (as before)', r);
+      ok(r.ran === 1 && !r.sheet, 'S8 ' + tag + ' ' + what + ': Edit goes straight to the group editor, no sheet, no Cross games (as before)', r);
     }
     ok(p._errs.length === 0, 'S9 ' + tag + ' no page errors', p._errs);
     await p.context().close();
@@ -305,16 +305,16 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     ok(pre.tiles === 0 && pre.gps === 0, 'W1 before: no cross-bet tile and no GPS bubble on the card', pre);
     await pencil(p); await p.waitForTimeout(300);
     const hasRow = await p.evaluate(() => !!document.querySelector('#bg-redit-ov [data-act="crossbets"]'));
-    ok(hasRow, 'W2 the player\'s Edit sheet has the Cross bets row');
+    ok(hasRow, 'W2 the player\'s Edit sheet has the Cross games row');
     if (hasRow) {
       await p.locator('#bg-redit-ov [data-act="crossbets"]').tap(); await p.waitForTimeout(900);
       let S = await xs(p);
-      ok(S && S.tiles === 6 && S.picked.join() === 'Kevin Wells', 'W3 the Cross bets screen opens over the card with the whole field; he is pre-ticked', S && { tiles: S.tiles, picked: S.picked });
+      ok(S && S.tiles === 6 && S.picked.join() === 'Kevin Wells', 'W3 the Cross games screen opens over the card with the whole field; he is pre-ticked', S && { tiles: S.tiles, picked: S.picked });
       await tapIn(p, pl('Britt Hogland')); await tapIn(p, '[data-xb-for="t2xb-kind"] .bg-xb-opt[data-v="stroke"]'); await tapIn(p, '#t2xb-save'); await p.waitForTimeout(700);
       const post = await p.evaluate(() => { const tiles = bgGtCrossTiles(state.game); const gps = _t2MyCrossGroupStatuses(state.game, 't2p1-1797015294758-ze9s');
         return { open: !!document.getElementById('t2-xbets-ov'), tab: (document.querySelector('.panel.active') || {}).id, hole: state.currentHole, code: state.game.code, tiles: tiles.length, tileTxt: JSON.stringify(tiles).replace(/<[^>]+>/g, ' ').slice(0, 400), gps: gps.length, gpsTxt: JSON.stringify(gps).slice(0, 300), rpc: window.__rpc.length }; });
       ok(!post.open && post.tab === 'panel-score' && post.hole === 12 && post.code === 'BUNKER86', 'W4 after Save the screen closes and he is back on his card, same hole', post);
-      ok(post.tiles === 1 && /Britt/.test(post.tileTxt), 'W5 the new bet is a cross-bet tile on the Score screen straight away', post);
+      ok(post.tiles === 1 && /Britt/.test(post.tileTxt), 'W5 the new game is a cross-bet tile on the Score screen straight away', post);
       ok(post.gps >= 1 && /Britt/.test(post.gpsTxt), 'W6 and a bubble for the GPS left side', post);
       await p.evaluate(() => { try { renderGameBanners(); if (typeof bgGtPaint === 'function') bgGtPaint(true); } catch (e) {} }); await p.waitForTimeout(500);
       await p.evaluate(() => { const c = [...document.querySelectorAll('#panel-score [class*="bg-gt"]')].filter(e => /Britt/.test(e.textContent) && e.getBoundingClientRect().height > 0 && e.getBoundingClientRect().height < 400); const e = c[c.length - 1]; if (e) e.scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(300);
@@ -340,18 +340,18 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       return { shown: ov.style.display !== 'none', xb: !!xb, xbTxt: xb ? xb.textContent.trim() : '', xbH: xb ? Math.round(xb.getBoundingClientRect().height) : 0, editGrp: !!sec.querySelector('.bg-rd-editgrp'), heads: [...sec.querySelectorAll('.bg-rd-h')].map(x => x.textContent), bets: [...sec.querySelectorAll('.bg-rd-bet')].map(x => x.innerText.replace(/\s+/g, ' ').trim()), over: document.documentElement.scrollWidth > innerWidth + 1 };
     }, who);
     let D = await openCard('u1');
-    ok(D.xb && D.xbTxt === 'Cross bets' && D.xbH >= 44 && !D.editGrp && !D.over, 'D1 ' + tag + ' a player (not the organizer) sees a "Cross bets" button on the card (44px; no "Edit group games")', D);
-    ok(D.heads.indexOf('Cross bets') >= 0 && D.bets.some(x => /Match Play/.test(x) && /Tyler/.test(x)) && D.bets.some(x => /Nassau/.test(x) && /Gregory/.test(x)), 'D2 ' + tag + ' the card lists the cross bets his group is in', D);
+    ok(D.xb && D.xbTxt === 'Cross games' && D.xbH >= 44 && !D.editGrp && !D.over, 'D1 ' + tag + ' a player (not the organizer) sees a "Cross games" button on the card (44px; no "Edit group games")', D);
+    ok(D.heads.indexOf('Cross games') >= 0 && D.bets.some(x => /Match Play/.test(x) && /Tyler/.test(x)) && D.bets.some(x => /Nassau/.test(x) && /Gregory/.test(x)), 'D2 ' + tag + ' the card lists the cross games his group is in', D);
     if (W === 390) { await p.evaluate(() => { const x = document.querySelector('#bg-rd-ov .bg-rd-xb'); if (x) x.scrollIntoView({ block: 'center' }); }); await shot(p, '08_details_card_cross_bets_button_after'); }
     if (D.xb) {
       await p.evaluate(() => document.querySelector('#bg-rd-ov .bg-rd-xb').scrollIntoView({ block: 'center' })); await p.locator('#bg-rd-ov .bg-rd-xb').tap(); await p.waitForTimeout(900);
       let S = await xs(p); const hid = await p.evaluate(() => document.getElementById('bg-rd-ov').style.display === 'none');
-      ok(S && S.tiles === 8 && hid, 'D3 ' + tag + ' the button opens the Cross bets screen (the card steps aside)', { S: !!S, hid });
+      ok(S && S.tiles === 8 && hid, 'D3 ' + tag + ' the button opens the Cross games screen (the card steps aside)', { S: !!S, hid });
       if (S) {
         await tapIn(p, pl('Kevin Brewer')); await tapIn(p, '[data-xb-for="t2xb-kind"] .bg-xb-opt[data-v="quota"]'); await tapIn(p, '#t2xb-save'); await p.waitForTimeout(600);
         const B = await p.evaluate(() => { const ov = document.getElementById('bg-rd-ov'); const sec = ov.querySelector('.bg-rd-betsec'); return { editor: !!document.getElementById('t2-xbets-ov'), card: ov.style.display !== 'none', bets: [...sec.querySelectorAll('.bg-rd-bet')].map(x => x.innerText.replace(/\s+/g, ' ').trim()), xb: !!sec.querySelector('.bg-rd-xb') }; });
         ok(!B.editor && B.card && B.xb, 'D4 ' + tag + ' after Save he is back on the details card', B);
-        ok(B.bets.some(x => /Quota/.test(x) && /Gregory/.test(x) && /Kevin/.test(x)), 'D5 ' + tag + ' and the new bet is in its Cross bets list', B.bets);
+        ok(B.bets.some(x => /Quota/.test(x) && /Gregory/.test(x) && /Kevin/.test(x)), 'D5 ' + tag + ' and the new game is in its Cross games list', B.bets);
         if (W === 390) { await p.evaluate(() => { const x = document.querySelector('#bg-rd-ov .bg-rd-xb'); if (x) x.scrollIntoView({ block: 'center' }); }); await shot(p, '09_details_card_after_adding_a_bet_after'); }
       }
     }
