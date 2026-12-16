@@ -1,6 +1,6 @@
 // Bad Golf Watch — App entry
-// A swipe stack: Distance (primary), Scoring, and (v1910) Units.
-// When a round is active it opens on Distance; otherwise the picker/empty state.
+// A swipe stack: Yardage + map (primary), Scoring, and Units.
+// When a round is active it opens on Yardage; otherwise the picker/empty state.
 
 import SwiftUI
 import Combine
@@ -126,18 +126,15 @@ struct RootView: View {
                 RoundPickerView()
             }
         } else {
-            // v1910: Distance · Scoring (the whole group, with stats) · Units.
-            // v1911: + the hole map between Distance and Scoring.
+            // v2295 (look C): Yardage + map · Scoring (the whole group, with stats) · Units.
             TabView(selection: $page) {
-                DistanceView(goToScoring: { withAnimation { page = 2 } })
+                HoleMapView(goToScoring: { withAnimation { page = 1 } })
                     .tag(0)
-                HoleMapView()
-                    .tag(1)
                 NavigationStack { GroupScoringView() }
-                    .tag(2)
+                    .tag(1)
                 if store.round?.standings != nil {
                     NavigationStack { UnitsView() }
-                        .tag(3)
+                        .tag(2)
                 }
             }
             .tabViewStyle(.verticalPage)

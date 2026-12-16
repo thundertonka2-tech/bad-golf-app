@@ -284,5 +284,50 @@ do {
     let old = try JSONDecoder().decode(GpsInfo.self, from: JSONSerialization.data(withJSONObject: obj))
     ok(old.cb == nil, "pre-v1943 cached GpsInfo decodes (cb absent)")
 } catch { ok(false, "pre-v1943 cached GpsInfo decodes: \(error)") }
+// v2295: the one-tap score buttons. Every score 1-15 has exactly one button whatever the par,
+// the first page runs two under to two over, and no button is ever 0 (the watch never clears).
+for par in [3, 4, 5, 6] {
+    let first = ScoreName.firstFive(par: par), all = first + ScoreName.rest(par: par)
+    ok(all.sorted() == Array(1...15), "par \(par): scores 1-15 each have one button")
+    ok(first == Array((par - 2)...(par + 2)), "par \(par): first page is eagle to double")
+}
+ok((ScoreName.firstFive(par: nil) + ScoreName.rest(par: nil)).sorted() == Array(1...15), "no par: every score still has a button")
+ok([1, 2, 3, 4, 5, 6].map { ScoreName.text($0, par: 3) } == ["Ace", "Birdie", "Par", "Bogey", "Double", "Triple"], "par 3 names")
+ok([3, 4, 5, 6, 7, 8, 9].map { ScoreName.text($0, par: 5) } == ["Eagle", "Birdie", "Par", "Bogey", "Double", "Triple", "+4"], "par 5 names")
+ok(ScoreName.text(4, par: nil) == "", "no par: no name")
+// v2295: "Next player" scores a second player on the same hole; both go out, for that hole only.
+let nstore = await MainActor.run { RoundStore() }
+WatchConnectivityManager.ack = false                           // phone out of range
+await MainActor.run {
+    nstore.applyPayload(live)
+    nstore.setCell(pid: "p1-k", hole: 6, field: "s", int: 5)
+    nstore.goTo(hole: 9)                                       // the hole moves mid-entry
+    nstore.setCell(pid: "p0-t", hole: 6, field: "s", int: 4)
+    ok(nstore.player("p1-k")?.strokes(6) == 5 && nstore.player("p0-t")?.strokes(6) == 4, "scores stay on the hole the screen opened on")
+    ok(nstore.player("p0-t")?.strokes(9) == nil, "nothing lands on the hole it moved to")
+    nstore.setCell(pid: "p1-k", hole: 6, field: "p", int: 2)
+    nstore.setCell(pid: "p1-k", hole: 6, field: "p", int: nil) // tapping the chosen putts again
+    ok(nstore.player("p1-k")?.puttsOn(6) == nil && nstore.player("p1-k")?.strokes(6) == 5, "taking putts off leaves the score alone")
+}
+await nstore.flush()
+await MainActor.run {
+    if case .queued(let n) = nstore.syncState { ok(n == 3, "out of range: 3 edits waiting (\(n))") } else { ok(false, "out of range: edits are queued") }
+    nstore.applyPayload(live)                                  // the phone's 8 s update, without them
+    ok(nstore.player("p1-k")?.strokes(6) == 5 && nstore.player("p0-t")?.strokes(6) == 4, "the phone's update doesn't wipe waiting scores")
+}
+let nstore2 = await MainActor.run { RoundStore() }             // app relaunched
+await MainActor.run { ok(nstore2.player("p1-k")?.strokes(6) == 5 && nstore2.player("p0-t")?.strokes(6) == 4, "waiting scores survive a relaunch") }
+WatchConnectivityManager.ack = true
+await nstore2.flush()
+await MainActor.run { ok(nstore2.syncState == .synced, "back in range: everything sent") }
+// v2295: on every watch size the hole fits between the clock line and the yardage panel.
+for (w, hgt) in [(162.0, 197.0), (176.0, 215.0), (184.0, 224.0), (187.0, 223.0), (198.0, 242.0), (205.0, 251.0), (208.0, 248.0), (211.0, 257.0)] {
+    let k = min(1.08, max(0.76, w / 208))
+    for bottom in [106.0, 122.0] {
+        let f = MapFrame.fit([tee, mid], bearing: GeoMath.bearing(tee, mid), width: w, height: hgt, pad: 40 * k, padBottom: bottom * k)
+        ok(f != nil, "map fits a \(Int(w))x\(Int(hgt)) watch")
+        if let f = f { ok(f.screen(mid).y >= 40 * k - 1 && f.screen(tee).y <= hgt - bottom * k + 1, "hole sits above the panel on \(Int(w))x\(Int(hgt))") }
+    }
+}
 print("  \(pass) passed, \(fail) failed")
 exit(fail == 0 ? 0 : 1)

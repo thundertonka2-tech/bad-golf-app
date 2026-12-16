@@ -9,20 +9,21 @@ struct RoundPickerView: View {
     @State private var loading = false
 
     var body: some View {
-        ZStack {
-            Color.badGolfNavy.ignoresSafeArea()
-            VStack(spacing: 10) {
-                Image(systemName: "figure.golf").font(.system(size: 30)).foregroundStyle(Color.badGolfBlue)
-                Text("Bad Golf").font(.headline).foregroundStyle(.white)
+        ScrollView {
+            VStack(spacing: 6) {
+                Image("WatchLogo").resizable().scaledToFit()
+                    .frame(width: Look.s(98), height: Look.s(61))
+                    .accessibilityLabel("Bad Golf")
 
                 if !store.signedIn {
                     Text("Open Bad Golf on your phone to sign in.")
-                        .font(.system(size: 13)).multilineTextAlignment(.center)
-                        .foregroundStyle(Color.white.opacity(0.7))
+                        .font(Look.font(15, .semibold)).multilineTextAlignment(.center)
+                        .foregroundStyle(Look.soft)
                 } else {
-                    Text("No active round.\nStart one on your phone.")
-                        .font(.system(size: 13)).multilineTextAlignment(.center)
-                        .foregroundStyle(Color.white.opacity(0.7))
+                    Text("No round yet").font(Look.font(18, .heavy))
+                    Text("Start one on your phone.")
+                        .font(Look.font(14, .semibold)).multilineTextAlignment(.center)
+                        .foregroundStyle(Look.soft)
                     Button {
                         loading = true
                         // v926: an explicit "Check again" is the user asking to
@@ -32,14 +33,17 @@ struct RoundPickerView: View {
                         WatchConnectivityManager.shared.requestRound()
                         Task { await store.refreshFromSupabase(); loading = false }
                     } label: {
-                        if loading { ProgressView() } else { Label("Check again", systemImage: "arrow.clockwise") }
+                        if loading { ProgressView() } else { Text("Check again").font(Look.font(15, .heavy)) }
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(Color.badGolfBlue)
+                    .buttonStyle(TileButtonStyle(fill: Look.action))
+                    .padding(.top, 4)
+                    .padding(.horizontal, Look.s(20))
                 }
             }
-            .padding()
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 8)
         }
+        .background(Color.black.ignoresSafeArea())
         .onAppear { WatchConnectivityManager.shared.requestRound() }
     }
 }
