@@ -41,6 +41,8 @@ const L = require('./lib_mobile.js');
   await L.sleep(1500);
   const tile = id => p.evaluate(i => { const e = document.getElementById(i), r = e.getBoundingClientRect(), s = e.parentElement.getBoundingClientRect(); return { hidden: e.hidden, h: r.height, in: r.left >= s.left - 1 && r.right <= s.right + 1, prev: e.previousElementSibling && e.previousElementSibling.id, next: e.nextElementSibling && e.nextElementSibling.id, t: e.innerText }; }, id);
   const t1 = await tile('home-yir-tile'); ok(!t1.hidden && t1.h >= 44 && t1.in && t1.prev === 'home-hcp-card', 'Home tile sits right under the stats card', t1);
+  const pic = await p.evaluate(async () => { const e = document.getElementById('home-yir-tile'), i = e.querySelector('img'); await i.decode().catch(() => {}); renderHome(); await new Promise(r => setTimeout(r, 800)); return { w: i.naturalWidth, src: i.getAttribute('src'), same: e.querySelector('img') === i, go: !!e.querySelector('.bg-yir-go') }; });
+  ok(pic.w > 300 && /newyear/.test(pic.src) && pic.same && pic.go, "New Year's picture loads and a Home repaint does not restart it", pic);
   await p.evaluate(() => switchTab('stats')); await L.sleep(1200); const t2 = await tile('stats-yir-tile'); ok(!t2.hidden && t2.h >= 44 && t2.next === 'btn-hcp-tools', 'Stats tile sits right above Handicap tools', t2);
   await p.evaluate(() => { window.__now = [window.__yr + 1, 1, 1]; renderHome(); }); await L.sleep(1200); ok((await tile('home-yir-tile')).hidden && (await tile('home-yir-tile')).h === 0, 'gone on February 1');
   await p.evaluate(() => { window.__now = [window.__yr, 11, 16]; switchTab('home'); renderHome(); }); await L.sleep(1200);

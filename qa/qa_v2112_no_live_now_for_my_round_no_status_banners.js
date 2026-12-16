@@ -61,7 +61,7 @@ const { chromium } = require('playwright'), path = require('path');
       supaReady = true; supa = { from: () => chain }; supaOnline = true; isSignedIn = () => true;
       friendNameSet = async () => new Set(['tyler oconnor', 'kevin wells', 'gregory jackson', 'steve miller'].map(x => normalizeNameSegment(x)));
       bgAmInRound = g => !!(g && g.code === 'MINE01'); try { _bgDropPrivateRounds = x => x; } catch (e) {} try { getSharedTombstones = async () => ({}); } catch (e) {} try { checkCrewRoundAlerts = () => {}; } catch (e) {}
-      const rd = () => { const card = document.getElementById('home-livenow-card'); return { shown: card.style.display !== 'none', rows: [...document.querySelectorAll('#crew-live .crew-live-row')].map(r => [r.dataset.code, r.dataset.mine || '', N(r.querySelector('button').textContent)]), txt: N(document.getElementById('crew-live').innerText).slice(0, 120) }; };
+      const rd = () => { const card = document.getElementById('home-livenow-card'); return { shown: card.style.display !== 'none', rows: [...document.querySelectorAll('#crew-live .crew-live-row')].map(r => [r.dataset.code, r.dataset.mine || '', N((r.querySelector('.crew-spectate-btn, .crew-join-btn') || { textContent: '' }).textContent)]), txt: N(document.getElementById('crew-live').innerText).slice(0, 120) }; };
       state._crewLiveFreshOnce = true; await renderCrewLive(); const both = rd();
       rows = [rows[0]]; await renderCrewLive(); const onlyMine = rd();
       // an old build's saved card that still holds my own round
