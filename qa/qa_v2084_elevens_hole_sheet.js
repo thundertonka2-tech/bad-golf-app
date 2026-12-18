@@ -71,7 +71,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
   await p.evaluate(() => { state.currentHole = 2; try { renderScoreTab(); } catch (e) {} });
   ok((await score('p0', 1)) === 4, 'the next hole takes a score straight away');
   const bd = await p.evaluate(() => { state.currentHole = 1; const a = /bgElevensSheetOpen\(1\)/.test(bgElevensBoardHtml(state.game)); const o = bgElevensSheetOpen(1); const lockedTxt = document.getElementById('bg-el-sheet').innerText; bgElevensSheetClose(); state.currentHole = 2; return { a, o, locked: /\uD83D\uDD12/.test(lockedTxt) }; });
-  ok(bd.o === true && bd.locked, 'reopening hole 1 after hole 2 has a score shows the answers locked', bd);
+  ok(bd.o === true && !bd.locked, 'v2296: reopening hole 1 after hole 2 has a score leaves the answers open', bd);
 
   // ---- 2. closed with the X, then the next hole: the gate opens the sheet ----
   await start();
@@ -107,7 +107,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
   const ed2 = await p.evaluate(() => { const g = state.game; return ['p0','p1','p2','p3'].map(id => g.elevensData[id][2].v).join(''); });
   ok(ed2 === 'kkkk', '...and Done saves it', ed2);
   const lk = await p.evaluate(async () => { const g = state.game; isAdmin = () => false; await bgElevensSet('elevens', 'p0', 2, 'x'); return g.elevensData.p0[2].v; });
-  ok(lk === 'k', 'a choice already made is still locked once a later hole is scored');
+  ok(lk === 'x', 'v2296: a choice can be changed after a later hole is scored, by anyone');
   ok(/bgElevensSheetArm\(g, h \+ 1, 600\)/.test(SRC), 'the scorecard editor arms the sheet for the hole just typed');
 
   // ---- 4. Team 11's on the same sheet ----
