@@ -2287,7 +2287,7 @@ Open a trip to see:
 
 - **Your box** — **You still owe $X** (or **Paid in full** / **Owed back**), **Deposit $X** and **Balance $Y** rows (each shows **Paid ✓** or what's left and when it's due), a progress bar, **"I paid — tell the commissioner"** (shows as *waiting* until he confirms) and **"I paid for something for the group"**; then **Your share** by category and **Your payments**
 - **The hub** — trip total, **$X each** (or **Shares vary**), **Collected vs Still due** bar, **Paid in full / Partly paid / Not paid** counts, the next due date, **+ Add expense**, **Who's paid** and (for the commissioner, when anyone owes) **Text who owes**, a tile per category used, and the **Recent** expenses with **See all**
-- **Add expense** — big amount, what for, **16 categories** (Housing, Course fee, Tourney fee, Carts, Food, Drinks, Fuel, Car/rental, Air, Parking/tolls, Caddie, Tips, Trophies, Gifts, Range/balls, Misc — the commissioner can rename them or add his own), which day, **who paid**, and the split: **Everyone equal**, **Pick players** or **Custom amounts**, with a live **"$X each"**. Add a **receipt photo**, mark it **Estimate**, or **Players pay this on their own** (tracked, not owed to anyone)
+- **Add expense** — big amount, what for, **16 categories** (Housing, Course fee, Tourney fee, Carts, Food, Drinks, Fuel, Car/rental, Air, Parking/tolls, Caddie, Tips, Trophies, Gifts, Range/balls, Misc — the commissioner can rename them or add his own), which day, **who paid**, and the split: **Everyone equal**, **Pick players**, **Custom amounts** or **By nights stayed** (once the trip has stays), with a live **"$X each"**. Add a **receipt photo**, mark it **Estimate**, or **Players pay this on their own** (tracked, not owed to anyone)
 - Anyone on the trip can add expenses; whoever added one and the commissioner can edit or delete it
 - **Tourney entry** — on a tourney's trip, the tourney's **Tournament entry** shows up by itself as a *Tourney entry* expense (entry × the tourney's players, split among the players — trip-only extras don't pay it), tagged **From the tourney**. Change the entry on the tourney and the expense follows; turn the entry off and it goes away. It is added on top of the cost-per-player estimate
 - Money is whole cents; a leftover penny lands on the commissioner, never lost. Real dollars here are kept completely separate from units
@@ -2314,6 +2314,29 @@ Open a trip to see:
 - A guest's text carries a link to a page on officialbadgolf.com that opens **without an account**: You still owe, Deposit / Balance with due dates, a bar, who to pay, **Your share** by category and **Your payments**. Nobody else's numbers are on it
 - **Get the free app**, then **Sign in to keep this trip** — his spot and every payment on it move to his new account
 - The commissioner can turn a guest's link off at any time
+
+### Trip Plan
+
+A trip opens on three tabs — **Expenses · Trip plan · Summary**. Once a trip is over it opens on its Summary and moves under **Past trips**. The Home Trips tile has **Expenses** and **Trip plan** buttons, and a tourney's Expenses tab has a **Trip plan** button (its **Trip** button opens the plan too).
+
+- **Where we're staying** — a tile per stay: name, dates and nights, **N stayed · $X each**, **Directions** (opens Maps), the **Door code** (only people on the trip can see it) and the room list
+- **Day cards** — Before the trip, Day 1, Day 2 … with everything in time order: the tourney's **tee times pull in by themselves** (course, number of groups, first tee, **your group's time and players**, *All tee times*), **Check in / Check out**, vans, and anything added — Travel, Tee time, Lodging, Food or Other, with a time, notes and a link
+- Anyone on the trip can **+ Add to the plan**; whoever added an item and the trip's admins can change or delete it
+- **Rides** — vans and cars to and from the course, grouped by day: **To the course / Back from the course / Other ride**, the time it leaves, the **driver** and **riders** (anyone already in another van that run is marked). **Same riders ride back** adds the return van in one go with its own leave time. Your own van is highlighted on the day card. **Flying in** lists who's on which flight and when it lands
+- The old tourney **Trip** sheet (where you're staying, rooms, itinerary, notes) moves into the plan by itself the first time
+
+### Lodging
+
+- Commissioner and trip admins: **+ Add a stay** — where, address, check in / check out, **cost of the stay**, **who paid** (the commissioner to start), door code and rooms. A trip can have several stays
+- **Everyone stays every night** is on to start, so nothing has to be set per person. Turn it off and each night lists everyone — tap anyone who wasn't there that night
+- **Room adjustments** — e.g. *Tyler · King room +$200*: he pays $200 more and everyone else who stayed pays that much less, so the total stays the same (a minus amount works the other way)
+- The stay's cost becomes a **Housing** expense split by nights stayed (tagged **Lodging**; tapping it opens the stay). The **Lodging** screen shows every stay and a **Housing per player** table (nights and dollars)
+
+### Trip Summary
+
+- **Total / Collected / Open**, a bar per category, and every player's **share, paid and status**
+- **Text it** (the whole summary in a text from your phone), **Save picture** (a branded picture to share) and **Print / PDF**
+- **Copy this trip for next year** (commissioner / admins) — the people, stays, categories and plan come along **52 weeks later on the same weekdays** as a plain trip; nothing paid, no stay prices and no door codes are copied
 
 ---
 
