@@ -2289,6 +2289,7 @@ Open a trip to see:
 - **The hub** — trip total, **$X each** (or **Shares vary**), **Collected vs Still due** bar, **Paid in full / Partly paid / Not paid** counts, the next due date, **+ Add expense**, **Who's paid** and (for the commissioner, when anyone owes) **Text who owes**, a tile per category used, and the **Recent** expenses with **See all**
 - **Add expense** — big amount, what for, **16 categories** (Housing, Course fee, Tourney fee, Carts, Food, Drinks, Fuel, Car/rental, Air, Parking/tolls, Caddie, Tips, Trophies, Gifts, Range/balls, Misc — the commissioner can rename them or add his own), which day, **who paid**, and the split: **Everyone equal**, **Pick players** or **Custom amounts**, with a live **"$X each"**. Add a **receipt photo**, mark it **Estimate**, or **Players pay this on their own** (tracked, not owed to anyone)
 - Anyone on the trip can add expenses; whoever added one and the commissioner can edit or delete it
+- **Tourney entry** — on a tourney's trip, the tourney's **Tournament entry** shows up by itself as a *Tourney entry* expense (entry × the tourney's players, split among the players — trip-only extras don't pay it), tagged **From the tourney**. Change the entry on the tourney and the expense follows; turn the entry off and it goes away. It is added on top of the cost-per-player estimate
 - Money is whole cents; a leftover penny lands on the commissioner, never lost. Real dollars here are kept completely separate from units
 
 ### Who's Paid
