@@ -22,7 +22,7 @@
 14. [Profile Tab](#profile-tab)
 15. [Stats Tab](#stats-tab)
 16. [Rounds Tab](#rounds-tab)
-17. [Times Tab (Tee-Time Calendar)](#times-tab-tee-time-calendar)
+17. [Trips Tab (Trip Expenses)](#trips-tab-trip-expenses)
 18. [Tourney Tab (Events & Tournaments)](#tourney-tab-events-tournaments)
 19. [Leagues](#leagues)
 20. [Friends Tab](#friends-tab)
@@ -2260,54 +2260,41 @@ Delete lives on the round's Games sheet.
 
 ---
 
-## Times Tab (Tee-Time Calendar)
+## Trips Tab (Trip Expenses)
 
-The **Times** tab (More → Times) is a shared **tee-time calendar** for you and your crew. It opens on today, shows the next ~30 days at a glance, and pages a full **12 months** ahead. It's free, not a Pro feature.
+**More → Trips** (replaced the old Times tab in v2302). A trip is a group outing — a golf weekend, a buddies trip, a tourney away from home — with its money in one place. A trip can be **tied to a tourney** (its players and dates fill in) or stand on its own.
 
-### The Calendar
+### Your Trips
 
-- Opens on the **current month with today highlighted**
-- **‹ ›** arrows page months; the **"Today"** button jumps home
-- Each day cell shows a **compact count** ("3 ⛳"); days with open public slots get a subtle accent dot
-- **Tap a day** for that day's tee times in time order — time, course, spots open ("2 open / 4"), who's in, and a **Public / Private** pill
-- **Tap a tee time** for the full roster and the actions you're allowed to use (Join, Invite, Add player, Edit, Cancel)
-- **Finished rounds don't advertise seats** — a closed row reads **"Played"** or **"Closed"**
-- **Past days are read-only** — visible but dimmed, with no **"+ Add"**
-- **Duplicate rows collapse** — a round restarted under a second code shows once
+- **"+ New trip"** on top, then **Upcoming** and **Past trips** as tiles: date, name, **Tourney** pill, dates · place · players, and your money line — **"You owe $310 · due Mar 1"**, **"Paid in full"** or **"Owed back $X"**
+- Only tourneys that have trip money set up show here; weekly one-day tourneys stay off
+- **Home Trips tile** — shows only when you owe money on a trip or a trip starts within 14 days, with a **Group N% paid** bar. There are no alerts or pushes about money owed; the Home tile is the reminder
 
-### Adding a Tee Time
+### New Trip
 
-Tap the sticky **"＋ Add tee time"** button:
+- **Trip name** (starts empty), **Tourney** (pick one you run or help run, or **No tourney**), **Starts / Ends**, **Place**
+- **Who's going** — **"+ Add players"** opens the same Add players picker as a tourney: search, **Friends / All users**, tick each player, **+ Guest** for someone without an account, **Done**. In a tourney trip the tourney's players are already on it; anyone added by hand is **Trip only** (shares the costs, not on the Board)
+- **Co-admins** (trip without a tourney) — tick anyone who should be able to run the money with you; nobody is ticked to start. A tourney trip is run by the tourney's commissioner and admins
+- **Who gets paid** — **Everyone pays me** (you collect, then pay the bills) or **Pay back whoever paid** (everyone settles up with whoever fronted costs)
+- **Deposit** amount and due date, **Balance due** date, and a **How to pay** note (free text — Bad Golf never handles the money)
+- Only the commissioner can delete a trip; deleting a tourney deletes its trip
 
-- **Course** — pick from the library; you can add **several courses** in one batch
-- **Day(s)** — one date, several dates, or a range
-- **Time(s)** — one time, or several on the same day (7:40, 7:50, 8:00), with an **"⏱ Auto-fill times"** helper
-- **Group size** — how many spots the tee time holds (default 4). **Open slots = group size − players already in**
-- **Players (optional)** — pre-seat anyone you know is coming
-- **Public or Private** — Public = all your friends/crew can see and join; Private = only people you invite
+### Expenses
 
-Pick 3 courses across 4 Saturdays and Bad Golf creates all 12 tee times together. *A fast double-tap on Save can't create two tee times and two rounds of invite pushes.*
+Open a trip to see:
 
-### Filling the Spots — Invites & Auto-Add
+- **Your box** — **You still owe $X** (or **Paid in full** / **Owed back**), the next due date, a progress bar, the How to pay note, **"I paid — tell the commissioner"** (shows as *waiting* until he confirms) and **"I paid for something for the group"**; then **Your share** by category and **Your payments**
+- **The hub** — trip total, **$X each** (or **Shares vary**), **Collected vs Still due** bar, **Paid in full / Partly paid / Not paid** counts, the next due date, **+ Add expense** and **Who's paid**, a tile per category used, and the **Recent** expenses with **See all**
+- **Add expense** — big amount, what for, **16 categories** (Housing, Course fee, Tourney fee, Carts, Food, Drinks, Fuel, Car/rental, Air, Parking/tolls, Caddie, Tips, Trophies, Gifts, Range/balls, Misc — the commissioner can rename them or add his own), which day, **who paid**, and the split: **Everyone equal**, **Pick players** or **Custom amounts**, with a live **"$X each"**. Add a **receipt photo**, mark it **Estimate**, or **Players pay this on their own** (tracked, not owed to anyone)
+- Anyone on the trip can add expenses; whoever added one and the commissioner can edit or delete it
+- Money is whole cents; a leftover penny lands on the commissioner, never lost. Real dollars here are kept completely separate from units
 
-- **Invite:** **"Invite to this tee time"** sends an in-app invite (with a notification) or opens the **share sheet** with a join link
-- **Add player (auto-add):** as the creator, add a crew-mate straight into a spot — they still get a notification ("Tyler added you to a tee time at Cedar Crest, Sat 8:20am") and can drop out
-- **Move players around:** drag anyone between tee times with their dropdown
-- When every spot fills, the tee time closes and rolls into your **Scheduled rounds**
+### Who's Paid
 
-### Telling Players Apart
-
-- **Full names** on the top line, with a second line showing up to two of **crew · home course · handicap** (a placeholder handicap is marked **(TEMP)**)
-- **Colour-coded avatars** — each player gets a consistent colour when they have no photo
-- The list is **ranked** crew first, then whoever you've played with most recently, then alphabetical
-
-### Tournaments and League Weeks on the Calendar
-
-Any tournament day or league week that you **run or play in** appears on the calendar alongside your tee times — upcoming days only (finished, final and cancelled ones are left off). The row shows **your group's tee time**, the event name, a **🏆 Tournament** or **⛳ League** pill, the course, the names in your group and "Group N" (a league reads "Week N · Group 1"). The month cell shows the event name as a chip. **Tap the row to open the event.**
-
-### Sharing the Calendar
-
-**"Share calendar"** opens the share sheet with a link. Whoever opens it lands on the Times tab and sees your **public** tee times. Private slots never show through a shared link unless that person was individually invited.
+- Everyone on the trip sees it. Filter **All / Owes money / Paid**. One tile per person: status chip, what he owes or has paid, a bar, and the last payment (or **Fronted $X**)
+- **Pay back whoever paid** trips show a **Settle up** list — the fewest payments that square everybody
+- The commissioner taps a tile to **Log a payment** (Full / $100 / Other, Cash · Check · Pay app · Other, date, note — the button reads **"Save · Name is paid in full"** when it covers the rest), confirm or reject **waiting** payments, log a **refund**, or **Remove from trip**
+- **Someone drops out** — the commissioner picks **Refund all / Part / No refund**; his share moves to everyone else as an **Adjustment** expense, so the change is on the record
 
 ---
 
