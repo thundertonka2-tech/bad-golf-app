@@ -2276,25 +2276,43 @@ Delete lives on the round's Games sheet.
 - **Who's going** — **"+ Add players"** opens the same Add players picker as a tourney: search, **Friends / All users**, tick each player, **+ Guest** for someone without an account, **Done**. In a tourney trip the tourney's players are already on it; anyone added by hand is **Trip only** (shares the costs, not on the Board)
 - **Co-admins** (trip without a tourney) — tick anyone who should be able to run the money with you; nobody is ticked to start. A tourney trip is run by the tourney's commissioner and admins
 - **Who gets paid** — **Everyone pays me** (you collect, then pay the bills) or **Pay back whoever paid** (everyone settles up with whoever fronted costs)
-- **Deposit** amount and due date, **Balance due** date, and a **How to pay** note (free text — Bad Golf never handles the money)
+- **Cost per player** — what the trip should cost each player. Until the first expense is entered, this is everyone's share (marked *estimate*); after that, the real expenses decide
+- **Deposit per player** and its due date, then **Balance due** date — the form shows the **Balance** live (cost per player minus the deposit) and stops you if the deposit is more than the cost
+- Payment details (Venmo handle and so on) go in the text the commissioner sends — Bad Golf never handles the money
 - Only the commissioner can delete a trip; deleting a tourney deletes its trip
 
 ### Expenses
 
 Open a trip to see:
 
-- **Your box** — **You still owe $X** (or **Paid in full** / **Owed back**), the next due date, a progress bar, the How to pay note, **"I paid — tell the commissioner"** (shows as *waiting* until he confirms) and **"I paid for something for the group"**; then **Your share** by category and **Your payments**
-- **The hub** — trip total, **$X each** (or **Shares vary**), **Collected vs Still due** bar, **Paid in full / Partly paid / Not paid** counts, the next due date, **+ Add expense** and **Who's paid**, a tile per category used, and the **Recent** expenses with **See all**
+- **Your box** — **You still owe $X** (or **Paid in full** / **Owed back**), **Deposit $X** and **Balance $Y** rows (each shows **Paid ✓** or what's left and when it's due), a progress bar, **"I paid — tell the commissioner"** (shows as *waiting* until he confirms) and **"I paid for something for the group"**; then **Your share** by category and **Your payments**
+- **The hub** — trip total, **$X each** (or **Shares vary**), **Collected vs Still due** bar, **Paid in full / Partly paid / Not paid** counts, the next due date, **+ Add expense**, **Who's paid** and (for the commissioner, when anyone owes) **Text who owes**, a tile per category used, and the **Recent** expenses with **See all**
 - **Add expense** — big amount, what for, **16 categories** (Housing, Course fee, Tourney fee, Carts, Food, Drinks, Fuel, Car/rental, Air, Parking/tolls, Caddie, Tips, Trophies, Gifts, Range/balls, Misc — the commissioner can rename them or add his own), which day, **who paid**, and the split: **Everyone equal**, **Pick players** or **Custom amounts**, with a live **"$X each"**. Add a **receipt photo**, mark it **Estimate**, or **Players pay this on their own** (tracked, not owed to anyone)
 - Anyone on the trip can add expenses; whoever added one and the commissioner can edit or delete it
 - Money is whole cents; a leftover penny lands on the commissioner, never lost. Real dollars here are kept completely separate from units
 
 ### Who's Paid
 
-- Everyone on the trip sees it. Filter **All / Owes money / Paid**. One tile per person: status chip, what he owes or has paid, a bar, and the last payment (or **Fronted $X**)
+- Everyone on the trip sees it. Filter **All / Owes money / Paid**. One tile per person: status chip, what he owes or has paid, a bar, **Deposit paid · Balance $X left**, the last payment (or **Fronted $X**), and **Reminded 2× · last Dec 18** once he's been texted
+- A guest's **Log a payment** screen shows his **Guest link** (and when he last opened it) with **Turn off** — the old link stops working and the next text carries a new one
 - **Pay back whoever paid** trips show a **Settle up** list — the fewest payments that square everybody
 - The commissioner taps a tile to **Log a payment** (Full / $100 / Other, Cash · Check · Pay app · Other, date, note — the button reads **"Save · Name is paid in full"** when it covers the rest), confirm or reject **waiting** payments, log a **refund**, or **Remove from trip**
 - **Someone drops out** — the commissioner picks **Refund all / Part / No refund**; his share moves to everyone else as an **Adjustment** expense, so the change is on the record
+
+### Text Who Owes
+
+- From the hub or Who's paid (commissioner and trip admins). Everyone who owes is ticked to start; untick anyone
+- **One text each** (each person sees only his own amount) or **Group text** (the whole list)
+- **Put in the text:** Name, Amount due, Due date (deposit and balance), Breakdown by category — plus **Add a note** for payment details. A preview shows exactly what goes out
+- Texts go from **your own phone's Messages**, one at a time: **Open Messages · 1 of 5**, send it, come back and the next one is ready (or **Skip**). Every message can be edited before it opens. Bad Golf collects no phone numbers — a saved number for a friend is filled in, otherwise pick him in Messages. On a computer it copies the text instead
+- Players with the app get *"See your breakdown in Bad Golf → Trips"*; a **guest** gets his own private link
+- No alerts or automatic reminders — only the texts you send
+
+### Guest Page
+
+- A guest's text carries a link to a page on officialbadgolf.com that opens **without an account**: You still owe, Deposit / Balance with due dates, a bar, who to pay, **Your share** by category and **Your payments**. Nobody else's numbers are on it
+- **Get the free app**, then **Sign in to keep this trip** — his spot and every payment on it move to his new account
+- The commissioner can turn a guest's link off at any time
 
 ---
 
