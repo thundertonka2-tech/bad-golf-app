@@ -2338,6 +2338,16 @@ A trip opens on three tabs — **Expenses · Trip plan · Summary**. Once a trip
 - **Text it** (the whole summary in a text from your phone), **Save picture** (a branded picture to share) and **Print / PDF**
 - **Copy this trip for next year** (commissioner / admins) — the people, stays, categories and plan come along **52 weeks later on the same weekdays** as a plain trip; nothing paid, no stay prices and no door codes are copied
 
+### Team Cup — Days list, standings and schedule (v2309)
+
+- **Team score bar** at the top of a team event's Days list: both team logos (or the Bad Golf circle when a team has none), big running points, a **Live** pill and the **projected** finish while matches are still open
+- **Each day's header** shows that day's points for both teams
+- **Each group** says who won its match and the points it earned: "Team Coach wins · 1 pt · 6–3 holes", "Halved · ½ pt each", or Live
+- **Player tiles in every group**: picture, full name, net to par, Net · Gross · HCP. Tap one to open that player's full scorecard in its own sheet (every player in the group is in the sheet; tap any of them to open theirs). Scramble and Ryder Cup groups show one tile per team with the team score and holes won
+- **Day games** tile at the bottom of each day: who won every game that day — closest to the pin on each hole with the distance, skins, long putt, side pools and each group's own games — in the same prize-pool tiles as the rest of the app
+- **Roster cards** use the team logo, or the Bad Golf circle when there isn't one
+- **Event page**: the Leaderboard tab opens with the cup card (team totals, points by day, every match result by day, player records W-L-H). The Tee times tab becomes **Schedule**: course, format, tee-time range and CTP holes for each day, the vans (time, to the course / ride back, van driver, seats, riders) and every group with players in team colors and results
+
 ---
 
 ## Tourney Tab (Events & Tournaments)
