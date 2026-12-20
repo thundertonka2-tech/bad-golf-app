@@ -11,7 +11,7 @@ const D = require('./qa_v2271_dayover_lib.js'); const path = require('path');
     const cs = await t2LoadCupStandings(Tn); const st = cs.standings; const d = document.createElement('div'); d.innerHTML = _t2CupDayTableHtml(Tn, st, cs.days);
     let head = ''; try { head = N((function (h) { const x = document.createElement('div'); x.innerHTML = h; return x.textContent; })(await _t2CupStandingsHtml(Tn))); } catch (e) {}
     const pay = await t2ComputeCombinedPayouts(Tn); const pot = pay.byGame.find(g => g.key === 'Tournament prize pool');
-    return { asStood: !!st.asStood, points: st.points, tiles: [...d.querySelectorAll('.bg-cup-t')].map(r => ({ team: r.dataset.team, name: N(r.querySelector('strong').textContent), days: N(r.querySelector('.small-text').textContent), big: N(r.querySelector('.bg-fs-amt').textContent), small: N(r.querySelector('.bg-fst-big small').textContent) })),
+    return { asStood: !!st.asStood, points: st.points, tiles: [...d.querySelectorAll('.bg-cup-t')].map(r => ({ team: r.dataset.team, name: N(r.querySelector('strong').textContent), days: N(r.querySelector('.bg-cup-days').textContent), big: N(r.querySelector('.bg-fs-amt').textContent), small: N(r.querySelector('.bg-fst-big small').textContent) })),
       text: N(d.textContent), head, potPending: !!(pot && pot.pending), potNote: (pot && pot.note) || '' }; }, [spec, opt || { mode: 'past' }]);
   // 1. cart 2's match never finished, day past: decided B 1 - A 0, as it stood B 1.5 - A 0.5 -> shown as the score
   const r1 = await view(D.mk(D.FX.cupD('thru9'), 1, 'T-cs1'));
