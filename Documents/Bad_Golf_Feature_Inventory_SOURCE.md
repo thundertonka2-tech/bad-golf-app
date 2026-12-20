@@ -2338,7 +2338,14 @@ A trip opens on three tabs — **Expenses · Trip plan · Summary**. Once a trip
 - **Text it** (the whole summary in a text from your phone), **Save picture** (a branded picture to share) and **Print / PDF**
 - **Copy this trip for next year** (commissioner / admins) — the people, stays, categories and plan come along **52 weeks later on the same weekdays** as a plain trip; nothing paid, no stay prices and no door codes are copied
 
-### Event book, course logos, vans by group, rooms (v2310)
+
+---
+
+## Tourney Tab (Events & Tournaments)
+
+**More → 🏆 Tourney.** A tournament is a group event for more than one cart — one field, several groups, one leaderboard — over one or several days. Everything about it lives here: building it, starting each day, the Event leaderboard, awards and standings. Its cart rounds also show under **Completed tournament rounds** on the Rounds tab, and its days appear on the **Times** calendar with your group's tee time.
+
+### Event Book, Course Logos, Vans by Group & Rooms
 
 - **2v2 Quota** and **2v2 Vegas** match types on a Two-teams day. 2v2 Vegas plays fixed partners for 18; the side ahead on Vegas points wins the match point, a tie is ½ each. A group's own Vegas side game never counts as the cup match
 - **Course logo** row under each day's Course in setup: upload once and it shows on the event page Schedule and in the event book. The logo is kept for that course, so the next event there starts with it
@@ -2347,7 +2354,7 @@ A trip opens on three tabs — **Expenses · Trip plan · Summary**. Once a trip
 - **Event book (PDF)** — from the Days list (under the team score), the commissioner's Printables and the trip Summary. Cover: event + team logos, dates, cup score (live + projected), each day with its course logo, format and points, both rosters with HCPs, room grid and floor plan. One page per day: course logo, course / format / tee times / CTPs, van bands with riders, every match in team colours with its result (blank box until played), day points + overall. Last page: standings by day and every player's W-L-H and points. Prints any time and fills in as the matches finish
 - Match results read from the winner's side ("Team Rats wins · 8–1 holes")
 
-### Team Cup — Days list, standings and schedule (v2309)
+### Team Cup — Score, Results & Schedule
 
 - **Team score bar** at the top of a team event's Days list: both team logos (or the Bad Golf circle when a team has none), big running points, a **Live** pill and the **projected** finish while matches are still open
 - **Each day's header** shows that day's points for both teams
@@ -2356,12 +2363,6 @@ A trip opens on three tabs — **Expenses · Trip plan · Summary**. Once a trip
 - **Day games** tile at the bottom of each day: who won every game that day — closest to the pin on each hole with the distance, skins, long putt, side pools and each group's own games — in the same prize-pool tiles as the rest of the app
 - **Roster cards** use the team logo, or the Bad Golf circle when there isn't one
 - **Event page**: the Leaderboard tab opens with the cup card (team totals, points by day, every match result by day, player records W-L-H). The Tee times tab becomes **Schedule**: course, format, tee-time range and CTP holes for each day, the vans (time, to the course / ride back, van driver, seats, riders) and every group with players in team colors and results
-
----
-
-## Tourney Tab (Events & Tournaments)
-
-**More → 🏆 Tourney.** A tournament is a group event for more than one cart — one field, several groups, one leaderboard — over one or several days. Everything about it lives here: building it, starting each day, the Event leaderboard, awards and standings. Its cart rounds also show under **Completed tournament rounds** on the Rounds tab, and its days appear on the **Times** calendar with your group's tee time.
 
 ### Creating a Tournament — Five Quick Questions
 
