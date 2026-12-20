@@ -2275,19 +2275,33 @@ Delete lives on the round's Games sheet.
 - **Trip name** (starts empty), **Tourney** (pick one you run or help run, or **No tourney**), **Starts / Ends**, **Place**
 - **Who's going** — **"+ Add players"** opens the same Add players picker as a tourney: search, **Friends / All users**, tick each player, **+ Guest** for someone without an account, **Done**. In a tourney trip the tourney's players are already on it; anyone added by hand is **Trip only** (shares the costs, not on the Board)
 - **Co-admins** (trip without a tourney) — tick anyone who should be able to run the money with you; nobody is ticked to start. A tourney trip is run by the tourney's commissioner and admins
-- **Who gets paid** — **Everyone pays me** (you collect, then pay the bills) or **Pay back whoever paid** (everyone settles up with whoever fronted costs)
 - **Cost per player** — what the trip should cost each player. Until the first expense is entered, this is everyone's share (marked *estimate*); after that, the real expenses decide
+- **Trip cost** — add expenses right in the form: **+ Add expense** opens a sheet with the amount, what it's for and the **category icons** (tap Housing and the name fills in as *Housing*; type your own to keep it). Each one lists under the box with a **Trip total** and the **cost per player** it works out to, split equally among everyone going
+- The commissioner is assumed to have paid everything, so there is no "Who gets paid" question
+- **Create tourney** (bottom of the New trip form) — saves the trip and opens tourney setup with the trip's name, first date and number of days filled in. When the tourney is created, everyone on the trip is added to it and the two are linked. Back out of setup and the trip stays as it is
 - **Deposit per player** and its due date, then **Balance due** date — the form shows the **Balance** live (cost per player minus the deposit) and stops you if the deposit is more than the cost
 - Payment details (Venmo handle and so on) go in the text the commissioner sends — Bad Golf never handles the money
 - Only the commissioner can delete a trip; deleting a tourney deletes its trip
+
+### Linking a Trip and a Tourney
+
+Made the trip first? Tie it to the tourney later — whoever runs both the trip and the tourney can link them:
+
+- **Tourney → Expenses tab → Use an existing trip** (next to *Set up trip money*), or the **Trip** row in the tourney's setup list (*"Part of a trip? Link it or make one"*). Your trips list with the ones whose dates match first (**Dates match**)
+- **Edit trip** on a trip with no tourney: pick the tourney and **Save**
+- Open a tourney whose days fall during one of your trips and the app asks once: **"Part of a trip?"** — **Link them**
+- What happens: players in the tourney are matched to the trip (their payments stay with them), everyone else stays on as **Trip only**, and tourney players who weren't on the trip are added. Expenses already entered keep their splits; the tourney's tee times, vans by group and Tourney entry start coming in
+- **Unlink from this tourney** (Edit trip on a linked trip) turns it back into a plain trip — everyone stays, the Tourney entry expense comes off
 
 ### Expenses
 
 Open a trip to see:
 
-- **Your box** — **You still owe $X** (or **Paid in full** / **Owed back**), **Deposit $X** and **Balance $Y** rows (each shows **Paid ✓** or what's left and when it's due), a progress bar, **"I paid — tell the commissioner"** (shows as *waiting* until he confirms) and **"I paid for something for the group"**; then **Your share** by category and **Your payments**
+- **Your box** — **You still owe $X** (or **Paid in full** / **Owed back**), **Deposit $X** and **Balance $Y** rows (each shows **Paid ✓** or what's left and when it's due), a progress bar and **"I paid for something for the group"**; then **Your share** by category and **Your payments**. There is no "tell the commissioner" button — he logs the money when it comes in
+- **Paid for something for the group?** Everyone pays you back directly for their share of it (your own share is already covered); the rest of the trip is still paid to the commissioner. Your box shows **Who you pay** (the commissioner and anyone who fronted something) and an **Owed to you** card listing each person and amount with **Mark paid** once they pay you. **Who's paid** shows each person's *"Pays Zach $100 · Tyler $30"* line and *"Owed to him $X"*, plus a **Pay back directly** list. The texts and the guest page show the same split
 - **The hub** — trip total, **$X each** (or **Shares vary**), **Collected vs Still due** bar, **Paid in full / Partly paid / Not paid** counts, the next due date, **+ Add expense**, **Who's paid** and (for the commissioner, when anyone owes) **Text who owes**, a tile per category used, and the **Recent** expenses with **See all**
-- **Add expense** — big amount, what for, **16 categories** (Housing, Course fee, Tourney fee, Carts, Food, Drinks, Fuel, Car/rental, Air, Parking/tolls, Caddie, Tips, Trophies, Gifts, Range/balls, Misc — the commissioner can rename them or add his own), which day, **who paid**, and the split: **Everyone equal**, **Pick players**, **Custom amounts** or **By nights stayed** (once the trip has stays), with a live **"$X each"**. Add a **receipt photo**, mark it **Estimate**, or **Players pay this on their own** (tracked, not owed to anyone)
+- Amounts are typed like **65.00**; **Pick players** starts with nobody ticked
+- **Add expense** — big amount, what for, **16 categories** shown as illustrated icons (the same icons show on the hub tiles, expense rows, the summary bars and Your share) (Housing, Course fee, Tourney fee, Carts, Food, Drinks, Fuel, Car/rental, Air, Parking/tolls, Caddie, Tips, Trophies, Gifts, Range/balls, Misc — the commissioner can rename them or add his own), which day, **who paid**, and the split: **Everyone equal**, **Pick players**, **Custom amounts** or **By nights stayed** (once the trip has stays), with a live **"$X each"**. Add a **receipt photo**, mark it **Estimate**, or **Players pay this on their own** (tracked, not owed to anyone)
 - Anyone on the trip can add expenses; whoever added one and the commissioner can edit or delete it
 - **Tourney entry** — on a tourney's trip, the tourney's **Tournament entry** shows up by itself as a *Tourney entry* expense (entry × the tourney's players, split among the players — trip-only extras don't pay it), tagged **From the tourney**. Change the entry on the tourney and the expense follows; turn the entry off and it goes away. It is added on top of the cost-per-player estimate
 - Money is whole cents; a leftover penny lands on the commissioner, never lost. Real dollars here are kept completely separate from units
@@ -2322,7 +2336,9 @@ A trip opens on three tabs — **Expenses · Trip plan · Summary**. Once a trip
 - **Where we're staying** — a tile per stay: name, dates and nights, **N stayed · $X each**, **Directions** (opens Maps), the **Door code** (only people on the trip can see it) and the room list
 - **Day cards** — Before the trip, Day 1, Day 2 … with everything in time order: the tourney's **tee times pull in by themselves** (course, number of groups, first tee, **your group's time and players**, *All tee times*), **Check in / Check out**, vans, and anything added — Travel, Tee time, Lodging, Food or Other, with a time, notes and a link
 - Anyone on the trip can **+ Add to the plan**; whoever added an item and the trip's admins can change or delete it
-- **Rides** — vans and cars to and from the course, grouped by day: **To the course / Back from the course / Other ride**, the time it leaves, the **driver** and **riders** (anyone already in another van that run is marked). **Same riders ride back** adds the return van in one go with its own leave time. Your own van is highlighted on the day card. **Flying in** lists who's on which flight and when it lands
+- **Vehicles & riders** — set the trip's vehicles once: **How many vehicles?**, then each one's name, **Van (8) / Car (4) / Bus (12)**, seats and driver. Then the **Rides** board for each day: **Auto-fill by tee time** (groups stay together when they fit), tap a rider to move him, a seats-used pill on every vehicle, the time it **leaves for the course** (first tee − 1 h to start) and one **Ride back** time. Other days start from the same vehicles
+- **Rides for every outing** — tabs for **Golf / Dinner / Night out / Airport**. Dinner starts from that day's golf riders and has a venue and address; Night out starts empty; Airport builds **Pickups** (landings within an hour share a pickup 20 minutes after the last one lands) and **Drop-offs** (2 hours before the first flight) from the flights. A ride back defaults to 6 hours after it leaves until you change it
+- **Flights** — Arriving / Leaving, airline, flight number and everyone on it as bubbles; the plan reads *"Arriving · American 1234 · Lands 3:10 PM"* with a **Track flight** button. Your own ride is highlighted on the day card; tee times list in tee-time order with player bubbles
 - The old tourney **Trip** sheet (where you're staying, rooms, itinerary, notes) moves into the plan by itself the first time
 
 ### Lodging
@@ -2355,6 +2371,12 @@ A trip opens on three tabs — **Expenses · Trip plan · Summary**. Once a trip
 - Match results read from the winner's side ("Team Rats wins · 8–1 holes")
 
 ### Team Cup — Score, Results & Schedule
+
+- **Cup standings are tiles**: each team's logo, name and big total, with a **Day 1 / Day 2 …** tile under it showing that team's points that day (the day's winner is highlighted). Tap a day for every group's **game tiles**
+- **Game tiles** — one per match: both sides' player bubbles, the result (**won 3&2**, **1 up**, **Halved · ½ pt each**, Live *"Team Coach 2 up thru 12"*) and the point. Tap it for the **team scorecard**: the result banner, a nine-hole tile grid with each side's team row, every player's net row and the running **Up** row, and player tiles that open each full card. Works for scramble, four-ball, singles, 2v2 Quota, 2v2 Vegas, 2v2 Team 11's and 2v2 Stableford
+- **Match type** for each day of a Two-teams event (Four-ball, Foursomes, Singles, Ryder Cup mix, Scramble, 2v2 Quota, 2v2 Vegas, 2v2 Team 11's, 2v2 Stableford) — then **Matches**: tap players into match tiles, **Auto-pair by handicap** or **Shuffle**; **Done** builds the groups and keeps their tee times. Configure Day's game list leaves Ryder Cup off on these events because the Match type covers it
+- **Teams, names & logos** — each team's roster as bubble tiles with HCPs and a *"12 players · HCP 144 · avg 12"* line; tap a player to move him; **Balance by handicap** / **Random teams**. The Carts screen just shows *"Team A 12 · Team B 12 · Edit teams ›"*
+- **Leaderboard**: **Units** as a tile per player (tap for each day and game), team **Quota** as a team tile with player rows, and the Games sheet's **Units by day** as day tiles with an **Event total**
 
 - **Team score bar** at the top of a team event's Days list: both team logos (or the Bad Golf circle when a team has none), big running points, a **Live** pill and the **projected** finish while matches are still open
 - **Each day's header** shows that day's points for both teams
