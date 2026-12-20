@@ -48,11 +48,15 @@ const html = fn('t2EventMatchesHtml')(models);
 const d = doc.createElement('div'); d.innerHTML = html;
 const card = [...d.querySelectorAll('.evt-mc')].find(c => /Quota/.test(c.textContent));
 ok('card: drawn', !!card);
-const trs = card ? [...card.querySelectorAll('tr')] : [];
-const cellsOf = tr => [...tr.querySelectorAll('td')].slice(1, 19).map(x => x.textContent.trim());
+/* v2311: the hole-by-hole is the tile grid now (two lines per nine, one per player); each player's total is on his row above it */
+const _ln = card ? [...card.querySelectorAll('.bg-cupm-tl')] : [];
+const _side = i => _ln.filter((x, j) => j % 2 === i).map(x => [...x.querySelectorAll('.bg-evmc-c')].map(c => c.textContent.trim())).reduce((a, b) => a.concat(b), []);
+const _rows = card ? [...card.querySelectorAll('.bg-evmc-row')] : [];
+const trs = [null, { cells: _side(0), end: _rows[0] }, { cells: _side(1), end: _rows[1] }];
+const cellsOf = tr => tr.cells.slice(0, 18);
 ok('card: no blank dots in Kevin\'s row', trs[1] && cellsOf(trs[1]).join(',') === kPts.join(','), trs[1] && cellsOf(trs[1]).join(','));
 ok('card: no blank dots in Rolo\'s row', trs[2] && cellsOf(trs[2]).join(',') === rPts.join(','));
-const endOf = tr => [...tr.querySelectorAll('td')].pop().textContent.replace(/\s+/g, ' ').trim();
+const endOf = tr => tr.end ? tr.end.querySelector('.v').textContent.replace(/\s+/g, ' ').trim() : '';
 const sign = v => v > 0 ? '+' + v : (v < 0 ? '−' + (-v) : 'E');
 ok('card: Kevin row ends "pts · quota · +/-"', trs[1] && new RegExp('^' + n.totals.a.pts + ' pts · quota ' + n.totals.a.quota + ' · ').test(endOf(trs[1])), trs[1] && endOf(trs[1]));
 ok('card: Rolo row ends "pts · quota · +/-"', trs[2] && new RegExp('^' + n.totals.b.pts + ' pts · quota ' + n.totals.b.quota + ' · ').test(endOf(trs[2])), trs[2] && endOf(trs[2]));

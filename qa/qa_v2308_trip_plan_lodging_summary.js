@@ -63,7 +63,7 @@ const { chromium } = require('playwright'), path = require('path');
   ok(/Lake house/.test(X.txt) && /Thu, Mar 4 → Sun, Mar 7 · 3 nights|3 nights/.test(X.txt), 'stays card: name + nights', X.txt.slice(0, 400));
   ok(/4 stayed · from \$233\.3\d to \$500/.test(X.txt), 'stays card: N stayed · from/to (king room)', X.txt.slice(0, 500));
   ok(/maps|google/.test(X.dir || '') && /4512/.test(X.door || ''), 'directions + door code', [X.dir, X.door]);
-  ok(/Barton Creek Fazio/.test(X.day1) && /2 groups · first tee 8:00/.test(X.day1) && /8:10 AM\s*Tyler/.test(X.day1), 'Day 1: tee times pulled from the tourney, my group shown', X.day1);
+  ok(/Barton Creek Fazio/.test(X.day1) && /2 groups · first tee 8:00/.test(X.day1) && /8:10 AM\s*(TO\s*)?Tyler/.test(X.day1), 'Day 1: tee times pulled from the tourney, my group shown', X.day1);
   ok(/Check in · Lake house/.test(X.day1) && /Dinner at Salt Lick/.test(X.day1) && /Van 1 · to the course/.test(X.day1) && /Van 2 · back from the course/.test(X.day1), 'Day 1: check in, dinner, vans', X.day1);
   ok(X.mine, 'my van is highlighted', 0);
   ok(/To the course · leaves 7:15/.test(X.rides) && /Back from the course · leaves 2:30/.test(X.rides) && /Riders · Hoon|Riders · Tyler/.test(X.rides) && /Flight · AA 1234/.test(X.rides) && /Lands Day 1/.test(X.rides), 'Rides card: vans to / from with times + riders, flying in', X.rides);
