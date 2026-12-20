@@ -2338,6 +2338,15 @@ A trip opens on three tabs — **Expenses · Trip plan · Summary**. Once a trip
 - **Text it** (the whole summary in a text from your phone), **Save picture** (a branded picture to share) and **Print / PDF**
 - **Copy this trip for next year** (commissioner / admins) — the people, stays, categories and plan come along **52 weeks later on the same weekdays** as a plain trip; nothing paid, no stay prices and no door codes are copied
 
+### Event book, course logos, vans by group, rooms (v2310)
+
+- **2v2 Quota** and **2v2 Vegas** match types on a Two-teams day. 2v2 Vegas plays fixed partners for 18; the side ahead on Vegas points wins the match point, a tie is ½ each. A group's own Vegas side game never counts as the cup match
+- **Course logo** row under each day's Course in setup: upload once and it shows on the event page Schedule and in the event book. The logo is kept for that course, so the next event there starts with it
+- **Vans pick their groups**: on a trip tied to a tourney, the van editor shows that day's groups (tee time + players); tap a group and its players fill the riders. **Driver nickname** (D-Tile, Boo) shows instead of the name. The plan, event page and book say "Groups 1–3"
+- **Room tiles** on a stay: name each room and tap who sleeps there (one room per player), plus an optional **floor-plan picture** (private to the trip)
+- **Event book (PDF)** — from the Days list (under the team score), the commissioner's Printables and the trip Summary. Cover: event + team logos, dates, cup score (live + projected), each day with its course logo, format and points, both rosters with HCPs, room grid and floor plan. One page per day: course logo, course / format / tee times / CTPs, van bands with riders, every match in team colours with its result (blank box until played), day points + overall. Last page: standings by day and every player's W-L-H and points. Prints any time and fills in as the matches finish
+- Match results read from the winner's side ("Team Rats wins · 8–1 holes")
+
 ### Team Cup — Days list, standings and schedule (v2309)
 
 - **Team score bar** at the top of a team event's Days list: both team logos (or the Bad Golf circle when a team has none), big running points, a **Live** pill and the **projected** finish while matches are still open
