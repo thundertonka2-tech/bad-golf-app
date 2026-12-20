@@ -26,13 +26,13 @@ const L = require('./qa_v2179_tourney_lib.js'); const S = require('./qa_v2179_to
   // Q12: a net event ranks by net on Score / Board / Round complete / Games sheet; a gross event by gross
   const rankFn = `const g = myG(); state.game = g; state.viewOnlyMode = false; bgFieldLive(g); await wait(700);
       const net = bgEvRankNet(g); const ord = M => M.rows.filter(r => r.thru).map(r => [r.name, r.netPar, r.grossPar, r.rank]);
-      const F = bgScFieldModel(g); const own = bgScStandModel(g); bgBoardFieldSet(g, raw.map(r => r.data)); _t2BoardFilterScope[g.code] = 'total'; const B = bgBoardFieldModel(g);
+      const F0 = bgScFieldModel(g); const F = { rows: F0.rows.slice().sort((a, b) => ((a.thru ? 0 : 1) - (b.thru ? 0 : 1)) || ((a.place || 999) - (b.place || 999))) }; /* v2311: the Score field shows my group first -- rank order is checked on the places */ const mineFirst = F0.split > 0 && F0.rows.slice(0, F0.split).every(r => !r.ro) && F0.rows.slice(F0.split).every(r => r.ro); const own = bgScStandModel(g); bgBoardFieldSet(g, raw.map(r => r.data)); _t2BoardFilterScope[g.code] = 'total'; const B = bgBoardFieldModel(g);
       const rb = bgRbFieldModel(g, raw); if (net === false) bgScRankBy(g, rb); else bgScStandRankNet(rb);
-      return { net, F: ord(F), own: ord(own), B: ord(B), rb: ord(rb) };`;
+      return { net, mineFirst, F: ord(F), own: ord(own), B: ord(B), rb: ord(rb) };`;
   const sortedBy = (L2, i) => L2.every((x, k) => !k || L2[k - 1][i] <= x[i]);
   { const { r, errs } = await run('fixture', 390, false, rankFn);
     ok(r.net === true && ['F', 'own', 'B', 'rb'].every(k => r[k].length && sortedBy(r[k], 1)), 'Q12 Bad Golf Wednesday (stroke, handicaps) is a net event: Score field, own card, Board field, Games sheet all rank by net', r);
-    ok(r.F[0][3] === '1' || r.F[0][3] === 'T1', 'Q12 the place follows the net order', r.F.slice(0, 3)); ok(!errs.length, 'Q12 no page errors', errs); }
+    ok(r.F[0][3] === '1' || r.F[0][3] === 'T1', 'Q12 the place follows the net order', r.F.slice(0, 3)); ok(r.mineFirst, 'v2311 Score field: my group first, then everyone else', r.mineFirst); ok(!errs.length, 'Q12 no page errors', errs); }
   { const { r } = await run('evA', 390, false, rankFn, { mut: s => { s.settings.hcpRules = { pct: 100, set: true, basis: 'full', noHandicaps: true }; s.days[1].groups.forEach(G => { G.extra = Object.assign({}, G.extra || {}, { hcpRules: { pct: 100, set: true, basis: 'full', noHandicaps: true } }); }); } });
     ok(r.net === false && ['F', 'own', 'B', 'rb'].every(k => r[k].length && sortedBy(r[k], 2)), 'Q12 a no-handicap event is a gross event: every screen ranks by gross', r); }
   // Q14

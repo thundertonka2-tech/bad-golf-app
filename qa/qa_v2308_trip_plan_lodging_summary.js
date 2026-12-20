@@ -66,7 +66,7 @@ const { chromium } = require('playwright'), path = require('path');
   ok(/Barton Creek Fazio/.test(X.day1) && /2 groups · first tee 8:00/.test(X.day1) && /8:10 AM\s*(TO\s*)?Tyler/.test(X.day1), 'Day 1: tee times pulled from the tourney, my group shown', X.day1);
   ok(/Check in · Lake house/.test(X.day1) && /Dinner at Salt Lick/.test(X.day1) && /Van 1 · to the course/.test(X.day1) && /Van 2 · back from the course/.test(X.day1), 'Day 1: check in, dinner, vans', X.day1);
   ok(X.mine, 'my van is highlighted', 0);
-  ok(/To the course · leaves 7:15/.test(X.rides) && /Back from the course · leaves 2:30/.test(X.rides) && /Riders · Hoon|Riders · Tyler/.test(X.rides) && /Flight · AA 1234/.test(X.rides) && /Lands Day 1/.test(X.rides), 'Rides card: vans to / from with times + riders, flying in', X.rides);
+  ok(/To the course · leaves 7:15/.test(X.rides) && /Back from the course · leaves 2:30/.test(X.rides) && /Riders · Hoon|Riders · Tyler/.test(X.rides) && /(Flight|Arriving) · AA 1234/.test(X.rides) && /Lands Day 1/.test(X.rides), 'Rides card: vans to / from with times + riders, flying in', X.rides);
   ok(/Check out · Lake house/.test(await p.evaluate(() => document.querySelectorAll('.bgtx-day')[3].innerText)), 'Day 4: check out', 0);
   await noSide('plan'); await p.screenshot({ path: SHOT + '/v2308_plan.png', fullPage: false });
   await p.evaluate(() => document.querySelector('.bgtx-rides').scrollIntoView()); await p.waitForTimeout(100); await p.screenshot({ path: SHOT + '/v2308_rides.png' });
@@ -98,7 +98,7 @@ const { chromium } = require('playwright'), path = require('path');
 
   // 6) + Van or car: next number, To the course default, same riders ride back -> 2 rows
   await p.evaluate(() => bgTxPlan('T1')); await p.waitForTimeout(200);
-  await p.click('.bgtx-addcar'); await p.waitForTimeout(200);
+  await p.evaluate(() => bgTxItemEdit('T1', null, 'car'));   // v2311: vans are added from Vehicles & riders; the single-van editor is still reachable await p.waitForTimeout(200);
   X = await p.evaluate(() => ({ t: document.querySelector('#bgti-title').value, dir: (document.querySelector('.bgti-dir.is-on') || {}).textContent }));
   ok(X.t === 'Van 3' && X.dir === 'To the course', 'new van: Van 3, To the course', X);
   await p.fill('#bgti-time', '06:50'); await p.click('.bgti-drv[data-m="b"]'); await p.waitForTimeout(150); await p.click('.bgti-rid[data-m="d"]'); await p.waitForTimeout(150);
