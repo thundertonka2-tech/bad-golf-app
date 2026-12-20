@@ -69,8 +69,8 @@ const { chromium } = require('playwright'), path = require('path');
   ok(X.rides && X.tiles === 2, 'then the riders board: a tile per vehicle', X);
   const all = [].concat.apply([], X.ppl);
   ok(all.length === 3 && X.ppl[0].length === 3, 'auto-filled by tee time: both groups fit van 1 (driver Tyler not a rider)', X.ppl);
-  X = await p.evaluate(() => ({ leave: _bgTxRd.leave, back: _bgTxRd.back }));
-  ok(Object.values(X.leave)[0] === '07:00' && X.back === '13:10', 'leave = first tee - 60 min, ride back = last tee + 5 h', X);
+  X = await p.evaluate(() => ({ leave: _bgTxRd.leave, backs: _bgTxRd.backs }));
+  ok(Object.values(X.leave)[0] === '07:00' && Object.values(X.backs)[0] === '13:00', 'leave = first tee - 60 min, back = leave + 6 h', X);
   await p.screenshot({ path: SHOT + '/v2311_rides.png', fullPage: false });
   // move Hoon to the car
   await p.click('.bgrd-p[data-m="c"]'); await p.waitForTimeout(250);
@@ -80,7 +80,7 @@ const { chromium } = require('playwright'), path = require('path');
   await p.click('.bgrd-save'); await p.waitForTimeout(900);
   X = await p.evaluate(() => window.__db.trip_plan_items.filter(x => x.kind === 'car' && x.data && x.data.vehicle).map(x => [x.title, x.data.dir, x.time, x.data.riders.join(','), (x.data.groups || []).join(',')]));
   ok(X.length === 4 && X.filter(r => r[1] === 'from').length === 2, 'save writes to + back for each vehicle', X);
-  ok(X.some(r => r[1] === 'to' && r[3] === 'c' && r[4] === '1') && X.some(r => r[1] === 'from' && r[2] === '13:10'), 'riders, groups and the ride-back time are saved', X);
+  ok(X.some(r => r[1] === 'to' && r[3] === 'c' && r[4] === '1') && X.some(r => r[1] === 'from' && r[2] === '13:00'), 'riders, groups and the ride-back time are saved', X);
   // reopen: loads what was saved (no auto-fill)
   await p.evaluate(() => bgTxRides('T1', '1')); await p.waitForTimeout(500);
   X = await p.evaluate(() => { const f = _bgTxFleet(_bgTxData('T1')); return { saved: _bgTxRd.saved, car: _bgTxRd.veh[f[1].id] }; });
@@ -90,9 +90,41 @@ const { chromium } = require('playwright'), path = require('path');
   X = await p.evaluate(() => window.__db.trip_plan_items.filter(x => x.kind === 'car' && x.data && x.data.vehicle).length);
   ok(X === 4, 'saving again updates the same rides', X);
   // day 2 starts from the same vehicles
-  await p.evaluate(() => bgTxRides('T1', '2')); await p.waitForTimeout(500);
+  await p.evaluate(() => bgTxRides('T1', '2', 'golf')); await p.waitForTimeout(500);
   X = await p.evaluate(() => ({ tiles: document.querySelectorAll('.bgrd-v:not(.bgrd-left)').length, saved: _bgTxRd.saved }));
   ok(X.tiles === 2 && !X.saved, 'another day reuses the vehicles', X);
+
+  // ---- outings: dinner (from golf), night out (own list), airport (from flights) ----
+  await p.evaluate(() => bgTxRides('T1', '1', 'dinner')); await p.waitForTimeout(500);
+  X = await p.evaluate(() => { const f = _bgTxFleet(_bgTxData('T1')); return { tabs: document.querySelectorAll('.bgrd-out').length, car: _bgTxRd.veh[f[1].id].join(','), venue: !!document.querySelector('#bgrd-venue'), lv: _bgTxRd.leave[f[0].id], bk: _bgTxRd.backs[f[0].id] }; });
+  ok(X.tabs === 4 && X.car === 'c' && X.venue && X.lv === '18:30' && X.bk === '00:30', 'dinner starts from the golf riders, with a venue box, back 6 h later', X);
+  await p.fill('#bgrd-venue', 'Salt Lick'); await p.click('.bgrd-save'); await p.waitForTimeout(900);
+  X = await p.evaluate(() => window.__db.trip_plan_items.filter(x => x.kind === 'car' && x.data && x.data.outing === 'dinner').map(x => [x.data.dir, x.data.venue]));
+  ok(X.length === 4 && X.every(r => r[1] === 'Salt Lick'), 'dinner rides saved with the venue', X);
+  await p.evaluate(() => bgTxRides('T1', '1', 'night')); await p.waitForTimeout(500);
+  X = await p.evaluate(() => Object.values(_bgTxRd.veh).reduce((a, b) => a + b.length, 0));
+  ok(X === 0, 'night out starts with its own empty van list', X);
+  await p.click('.bgrd-auto'); await p.waitForTimeout(200);
+  X = await p.evaluate(() => Object.values(_bgTxRd.veh).reduce((a, b) => a + b.length, 0));
+  ok(X === 3, 'Fill everyone puts the riders in (driver not counted)', X);
+  // flights: arriving / leaving, airline, several people, track button
+  await p.evaluate(() => bgTxItemEdit('T1', null, 'flight')); await p.waitForTimeout(500);
+  X = await p.evaluate(() => ({ fd: document.querySelectorAll('.bgti-fd').length, notes: !!document.querySelector('#bgti-detail'), bub: document.querySelectorAll('.bgti-who .bg-ss-av').length }));
+  ok(X.fd === 2 && !X.notes && X.bub >= 4, 'flight editor: arriving/leaving, no notes, player bubbles', X);
+  await p.fill('#bgti-air', 'American'); await p.fill('#bgti-title', '1234'); await p.fill('#bgti-time', '13:00');
+  await p.click('.bgti-who[data-m="b"]'); await p.waitForTimeout(150); await p.click('.bgti-who[data-m="d"]'); await p.waitForTimeout(150);
+  await p.click('.bgti-save:not(.bgti-more)'); await p.waitForTimeout(900);
+  X = await p.evaluate(() => { const f = window.__db.trip_plan_items.filter(x => x.kind === 'flight').pop(); return { who: f.data.who, fdir: f.data.fdir, air: f.data.airline, url: _bgTxFlightUrl(f) }; });
+  ok(X.who.length === 3 && X.fdir === 'in' && X.air === 'American' && /AA1234/.test(X.url), 'one flight, several people, Google flight status link', X);
+  X = await p.evaluate(() => Array.from(document.querySelectorAll('.bgtx-track')).map(a => a.href));
+  ok(X.some(u => /google\.com\/search\?q=AA1234/.test(u)), 'plan shows Track flight', X);
+  await p.evaluate(() => bgTxRides('T1', '1', 'airport')); await p.waitForTimeout(500);
+  X = await p.evaluate(() => _bgTxRd.runs.map(r => [r.time, r.riders.join(','), r.flights.length]));
+  ok(X.length === 2 && X[0][0] === '12:00' && X[1][0] === '13:20', 'airport pickups built from the flights (an hour apart = two runs, 20 min after landing)', X);
+  await p.screenshot({ path: SHOT + '/v2311_airport.png' });
+  await p.click('.bgrd-save'); await p.waitForTimeout(900);
+  X = await p.evaluate(() => window.__db.trip_plan_items.filter(x => x.kind === 'car' && x.data && x.data.outing === 'airport').length);
+  ok(X === 2, 'airport runs saved', X);
   // 320 px: no sideways scroll
   await p.setViewportSize({ width: 320, height: 700 }); await p.waitForTimeout(300);
   X = await p.evaluate(() => { const s = document.querySelector('.bgtrip-sheet'); return [s.scrollWidth, s.clientWidth]; });
