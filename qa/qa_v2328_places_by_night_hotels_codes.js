@@ -65,7 +65,7 @@ const { chromium } = require('playwright'), path = require('path');
   await p.fill('#bgts-name', 'Guest cottage'); await p.fill('#bgts-cost', '600'); await p.fill('#bgts-door', '7788'); await p.fill('#bgts-gate', '1234');
   for (const n of ['2027-03-04', '2027-03-05', '2027-03-06']) for (const m of ['b', 'c']) { await p.evaluate(([n, m]) => document.querySelector('.bgts-nm[data-n="' + n + '"][data-m="' + m + '"]').click(), [n, m]); await p.waitForTimeout(120); }
   X = await p.evaluate(() => document.querySelector('#bgts-live').textContent);
-  ok(/Saving moves .*Hoon C from Lake house.*Kevin W from Lake house|Saving moves .*Kevin W from Lake house/.test(X) && /2 stayed/.test(X), 'live line says who moves', X);
+  ok(/Kevin W moves from Lake house/.test(X) && /Hoon C moves from Lake house/.test(X) && /2 stayed/.test(X), 'live line says who moves', X);
   await p.screenshot({ path: SHOT + '/v2328_overlap.png' });
   await p.click('.bgts-save'); await p.waitForTimeout(900);
   X = await p.evaluate(() => { const ins = __ops.filter(o => o[1] === 'trip_stays' && o[0] === 'insert').pop(); const lake = __ops.filter(o => o[1] === 'trip_stays' && o[0] === 'update').pop(); const code = __ops.filter(o => o[1] === 'trip_stay_codes').pop(); const ex = __ops.filter(o => o[1] === 'trip_expenses' && o[0] === 'update').pop();
