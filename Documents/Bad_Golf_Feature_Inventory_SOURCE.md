@@ -1059,6 +1059,8 @@ While a round is unfinished, the **Unit Totals** heading carries a **"Running to
 
 **Sorting:** tap column headers to sort by name, score, or units. Default is units, highest win first.
 
+**Event leaderboard (multi-day tourney):** each player's tile reads **HCP 11.6 · Net · Gross · Today · Thru**. Tap a player for his scorecards — his handicap index is on top, and each day shows that day's **Course HCP** (where his stroke dots come from), Gross, Net and to par.
+
 ### Scorecard Circles
 
 - **Blue circle** — your group's own skin
@@ -1959,6 +1961,10 @@ A plain card at the **top of the Profile tab** with three buttons: **System · L
 
 *The Edit profile and Settings buttons were removed from the Home handicap card — both are one tap away here instead.*
 
+### 🎨 Color-blind friendly
+
+**Profile → Additional settings → Color-blind friendly.** Greens' slope reads orange (uphill), blue (downhill) and gray (level), and every money and score tile uses **blue** for up / under par / owed back and **orange** for down / over / owes — never red against green.
+
 ### 🌐 Language
 
 **Profile → 🌐 Language** switches the whole app between **English, Español, 한국어 (Korean), 日本語 (Japanese) and 中文 (Chinese)**, or **Automatic (phone)** to follow your phone's language.
@@ -2301,18 +2307,23 @@ Made the trip first? Tie it to the tourney later — whoever runs both the trip 
 Open a trip to see:
 
 - **Your box** — **You still owe $X** (or **Paid in full** / **Owed back**), **Deposit $X** and **Balance $Y** rows (each shows **Paid ✓** or what's left and when it's due), a progress bar and **"I paid for something for the group"**; then **Your share** by category and **Your payments**. There is no "tell the commissioner" button — he logs the money when it comes in
-- **Paid for something for the group?** Everyone pays you back directly for their share of it (your own share is already covered); the rest of the trip is still paid to the commissioner. Right under **I paid for something for the group** is **How people pay you** (your pay app names). Your box shows **Who you pay** (the commissioner and anyone who fronted something, each with **Pay with Venmo / Cash App / PayPal** buttons that open the app with the amount filled in) and an **Owed to you** card: a grid of player tiles, A to Z, each with his bubble and what he owes you. Tap a tile for **what he owes you for** (each expense and his part), **what he's paid you**, a **He paid you** box (type less than the full amount for a part payment: *"Part paid — $X left"*), **Mark paid** and **Text him the breakdown** (with your pay links). **Who's paid** shows each person's *"Pays Zach $100 · Tyler $30"* line and *"Owed to him $X"*, plus a **Pay back directly** list. The texts and the guest page show the same split
+- **Paid for something for the group?** Everyone pays you back directly for their share of it (your own share is already covered); the rest of the trip is still paid to the commissioner. Right under **I paid for something for the group** is **How people pay you** (your pay app names). Your box shows **Who you pay** (the commissioner and anyone who fronted something, each with **Pay with Venmo / Cash App / PayPal** buttons that open the app with the amount filled in) and an **Owed to you** card: a grid of player tiles, A to Z, one for everyone who owed you — what he still owes with *"$X paid so far"*, or **Paid ✓** with what he paid. Tap a tile for **what he owes you for** (each expense and his part), **what he's paid you**, a **He paid you** box (type less than the full amount for a part payment: *"Part paid — $X left"*), **Mark paid** and **Text him the breakdown** (with your pay links). **Who's paid** shows each person's *"Pays Zach $100 · Tyler $30"* line and *"Owed to him $X"*, plus a **Pay back directly** list. The texts and the guest page show the same split
 - **The hub** — trip total, **$X each** (or **Shares vary**), **Collected vs Still due** bar, **Paid in full / Partly paid / Not paid** counts, the next due date, **+ Add expense**, **Who's paid** and (for the commissioner, when anyone owes) **Text who owes**, a tile per category used, and the **Recent** expenses with **See all**
-- Amounts are typed like **65.00**; **Pick players** starts with nobody ticked
-- **Add expense** — big amount, what for, **16 categories** shown as illustrated icons (the same icons show on the hub tiles, expense rows, the summary bars and Your share) (Housing, Course fee, Tourney fee, Carts, Food, Drinks, Fuel, Car/rental, Air, Parking/tolls, Caddie, Tips, Trophies, Gifts, Range/balls, Misc — the commissioner can rename them or add his own), which day, **who paid**, and the split: **Everyone equal**, **Pick players**, **Custom amounts** or **By nights stayed** (once the trip has stays), with a live **"$X each"**. Add a **receipt photo**, mark it **Estimate**, or **Players pay this on their own** (tracked, not owed to anyone — it sits above **Who paid**, and when it's on, Who paid goes away)
+- Amounts are typed like **65.00**
+- **Add expense** — big amount, what for, **16 categories** shown as illustrated icons (the same icons show on the hub tiles, expense rows, the summary bars and Your share) (Housing, Course fee, Tourney fee, Carts, Food, Drinks, Fuel, Car/rental, Air, Parking/tolls, Caddie, Tips, Trophies, Gifts, Range/balls, Misc — the commissioner can rename them or add his own), which day, then **Paid by you · Change** (whoever adds it paid — tap **Change** to pick someone else), and **Who's in**: everyone's bubble, A to Z, all on to start — tap a player to take him out. The split is **Split evenly**, **Custom amounts** or **By nights stayed** (once the trip has stays), with a live **"$X each"**. Add a **receipt photo**, mark it **Estimate**, or **Players pay this on their own** (tracked, not owed to anyone — when it's on, Paid by goes away). Who has paid *back* is tracked on **Who's paid**, not here
 - **Delete expense** — added one by mistake? Open it and tap **Delete expense** (red, at the bottom). In the New trip / Edit trip form, each saved expense in **Trip cost** has an **✕**. A stay's cost can't be deleted on its own: tapping it opens the stay
 - Anyone on the trip can add expenses; whoever added one and the commissioner can edit or delete it
 - **Tourney entry** — on a tourney's trip, the tourney's **Tournament entry** shows up by itself as a *Tourney entry* expense (entry × the tourney's players, split among the players — trip-only extras don't pay it), tagged **From the tourney**. Change the entry on the tourney and the expense follows; turn the entry off and it goes away. It is added on top of the cost-per-player estimate
 - Money is whole cents; a leftover penny lands on the commissioner, never lost. Real dollars here are kept completely separate from units
 
+### Player view and Commissioner view
+
+- The commissioner and co-admins get a **Player view | Commissioner view** switch at the top of every trip page (above Expenses · Trip plan · Summary). **Player view** shows the trip exactly as your players see it — your admin buttons step aside; **Commissioner view** brings them back. The app remembers your last choice. Players never see the switch
+- Trip pages fill the whole phone screen and hold still while you scroll; the **✕** goes back to wherever **Back** goes
+
 ### Who's Paid
 
-- Everyone on the trip sees it. Filter **All / Owes money / Paid**. One tile per person: status chip, what he owes or has paid, a bar, **Deposit paid · Balance $X left**, the last payment (or **Fronted $X**), and **Reminded 2× · last Dec 18** once he's been texted
+- Everyone on the trip sees it. Filter **All / Owes me / Owes Max / Paid** — one chip for each person who is owed money (the commissioner and anyone who fronted something), so each sees exactly who owes *him*. **Only the person who got the money marks it paid**: you can tap and mark only the players who owe you. One tile per person: status chip, what he owes or has paid, a bar, **Deposit paid · Balance $X left**, the last payment (or **Fronted $X**), and **Reminded 2× · last Dec 18** once he's been texted
 - A guest's **Log a payment** screen shows his **Guest link** (and when he last opened it) with **Turn off** — the old link stops working and the next text carries a new one
 - **Pay back whoever paid** trips show a **Settle up** list — the fewest payments that square everybody
 - The commissioner taps a tile to **Log a payment** (Full / $100 / Other, Cash · Check · Pay app · Other, date, note — the button reads **"Save · Name is paid in full"** when it covers the rest), confirm or reject **waiting** payments, log a **refund**, or **Remove from trip**
@@ -2399,6 +2410,7 @@ Commissioner and trip admins: **+ Add a stay**. A trip can have **any mix of sta
 - **Player tiles in every group**: picture, full name, net to par, Net · Gross · HCP. Tap one to open that player's full scorecard in its own sheet (every player in the group is in the sheet; tap any of them to open theirs). Scramble and Ryder Cup groups show one tile per team with the team score and holes won
 - **Day games** tile at the bottom of each day: who won every game that day — closest to the pin on each hole with the distance, skins, long putt, side pools and each group's own games — in the same prize-pool tiles as the rest of the app
 - **Roster cards** use the team logo, or the Bad Golf circle when there isn't one
+- **Team logo** — tap a team's logo to pick one: **Team avatars** (22 illustrated team badges — Team Coach, Team Rats, Putt Pirates, Par Bandits, Eagles, Sharks and more, men and women of every background; the one matching your team's name is first), an **emoji badge**, or **From my photos**. The logo shows everywhere the team does, and in the event book
 - **Event page**: the Leaderboard tab opens with the cup card (team totals, points by day, every match result by day, player records W-L-H). The Tee times tab becomes **Schedule**: course, format, tee-time range and CTP holes for each day, the vans (time, to the course / ride back, van driver, seats, riders) and every group with players in team colors and results
 
 ### Creating a Tournament — Five Quick Questions

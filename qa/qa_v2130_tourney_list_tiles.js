@@ -23,18 +23,18 @@ const { chromium } = require('playwright'), path = require('path');
       try { await Promise.race([renderT2List(), new Promise(r => setTimeout(r, 5000))]); } catch (e) { return { err: String(e) }; }
       await new Promise(r => setTimeout(r, 400));
       const Rc = e => e.getBoundingClientRect(); const host = document.getElementById('t2-list');
-      const rows = [...host.querySelectorAll('.t2-collapsed-row')].filter(r => r.offsetParent);
-      return { rows: rows.map(r => ({ tile: r.classList.contains('bg-t2t'), mon: (r.querySelector('.bg-rt-mon') || {}).textContent, day: (r.querySelector('.bg-rt-day') || {}).textContent, ttl: r.querySelector('.t2-crow-ttl').textContent,
-        thumb: !!r.querySelector('.bg-t2x-logo') && !r.querySelector('.bg-rt-date'), pill: (r.querySelector('.bg-pill') || {}).textContent, meta: (r.querySelector('.t2-crow-meta') || {}).textContent, radius: getComputedStyle(r).borderTopLeftRadius,
-        ttlFs: getComputedStyle(r.querySelector('.t2-crow-ttl')).fontSize, ttlLines: Math.round(r.querySelector('.t2-crow-ttl').getBoundingClientRect().height / 18.75), inside: Rc(r).right <= Rc(host).right + 0.5 })),
+      const rows = [...host.querySelectorAll('.t2-collapsed-row')].filter(r => r.offsetParent && r.querySelector('.t2-crow-ttl, .bg-rt-cn'));   // v2185+: event rows use the Rounds tile (.bg-rt)
+      return { rows: rows.map(r => ({ tile: r.classList.contains('bg-t2t') || r.classList.contains('bg-rt'), mon: (r.querySelector('.bg-rt-mon') || {}).textContent, day: (r.querySelector('.bg-rt-day') || {}).textContent, ttl: r.querySelector('.t2-crow-ttl, .bg-rt-cn').textContent,
+        thumb: !r.querySelector('.bg-rt-date'), pill: (r.querySelector('.bg-pill') || {}).textContent, meta: (r.querySelector('.t2-crow-meta, .bg-rt-sub, .bg-rt-ppl') || {}).textContent, all: r.innerText, radius: getComputedStyle(r).borderTopLeftRadius,
+        ttlFs: getComputedStyle(r.querySelector('.t2-crow-ttl, .bg-rt-cn')).fontSize, ttlLines: Math.round(r.querySelector('.t2-crow-ttl, .bg-rt-cn').getBoundingClientRect().height / parseFloat(getComputedStyle(r.querySelector('.t2-crow-ttl, .bg-rt-cn')).lineHeight || 18.75)), inside: Rc(r).right <= Rc(host).right + 0.5 })),
         sx: document.documentElement.scrollWidth > innerWidth + 1 };
     })()`);
     const Rw = R.rows || [];
     ok(Rw.length >= 3 && Rw.every(x => x.tile && x.radius === '16px'), tag + ': event rows are tiles', R);
     ok(Rw[0] && Rw[0].mon === 'NOV' && Rw[0].day === '30', tag + ': date block = first play day', Rw[0]);
-    ok(Rw.every(x => x.ttlFs === '15px' && x.ttlLines <= 2), tag + ': name 15px, at most 2 lines', Rw.map(x => [x.ttlFs, x.ttlLines]));
-    ok(Rw.some(x => x.thumb) && Rw.filter(x => x.thumb).length === 1, tag + ': only an event with its own picture leads with it instead of the date (v2185)', Rw.map(x => x.thumb));
-    ok(Rw.every(x => /Finished/.test(x.pill || '') && /results & details/.test(x.meta || '')), tag + ': pill + "results & details" kept', Rw.map(x => [x.pill, x.meta]));
+    ok(Rw.every(x => parseFloat(x.ttlFs) >= 14 && x.ttlLines <= 2), tag + ': name 14px+, at most 2 lines (v2283 Home round tile)', Rw.map(x => [x.ttlFs, x.ttlLines]));
+    ok(Rw.every(x => !x.thumb), tag + ': every event leads with its date block (v2283 Home round tile; the picture thumb is gone)', Rw.map(x => x.thumb));
+    ok(Rw.every(x => /Finished/.test(x.pill || '')), tag + ': Finished pill kept', Rw.map(x => [x.pill, x.meta]));
     ok(Rw.every(x => x.inside) && !R.sx, tag + ': nothing past the edge, nothing sideways');
     ok(errs.length === 0, tag + ': no page errors', errs);
     await p.locator('#t2-list').screenshot({ path: '/tmp/v2130_t2_' + W + (dark ? '_dark' : '') + '.png' }).catch(() => {});
