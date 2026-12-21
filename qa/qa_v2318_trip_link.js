@@ -127,7 +127,7 @@ const { chromium } = require('playwright'), path = require('path');
   // 7) one-time suggestion when the tourney falls inside a trip
   await p.evaluate(() => { __ops = []; window.__lastConfirm = null; });
   await p.evaluate(async () => { _t2Current = __db.tournaments[1]; await bgTxSuggestLink(__db.tournaments[1]); }); await p.waitForTimeout(500);
-  X = await p.evaluate(() => ({ conf: window.__lastConfirm, ops: __ops.filter(o => o[0] === 'rpc').map(o => o[1] + ':' + o[2].p_trip) }));
+  X = await p.evaluate(() => ({ conf: window.__lastConfirm, ops: __ops.filter(o => o[0] === 'rpc').map(o => o[1] + ':' + (o[2] || {}).p_trip) }));
   ok(X.conf && X.conf[1] === 'Part of a trip?' && X.ops.indexOf('trip_link_tourney:T2') >= 0, 'suggestion asks once and links the matching trip', X);
   await p.evaluate(async () => { bgTxClose(); await supa.rpc('trip_unlink_tourney', { p_trip: 'T2' }); await bgTxLoad(true); __ops = []; window.__lastConfirm = null; await bgTxSuggestLink(__db.tournaments[1]); });
   X = await p.evaluate(() => window.__lastConfirm);
@@ -138,8 +138,10 @@ const { chromium } = require('playwright'), path = require('path');
 
   // 8) New trip -> Create tourney: saves the trip, opens tourney setup with its name / dates / length, adds its people, links
   await p.evaluate(async () => { bgTxClose(); await bgTxEdit(null); }); await p.waitForTimeout(500);
-  X = await p.evaluate(() => Array.from(document.querySelectorAll('#bgtrip-ov .bdg-sheet-btns .bg-btn')).filter(b => !b.hidden).map(b => b.textContent));
-  ok(X.join() === 'Create trip,Create tourney,Cancel', 'New trip: Create tourney button at the bottom', X);
+  X = await p.evaluate(() => { const sh = document.querySelector('#bgtrip-ov .bgtrip-sheet'); const card = sh.querySelector('.bgtf-tcard'); const kids = [...sh.children];
+    return { btns: Array.from(sh.querySelectorAll('.bdg-sheet-btns .bg-btn')).filter(b => !b.hidden).map(b => b.textContent).join(), mk: card && card.querySelector('.bgtrip-mktour') ? card.querySelector('.bgtrip-mktour').textContent : '', note: card ? (card.querySelector('.bgtf-tnote') || {}).textContent : '',
+      last: !!(card && (card.compareDocumentPosition(sh.querySelector('.bdg-sheet-btns')) & 4) && (sh.querySelector('#bgtf-cost').compareDocumentPosition(card) & 4) && ![...sh.querySelectorAll('input,select')].some(i => (card.compareDocumentPosition(i) & 4) && !card.contains(i) && !i.hidden && i.type !== 'hidden' && i.offsetParent)), firstIsName: !!sh.querySelector('.bg-rd-title + .bgtrip-lbl[for="bgtf-name"]') }; });
+  ok(X.btns === 'Create trip,Cancel' && /Create a tourney/.test(X.mk) && /add one any time from Edit trip/.test(X.note) && X.last, 'v2333 New trip: the tourney is the last, optional step (Create a tourney + "add one later" note), just above Create trip', X);
   await p.screenshot({ path: SHOT + '/v2318_new_trip_btns.png' });
   await p.evaluate(() => { const s = document.querySelector('#bgtf-tour'); s.value = 'TT2'; s.dispatchEvent(new Event('change')); }); await p.waitForTimeout(300);
   X = await p.evaluate(() => document.querySelector('.bgtrip-mktour').hidden);

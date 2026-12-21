@@ -195,7 +195,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
 
     // ============ Z ============
     const Z = await p.evaluate(() => ({ emoji: bgGameIcon('skins'), prefix: bgGameIconPrefix('nassau'), fbKeys: BG_GICON_KEYS.length, imgNoKey: bgGameIconImg('nope', 20, 'X'), errSwap: (() => { const d = document.createElement('div'); d.innerHTML = bgGameIconImg('skins', 20); const i = d.querySelector('img'); bgGameIconErr(i); return d.innerHTML; })() }));
-    ok(Z.emoji === '⛳' && Z.prefix === '🚩 ' && Z.fbKeys === 76, tag + ' Z1 bgGameIcon / bgGameIconPrefix still return the emoji for text callers; 76 icon keys', Z);
+    ok(Z.emoji === '⛳' && Z.prefix === '🚩 ' && Z.fbKeys >= 77, tag + ' Z1 bgGameIcon / bgGameIconPrefix still return the emoji for text callers; 77+ icon keys (v2333: max1Stroke)', Z);
     ok(Z.imgNoKey === 'X' && /bg-gicon-fb/.test(Z.errSwap) && /⛳/.test(Z.errSwap) && !/<img/.test(Z.errSwap), tag + ' Z2 no file -> the emoji; an image that fails to load swaps back to the emoji', Z);
     ok(errs.length === 0, tag + ' Z3 no page errors', errs);
     await ctx.close();

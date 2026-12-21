@@ -24,6 +24,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
   });
   ok(X.n === 22 && X.first === 'rats' && X.w >= 56, 'picker shows 22 avatars, the one matching the team name first, big enough to tap', X);
   await p.waitForTimeout(800); await p.screenshot({ path: SHOT + '/v2333_avatar_picker.png' });
+  if (!process.env.BG_URL) { console.log('  (file:// -- the canvas is tainted, so the tap-to-save step needs BG_URL=http://...; skipped)'); ok(!errs.length, 'no page errors', errs.slice(0, 4)); console.log((fails.length ? 'FAIL ' : 'PASS ') + (n - fails.length) + '/' + n); await b.close(); process.exit(fails.length ? 1 : 0); }
   await p.click('#t2-logo-panel .t2-av[data-k="rats"]'); await p.waitForTimeout(800);
   const S = await p.evaluate(() => { const l = window.__set && window.__set.logoA; return { has: !!l, ok: !!(l && _bgSafeLogoImg(l.img)), len: l && l.img ? l.img.length : 0, closed: !document.getElementById('t2-logo-panel'), html: l ? t2LogoHtml(l, 40).length : 0 }; });
   ok(S.has && S.ok && S.len < 24000 && S.closed && S.html > 0, 'tapping Team Rats saves it as the team logo (a safe, small picture) and closes', S);

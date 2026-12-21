@@ -97,7 +97,7 @@ const { chromium } = require('playwright'), path = require('path');
   ok(/breakdown/i.test(X.split('\n').slice(-1)[0]), 'breakdown line stays last', X.split('\n').slice(-1)[0]);
   // New trip form: How players pay you, filled from the profile
   await p.evaluate(() => bgTxEdit(null)); await p.waitForTimeout(400);
-  X = await p.evaluate(() => ({ v: (document.getElementById('bgtf-pay-venmo') || {}).value, c: (document.getElementById('bgtf-pay-cashapp') || {}).value, before: !!document.querySelector('#bgtf-pay + .bdg-sheet-btns') }));
+  X = await p.evaluate(() => ({ v: (document.getElementById('bgtf-pay-venmo') || {}).value, c: (document.getElementById('bgtf-pay-cashapp') || {}).value, before: !!document.querySelector('#bgtf-pay + .bgtf-tcard + .bdg-sheet-btns') }));
   ok(X.v === 'Tyler-O' && X.c === 'tylero' && X.before, 'New trip form: How players pay you, filled from the profile, above the buttons', X);
   await noSide('v2324 form fits');
   await p.evaluate(() => { const s = document.querySelector('#bgtf-pay'); if (s) s.scrollIntoView({ block: 'center' }); }); await p.screenshot({ path: SHOT + '/v2324_form.png', fullPage: false });

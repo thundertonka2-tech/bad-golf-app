@@ -11,7 +11,7 @@ const { chromium } = require('playwright'), path = require('path');
       const out = {};
       const bar = document.getElementById('home-rounds-filter'); bar.style.display = 'flex'; let e = bar; while (e && e !== document.body) { if (getComputedStyle(e).display === 'none') e.style.display = 'block'; e = e.parentElement; }
       const cs = [...bar.querySelectorAll('.bg-rt-chip')].map(c => c.getBoundingClientRect()); const br = bar.getBoundingClientRect();
-      out.chips = cs.map(r => Math.round(r.width)); out.left = Math.round(cs[0].left - br.left); out.right = Math.round(br.right - cs[3].right); out.oneRow = cs.every(r => Math.abs(r.top - cs[0].top) < 2);
+      out.chips = cs.map(r => Math.round(r.width)); out.left = Math.round(cs[0].left - br.left); out.right = Math.round(br.right - cs[cs.length - 1].right);   /* v2293: 3 chips (Live moved to the Live now tiles) */ out.oneRow = cs.every(r => Math.abs(r.top - cs[0].top) < 2);
       out.fit = [...bar.querySelectorAll('.bg-rt-chip')].every(c => c.scrollWidth <= c.clientWidth + 1);
       crFetchAll = async () => [1, 2, 3].map(i => ({ id: 'r' + i, type: 'remap', status: 'rejected', created_at: '2026-11-25', course_name: 'Some Really Long Course Name Golf And Country Club ' + i, requester_name: 'Apple Test Review (no delete)', note: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' }));
       crFetchEmails = async () => ({ r1: 'appreview@simplisticfishing.com', r2: 'appreview@simplisticfishing.com', r3: 'averyveryverylongemailaddress.name@simplisticfishing.com' });

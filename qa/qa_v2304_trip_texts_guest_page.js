@@ -44,9 +44,9 @@ const { chromium } = require('playwright'), path = require('path');
 
   // ---------- 1) New trip form: cost, deposit per player, live balance, no How to pay; picker speed ----------
   await p.evaluate(() => bgTxEdit(null)); await p.waitForTimeout(800);
-  const F = await p.evaluate(() => ({ how: !!document.querySelector('#bgtf-how'), cost: !!document.querySelector('#bgtf-cost'), lbl: Array.from(document.querySelectorAll('.bgtrip-form .bgtrip-lbl')).map(x => x.textContent.trim()), bal: (document.querySelector('#bgtf-bal') || {}).textContent }));
+  const F = await p.evaluate(() => ({ how: !!document.querySelector('#bgtf-how'), cost: !!document.querySelector('#bgtf-cost'), lbl: Array.from(document.querySelectorAll('.bgtrip-form .bgtrip-lbl, .bgtrip-form .bgtx-mtl')).map(x => x.textContent.trim()), bal: (document.querySelector('#bgtf-bal') || {}).textContent }));
   ok(!F.how && !F.lbl.includes('How to pay'), 'form: How to pay is gone', F);
-  ok(F.cost && F.lbl.includes('Cost per player ($)') && F.lbl.includes('Deposit per player ($)') && F.lbl.includes('Balance'), 'form: Cost per player + Deposit per player + Balance', F.lbl);
+  ok(F.cost && F.lbl.includes('Cost per player') && F.lbl.includes('Deposit') && F.lbl.includes('Balance') && F.lbl.includes('Balance due date'), 'form: Cost per player + Deposit + Balance (each beside its due date, v2333)', F.lbl);
   await p.fill('#bgtf-cost', '1200'); await p.fill('#bgtf-dep', '200');
   ok((await p.textContent('#bgtf-bal')).trim() === '$1,000', 'form: balance = 1200 - 200 live', await p.textContent('#bgtf-bal'));
   await p.fill('#bgtf-dep', '1500');
@@ -64,7 +64,7 @@ const { chromium } = require('playwright'), path = require('path');
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
   await p.click('#bgtx-ap-done'); await p.waitForTimeout(300);
   // Picker preserved the form values
-  ok((await p.inputValue('#bgtf-cost')) === '1200' && (await p.inputValue('#bgtf-dep')) === '200', 'form keeps cost + deposit after the picker', 0);
+  ok(/^1,?200(\.00)?$/.test(await p.inputValue('#bgtf-cost')) && /^200(\.00)?$/.test(await p.inputValue('#bgtf-dep')), 'form keeps cost + deposit after the picker', [await p.inputValue('#bgtf-cost'), await p.inputValue('#bgtf-dep')]);
 
   // ---------- 2) Trip view: estimate, deposit / balance rows, no How to pay, Text who owes button ----------
   await p.evaluate(() => { bgTxClose(); _authUser = { id: 'K' }; bgTxOpen('T1'); }); await p.waitForTimeout(400);
