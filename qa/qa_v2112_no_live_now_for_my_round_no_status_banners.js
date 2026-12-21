@@ -66,7 +66,7 @@ const { chromium } = require('playwright'), path = require('path');
       rows = [rows[0]]; await renderCrewLive(); const onlyMine = rd();
       // an old build's saved card that still holds my own round
       state._crewLiveFreshOnce = false; rows = []; const el = document.getElementById('crew-live'); const snapHtml = '<div class="crew-live-row" data-code="MINE01" data-mine="1"><button class="crew-join-btn">Join</button></div>'; let snapSeen = null;
-      const _l = _bgHomeSnapLoad; _bgHomeSnapLoad = (k) => k === 'live' ? snapHtml : _l(k); supa = { from: () => ({ select() { return this; }, not() { return this; }, order() { return this; }, limit() { snapSeen = rd(); return Promise.resolve({ data: [] }); } }) }; await renderCrewLive(); _bgHomeSnapLoad = _l;
+      const _l = _bgHomeSnapLoad; _bgHomeSnapLoad = (k) => k === 'live2' ? snapHtml : _l(k); supa = { from: () => ({ select() { return this; }, not() { return this; }, order() { return this; }, limit() { snapSeen = rd(); return Promise.resolve({ data: [] }); } }) }; await renderCrewLive(); _bgHomeSnapLoad = _l;
       return { both, onlyMine, snapSeen }; });
     ok(B.both.shown && B.both.rows.length === 1 && B.both.rows[0][0] === 'THEIR1' && /Spectate/.test(B.both.rows[0][2]), 'B1 ' + tag + ' Live now lists my friend\'s round (Spectate) and NOT the round I am in', B.both);
     ok(!B.onlyMine.shown && B.onlyMine.rows.length === 0, 'B2 ' + tag + ' when the only live round is my own, the Live now card is not shown at all', B.onlyMine);
