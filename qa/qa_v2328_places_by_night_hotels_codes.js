@@ -80,7 +80,7 @@ const { chromium } = require('playwright'), path = require('path');
   ok(!X.cost && !X.adj && /\$0/.test(X.tot || ''), 'hotel: no cost box, no adjustments, total from rooms', X);
   await p.fill('#bgts-name', 'Marriott'); await p.fill('#bgts-ci', '2027-03-06'); await p.dispatchEvent('#bgts-ci', 'change'); await p.waitForTimeout(250);
   await p.fill('#bgts-co', '2027-03-07'); await p.dispatchEvent('#bgts-co', 'change'); await p.waitForTimeout(250);
-  await p.click('.bgts-radd'); await p.waitForTimeout(200); await p.click('.bgts-rm[data-m="a"]'); await p.waitForTimeout(150); await p.click('.bgts-rm[data-m="d"]'); await p.waitForTimeout(150);
+  await p.click('.bgts-radd'); await p.waitForTimeout(200); await p.click('.bgts-rtog[data-m="a"]'); await p.waitForTimeout(150); await p.click('.bgts-rtog[data-m="d"]'); await p.waitForTimeout(150); await p.click('.bgtx-rs .bgts-rclose'); await p.waitForTimeout(150);
   await p.fill('.bgts-rrate[data-i="0"]', '250'); await p.dispatchEvent('.bgts-rrate[data-i="0"]', 'input'); await p.waitForTimeout(150);
   X = await p.evaluate(() => document.querySelector('#bgts-htot').textContent);
   ok(/\$250/.test(X), 'hotel total follows the room rate', X);

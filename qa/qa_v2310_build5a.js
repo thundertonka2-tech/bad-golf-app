@@ -67,12 +67,20 @@ const { chromium } = require('playwright'), path = require('path');
   // 2) stay editor: rooms as tiles, one room per player, floor plan uploads
   await p.evaluate(() => { (BG_TRIPS.stays.T1 || []).forEach(x => { x.rooms = null; }); bgTxStayEdit('T1', 'S1', 'plan'); }); await p.waitForTimeout(400);   // v2327: no old typed list here
   await p.click('.bgts-radd'); await p.waitForTimeout(150);
-  await p.click('.bgts-rm[data-m="a"]'); await p.click('.bgts-rm[data-m="b"]'); await p.waitForTimeout(100);
-  await p.click('.bgts-radd'); await p.waitForTimeout(150);
+  ok(!!(await p.$('.bgtx-rs .bgts-rtog')), 'v2331: + Add a room opens the slide-up Add sheet', 0);
+  await p.click('.bgts-rtog[data-m="a"]'); await p.waitForTimeout(100); await p.click('.bgts-rtog[data-m="b"]'); await p.waitForTimeout(100);
+  await p.click('.bgtx-rs .bgts-rclose'); await p.waitForTimeout(150);
+  ok(!(await p.$('.bgtx-rs')), 'v2331: Done closes the sheet', 0);
+  await p.click('.bgts-radd'); await p.waitForTimeout(150); await p.click('.bgtx-rs .bgts-rclose'); await p.waitForTimeout(150);
   await p.fill('.bgts-rname[data-i="1"]', 'Bunk room');
-  await p.click('.bgts-rm[data-m="b"]'); await p.waitForTimeout(100);
+  // v2331: tap a person -> Move to -> pick the room
+  await p.click('.bgtx-rcard .bgts-rmv[data-m="b"]'); await p.waitForTimeout(200);
+  ok((await p.$$('.bgtx-rs .bgts-rto')).length >= 3, 'v2331: tapping a person opens Move to with every room, a new room and Take out', (await p.$$('.bgtx-rs .bgts-rto')).length);
+  await p.screenshot({ path: SHOT + '/v2331_move_sheet.png' });
+  await p.click('.bgtx-rs .bgts-rto[data-i="1"]'); await p.waitForTimeout(200);
   X = await p.evaluate(() => JSON.parse(JSON.stringify(_bgTxS.rlist)));
   ok(X.length === 2 && X[0].members.join() === 'a' && X[1].members.join() === 'b' && X[1].name === 'Bunk room', 'one room per player, names kept', X);
+  await p.evaluate(() => document.querySelector('.bgtx-rlist').scrollIntoView({ block: 'start' })); await p.screenshot({ path: SHOT + '/v2331_rooms.png' });
   await p.setInputFiles('#bgts-fpfile', { name: 'plan.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFklEQVR42mP8z8DwnwEIGBkZGBgYAAAiBAP9W1Y2ZwAAAABJRU5ErkJggg==', 'base64') });
   await p.waitForTimeout(600);
   await p.screenshot({ path: SHOT + '/v2310_rooms.png' });

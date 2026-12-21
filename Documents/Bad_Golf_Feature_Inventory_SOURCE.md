@@ -540,6 +540,8 @@ Previously, simply saving settings on a 6+ player round could silently delete a 
 
 _See [Games](#games-35) for complete rules and options._
 
+**Watch how it works** — every game's options panel opens with a small **▶ Watch how it works** link: a 20-second video of that game, played in the app. The game options keep only the settings and real warnings; the explanation lives in the video, the Info tab and the collapsed **How does this work?** panels.
+
 **Main games (choose one or more — exact in-app labels):**
 - **🎯 Skins** *(free)* — low score wins the hole; ties carry or split; its own handicap allowance slider
 - **⛳ Nassau (with Huckle)** *(free)* — front 9 / back 9 / overall; 2–5 players per Nassau; Huckle press
@@ -1850,6 +1852,7 @@ The **Info** tab (More → 💡 Info) is the app's built-in **rulebook and help 
 - **Handicap rules** and **📊 How handicaps work** — basis, percentage, no strokes on par 3s, what gets stored, the math, tee selection per player, the weather adjustment and **"🏷️ The 'TEMP' badge"**.
 - **🏆 Tournaments** — *new in this edition.* Six tiles: **What a tournament is** (Team / Individual / Bracket play, the commissioner and the "Commissioner is a player" switch) · **Setting one up** (every wizard step in order, from Team names & logos to Review & start, and the automatic pairing for a 2-v-2) · **Tournament games vs. group games** (field formats and pools vs. each cart's own action, one format at a time, what settles when both are on) · **Inviting the field** (the send-invites prompt, Personal invites, the "Is this you?" card, the Times calendar) · **Playing a day** (▶ Start Day N, scorekeepers, the Event leaderboard tabs, Awards, Text final standings, where finished events file) · **Deleting one** (commissioner only; removes the event and every round it launched — scores, units, stats and badges — for everyone).
 - **🏅 Leagues** — seven tiles: what a league is (6–12 weeks, the two formats, playoff weeks are extra) · joining one · weeks and missing one (the daily 9 am reminder, auto-close, no excused week, subs) · scoring and handicaps · side games in a league (the seven pools) · **League fees and prize pools** (units, the held-back share) · running one (**+ Create a league**, the non-playing commissioner, ⚙️ Edit settings, 🛺 Configure carts, 🔁 Update players, 📨 Text everyone the link).
+- **How-to videos** — a list of short videos, one per game (Stroke play through Marks), plus the Nassau Huckle and Banker presses. Tap one to watch it right in the app. A game's explainer also has a **Watch how it works** link when it has a video.
 - **🧭 Good to know** — per-game participants, **🚶 A player leaves mid-round**, **🗑️ Deleting a round, tournament or league** (remove from my list vs. delete for everyone), and ending a round early.
 - **Documentation & legal** — links to this Player Guide PDF, the Admin Guide (admins only), the Privacy Policy and the Terms of Service. All four are served from **officialbadgolf.com** and open in a new page (on the phone, an in-app browser sheet with **Done**).
 
@@ -1857,7 +1860,7 @@ The **Info** tab (More → 💡 Info) is the app's built-in **rulebook and help 
 
 - **Support address: `support@officialbadgolf.com`.** This is the address on the About card's **Support** row and behind both in-app feedback links.
 - **The About card's copyright line reads "© 2026 Bad Golf".**
-- **The Terms of Service and the Privacy Policy name the party as "Kevin Wells, an individual doing business as Bad Golf."** Same wording on the public terms, privacy, support and delete-account pages, and in the ToS and Privacy PDFs.
+- **The Terms of Service and the Privacy Policy name the party as "KRWellsGolf LLC, doing business as Bad Golf."** Same wording on the public terms, privacy, support and delete-account pages, and in the ToS and Privacy PDFs.
 - **The company line is "Bad Golf, Better Times"**, on the splash, the sign-in screen, the public site, the footer and the share card.
 
 Games and side games carry the gold **PRO** pill here too. The handicap, tournament, league and help topics are never badged — they're not games.
@@ -2280,7 +2283,7 @@ Delete lives on the round's Games sheet.
 - The commissioner is assumed to have paid everything, so there is no "Who gets paid" question
 - **Create tourney** (bottom of the New trip form) — saves the trip and opens tourney setup with the trip's name, first date and number of days filled in. When the tourney is created, everyone on the trip is added to it and the two are linked. Back out of setup and the trip stays as it is
 - **Deposit per player** and its due date, then **Balance due** date — the form shows the **Balance** live (cost per player minus the deposit) and stops you if the deposit is more than the cost
-- Payment details (Venmo handle and so on) go in the text the commissioner sends — Bad Golf never handles the money
+- **How players pay you** — your Venmo, Cash App and PayPal names (enter them once; **Use for all my trips** is on to start and saves them to your profile). Players get **Pay with** buttons with the amount already filled in. Bad Golf never handles the money
 - Only the commissioner can delete a trip; deleting a tourney deletes its trip
 
 ### Linking a Trip and a Tourney
@@ -2298,10 +2301,11 @@ Made the trip first? Tie it to the tourney later — whoever runs both the trip 
 Open a trip to see:
 
 - **Your box** — **You still owe $X** (or **Paid in full** / **Owed back**), **Deposit $X** and **Balance $Y** rows (each shows **Paid ✓** or what's left and when it's due), a progress bar and **"I paid for something for the group"**; then **Your share** by category and **Your payments**. There is no "tell the commissioner" button — he logs the money when it comes in
-- **Paid for something for the group?** Everyone pays you back directly for their share of it (your own share is already covered); the rest of the trip is still paid to the commissioner. Your box shows **Who you pay** (the commissioner and anyone who fronted something) and an **Owed to you** card listing each person and amount with **Mark paid** once they pay you. **Who's paid** shows each person's *"Pays Zach $100 · Tyler $30"* line and *"Owed to him $X"*, plus a **Pay back directly** list. The texts and the guest page show the same split
+- **Paid for something for the group?** Everyone pays you back directly for their share of it (your own share is already covered); the rest of the trip is still paid to the commissioner. Right under **I paid for something for the group** is **How people pay you** (your pay app names). Your box shows **Who you pay** (the commissioner and anyone who fronted something, each with **Pay with Venmo / Cash App / PayPal** buttons that open the app with the amount filled in) and an **Owed to you** card: a grid of player tiles, A to Z, each with his bubble and what he owes you. Tap a tile for **what he owes you for** (each expense and his part), **what he's paid you**, a **He paid you** box (type less than the full amount for a part payment: *"Part paid — $X left"*), **Mark paid** and **Text him the breakdown** (with your pay links). **Who's paid** shows each person's *"Pays Zach $100 · Tyler $30"* line and *"Owed to him $X"*, plus a **Pay back directly** list. The texts and the guest page show the same split
 - **The hub** — trip total, **$X each** (or **Shares vary**), **Collected vs Still due** bar, **Paid in full / Partly paid / Not paid** counts, the next due date, **+ Add expense**, **Who's paid** and (for the commissioner, when anyone owes) **Text who owes**, a tile per category used, and the **Recent** expenses with **See all**
 - Amounts are typed like **65.00**; **Pick players** starts with nobody ticked
-- **Add expense** — big amount, what for, **16 categories** shown as illustrated icons (the same icons show on the hub tiles, expense rows, the summary bars and Your share) (Housing, Course fee, Tourney fee, Carts, Food, Drinks, Fuel, Car/rental, Air, Parking/tolls, Caddie, Tips, Trophies, Gifts, Range/balls, Misc — the commissioner can rename them or add his own), which day, **who paid**, and the split: **Everyone equal**, **Pick players**, **Custom amounts** or **By nights stayed** (once the trip has stays), with a live **"$X each"**. Add a **receipt photo**, mark it **Estimate**, or **Players pay this on their own** (tracked, not owed to anyone)
+- **Add expense** — big amount, what for, **16 categories** shown as illustrated icons (the same icons show on the hub tiles, expense rows, the summary bars and Your share) (Housing, Course fee, Tourney fee, Carts, Food, Drinks, Fuel, Car/rental, Air, Parking/tolls, Caddie, Tips, Trophies, Gifts, Range/balls, Misc — the commissioner can rename them or add his own), which day, **who paid**, and the split: **Everyone equal**, **Pick players**, **Custom amounts** or **By nights stayed** (once the trip has stays), with a live **"$X each"**. Add a **receipt photo**, mark it **Estimate**, or **Players pay this on their own** (tracked, not owed to anyone — it sits above **Who paid**, and when it's on, Who paid goes away)
+- **Delete expense** — added one by mistake? Open it and tap **Delete expense** (red, at the bottom). In the New trip / Edit trip form, each saved expense in **Trip cost** has an **✕**. A stay's cost can't be deleted on its own: tapping it opens the stay
 - Anyone on the trip can add expenses; whoever added one and the commissioner can edit or delete it
 - **Tourney entry** — on a tourney's trip, the tourney's **Tournament entry** shows up by itself as a *Tourney entry* expense (entry × the tourney's players, split among the players — trip-only extras don't pay it), tagged **From the tourney**. Change the entry on the tourney and the expense follows; turn the entry off and it goes away. It is added on top of the cost-per-player estimate
 - Money is whole cents; a leftover penny lands on the commissioner, never lost. Real dollars here are kept completely separate from units
@@ -2319,13 +2323,14 @@ Open a trip to see:
 - From the hub or Who's paid (commissioner and trip admins). Everyone who owes is ticked to start; untick anyone
 - **One text each** (each person sees only his own amount) or **Group text** (the whole list)
 - **Put in the text:** Name, Amount due, Due date (deposit and balance), Breakdown by category — plus **Add a note** for payment details. A preview shows exactly what goes out
+- **Pay links in the text** — each person's text carries *"Pay Zach C $100:"* with a Venmo, Cash App and PayPal link (amount filled in) for the commissioner and anyone who fronted something
 - Texts go from **your own phone's Messages**, one at a time: **Open Messages · 1 of 5**, send it, come back and the next one is ready (or **Skip**). Every message can be edited before it opens. Bad Golf collects no phone numbers — a saved number for a friend is filled in, otherwise pick him in Messages. On a computer it copies the text instead
 - Players with the app get *"See your breakdown in Bad Golf → Trips"*; a **guest** gets his own private link
 - No alerts or automatic reminders — only the texts you send
 
 ### Guest Page
 
-- A guest's text carries a link to a page on officialbadgolf.com that opens **without an account**: You still owe, Deposit / Balance with due dates, a bar, who to pay, **Your share** by category and **Your payments**. Nobody else's numbers are on it
+- A guest's text carries a link to a page on officialbadgolf.com that opens **without an account**: You still owe, Deposit / Balance with due dates, a bar, who to pay, **Your share** by category and **Your payments**. Nobody else's numbers are on it. A **Pay now** section has **Pay with** buttons with his amount filled in
 - **Get the free app**, then **Sign in to keep this trip** — his spot and every payment on it move to his new account
 - The commissioner can turn a guest's link off at any time
 
@@ -2333,25 +2338,35 @@ Open a trip to see:
 
 A trip opens on three tabs — **Expenses · Trip plan · Summary**. Once a trip is over it opens on its Summary and moves under **Past trips**. The Home Trips tile has **Expenses** and **Trip plan** buttons, and a tourney's Expenses tab has a **Trip plan** button (its **Trip** button opens the plan too).
 
-- **Where we're staying** — a tile per stay: name, dates and nights, **N stayed · $X each**, **Directions** (opens Maps), the **Door code** (only people on the trip can see it) and the room list
-- **Day cards** — Before the trip, Day 1, Day 2 … with everything in time order: the tourney's **tee times pull in by themselves** (course, number of groups, first tee, **your group's time and players**, *All tee times*), **Check in / Check out**, vans, and anything added — Travel, Tee time, Lodging, Food or Other, with a time, notes and a link
+- **Your stay tonight** — at the top of the plan: where you sleep tonight, your room and **your own door and gate code** (each player sees only the codes for places he is staying)
+- **Where we're staying** — a tile per stay with the app's illustrated icons: name, dates and nights, **N stayed · $X each** (or *Hotel*), **View listing** (opens the Airbnb / VRBO / hotel page), **Directions** (opens Maps), codes, and **room tiles** with who is in each room as player bubbles
+- **Day cards** — Before the trip, Day 1, Day 2 … with everything in time order, each line with its icon: the tourney's **tee times pull in by themselves** (course, number of groups, first tee, **your group's time and players**, *All tee times*), **Check in / Check out**, vans, and anything added — Travel, Tee time, Lodging, Food or Other, with a time, notes and a link
 - Anyone on the trip can **+ Add to the plan**; whoever added an item and the trip's admins can change or delete it
-- **Vehicles & riders** — set the trip's vehicles once: **How many vehicles?**, then each one's name, **Van (8) / Car (4) / Bus (12)**, seats and driver. Then the **Rides** board for each day: **Auto-fill by tee time** (groups stay together when they fit), tap a rider to move him, a seats-used pill on every vehicle, the time it **leaves for the course** (first tee − 1 h to start) and one **Ride back** time. Other days start from the same vehicles
-- **Rides for every outing** — tabs for **Golf / Dinner / Night out / Airport**. Dinner starts from that day's golf riders and has a venue and address; Night out starts empty; Airport builds **Pickups** (landings within an hour share a pickup 20 minutes after the last one lands) and **Drop-offs** (2 hours before the first flight) from the flights. A ride back defaults to 6 hours after it leaves until you change it
+- **Vehicles** — set the trip's vehicles once: **How many vehicles?**, then each one's name, **Van (8) / Car (4) / Bus (12)**, seats and its **driver** (tap the driver bubble, **Change** or **Pick a driver**). Each vehicle has an **✕** to remove it (its saved rides go with it; the last vehicle can't be removed). The screen keeps its place as you tap
+- **Rides** — a board per day: **Auto-fill by tee time** (groups stay together when they fit), a seats-used pill on every vehicle, the time it **leaves for the course** (first tee − 1 h to start) and one **Ride back** time. Tap a vehicle to edit it: pick the vehicle from the **dropdown of the trip's vehicles**, one highlighted **driver** with a **Change driver** button, **Groups in this van** shows only the groups riding in it (**+ Add a group** for more — picking a group fills in exactly those riders), and **Deselect all** clears the riders
+- **Changing a driver** — admins tap a van's driver line (**Change**) and pick anyone on the trip, or **No driver**. It changes that van's driver for the whole trip; if the new driver was riding, he leaves the rider lists and the old driver takes his seat. A driver is never counted as a rider too
+- **Rides for every outing** — tabs for **Golf / Breakfast / Dinner / Night out / Airport / Other**. Breakfast, Dinner and Other have a **Where** box (venue) and start from that day's golf riders; Night out starts empty; Airport builds **Pickups** (landings within an hour share a pickup 20 minutes after the last one lands) and **Drop-offs** (2 hours before the first flight) from the flights. A ride back defaults to 6 hours after it leaves until you change it
 - **Flights** — Arriving / Leaving, airline, flight number and everyone on it as bubbles; the plan reads *"Arriving · American 1234 · Lands 3:10 PM"* with a **Track flight** button. Your own ride is highlighted on the day card; tee times list in tee-time order with player bubbles
+- Player bubbles everywhere on a trip are in **A to Z** order
 - The old tourney **Trip** sheet (where you're staying, rooms, itinerary, notes) moves into the plan by itself the first time
 
 ### Lodging
 
-- Commissioner and trip admins: **+ Add a stay** — where, address, check in / check out, **cost of the stay**, **who paid** (the commissioner to start), door code and rooms. A trip can have several stays
-- **Everyone stays every night** is on to start, so nothing has to be set per person. Turn it off and each night lists everyone — tap anyone who wasn't there that night
-- **Room adjustments** — e.g. *Tyler · King room +$200*: he pays $200 more and everyone else who stayed pays that much less, so the total stays the same (a minus amount works the other way)
-- The stay's cost becomes a **Housing** expense split by nights stayed (tagged **Lodging**; tapping it opens the stay). The **Lodging** screen shows every stay and a **Housing per player** table (nights and dollars)
+Commissioner and trip admins: **+ Add a stay**. A trip can have **any mix of stays** — one house for everyone one night, two condos another, hotel rooms the last night. Each stay is split only among the people staying there that night.
+
+- **What kind of place?** — **House or condo**, **Hotel rooms** or **Book your own**
+- **Every stay:** name, address, **listing link** (Airbnb, VRBO or hotel page), check in / check out
+- **House or condo** — **cost of the stay**, **door code** and **gate code** (only the people staying there see them), room tiles and an optional floor plan. **Everyone stays every night** is on to start; turn it off and each night lists everyone as bubbles — tap anyone who wasn't there that night (he greys out in place). Someone already placed at another stay that night shows as *staying elsewhere*; putting him here moves him (the line under the nights says who moves from where)
+- **Anyone pay more or less?** — e.g. the king room costing $200 more. Tap **+ Add someone**: **1 Who?** (tap his bubble), **2 What for?** (*King room*), **3 How much?** — **Pays more** or **Pays less** and the amount — then **Add charge**. He pays that much more (or less) and everyone else who stayed evens it out, so the total stays the same. Each charge shows as a tile with an ✕
+- **Hotel rooms** — **How many rooms?** (− / +), a **Standard rate a night** that fills every room (change any one room's rate), and **who is in each room** as bubbles. Each room's rate is split by its own roommates for the nights they're there; the total comes from the rooms. No door or gate code
+- **Rooms** — one card per room with its name, how many are in it and an **+ Add** button (opens everyone on the trip; tap to put him in or take him out). **Not in a room yet** lists anyone without a room. **Tap a person** to move him: a sheet slides up with **Move to** every room (and how many are in it), **A new room** or **Take out of the room**. One room per person, so moving him takes him out of the old one
+- **Book your own** — just the recommendation: name, address, link, dates and a **Note** (group rate, booking code, who to call). Nothing is added to the trip cost
+- The stay's cost becomes a **Housing** expense split by nights stayed (tagged **Lodging**; tapping it opens the stay). The **Lodging** screen shows every stay and a **Housing per player** table (nights and dollars). Who paid is tracked on **Who's paid**, not on the stay
 
 ### Trip Summary
 
-- **Total / Collected / Open**, a bar per category, and every player's **share, paid and status**
-- **Text it** (the whole summary in a text from your phone), **Save picture** (a branded picture to share) and **Print / PDF**
+- **Total** in its own tile, **Collected / Open** side by side, a bar per category, and every player's **share, paid and status** (A to Z). **Paid** counts what a player paid the commissioner plus what he fronted for the group; a player who fronted more than his share shows *"· gets back $X"*
+- Buttons in a 2 × 2 grid: **Text it** (the whole summary in a text from your phone), **Save picture** (a branded picture that opens on any phone or computer), **Print / PDF** (a branded page with the Bad Golf logo, stat tiles, category bars and a player table in the app's colors) and **Event book (PDF)** on a tourney trip
 - **Copy this trip for next year** (commissioner / admins) — the people, stays, categories and plan come along **52 weeks later on the same weekdays** as a plain trip; nothing paid, no stay prices and no door codes are copied
 
 
@@ -2372,7 +2387,7 @@ A trip opens on three tabs — **Expenses · Trip plan · Summary**. Once a trip
 
 ### Team Cup — Score, Results & Schedule
 
-- **Cup standings are tiles**: each team's logo, name and big total, with a **Day 1 / Day 2 …** tile under it showing that team's points that day (the day's winner is highlighted). Tap a day for every group's **game tiles**
+- **Cup standings are tiles**: with two teams it reads head to head — Team A's logo and name on the left, the score (*19 – 22*) in the middle, Team B on the right; each team's logo, name and big total, with a **Day 1 / Day 2 …** tile under it showing that team's points that day (the day's winner is highlighted). Tap a day for every group's **game tiles**
 - **Game tiles** — one per match: both sides' player bubbles, the result (**won 3&2**, **1 up**, **Halved · ½ pt each**, Live *"Team Coach 2 up thru 12"*) and the point. Tap it for the **team scorecard**: the result banner, a nine-hole tile grid with each side's team row, every player's net row and the running **Up** row, and player tiles that open each full card. Works for scramble, four-ball, singles, 2v2 Quota, 2v2 Vegas, 2v2 Team 11's and 2v2 Stableford
 - **Match type** for each day of a Two-teams event (Four-ball, Foursomes, Singles, Ryder Cup mix, Scramble, 2v2 Quota, 2v2 Vegas, 2v2 Team 11's, 2v2 Stableford) — then **Matches**: tap players into match tiles, **Auto-pair by handicap** or **Shuffle**; **Done** builds the groups and keeps their tee times. Configure Day's game list leaves Ryder Cup off on these events because the Match type covers it
 - **Teams, names & logos** — each team's roster as bubble tiles with HCPs and a *"12 players · HCP 144 · avg 12"* line; tap a player to move him; **Balance by handicap** / **Random teams**. The Carts screen just shows *"Team A 12 · Team B 12 · Edit teams ›"*
@@ -2590,6 +2605,9 @@ Every tournament has a shared **📸 Photos** album (leagues too — see Leagues
 - On a quick-setup event the page link opens after your first **💾 Save**, like the join link.
 - **Right on the event card:** every event card shows **Event web page · No app needed** with two buttons — **Open** (opens the page in your browser) and **Share**. A commissioner whose event has no page yet gets **Make the web link** there instead. Players only see it once a link exists.
 - **🧳 Trip** also has a **🌐 Event page** button, so the trip and the event page are one tap apart.
+- **Tap any player on the leaderboard** to see **all his scorecards**, Day 1 first: his bubble, totals (days, gross, net, to par), a tile per day with the course, and the front and back nine hole by hole (birdie circle, eagle double circle, bogey square, double-or-worse red square, a dot on each stroke hole). The in-app **Event Leaderboard** does the same.
+- **Prize pools** — Skins, Quota and Stableford pools show which day they're for (*Day 2 · Cedar Ridge*), and each skins winner has chips under his name for the holes he won (*Day 2 · H7*).
+- **Group games** — one tile per day and group: each game with its icon and terms, and the players as bubbles.
 
 ### 🤝 Sponsors
 
