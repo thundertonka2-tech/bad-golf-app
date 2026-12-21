@@ -61,7 +61,9 @@ const { chromium } = require('playwright'), path = require('path');
   await p.locator('.bgfl-v').nth(1).locator('.bgfl-t[data-t="car"]').click();
   X = await p.evaluate(() => _bgTxFl.list.map(v => [v.name, v.type, v.seats]));
   ok(X.length === 2 && X[1][1] === 'car' && X[1][2] === 4 && X[1][0] === 'Car 2', 'second vehicle as a car: 4 seats, named Car 2', X);
-  await p.locator('.bgfl-v').nth(0).locator('.bgfl-drv').selectOption('a'); await p.waitForTimeout(150);
+  // v2321: the driver is picked from player bubbles, not a dropdown
+  await p.locator('.bgfl-v').nth(0).locator('.bgdp-cur').click(); await p.waitForTimeout(200);
+  await p.click('#bgrd-drvpick .bgdp-p[data-m="a"]'); await p.waitForTimeout(200);
   await p.screenshot({ path: SHOT + '/v2311_fleet.png' });
   await p.click('.bgfl-save'); await p.waitForTimeout(700);
   X = await p.evaluate(() => ({ trip: window.__db.trips.find(t => t.id === 'T1').vehicles, rides: !!document.querySelector('.bgtx-rides'), tiles: document.querySelectorAll('.bgrd-v:not(.bgrd-left)').length, ppl: Array.from(document.querySelectorAll('.bgrd-v')).map(v => Array.from(v.querySelectorAll('.bgrd-p')).map(s => s.lastElementChild.textContent)) }));
