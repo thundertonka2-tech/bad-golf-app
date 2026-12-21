@@ -54,7 +54,7 @@ const { chromium } = require('playwright'), path = require('path');
   await p.evaluate(() => bgTxOpen('T1', 'plan')); await p.waitForTimeout(500);
   let X = await p.evaluate(() => ({ rides: !!document.querySelector('.bgtx-rides'), addcar: !!document.querySelector('.bgtx-addcar') }));
   ok(X.rides && !X.addcar, 'plan: Vehicles & riders button (no loose + Van or car)', X);
-  await p.click('.bgtx-rides'); await p.waitForTimeout(500);
+  await p.click('button.bgtx-rides'); await p.waitForTimeout(500);
   X = await p.evaluate(() => ({ fleet: !!document.querySelector('.bgtx-fleet'), n: document.querySelectorAll('.bgfl-v').length, q: (document.querySelector('.bgfl-count') || {}).innerText }));
   ok(X.fleet && X.n === 1 && /How many vehicles/.test(X.q), 'no vehicles yet -> starts with how many vehicles', X);
   await p.click('.bgfl-plus'); await p.waitForTimeout(150);

@@ -33,7 +33,7 @@ const L = require('./qa_v2260_lib.js'); const path = require('path');
     const pay0 = await t2ComputeCombinedPayouts(T); const snap = JSON.stringify(pay0.rows);
     state.game = E.rows[0].data; const g = state.game; state.viewOnlyMode = false; _t2BoardFilterScope[g.code] = 'total'; switchTab('board'); try { renderBoard(); } catch (e) {} await wait(2600);
     const cards = (root) => [...root.querySelectorAll('.bg-bd-card')].map(c => ({ nm: N(c.querySelector('.bg-bd-nm').textContent), tot: num(c.querySelector('.bg-bd-tot b').textContent),
-      lines: [...c.querySelectorAll('.bg-bd-ln')].map(l => ({ label: N(l.querySelector('span').childNodes[0].textContent), live: !!l.querySelector('.bg-bd-live'), raw: N(l.querySelector('span').textContent), pill: N(l.querySelector('b').textContent), cls: l.querySelector('b').className })) }));
+      lines: [...c.querySelectorAll('.bg-bd-ln')].map(l => ({ label: N([...l.querySelector('span').childNodes].filter(x => !(x.classList && (x.classList.contains('bg-bd-gi') || x.classList.contains('bg-bd-live')))).map(x => x.textContent).slice(0, 1).join('')), live: !!l.querySelector('.bg-bd-live'), raw: N(l.querySelector('span').textContent), pill: N(l.querySelector('b').textContent), cls: l.querySelector('b').className })) }));
     const out = { board: cards(document.getElementById('money-breakdown')) };
     const el = document.getElementById('summary-content'), md = document.getElementById('summary-modal'); el.innerHTML = buildRoundSummary(g); bgSumTiles(g); bgSumGamesPaint(g); md.classList.add('show'); await fillSummaryPayoutBoard(g); await wait(1500);
     out.summary = cards(md); md.classList.remove('show');

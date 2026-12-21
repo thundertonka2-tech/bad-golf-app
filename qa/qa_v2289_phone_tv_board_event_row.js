@@ -14,15 +14,15 @@ const L = require('./qa_v2263_tourney_lib.js'); const path = require('path');
       await bgTvOpen({ t: { id: 'ev', name: 'Kerbo', settings: {} }, tid: 'ev' }); await new Promise(r => setTimeout(r, 900)); try { clearInterval(_bgTv.timer); clearInterval(_bgTv.scroll); } catch (e) {} });
     const r = await o.p.evaluate(() => { const el = document.getElementById('bgtv'); const R = e => e.getBoundingClientRect(); const pools = [...el.querySelectorAll('.bgtv-pool')]; const lines = e => Math.round(R(e).height / parseFloat(getComputedStyle(e).lineHeight));
       const ev = el.querySelector('.bgtv-ev');
-      return { n: pools.length, w: pools.map(p => Math.round(R(p).width)), left: pools.map(p => Math.round(R(p).left)), skin: lines(pools[0].querySelector('.wn')), hs: pools.map(p => Math.round(R(p).height)), clipped: pools.filter(p => p.querySelector('.t').scrollWidth > p.querySelector('.t').clientWidth + 1).length,
-        over: el.scrollWidth - el.clientWidth, evCut: ev.scrollWidth > ev.clientWidth + 1, rows: el.querySelectorAll('.bgtv-row').length, nameCut: [...el.querySelectorAll('.bgtv-row .n')].filter(x => x.textContent && x.scrollWidth > x.clientWidth + 1).length, close: R(el.querySelector('#bgtv-x')).height, scrolls: getComputedStyle(el).overflowY }; });
+      return { n: pools.length, w: pools.map(p => Math.round(R(p).width)), left: pools.map(p => Math.round(R(p).left)), skin: pools.length ? pools[0].querySelectorAll('.ln').length : 0, hs: pools.map(p => Math.round(R(p).height)), clipped: pools.filter(p => p.querySelector('.t').scrollWidth > p.querySelector('.t').clientWidth + 1).length,
+        over: el.scrollWidth - el.clientWidth, evCut: ev.scrollWidth > ev.clientWidth + 1, rows: el.querySelectorAll('.bgtv-row').length, nameCut: [...el.querySelectorAll('.bgtv-row .n')].filter(x => x.textContent && x.scrollWidth > x.clientWidth + 1).length, close: R(el.querySelector('#bgtv-x')).height, scrolls: getComputedStyle(el.querySelector('.bgtv-body') || el).overflowY }; });
     if (SHOT) await o.p.screenshot({ path: path.join(SHOT, 'tv_' + W + '.png') });
     if (W < 1000) {
       T.ok(r.n === 4 && new Set(r.left).size === 1 && r.w.every(w => w >= W - 30), tag + ' one pool per line, full width', r);
-      T.ok(r.skin <= 4 && r.hs.every(h => h < 170), tag + ' names wrap between words, short cards', r);
+      T.ok(r.skin === 5, tag + ' each skins winner on his own line', r);
       T.ok(!r.clipped && !r.evCut && r.over <= 0, tag + ' titles and the event name are not cut, nothing sideways', r);
       T.ok(r.scrolls === 'auto' && r.close >= 44, tag + ' the board scrolls and Close is always there', r);
-    } else T.ok(new Set(r.left).size === 4 && r.over <= 0, tag + ' a TV keeps its row of cards', r);
+    } else T.ok(r.n >= 1 && r.over <= 0, tag + ' a TV shows the pools in the side window', r);
     T.ok(W > 1000 || !r.nameCut, tag + ' player names are not cut', r); T.ok(r.rows >= 5, tag + ' the field is listed', r.rows);
     if (W > 1000) { const p = await o.p.evaluate(() => { const rows = Array.from({ length: 16 }, (_, i) => ({ name: 'P' + i, toPar: i === 8 ? 7 : i, gross: 70 + i, holesToday: 18, holesTotal: 18, thru: 'F' })); const s = _bgTvSort(rows); const d = document.createElement('div'); d.innerHTML = _bgTvTable(s.slice(8), '', false, s); return [...d.querySelectorAll('.bgtv-row .p')].map(x => x.textContent); });
       T.ok(p[0] === 'T8' && p[1] === '10' && p[7] === '16', 'second table carries the places on', p); }
