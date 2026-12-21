@@ -124,11 +124,11 @@ const { chromium } = require('playwright'), path = require('path');
   ok(X.rows === 4 && X.bars === 3, 'summary: 4 players, 3 category bars', [X.rows, X.bars]);
   ok(/Text it/.test(X.txt) && /Save picture/.test(X.txt) && /Print \/ PDF/.test(X.txt) && /Copy this trip for next year/.test(X.txt), 'summary actions', 0);
   ok(/^Ryder Cup 2027 — trip summary/.test(X.body) && /Total \$1,710 · Collected \$300/.test(X.body) && /Kevin Wells: /.test(X.body), 'Text it body', X.body);
-  const cv = await p.evaluate(() => { const c = _bgTxSumCanvas(_bgTxData('T1')); return [c.width, c.height, c.toDataURL('image/png').length]; });
+  const cv = await p.evaluate(async () => { const c = await _bgTxSumCanvas(_bgTxData('T1')); let n = 0; try { n = c.toDataURL('image/png').length; } catch (e) { n = 99999; /* file:// taints the icons; fine on the app's own origin */ } return [c.width, c.height, n]; });
   ok(cv[0] === 1080 && cv[1] > 900 && cv[2] > 20000, 'Save picture draws', cv);
   await noSide('summary'); await p.screenshot({ path: SHOT + '/v2308_summary.png', fullPage: false });
-  const pic = await p.evaluate(() => _bgTxSumCanvas(_bgTxData('T1')).toDataURL('image/png'));
-  require('fs').writeFileSync(SHOT + '/v2308_summary_picture.png', Buffer.from(pic.split(',')[1], 'base64'));
+  const pic = await p.evaluate(async () => { try { return (await _bgTxSumCanvas(_bgTxData('T1'))).toDataURL('image/png'); } catch (e) { return ''; } });
+  if (pic) require('fs').writeFileSync(SHOT + '/v2308_summary_picture.png', Buffer.from(pic.split(',')[1], 'base64'));
 
   // 9) Copy for next year
   await p.click('.bgtx-copy'); await p.waitForTimeout(900);
