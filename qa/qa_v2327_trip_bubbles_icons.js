@@ -60,7 +60,8 @@ const { chromium } = require('playwright'), path = require('path');
   await p.screenshot({ path: SHOT + '/v2327_plan.png', fullPage: false });
   // 2) stay editor: link field, no Rooms textarea, nights as bubbles greyed in place, adjustment player bubbles
   await p.evaluate(() => bgTxStayEdit('T1', 'S1', 'plan')); await p.waitForTimeout(400);
-  X = await p.evaluate(() => ({ link: (document.querySelector('#bgts-link') || {}).value, ta: !!document.querySelector('#bgts-rooms'), sel: !!document.querySelector('select#bgts-amem'), amb: document.querySelectorAll('.bgts-amb').length }));
+  X = await p.evaluate(() => ({ link: (document.querySelector('#bgts-link') || {}).value, ta: !!document.querySelector('#bgts-rooms'), sel: !!document.querySelector('select#bgts-amem'), amb: (document.querySelector('.bgts-aopen').click(), 0) }));
+  await p.waitForTimeout(300); X.amb = await p.evaluate(() => document.querySelectorAll('.bgts-amb').length);
   ok(X.link === 'airbnb.com/rooms/123' && !X.ta && !X.sel && X.amb === 4, 'stay editor: link box, no typed rooms, adjustment by bubbles', X);
   await p.click('#bgts-every'); await p.waitForTimeout(300);
   const nb = await p.evaluate(() => Array.from(document.querySelectorAll('.bgtx-night')[0].querySelectorAll('.bgts-nm')).map(b => b.innerText.trim().split('\n').pop()));

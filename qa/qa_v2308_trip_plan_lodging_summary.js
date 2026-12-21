@@ -82,10 +82,14 @@ const { chromium } = require('playwright'), path = require('path');
   await p.click('#bgts-every'); await p.waitForTimeout(300);
   ok(await p.evaluate(() => document.querySelectorAll('.bgtx-night').length) === 3, 'switch off: one row per night', 0);
   await p.click('.bgts-nm[data-n="2027-03-06"][data-m="d"]'); await p.waitForTimeout(200);
-  await p.click('.bgts-amb[data-m="b"]'); await p.waitForTimeout(200); await p.fill('#bgts-albl', 'Couch'); await p.fill('#bgts-aamt', '-50'); await p.click('.bgts-aadd'); await p.waitForTimeout(200);
+  ok(!(await p.$('.bgts-amb')) && !!(await p.$('.bgts-aopen')), 'v2330: no player list until + Add an extra charge', 0);
+  await p.click('.bgts-aopen'); await p.waitForTimeout(250);
+  ok((await p.$$('.bgtx-xc-num')).length === 3, 'v2330: three numbered steps (Who / What for / How much)', 0);
+  await p.click('.bgts-amb[data-m="b"]'); await p.waitForTimeout(200); await p.fill('#bgts-albl', 'Couch'); await p.evaluate(() => document.querySelector('.bgtx-xc').scrollIntoView({ block: 'start' })); await p.screenshot({ path: SHOT + '/v2330_extra_open.png' }); await p.click('.bgts-adir[data-d="less"]'); await p.waitForTimeout(200); await p.fill('#bgts-aamt', '50'); await p.click('.bgts-aadd'); await p.waitForTimeout(200);
+  { const rows = await p.$$eval('.bgtx-xc-row', r => r.map(x => x.textContent)); ok(rows.some(t => /Couch/.test(t) && /\u2212\$50/.test(t)) && !(await p.$('.bgts-amb')), 'v2330: the charge shows as a tile and the box closes', rows); }
   const live = await p.textContent('#bgts-live');
   ok(/4 stayed · from/.test(live), 'live line updates', live);
-  await noSide('stay editor'); await p.screenshot({ path: SHOT + '/v2308_stay.png', fullPage: false });
+  await noSide('stay editor'); await p.evaluate(() => document.querySelector('.bgtx-xc').scrollIntoView({ block: 'start' })); await p.screenshot({ path: SHOT + '/v2308_stay.png', fullPage: false });
   await p.click('.bgts-save'); await p.waitForTimeout(700);
   X = await p.evaluate(() => ({ st: __db.trip_stays[0], ex: __db.trip_expenses.find(e => e.id === 'eS') }));
   const sum = o => Object.values(o).reduce((a, x) => a + x, 0);
