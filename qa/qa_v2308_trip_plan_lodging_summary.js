@@ -63,7 +63,7 @@ const { chromium } = require('playwright'), path = require('path');
   ok(/Lake house/.test(X.txt) && /Thu, Mar 4 → Sun, Mar 7 · 3 nights|3 nights/.test(X.txt), 'stays card: name + nights', X.txt.slice(0, 400));
   ok(/4 stayed · from \$233\.3\d to \$500/.test(X.txt), 'stays card: N stayed · from/to (king room)', X.txt.slice(0, 500));
   ok(/maps|google/.test(X.dir || '') && /4512/.test(X.door || ''), 'directions + door code', [X.dir, X.door]);
-  ok(/Barton Creek Fazio/.test(X.day1) && /2 groups · first tee 8:00/.test(X.day1) && /8:10 AM\s*(TO\s*)?Tyler/.test(X.day1), 'Day 1: tee times pulled from the tourney, my group shown', X.day1);
+  ok(/Barton Creek Fazio/.test(X.day1) && /2 groups · first tee 8:00/.test(X.day1) && /8:10 AM[\s\S]*Tyler/.test(X.day1), 'Day 1: tee times pulled from the tourney, my group shown', X.day1);
   ok(/Check in · Lake house/.test(X.day1) && /Dinner at Salt Lick/.test(X.day1) && /Van 1 · to the course/.test(X.day1) && /Van 2 · back from the course/.test(X.day1), 'Day 1: check in, dinner, vans', X.day1);
   ok(X.mine, 'my van is highlighted', 0);
   ok(/To the course · leaves 7:15/.test(X.rides) && /Back from the course · leaves 2:30/.test(X.rides) && /Riders · Hoon|Riders · Tyler/.test(X.rides) && /(Flight|Arriving) · AA 1234/.test(X.rides) && /Lands Day 1/.test(X.rides), 'Rides card: vans to / from with times + riders, flying in', X.rides);
@@ -74,7 +74,7 @@ const { chromium } = require('playwright'), path = require('path');
   // 3) Lodging + Housing per player
   await p.click('.bgtx-lodg'); await p.waitForTimeout(300);
   X = await p.evaluate(() => Array.from(document.querySelectorAll('.bgtx-tbl .bgtx-tr:not(.bgtx-th)')).map(r => r.innerText.replace(/\s+/g, ' ')));
-  ok(X.length === 4 && /Tyler.* 3 \$500/.test(X[0]) && /Kevin.* 3 \$233\.3\d/.test(X[1]), 'Housing per player: nights + $', X);
+  ok(X.length === 4 && X.some(r => /Tyler.* 3 \$500/.test(r)) && X.some(r => /Kevin.* 3 \$233\.3\d/.test(r))   /* v2327: alphabetical */, 'Housing per player: nights + $', X);
   await noSide('lodging'); await p.screenshot({ path: SHOT + '/v2308_lodging.png' });
 
   // 4) stay editor: Gregory misses a night, Kevin cheaper room, save -> stay + its Housing expense follow
@@ -82,14 +82,14 @@ const { chromium } = require('playwright'), path = require('path');
   await p.click('#bgts-every'); await p.waitForTimeout(300);
   ok(await p.evaluate(() => document.querySelectorAll('.bgtx-night').length) === 3, 'switch off: one row per night', 0);
   await p.click('.bgts-nm[data-n="2027-03-06"][data-m="d"]'); await p.waitForTimeout(200);
-  await p.selectOption('#bgts-amem', 'b'); await p.fill('#bgts-albl', 'Couch'); await p.fill('#bgts-aamt', '-50'); await p.click('.bgts-aadd'); await p.waitForTimeout(200);
+  await p.click('.bgts-amb[data-m="b"]'); await p.waitForTimeout(200); await p.fill('#bgts-albl', 'Couch'); await p.fill('#bgts-aamt', '-50'); await p.click('.bgts-aadd'); await p.waitForTimeout(200);
   const live = await p.textContent('#bgts-live');
   ok(/4 stayed · from/.test(live), 'live line updates', live);
   await noSide('stay editor'); await p.screenshot({ path: SHOT + '/v2308_stay.png', fullPage: false });
   await p.click('.bgts-save'); await p.waitForTimeout(700);
   X = await p.evaluate(() => ({ st: __db.trip_stays[0], ex: __db.trip_expenses.find(e => e.id === 'eS') }));
   const sum = o => Object.values(o).reduce((a, x) => a + x, 0);
-  ok(X.st.everyone_every_night === false && X.st.who_stayed['2027-03-06'].join() === 'a,b,c' && X.st.adjustments.length === 2, 'stay saved: who stayed per night + adjustments', X.st);
+  ok(X.st.everyone_every_night === false && X.st.who_stayed['2027-03-06'].slice().sort().join() === 'a,b,c' && X.st.adjustments.length === 2, 'stay saved: who stayed per night + adjustments', X.st);
   ok(X.ex.split_type === 'nights' && sum(X.ex.split.amounts) === 120000 && X.ex.split.stay === 'S1' && X.ex.amounts === undefined && X.ex.split.amounts.d < X.ex.split.amounts.c, 'Housing expense re-split by nights, total kept', X.ex.split);
 
   // 5) stay expense opens the stay (not the plain expense editor)

@@ -52,6 +52,7 @@ const { chromium } = require('playwright'), path = require('path');
   // 1) van editor: the day's groups as tiles; tapping one fills the riders; nickname saves
   await p.evaluate(() => bgTxOpen('T1', 'plan')); await p.waitForTimeout(400);
   await p.evaluate(() => { const it = window.__db.trip_plan_items.find(x => x.id === 'v1'); bgTxItemEdit('T1', it); }); await p.waitForTimeout(600);
+  if (await p.$('.bgti-grpadd')) { await p.click('.bgti-grpadd'); await p.waitForTimeout(300); }   // v2327: other groups behind Add a group
   let X = await p.evaluate(() => ({ g: Array.from(document.querySelectorAll('.bgti-grp')).map(b => b.innerText.replace(/\s+/g, ' ')), dn: !!document.querySelector('#bgti-dname') }));
   ok(X.g.length >= 1 && !X.dn, 'van editor shows the day groups (v2311: no nickname box)', X);
   await p.screenshot({ path: SHOT + '/v2310_van.png' });
@@ -64,7 +65,7 @@ const { chromium } = require('playwright'), path = require('path');
   X = await p.evaluate(() => document.querySelector('.bgtrip-sheet').innerText);
   ok(/Group 1/.test(X), 'plan list shows the group', X.slice(0, 1200));
   // 2) stay editor: rooms as tiles, one room per player, floor plan uploads
-  await p.evaluate(() => bgTxStayEdit('T1', 'S1', 'plan')); await p.waitForTimeout(400);
+  await p.evaluate(() => { (BG_TRIPS.stays.T1 || []).forEach(x => { x.rooms = null; }); bgTxStayEdit('T1', 'S1', 'plan'); }); await p.waitForTimeout(400);   // v2327: no old typed list here
   await p.click('.bgts-radd'); await p.waitForTimeout(150);
   await p.click('.bgts-rm[data-m="a"]'); await p.click('.bgts-rm[data-m="b"]'); await p.waitForTimeout(100);
   await p.click('.bgts-radd'); await p.waitForTimeout(150);
