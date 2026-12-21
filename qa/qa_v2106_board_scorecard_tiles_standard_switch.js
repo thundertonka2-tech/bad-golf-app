@@ -34,7 +34,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(S.tiles && !S.table && S.n === 4 && S.rowH.every(h => h >= 56) && parseFloat(S.radius) >= 10, 'A1 ' + tag + ' the leaderboard\'s Scorecard opens on a tile per player; the wide table is hidden', S);
     ok(S.sw === 'Standard' && S.swH >= 44 && /^Scorecard/.test(S.h2), 'A2 ' + tag + ' a "Standard" button sits on the Scorecard title', { sw: S.sw, h: S.swH, h2: S.h2 });
     ok(S.open.join() === 'T' && /Tyler/.test(S.txt), 'A3 ' + tag + ' my own tile starts open, the others closed', S.open);
-    ok(S.tabs === 0 && /^⏱ 1h 30m · live$/.test(S.time), 'A4 ' + tag + ' no game tabs on the tiles; the round time is still on the title', { tabs: S.tabs, time: S.time });
+    ok(S.tabs === 0 && /^(?:⏱ )?1h 30m · live$/.test(S.time), 'A4 ' + tag + ' no game tabs on the tiles; the round time is still on the title', { tabs: S.tabs, time: S.time });
     ok(S.clip === 0 && !S.over, 'A5 ' + tag + ' nothing is cut off or runs off the side', { clip: S.clip, over: S.over });
     await p.locator('#board-sc-tiles [data-ss-toggle="S"]').scrollIntoViewIfNeeded(); await p.locator('#board-sc-tiles [data-ss-toggle="S"]').tap(); await p.waitForTimeout(420); S = await snap(p);
     ok(S.open.indexOf('S') >= 0 && S.clip === 0 && !S.over, 'A6 ' + tag + ' a tap opens another player\'s card, still inside the screen', S.open);

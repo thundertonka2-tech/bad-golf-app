@@ -259,6 +259,13 @@ function oP3(g) {
     const onGreen = id => { const st = oGir(g, id, h); if (st !== null) return st; return !!(hd.birdieOnGreen && hd.birdieOnGreen[id] === true); };
     let ov = null;
     if (cfg.birdieOverride && !W.some(bird)) { const b = hd.birdieWinner; if (b && pid.has(b) && W.indexOf(b) < 0 && bird(b) && onGreen(b)) ov = b; }
+    // v2332: Tyler 12/13 (app v2280) -- with nobody tapped, a lone non-closest 2 with one putt steals automatically
+    if (cfg.birdieOverride && !ov && !W.some(bird) && !hd.birdieWinner && !hd.noSteal) {
+      const pu = id => { const v = g.puttsData && Array.isArray(g.puttsData[id]) ? g.puttsData[id][h - 1] : null; return v == null || v === '' ? null : Number(v); };
+      const og = hd.birdieOnGreen && typeof hd.birdieOnGreen === 'object' ? hd.birdieOnGreen : {};
+      const cands = parts.filter(p => W.indexOf(p.id) < 0 && oSc(g, p.id, h - 1) === 2 && pu(p.id) === 1 && og[p.id] !== false);
+      if (cands.length === 1) ov = cands[0].id;
+    }
     W.forEach(w => {
       if (ov) return;
       if (tp.indexOf(w) >= 0 && !cfg.ignore3Putt) { if (cfg.bfEnabled !== false && cfg.bfValue > 0) hp.forEach(o => { if (o.id !== w) { m[w] -= cfg.bfValue; m[o.id] += cfg.bfValue; } }); return; }

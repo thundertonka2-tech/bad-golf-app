@@ -32,7 +32,7 @@ const settle = async () => { for (let i = 0; i < 6; i++) await tick(); };
   check('team C lists Frank (8) and Pops (14)', /Frank \(8\), Pops \(14\)|Pops \(14\), Frank \(8\)/.test(txt), txt.slice(0, 500));
   check('Chris is shown under "No team (1)"', /No team \(1\)[\s\S]{0,40}Chris \(17\)/.test(txt), txt.slice(0, 600));
   check('prize-pool line names the Best Ball Pool 50', /Best Ball Pool 50/.test(txt), txt.slice(0, 400));
-  check('day line and both groups still print', /Day 1 · Buffalo Creek Golf Club · 2026-11-22/.test(txt) && /Group 1 · ⏱ 7:00 AM · 👑 Gregory/.test(txt) && /Group 2 · ⏱ 7:10 AM · 👑 Chris/.test(txt), txt.slice(-400));
+  check('day line and both groups still print', /Day 1 · Buffalo Creek Golf Club · 2026-11-22/.test(txt) && /Group 1 · (?:⏱ )?7:00 AM · 👑 Gregory/.test(txt) && /Group 2 · (?:⏱ )?7:10 AM · 👑 Chris/.test(txt)   /* v2332: no ⏱ since the 12/03 no-emoji-icons call */, txt.slice(-400));
   check('nothing undefined / NaN on the card', !/undefined|NaN|\[object/.test(txt));
   doc.querySelector('#t2-summary-modal').remove();
   // 2. a classic two-team event: unchanged (A and B, even when one is empty)

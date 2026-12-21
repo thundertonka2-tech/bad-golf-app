@@ -39,6 +39,15 @@ const { chromium } = require('playwright'), path = require('path');
   });
   ok(X.row && X.pn === 'Kevin Wells' && X.tid === 'T9' && X.sheet && /Kevin/.test(X.txt), 'in-app leaderboard: tap a player opens his scorecards', X);
   await p.screenshot({ path: SHOT + '/v2330_cards.png' });
+  // v2332 (Tyler 12/21): handicap on the event leaderboard tiles and on the scorecards sheet
+  X = await p.evaluate(() => {
+    const rd = d => ({ data: { players: [{ id: 'k', name: 'Kevin Wells', hcp: 13, index: 11.6 }], scores: { k: [5,4,4,5,3,4,4,5,4, 4,5,4,4,3,5,4,4,5] }, pars: [4,4,4,5,3,4,4,5,4, 4,5,4,4,3,5,4,4,5], sis: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18], course: 'Barton Creek', t2: { day: d }, finishedAt: 1 } });
+    const M = bgTvModel([rd(1), rd(2)], {}); const rows = M.rows || M;
+    const el = document.createElement('div'); el.innerHTML = bgEvpLbTilesHtml(rows, true);
+    const sh = document.createElement('div'); sh.innerHTML = _bgEvpPlayerCardsHtml([rd(1), rd(2)], 'Kevin Wells');
+    return { tile: el.innerText.replace(/\s+/g, ' '), top: sh.querySelector('.bgpc-tot').innerText, day: sh.querySelector('.bgpc-dsum').innerText };
+  });
+  ok(/HCP 11\.6/.test(X.tile) && /HCP 11\.6/.test(X.top) && /Course HCP 13/.test(X.day), 'handicap shows on the leaderboard tile, the sheet top, and each day', X);
   ok(!errs.length, 'no page errors', errs);
   console.log((n - fails.length) + '/' + n + ' passed'); fails.forEach(f => console.log('FAIL ' + f));
   await b.close(); process.exit(fails.length ? 1 : 0);

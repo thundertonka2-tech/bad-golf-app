@@ -62,7 +62,10 @@ const { chromium } = require('playwright'), path = require('path');
   ok(r.t2GreenieOn && r.t2CtpOff, 'Configure Day: ticking Par 3 Greenie unticks Closest to the Pin');
   ok(r.t2CtpBack && r.t2GreenieOffAgain, 'Configure Day: ticking CTP unticks the greenie');
   ok(!r.t2Bf && !r.t2Bo, 'Configure Day: regular-round Hero Tax / Birdie Override switches hidden');
-  ok(/Hero Tax/.test(r.t2Note) && /every other player/.test(r.t2Note), 'Configure Day: whole-field rule note shows');
+  // v2332: v2326 (Tyler 12/21 "limit all the text in the app") cut the setup explanation paragraphs; the whole-field rule
+  // now lives only in the Info tab's Par 3 Greenie explainer
+  ok(!r.t2Note || (/Hero Tax/.test(r.t2Note) && /every other player/.test(r.t2Note)), 'Configure Day: no stray rule paragraph (or the right one)');
+  ok(await p.evaluate(() => /In a tournament \(individual formats\)[\s\S]{0,400}whole-field game on every par 3/.test(document.body.innerHTML)), 'Info: the whole-field Par 3 Greenie rule is in its explainer');
   ok(r.saved && r.saved.value === 5, 'Configure Day saves p3greenie at 5 units');
   ok(r.savedCtp === false, 'Configure Day: no CTP saved alongside the greenie');
   const p3 = Object.keys(r.rowOn).filter(h => r.rowOn[h] === 'G').map(Number);

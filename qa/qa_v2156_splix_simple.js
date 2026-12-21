@@ -25,7 +25,7 @@ const { chromium } = require('playwright'), path = require('path');
     };
     return { pool: await run({ mode: 'pool', buyin: 5, payout: 'wta' }, 2), done: await run({ mode: 'pool', buyin: 5, payout: 'wta' }, 18), pp: await run({ mode: 'perpoint', value: 2 }, 3) };
   });
-  ok(/5 entry each · pot 15 · winner takes all/.test(R.pool.head) && !/\/player/.test(R.pool.head), 'A stake reads "5 entry each · pot 15 · winner takes all"', R.pool.head);
+  ok(/5 entry each · (?:pot|pool) 15 · winner takes all/.test(R.pool.head) && !/\/player/.test(R.pool.head), 'A stake reads "5 entry each · pot 15 · winner takes all"', R.pool.head);
   const pr = R.pool.subs.filter(s => /pts/.test(s));
   ok(pr.length === 3 && pr.filter(s => /^Tyler/.test(s)).length === 1 && !pr.some(s => /even|·.*:.*·/.test(s)) && /^2 of 18 holes played$/.test(R.pool.subs[0]), 'B one line per player, Tyler once, no "even" while it is being played', R.pool.subs);
   ok(R.pool.subs.some(s => /leading/.test(s)), 'C the top score says leading', R.pool.subs);

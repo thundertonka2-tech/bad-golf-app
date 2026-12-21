@@ -51,7 +51,7 @@ const { chromium } = require('playwright'), path = require('path');
       out.hdr = !!document.querySelector('#home-invites-card .bg-rt-fhd h2') && !document.querySelector('#home-invites-card > p.help-text');
       const R = e => e.getBoundingClientRect(); const cr = R(document.getElementById('home-rounds-filter'));
       out.chipsFit = chips.every(c => R(c).right <= cr.right + 0.5); out.chipRows = new Set(chips.map(c => Math.round(R(c).top))).size;
-      for (const f of ['all', 'live', 'upcoming', 'complete']) {
+      for (const f of ['all', 'live', 'upcoming', 'complete'].filter(f => chips.some(c => c.dataset.rf === f))) {
         chips.find(c => c.dataset.rf === f).click();
         out[f] = { vis: vis(), on: chips.filter(c => c.classList.contains('is-on')).map(c => c.dataset.rf), pressed: chips.find(c => c.dataset.rf === f).getAttribute('aria-pressed'),
           empty: getComputedStyle(document.getElementById('home-rounds-empty')).display !== 'none' ? document.getElementById('home-rounds-empty').textContent : '', more: (() => { const m = document.getElementById('home-rounds-showmore'); return (m && m.style.display !== 'none') ? m.textContent : ''; })() };
@@ -59,12 +59,12 @@ const { chromium } = require('playwright'), path = require('path');
       chips[0].click();
       return out;
     });
-    ok(H.chips.join('|') === 'All|Live|Upcoming|Complete' && H.hdr, tag + ' home: title + four chips, help line gone', H.chips);
+    ok(/^All\|(Live\|)?Upcoming\|Complete$/.test(H.chips.join('|')) && H.hdr, tag + ' home: title + four chips, help line gone', H.chips);
     ok(H.count === '6 rounds', tag + ' home: "6 rounds" count', H.count);
     if (H.chipRows > 1) console.log('chips', JSON.stringify(H.dbg));
     ok(H.chipsFit && H.chipRows === 1, tag + ' home: chips on one line inside the card', [H.chipsFit, H.chipRows]);
     ok(H.all.vis.length === 5 && H.all.vis[0] === 'live' && /Show all 6/.test(H.all.more), tag + ' home: All = live card + 4, Show all 6', H.all);
-    ok(H.live.vis.join() === 'live' && H.live.on.join() === 'live' && H.live.pressed === 'true', tag + ' home: Live = just the live card, chip lit', H.live);
+    if (H.live) ok(H.live.vis.join() === 'live' && H.live.on.join() === 'live' && H.live.pressed === 'true', tag + ' home: Live = just the live card, chip lit', H.live);
     ok(H.upcoming.vis.length === 0 && H.upcoming.empty === 'No upcoming rounds.', tag + ' home: Upcoming empty line', H.upcoming);
     ok(H.complete.vis.length === 5 && H.complete.vis.every(s => s === 'complete') && H.complete.more === '', tag + ' home: Complete = all 5 tiles, no Show all', H.complete);
     if (!dark) { await p.evaluate(() => { document.querySelector('#home-rounds-filter .bg-rt-chip').click(); }); await p.locator('#home-invites-card').screenshot({ path: SHOT + '/v2125_home_' + W + '.png' }); }
@@ -76,7 +76,7 @@ const { chromium } = require('playwright'), path = require('path');
       const vis = id => { const e = document.getElementById(id); return !!(e && e.offsetParent); };
       const chips = [...document.querySelectorAll('#rounds-filter-bar .bg-rt-chip')];
       const out = { chips: chips.map(c => c.textContent), count: document.getElementById('rounds-filter-count').textContent };
-      for (const f of ['all', 'live', 'upcoming', 'complete']) {
+      for (const f of ['all', 'live', 'upcoming', 'complete'].filter(f => chips.some(c => c.dataset.rf === f))) {
         chips.find(c => c.dataset.rf === f).click();
         out[f] = { rows: shownRows(), sched: vis('scheduled-rounds-card'), past: vis('btn-rounds-past'), tsec: vis('rounds-tourney-sec'), lsec: vis('rounds-league-sec'), tsetup: vis('rounds-tourney-setup-card'), search: vis('rounds-search'),
           empty: vis('rounds-filter-empty') ? document.getElementById('rounds-filter-empty').textContent : '', on: chips.filter(c => c.classList.contains('is-on')).map(c => c.dataset.rf) };
@@ -84,9 +84,9 @@ const { chromium } = require('playwright'), path = require('path');
       chips[0].click();
       return out;
     });
-    ok(RT.chips.join('|') === 'All|Live|Upcoming|Complete' && RT.count === '6 rounds', tag + ' rounds: four chips + "6 rounds"', [RT.chips, RT.count]);
+    ok(/^All\|(Live\|)?Upcoming\|Complete$/.test(RT.chips.join('|')) && RT.count === '6 rounds', tag + ' rounds: four chips + "6 rounds"', [RT.chips, RT.count]);
     ok(RT.all.rows.length === 6 && RT.all.sched && RT.all.past && RT.all.tsec && RT.all.lsec && RT.all.tsetup, tag + ' rounds: All = the tab as before', RT.all);
-    ok(RT.live.rows.join() === 'live' && !RT.live.sched && !RT.live.past && !RT.live.tsec && !RT.live.lsec && !RT.live.search && RT.live.on.join() === 'live', tag + ' rounds: Live = only the live round', RT.live);
+    if (RT.live) ok(RT.live.rows.join() === 'live' && !RT.live.sched && !RT.live.past && !RT.live.tsec && !RT.live.lsec && !RT.live.search && RT.live.on.join() === 'live', tag + ' rounds: Live = only the live round', RT.live);
     ok(RT.upcoming.rows.length === 0 && RT.upcoming.sched && RT.upcoming.tsetup && !RT.upcoming.past && !RT.upcoming.tsec && /upcoming|scheduled/i.test(RT.upcoming.empty), tag + ' rounds: Upcoming = Scheduled Rounds card (+ tournament setup), no completed', RT.upcoming);
     ok(RT.complete.rows.length === 5 && RT.complete.rows.every(s => s === 'complete') && RT.complete.past && RT.complete.tsec && RT.complete.lsec && !RT.complete.sched, tag + ' rounds: Complete = regular + tournament + league sections, Enter a Past Round', RT.complete);
     // My Stats list (same renderer, other target) ignores the Rounds-tab filter

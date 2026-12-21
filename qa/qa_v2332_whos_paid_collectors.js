@@ -88,6 +88,18 @@ const { chromium } = require('playwright'), path = require('path');
   // my box names who I pay, no Log my payment button
   X = await p.evaluate(async () => { await bgTxOpen('T9', 'exp'); await new Promise(r => setTimeout(r, 400)); return document.querySelector('#bgtrip-ov .bgtrip-sheet').innerText; });
   ok(/Who you pay/i.test(X) && /Zach C/.test(X) && /hasn.t added how to pay him yet/.test(X) && !/Log my payment/.test(X), 'my box: Who you pay names Zach even with no pay apps', X.slice(0, 500));
+  // Owed to you: each player shows what he has paid you and what is left; a player paid up stays, marked Paid
+  X = await p.evaluate(async () => { __db.trip_payments.push({ id: 'py1', trip_id: 'T9', member_id: 'k9', to_member_id: 'u9', amount_cents: 1000, status: 'confirmed', paid_on: '2027-01-10', method: 'cash' },
+      { id: 'py2', trip_id: 'T9', member_id: 'z9', to_member_id: 'u9', amount_cents: 3000, status: 'confirmed', paid_on: '2027-01-11', method: 'cash' });
+    BG_TRIPS.list = null; await bgTxLoad(true); await bgTxOpen('T9', 'exp'); await new Promise(r => setTimeout(r, 400));
+    const t = [...document.querySelectorAll('#bgtrip-ov .bgtx-ott')].map(b => b.innerText.replace(/\s+/g, ' ')); document.querySelector('#bgtrip-ov .bgtx-otm').scrollIntoView({ block: 'center' }); return t; });
+  ok(X.length === 2 && X.some(t => /Kevin/.test(t) && /\$20/.test(t) && /\$10 paid so far/.test(t)) && X.some(t => /Zach/.test(t) && /Paid ✓/.test(t) && /\$30 paid/.test(t)), 'Owed to you: Kevin $20 left, $10 paid so far; Zach Paid ✓ $30 paid', X);
+  // v2332 (Tyler 12/21): the ✕ on a player's sheet goes where Back goes (the trip), not Home
+  X = await p.evaluate(async () => { bgTxOweSheet('T9', 'z9'); await new Promise(r => setTimeout(r, 300)); const a = !!document.querySelector('#bgtrip-ov .bgtx-ows'); document.querySelector('#bgtrip-ov .bgtx-xtop').click(); await new Promise(r => setTimeout(r, 500)); const ov = document.getElementById('bgtrip-ov'); return { a, open: !!(ov && ov.querySelector('.bgtrip-sheet')), still: !!document.querySelector('#bgtrip-ov .bgtx-ows'), owed: !!document.querySelector('#bgtrip-ov .bgtx-ott') }; });
+  ok(X.a && X.open && !X.still && X.owed, 'the ✕ on a player sheet goes back to the trip, like Back', X);
+  X = await p.evaluate(() => { const D = _bgTxData('T9'); return D.exps.map(e => _bgTxExpRow(D, e)).join(' '); });
+  ok(!/object Object/.test(X) && /paid by/.test(X), 'expense rows show the day, never [object Object]', X.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 300));
+  await p.screenshot({ path: SHOT + '/v2332_owed_paid.png' });
   // as the commissioner Zach: every tile opens Log a payment
   X = await p.evaluate(async () => { _authUser = { id: 'Z' }; BG_TRIPS.list = null; await bgTxLoad(true); bgTxWho('T9', 'all'); await new Promise(r => setTimeout(r, 400)); return [...document.querySelectorAll('.bgtx-wt.is-tap')].map(t => t.dataset.m).sort(); });
   ok(X.join() === 'k9,u9', 'the commissioner can log payments from Kevin and me', X);

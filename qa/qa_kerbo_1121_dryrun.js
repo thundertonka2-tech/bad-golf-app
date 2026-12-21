@@ -182,8 +182,12 @@ console.log('\n== 4c. v2057: the notes name the game + stakes; Group games list 
   // Group games before the start: from settings.groupGames, mapped to the group by its players
   const Dpre = { rounds: [], game_settings: { groupGames: SETTINGS.groupGames }, days: [{ day: 1, groups: [{ n: 1, players: G1.map(x => x[0]) }, { n: 2, players: G2.map(x => x[0]) }] }] };
   const h0 = GG(Dpre);
-  check('pre-start Group games: Group 1 Nassau 10 a side net fbo with Tyler, Gregory, Steve', /Group 1 · .*Nassau.*10 a side · net · front, back &amp; overall/.test(h0) && /Tyler OConnor, Gregory Jackson, Steve Miller/.test(h0), h0.slice(0, 500));
-  check('pre-start Group games: Group 2 Wolf 5 with the four (no Chris)', /Group 2 · .*Wolf.*· 5/.test(h0) && /Tommy Hall, Britt Hogland, Jeremy Waddle, Kylan Leidtke/.test(h0) && !/Chris/.test(h0), h0.slice(0, 900));
+  // v2332: since v2324 Group games are tiles (one per group: header, game rows with terms, players as bubbles), not a text line
+  const ggTiles = String(h0).split('<div class="bggg-tile">').slice(1).map(t => ({ h: ((/class="bggg-h">([^<]*)</.exec(t)) || [])[1] || '', txt: t.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim() }));
+  const ggT = n => ggTiles.find(t => new RegExp('^Group ' + n + '\\b').test(t.h)) || { txt: '' };
+  const ppl = (t, names) => names.every(nm => t.txt.indexOf(nm) >= 0 || t.txt.indexOf(nm.split(' ')[0] + ' ' + nm.split(' ')[1][0]) >= 0);
+  check('pre-start Group games: Group 1 Nassau 10 a side net fbo with Tyler, Gregory, Steve', /Nassau.*10 a side · net · front, back & overall/.test(ggT(1).txt) && ppl(ggT(1), ['Tyler OConnor', 'Gregory Jackson', 'Steve Miller']), JSON.stringify(ggTiles).slice(0, 600));
+  check('pre-start Group games: Group 2 Wolf 5 with the four (no Chris)', /Wolf.*5/.test(ggT(2).txt) && ppl(ggT(2), ['Tommy Hall', 'Britt Hogland', 'Jeremy Waddle', 'Kylan Leidtke']) && !/Chris/.test(ggT(2).txt), JSON.stringify(ggTiles).slice(0, 900));
   // after the start: from the cards; CTP / Long Putt (field) are not listed
   const h1 = GG({ rounds: ROUNDS.map(clone), game_settings: {}, days: [] });
   check('post-start Group games: Nassau + Wolf from the cards, no CTP / Long Putt', /Nassau/.test(h1) && /Wolf/.test(h1) && !/Closest|Long putt/.test(h1), h1.replace(/<[^>]+>/g, ' ').slice(0, 400));

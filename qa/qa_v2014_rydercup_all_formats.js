@@ -73,7 +73,8 @@ if (li < 0 || lj < 0 || lj - li > 5000 || SRC.indexOf(L_A, li + 1) >= 0) fail('l
 const LEGACY_SRC = SRC.slice(li, lj + 1);
 const LEGACY = new Function('fmt', 'gp', 'Aids', 'Bids', '_kA', '_kB', 'players', 'let games = {};\n' + LEGACY_SRC + '\nreturn games;');
 const C_A = 'games = t2RemapGamesToGroup(_dayGamesCfg, gp, Aids, Bids, [_kA, _kB]);';
-const ci0 = SRC.indexOf(C_A), cj0 = SRC.indexOf('\n    } else {\n      games = {};', ci0);
+// v2332: since v2307 the Configure Day branch ends at "    }" followed by the match-type step (was "} else { games = {};")
+const ci0 = SRC.indexOf(C_A), cj0 = (() => { const a = SRC.indexOf('\n    } else {\n      games = {};', ci0), b = SRC.indexOf('\n    }\n    // v2307: a day whose Match type', ci0); return a >= 0 && (b < 0 || a < b) ? a : b; })();
 if (ci0 < 0 || cj0 < 0 || cj0 - ci0 > 8000 || cj0 > li) fail('Configure Day launch block anchors not found (t2LaunchDayRounds, "games = t2RemapGamesToGroup(_dayGamesCfg, ...")');
 const CONFIG = qa.fn('(function (_dayGamesCfg, gp, Aids, Bids, _kA, _kB, players) { let games;\n' + SRC.slice(ci0, cj0) + '\nreturn games; })');
 if (typeof CONFIG !== 'function') fail('Configure Day launch block did not compile inside the app scope');
@@ -214,7 +215,8 @@ function oCart(C, bugs) {
     const la = allLeft(A), lb = allLeft(B);
     if (pl || la !== lb) {
       let ab = KEY === 'teamMatch' ? split(aw > bw, bw > aw) : split(at < bt, bt < at); ab = sideForfeit(ab);
-      M.push({ a: ab[0], b: ab[1], dec: comp || fin, who: A.concat(B).map(p => p.id) });
+      const closedTM = KEY === 'teamMatch' && Math.abs(aw - bw) > (nH - pl);   // v2332: a match play match up by more holes than are left is decided (e.g. 3&2), finished round or not
+      M.push({ a: ab[0], b: ab[1], dec: comp || fin || closedTM, who: A.concat(B).map(p => p.id) });
     }
     if (KEY === 'teamLowball' && I.value > 0) {   // the cart's own 2 v 2 bet (11/5): lower best-ball total, value a head
       const m = {}; g.players.forEach(p => m[p.id] = 0); const complete = comp || (fin && pl > 0);

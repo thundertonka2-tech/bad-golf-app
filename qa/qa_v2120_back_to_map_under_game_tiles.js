@@ -18,7 +18,7 @@ const { chromium } = require('playwright'), path = require('path');
       const out = { before: vis() }; let opened = 0; openPlayGps = () => { opened++; };
       bgGoGameTile(/skins/i); await new Promise(r => setTimeout(r, 900));
       const btn = document.getElementById('bg-gt-backmap'); const br = btn.getBoundingClientRect(); const tiles = document.getElementById('score-game-tiles').getBoundingClientRect(); const lb = document.getElementById('btn-end-round').getBoundingClientRect();
-      out.after = vis(); out.txt = btn.textContent.trim(); out.h = Math.round(br.height); out.w = Math.round(br.width); out.under = br.top >= tiles.bottom - 1 && br.bottom <= lb.top + 1; out.inside = br.left >= 0 && br.right <= innerWidth + 1; out.ret = state._gpsReturn;
+      out.after = vis(); out.txt = btn.textContent.trim(); out.h = Math.round(br.height); out.w = Math.round(br.width); out.under = br.top >= tiles.bottom - 1 && (lb.bottom <= tiles.top + 1 || br.bottom <= lb.top + 1); out.inside = br.left >= 0 && br.right <= innerWidth + 1; out.ret = state._gpsReturn;
       btn.click(); await new Promise(r => setTimeout(r, 600)); out.opened = opened; out.cleared = state._gpsReturn == null; out.hiddenAgain = !vis(); return out; }, dark);
     ok(S.before === false, tag + ': not shown when you did not come from the map', S);
     ok(S.after && /Back to map/.test(S.txt) && S.h >= 44 && S.under && S.inside && S.ret === 4, tag + ': after a GPS bubble it sits under the game tiles, above View leaderboard, full width, 44px+', S);

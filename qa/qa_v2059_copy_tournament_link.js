@@ -189,7 +189,7 @@ function seedEvent(opts) {
   ev('_t2Current = null'); clearSpy();
   try { await qa.fn('renderT2SettingsHub')(T); } catch (e) { console.log('   render threw: ' + e.message); }
   let hub = anyHtml();
-  check('the Copy tournament link button is on the sheet', /id="t2sh-copylink"[^>]*>&#128203; Copy tournament link<\/button>/.test(hub));
+  check('the Copy tournament link button is on the sheet', /id="t2sh-copylink"[^>]*>(?:&#128203; )?Copy (?:tournament|tourney) link<\/button>/.test(hub)   /* v2332: "Copy tourney link", no emoji (Tyler 12/03 + 12/11) */);
   check('the button sits in the header, above the scrolling rows', hub.indexOf('t2sh-copylink') > 0 && hub.indexOf('t2sh-copylink') < hub.indexOf('id="t2sh-scroll"'));
   check('the Join requests row is gone', hub.indexOf('data-act="joinreq"') < 0);
   check('the button carries no inline style', !/id="t2sh-copylink"[^>]*style=/.test(hub));

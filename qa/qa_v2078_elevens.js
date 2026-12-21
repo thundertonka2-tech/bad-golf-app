@@ -180,7 +180,8 @@ const netTP = (gross, hcp, si, par) => { let st = Math.floor(hcp / 18) + ((hcp %
   try { await fn('handleScoreChange')('p0', 'inc'); } catch (e) { ok('handleScoreChange ran (2)', false, e.message); }
   ok('after the choice the hole 2 score goes in', live.scores.p0[1] === PARS[1], live.scores.p0.slice(0, 3));
   await fn('bgElevensSet')('elevens', 'p0', 1, 'x');
-  ok('hole 1 is locked once hole 2 has a score', live.elevensData.p0[1].v === 'k');
+  ok('hole 1 can still change after hole 2 has a score (Tyler 12/17: no lock)', live.elevensData.p0[1].v === 'x');   // v2332
+  await fn('bgElevensSet')('elevens', 'p0', 1, 'k');   // back to keep, so the counts below are as before
   await fn('bgElevensSet')('elevens', 'p0', 2, 'x');
   ok('hole 2 can still be thrown out (nothing after it)', live.elevensData.p0[2] && live.elevensData.p0[2].v === 'x');
   await fn('bgElevensSet')('elevens', 'p0', 2, 'k');

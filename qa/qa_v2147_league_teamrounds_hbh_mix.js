@@ -62,7 +62,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(A.h <= (W === 320 ? 140 : 122), 'L3 ' + tag + ' the header is compact (was a tall wrapped column)', A.h);
     ok(A.strip.length === 5 && A.strip.every(s => s.svg) && A.strip.map(s => s.t).join() === 'Details,Leaderboard,Chat,Edit,Delete', 'L4 ' + tag + ' icon tiles with line icons', A.strip);
     ok(!A.edit && A.rows.map(r => r.cls).join() === 'lg-row-players,lg-row-total,lg-row-photos' && A.rows.every(r => r.h >= 50 && r.svg === 2), 'L5 ' + tag + ' Update players / Standings / Photos are tile rows; no duplicate Edit settings', A.rows);
-    ok(A.wk && /^Week 1/.test(A.wk.t) && A.wk.pill === 'scheduled' && /Pots: Skins 5 · CTP 2/.test(A.wk.t) && A.wk.radius >= 12, 'L6 ' + tag + ' the week is a tile with a status pill', A.wk);
+    ok(A.wk && /^Week 1/.test(A.wk.t) && A.wk.pill === 'scheduled' && /(?:Pots|Pools): Skins 5 · CTP 2/.test(A.wk.t) && A.wk.radius >= 12, 'L6 ' + tag + ' the week is a tile with a status pill', A.wk);
     ok(!A.emoji && !D.emoji, 'L7 ' + tag + ' no emoji left on the cards', [A.emoji, D.emoji]);
     ok(D.pill === 'complete' && D.rows.map(r => r.cls).join() === 'lg-row-total,lg-row-photos' && D.mon === 'SEP', 'L8 ' + tag + ' a finished league: same header + Standings / Photos tiles', D);
     ok(L.coll.length === 1 && L.coll[0].tile && L.coll[0].radius >= 12 && /Old League/.test(L.coll[0].t) && L.coll[0].date === '4' && !L.coll[0].emoji, 'L9 ' + tag + ' a shut league is a tile row with the date block', L.coll);

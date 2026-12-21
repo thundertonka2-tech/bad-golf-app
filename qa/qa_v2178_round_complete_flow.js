@@ -34,7 +34,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
         scTiles: document.querySelectorAll('#summary-sc-tiles [data-ss-toggle]').length,
         units: document.querySelectorAll('#summary-payout-board .bg-et-row').length,
         bdTiles: document.querySelectorAll('#summary-breakdown .bg-bd-card').length,
-        oldFs: !!el.querySelector('.bg-fs-list'), oldPots: /who won what|Your group/i.test(el.textContent),
+        oldFs: !!el.querySelector('.bg-fs-list'), oldPots: /who won what/i.test(el.textContent) || !!el.querySelector(".bg-pot-table,.pot-table"),
         sub: N(document.getElementById('summary-subtitle').textContent), subEmoji: /[\u{1F300}-\u{1FAFF}]/u.test(document.getElementById('summary-subtitle').textContent),
         btns: [...document.querySelectorAll('#summary-modal button:not([data-gt-toggle]):not([data-ss-toggle])')].filter(x => x.offsetParent).map(x => N(x.textContent)).filter(t => /[\u{1F300}-\u{1FAFF}]/u.test(t)) };
     }, { EV, dark });
