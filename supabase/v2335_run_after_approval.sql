@@ -1,4 +1,4 @@
--- v2335 (12/21/2026) -- NOT applied. Run only after Tyler says yes.
+-- v2335 (12/21/2026) -- APPLIED 12/21/2026 as migration v2335_grants_trip_guards_tv_pools_confirmation (Tyler: yes).
 -- 1. "Declined" friend requests never grey out: the app is not allowed to read its own table (about 120 errors a day).
 grant select on public.friend_declines to authenticated;
 -- 2. A trip's guest links: the app may read who opened them, never the secret part.

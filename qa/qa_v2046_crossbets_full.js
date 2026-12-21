@@ -79,6 +79,7 @@ function mkCart(ci, spec) {
 // strokes on a hole, 18-hole card, 100%: one per full 18 plus one where SI <= the remainder
 const strokes = (hcp, si) => Math.floor(hcp / 18) + (si <= (hcp % 18) ? 1 : 0);
 const qpts = (g, par) => { const d = g - par; return d <= -3 ? 8 : d === -2 ? 6 : d === -1 ? 4 : d === 0 ? 2 : d === 1 ? 1 : 0; };
+const lvd = w => !!w.lv;
 function oracleBet(b, A, B, SA, SB) {   // A,B = player specs; SA,SB = their cart specs
   const shared = SA.planned.filter(h => SB.planned.indexOf(h) >= 0);
   const anyA = Object.keys(A.sc).length > 0, anyB = Object.keys(B.sc).length > 0;
@@ -90,15 +91,19 @@ function oracleBet(b, A, B, SA, SB) {   // A,B = player specs; SA,SB = their car
   shared.forEach(h => { const a = A.sc[h], c = B.sc[h]; if (!a || !c) return; played++;
     if (b.kind === 'quota') { sa += qpts(a.g, a.par); sb += qpts(c.g, c.par); }
     else { sa += b.net ? a.g - strokes(A.hcp, a.si) : a.g; sb += b.net ? c.g - strokes(B.hcp, c.si) : c.g; } });
-  if (!anyA || !anyB || !played) return (SA.fin && SB.fin) ? { drop: 'no-scores' } : { notStarted: true };
-  const settled = played === shared.length || (SA.fin && SB.fin);
+  // v2336 (Tyler 12/21): the one who left early forfeits once the other has every shared hole in, or his round is finished
+  const aL = A.left != null && shared.some(h => !A.sc[h]), bL = B.left != null && shared.some(h => !B.sc[h]), lv = aL !== bL, stayIn = shared.filter(h => (aL ? B : A).sc[h]).length;
+  const ff = lv && stayIn > 0 && (stayIn === shared.length || (aL ? SB : SA).fin);
+  if ((!played && !ff) || !anyA || !anyB) return (SA.fin && SB.fin) ? { drop: 'no-scores' } : { notStarted: true };
+  const settled = lv ? ff : (played === shared.length || (SA.fin && SB.fin));
   let gap;
   if (b.kind === 'quota') {
     const full = (P, S) => S.mode === 'all18' ? 36 - P.hcp : 18 - Math.round(P.hcp * 0.5), rh = S => S.mode === 'all18' ? 18 : 9;
     gap = (sa - Math.round(full(A, SA) * played / rh(SA))) - (sb - Math.round(full(B, SB) * played / rh(SB)));
   } else gap = sb - sa;
+  if (lv) gap = (aL ? -1 : 1) * Math.max(1, aL ? -gap : gap);
   const amt = !settled || gap === 0 ? 0 : (b.per ? b.value * Math.abs(gap) : b.value);
-  return { settled, gap, aNet: gap > 0 ? amt : -amt || 0, played };
+  return { settled, gap, aNet: gap > 0 ? amt : -amt || 0, played, lv };
 }
 function oracleEvent(specs, bets) {
   const where = {}; specs.forEach(S => S.players.forEach(P => { where[key(P.name)] = { P, S }; }));
@@ -186,7 +191,7 @@ const t0 = () => ({ id: TID, name: 'QA v2046 cross', num_days: 1, status: 'activ
       const sg = x.segments[0];
       if (c2(x.aNet) !== c2(aNet) || c2(x.bNet) !== c2(-aNet)) ok = false;
       if (!!x.settled !== !!w.settled || !!x.pending !== !w.settled) ok = false;
-      if (!sg || sg.gap !== Math.abs(w.gap) || sg.played !== w.played) ok = false;
+      if (!sg || sg.gap !== Math.abs(w.gap) || sg.played !== (lvd(w) ? Math.max(1, w.played) : w.played)) ok = false;
       if (sg && ((gap > 0 && sg.leaderKey !== x.aKey) || (gap < 0 && sg.leaderKey !== x.bKey) || (gap === 0 && sg.leaderKey != null))) ok = false;
       if (!w.settled && x.aNet !== 0) ok = false;             // nothing is paid while it is live
       nBets++; if (w.settled) nSettled++; else nPend++;
