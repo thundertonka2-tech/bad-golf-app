@@ -71,7 +71,7 @@ const { chromium } = require('playwright'), path = require('path');
   await p.waitForTimeout(600);
   let X = await p.evaluate(() => ({ chips: [...document.querySelectorAll('.bgtx-wchips .bgtx-wf')].map(b => b.textContent.trim()), tap: [...document.querySelectorAll('.bgtx-wt.is-tap')].map(t => t.dataset.m) }));
   ok(X.chips.join('|') === 'All|Owes me|Owes Zach C|Paid', 'chips: All · Owes me · Owes Zach C · Paid', X.chips);
-  ok(X.tap.sort().join() === 'k9,z9', 'I (an admin, not the commissioner) can only open people who owe me', X.tap);
+  ok(X.tap.sort().join() === 'k9,u9,z9', 'v2347: a co-admin can open everybody (logs money paid to the commissioner)', X.tap);
   await p.click('.bgtx-wf[data-f="to:u9"]'); await p.waitForTimeout(300);
   X = await p.evaluate(() => [...document.querySelectorAll('.bgtx-wt')].map(t => t.innerText.replace(/\s+/g, ' ')));
   ok(X.length === 2 && X.every(t => /Owes you \$30/.test(t)), 'Owes me: Kevin and Zach, $30 each', X);

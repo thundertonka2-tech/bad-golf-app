@@ -2346,8 +2346,14 @@ Open a trip to see:
 - Everyone on the trip sees it. Filter **All / Owes me / Owes Max / Paid** — one chip for each person who is owed money (the commissioner and anyone who fronted something), so each sees exactly who owes *him*. Tap a name's chip and a box shows **his total and how many players owe him**. **Only the person who got the money marks it paid**: you can tap and mark only the players who owe you. One tile per person: status chip, what he owes or has paid, a bar, **Deposit paid · Balance $X left**, the last payment (or **Fronted $X**), and **Reminded 2× · last Dec 18** once he's been texted
 - A guest's **Log a payment** screen shows his **Guest link** (and when he last opened it) with **Turn off** — the old link stops working and the next text carries a new one
 - **Pay back whoever paid** trips show a **Settle up** list — the fewest payments that square everybody
-- The commissioner taps a tile to **Log a payment** (Full / $100 / Other, Cash · Check · Pay app · Other, date, note — the button reads **"Save · Name is paid in full"** when it covers the rest), confirm or reject **waiting** payments, log a **refund**, or **Remove from trip**
-- **Someone drops out** — the commissioner picks **Refund all / Part / No refund**; his share moves to everyone else as an **Adjustment** expense, so the change is on the record
+- The commissioner taps a tile to **Log a payment** (Full / $100 / Other, Cash · Check · Pay app · Other, date, note — the button reads **"Save · Name is paid in full"** when it covers the rest), confirm or reject **waiting** payments, log a **refund**, or tap **He's out** when a player drops
+- **Someone drops out** — Who's paid → tap the player → **He's out**, or **Replace** beside his name in **Edit trip**, or the **×** on the tourney's player list. Three choices:
+  - **Replace him** — pick a friend, any user or a guest. The new player takes over the spot: team, groups and matches, room, rides and his share of the costs. If the first player already paid, choose what he gets back (**All of it / Part / Nothing**); whatever he doesn't get back stays paid on the spot. Anything he paid for the group is still owed to him
+  - **Hold his spot** — nobody lined up yet. The spot shows as **Open 1** and keeps its share, so nobody else's cost changes. Later tap **Fill this spot** (or **Fill** in Edit trip)
+  - **Don't replace** — pick **Refund all / Part / No refund**; his share moves to everyone else as an **Adjustment** expense, so the change is on the record. A linked tourney asks if he comes out of that too
+  - If the tourney already started, rounds he played stay his and the new player takes the days that haven't started
+- **Short a player at the start?** Add a guest named **Open 1** so costs split the right way from day one, then fill the spot when you find him
+- **Someone joins late** — after costs were split, the Expenses tab says so: **Add to N costs** splits them again with him in, or **Leave it**
 
 ### Text Who Owes
 
