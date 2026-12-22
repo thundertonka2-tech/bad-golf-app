@@ -121,10 +121,6 @@ export const GUIDES = {
     ['the-temp-badge', 'hcpTemp', 'The TEMP badge', [
       ['hcpTemp', 'A stand-in number', 'New players use the handicap they typed in until they have a real index. A TEMP tag marks it.'],
       ['lgWeeks', 'It goes away on its own', 'Post enough rounds and the calculated index takes over everywhere.'],
-      ['t2What', 'Never on the leaderboard', 'The Friends ranking only shows real indexes, so it stays fair.']]],
-    ['weather-adjustment', 'hcpWeather', 'Weather adjustment', [
-      ['hcpWeather', 'Bad weather gets noticed', 'The app watches wind, temperature and rain while you play and works out 0 to 3 strokes.'],
-      ['hcpStored', 'For information only', 'Both numbers are saved, but your Handicap Index always uses the one without weather.'],
-      ['gtkDelete', 'Turn it off', 'It is an estimate from live weather, not the official GHIN adjustment. Switch it off in Additional settings.']]]
+      ['t2What', 'Never on the leaderboard', 'The Friends ranking only shows real indexes, so it stays fair.']]]
   ]
 };

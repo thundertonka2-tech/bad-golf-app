@@ -1861,7 +1861,7 @@ The **Info** tab (More → 💡 Info) is the app's built-in **rulebook and help 
 
 - **Single games · Team games · Junk · Extras** — one tile per game with **How it works · Example · Setup options**, the same four groups and the same icons as the round-setup screen. Vegas lists its four rotations (Dynamic included); Skins covers the **Play a pool** switch; Banker carries the one-move-per-hole and gross-birdie rules; Pot of Gold covers the one-prize-pool-per-hole and birdie-bonus rules.
 - **🍀 Side games** — Par 3 Greenie (with Hero Tax), Closest to the Pin, Low Net / GIR / Fewest Putts pools, Birdie Bump, GIR, Sandy, Rolo, Barkie, Polie, Snake, Arnie, Chip-In, Long Putt, Long Drive. Rolo and Chip-In carry an "⚡ Auto-fill" note explaining which tracking toggle powers them.
-- **Handicap rules** and **📊 How handicaps work** — basis, percentage, no strokes on par 3s, what gets stored, the math, tee selection per player, the weather adjustment and **"🏷️ The 'TEMP' badge"**.
+- **Handicap rules** and **📊 How handicaps work** — basis, percentage, no strokes on par 3s, what gets stored, the math, tee selection per player and **"🏷️ The 'TEMP' badge"**.
 - **🏆 Tournaments** — *new in this edition.* Six tiles: **What a tournament is** (Team / Individual / Bracket play, the commissioner and the "Commissioner is a player" switch) · **Setting one up** (every wizard step in order, from Team names & logos to Review & start, and the automatic pairing for a 2-v-2) · **Tournament games vs. group games** (field formats and pools vs. each cart's own action, one format at a time, what settles when both are on) · **Inviting the field** (the send-invites prompt, Personal invites, the "Is this you?" card, the Times calendar) · **Playing a day** (▶ Start Day N, scorekeepers, the Event leaderboard tabs, Awards, Text final standings, where finished events file) · **Deleting one** (commissioner only; removes the event and every round it launched — scores, units, stats and badges — for everyone).
 - **🏅 Leagues** — seven tiles: what a league is (6–12 weeks, the two formats, playoff weeks are extra) · joining one · weeks and missing one (the daily 9 am reminder, auto-close, no excused week, subs) · scoring and handicaps · side games in a league (the seven pools) · **League fees and prize pools** (units, the held-back share) · running one (**+ Create a league**, the non-playing commissioner, ⚙️ Edit settings, 🛺 Configure carts, 🔁 Update players, 📨 Text everyone the link).
 - **How-to videos** — a list of short videos, one per game (Stroke play through Marks), plus the Nassau Huckle and Banker presses. Tap one to watch it right in the app. A game's explainer also has a **Watch how it works** link when it has a video.
@@ -2061,7 +2061,7 @@ The **"Compare to a friend"** dropdown on Stats (and its twin on Friends) is a p
 - Hole scores are capped at **net double bogey** before the differential is calculated — par + 2 + your strokes on that hole (par + 5 if you have no course handicap yet). **Your real gross score is untouched everywhere else.**
 - **9-hole rounds are not simply doubled** — they use the WHS 2024 expected-differential formula
 - **Partial rounds count** *(new)*. A round of **10–17 holes** counts the WHS 2024 way, the same as GHIN and TheGrint: a differential for the holes you played plus your **expected score** for the rest (half your index + 1.5 strokes per nine, worked out hole by hole). Fewer than 10 holes on an 18 still doesn't count; a 9-hole round uses the 9-hole rule above. *Example: Steve played 14 holes in 65 at the Gold tees (74.9 / 132) — his differential is 6.2.*
-- **Weather-adjusted scores don't feed the index** (the 🌦️ display per round stays)
+- **No weather adjustment** *(changed)*. Each round has one differential, worked out the same way as GHIN. The old live-weather estimate and its switch are gone, and rounds saved with it now show the plain number. Your index never used it, so it doesn't change
 - Rounds without a complete round or a rating/slope are skipped
 - **Rounds from a tournament that has since been deleted no longer count** — see below
 - Fewer than 5 rounds = **provisional**
@@ -2308,7 +2308,7 @@ Delete lives on the round's Games sheet.
 - The commissioner is assumed to have paid everything, so there is no "Who gets paid" question
 - **Create tourney** (bottom of the New trip form) — saves the trip and opens tourney setup with the trip's name, first date and number of days filled in. When the tourney is created, everyone on the trip is added to it and the two are linked. Back out of setup and the trip stays as it is
 - **Deposit per player** and its due date, then **Balance due** date — the form shows the **Balance** live (cost per player minus the deposit) and stops you if the deposit is more than the cost
-- **How players pay you** — your Venmo, Cash App and PayPal names (enter them once; **Use for all my trips** is on to start and saves them to your profile). Players get **Pay with** buttons with the amount already filled in. Bad Golf never handles the money
+- **How players pay you** — your Venmo, Cash App and PayPal names (enter them once; **Use for all my trips** is on to start and saves them to your profile). Players get a big **Pay now** button *(new)* for each person they owe, on the trip and on the Home trip tile. One tap opens Venmo, Cash App or PayPal with the amount already filled in. If you added more than one app, he picks once, and Pay now goes straight to that app after that; the others stay under **Other ways to pay**. Bad Golf never handles the money
 - Only the commissioner can delete a trip; deleting a tourney deletes its trip. If the trip is off but money has changed hands, use **Cancel trip** instead (see *Canceling a Trip and Money Back*)
 
 ### Linking a Trip and a Tourney
@@ -3968,6 +3968,6 @@ Home used to download every event in the app for an admin. It now downloads only
 
 ---
 
-**End of Documentation — v2026.11.2341**
+**End of Documentation — v2026.11.2344**
 
 **For support or questions, contact support@officialbadgolf.com**
