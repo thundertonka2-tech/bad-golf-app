@@ -32,7 +32,7 @@ const L = require('./qa_v2179_tourney_lib.js'), LIB = require('./qa_v2179_games_
     const h = await p.evaluate(async () => { const day = k => { const x = new Date(Date.now() + k * 864e5); return x.toLocaleDateString('en-CA'); }; const T = (id, a, b) => ({ id: id, name: id, start_date: day(a), end_date: day(b), created_by: 'U', admins: [] });
       const L = [T('Old', -40, -31), T('Recent', -33, -30), T('Soon', 5, 8), T('Far', 60, 62)]; const o1 = bgTxLoad, o2 = _bgTxUid, o3 = _bgTxMyLine; bgTxLoad = async () => { BG_TRIPS.list = L; BG_TRIPS.calc = BG_TRIPS.calc || {}; BG_TRIPS.members = BG_TRIPS.members || {}; return L; }; _bgTxUid = () => 'U'; _bgTxMyLine = t => t.id === 'Old' ? { owe: true, txt: 'You owe $5' } : null;
       await bgTxHomeTile(); const x = document.getElementById('home-trips-tile'); const r = [...x.querySelectorAll('.bg-rt-cn')].map(e => e.textContent); bgTxLoad = o1; _bgTxUid = o2; _bgTxMyLine = o3; return r; });
-    ok(h.join() === 'Soon,Recent', W + ' Home trips: finished 30 days ago still shows (after the upcoming one), 31 days is gone even if money is owed', h);
+    ok(h.join() === 'Soon,Far,Recent', W + ' Home trips: finished 30 days ago still shows (after the upcoming ones; v2348 shows every upcoming trip), 31 days is gone even if money is owed', h);
     ok(!errs.length, W + ' no page errors', errs); await ctx.close();
   }
   await b.close(); console.log(fails.length ? 'FAILED ' + fails.length + ' of ' + n + ':\n  ' + fails.join('\n  ') : 'PASS ' + n + '/' + n); process.exit(fails.length ? 1 : 0);

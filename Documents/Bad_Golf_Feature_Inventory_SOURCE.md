@@ -2297,7 +2297,7 @@ Delete lives on the round's Games sheet.
 
 - **"+ New trip"** on top, then **Upcoming** and **Past trips** as tiles: date, name, **Tourney** pill, dates · place · players, and your money line — **"You owe $310 · due Mar 1"**, **"Paid in full"** or **"Owed back $X"**
 - Only tourneys that have trip money set up show here; weekly one-day tourneys stay off
-- **Home Trips tile** — shows only when you owe money on a trip, you're owed money back, or a trip starts within 14 days (a finished trip leaves Home 30 days after it ends), with a **Group N% paid** bar. There are no alerts or pushes about money owed; the Home tile is the reminder
+- **Home Trips tile** — shows every trip you're on or run that is under way or coming up (a finished trip leaves Home 30 days after it ends), with a **Group N% paid** bar. There are no alerts or pushes about money owed; the Home tile is the reminder
 
 ### New Trip
 
