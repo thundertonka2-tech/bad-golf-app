@@ -820,9 +820,13 @@ A **"🎤 Say the scores"** button sits at the top of the score entry. Tap it an
 - Nothing is written until you tap **Add scores**
 - The button is hidden in view-only mode, on a finished round, and on a scramble (team scores only)
 
-### Scoring Out of Signal *(new)*
+### Scoring Out of Signal *(updated)*
 
 Scores you enter with no signal are kept on the phone and reach the group as soon as you are back in range — even if the phone never says it reconnected. **Retry** sends them straight away.
+
+- **Closed the app before you got signal back?** Your holes are still there when you open it. They are added to whatever the rest of the group has scored, then sent up — neither set replaces the other
+- **Two people scoring?** Holes scored on different phones are combined
+- **Running a tourney with a weak signal?** If the app can't read the tourney's saved settings, it holds your change and tries again instead of saving over the other settings. The player list works the same way
 
 ### Two Phones Scoring the Same Round
 
@@ -936,6 +940,12 @@ In a live tournament round, **birdies, eagles, long putt, long drive and lead ch
 ### A Player Leaves Mid-Round
 
 Every player's row carries **"· left the round?"** on its HCP line. Tap it, confirm the last hole they played, and the button reads **"Steve is out"**. Through that hole every game settles with them in; from the next hole they get no scores, are out of every per-hole game (banker, skins and carries, junk, greenie, birdie bump, CTP, BBB, wolf, Pot of Gold, hammer), out of the banker rotation, and don't hold the hole open. The row then shows **"🚶 left after hole 12 · bring back"** — **bring back** undoes it. Anyone in the round can mark it.
+
+**Leaving early forfeits** *(updated)*:
+
+- **Stroke and Quota cross-group games** — the player who left loses once the other player has finished. With three or more, the rest play on for all their holes
+- **Match, Nassau and team games** — a side whose players have all left loses. In **Combo Score** one partner leaving is enough, because every hole needs both scores. A match that was already won stands
+- If **both sides** leave, it settles on the holes they played
 
 ### Match View on Every Scorecard
 
@@ -2013,6 +2023,15 @@ One card covers everything Bad Golf pushes, split into what goes out and what co
 
 The Stats tab (More → Stats) is your personal dashboard — handicap, round history, club setup, tracking history, and account management.
 
+### 🎉 Your Year in Review
+
+From **December 1 to January 31**, a **"Your 2026 in review"** tile shows on **Home** and **Stats** for anyone who played a round that year. Tap **See your year** for a slide show of your golf year.
+
+- **Your golf** — rounds, holes and strokes, your busiest month and day, courses played and your most-played ones, how your handicap moved, scoring average, birdies or better, your best and worst rounds, and your best and toughest holes
+- **Your games** — units for the year, month by month, by course and by game, your biggest rounds, and who you did best and worst against. These slides only show if you played games for units
+- Slides move by themselves; tap to go forward or back, or pause. **Share** makes a picture of the slide
+- In December it's the year so far; in January it's the year that just ended. Simulator rounds aren't counted
+
 ### Bad Golf badges — Moved Off Stats
 
 The Badges card is no longer on the Stats tab; your badges live on **Home** and the **Badges** tab (redesigned, with the real medallion icons). See [Bad Golf badges](#bad-golf-badges).
@@ -2221,7 +2240,7 @@ Every round is a **tile**: **date · course · players · final score · status*
 
 **Tournament and league cards** on this tab carry an icon strip — **Details · Board · Chat · ✏️ Edit · 🗑️ Delete**. On a league, Edit is for everyone (players get read-only settings) and Delete is creator-only; on a tournament, Edit and Delete show only for a commissioner. The lists show the latest five with **"▾ Show N more" / "▴ Show only the latest 5"**. A finished league card reads **complete** and opens to just **League standings**.
 
-**A live round's card** has the red border all the way round. A scheduled round's card has a **🗑️** trash button for whoever created it (or an admin).
+**A live round's card** has the red border all the way round. A scheduled round's card has a **trash** button for whoever created it (or an admin).
 
 ### View Round
 
@@ -2277,7 +2296,7 @@ Delete lives on the round's Games sheet.
 
 - **"+ New trip"** on top, then **Upcoming** and **Past trips** as tiles: date, name, **Tourney** pill, dates · place · players, and your money line — **"You owe $310 · due Mar 1"**, **"Paid in full"** or **"Owed back $X"**
 - Only tourneys that have trip money set up show here; weekly one-day tourneys stay off
-- **Home Trips tile** — shows only when you owe money on a trip or a trip starts within 14 days, with a **Group N% paid** bar. There are no alerts or pushes about money owed; the Home tile is the reminder
+- **Home Trips tile** — shows only when you owe money on a trip, you're owed money back, or a trip starts within 14 days (a finished trip leaves Home 30 days after it ends), with a **Group N% paid** bar. There are no alerts or pushes about money owed; the Home tile is the reminder
 
 ### New Trip
 
@@ -2290,7 +2309,7 @@ Delete lives on the round's Games sheet.
 - **Create tourney** (bottom of the New trip form) — saves the trip and opens tourney setup with the trip's name, first date and number of days filled in. When the tourney is created, everyone on the trip is added to it and the two are linked. Back out of setup and the trip stays as it is
 - **Deposit per player** and its due date, then **Balance due** date — the form shows the **Balance** live (cost per player minus the deposit) and stops you if the deposit is more than the cost
 - **How players pay you** — your Venmo, Cash App and PayPal names (enter them once; **Use for all my trips** is on to start and saves them to your profile). Players get **Pay with** buttons with the amount already filled in. Bad Golf never handles the money
-- Only the commissioner can delete a trip; deleting a tourney deletes its trip
+- Only the commissioner can delete a trip; deleting a tourney deletes its trip. If the trip is off but money has changed hands, use **Cancel trip** instead (see *Canceling a Trip and Money Back*)
 
 ### Linking a Trip and a Tourney
 
@@ -2310,7 +2329,7 @@ Open a trip to see:
 - **Paid for something for the group?** Everyone pays you back directly for their share of it (your own share is already covered); the rest of the trip is still paid to the commissioner. Right under **I paid for something for the group** is **How people pay you** (your pay app names). Your box shows **Who you pay** (the commissioner and anyone who fronted something, each with **Pay with Venmo / Cash App / PayPal** buttons that open the app with the amount filled in) and an **Owed to you** card: a grid of player tiles, A to Z, one for everyone who owed you — what he still owes with *"$X paid so far"*, or **Paid ✓** with what he paid. Tap a tile for **what he owes you for** (each expense and his part), **what he's paid you**, a **He paid you** box (type less than the full amount for a part payment: *"Part paid — $X left"*), **Mark paid** and **Text him the breakdown** (with your pay links). **Who's paid** shows each person's *"Pays Zach $100 · Tyler $30"* line and *"Owed to him $X"*, plus a **Pay back directly** list. The texts and the guest page show the same split
 - **The hub** — trip total, **$X each** (or **Shares vary**), **Collected vs Still due** bar, **Paid in full / Partly paid / Not paid** counts, the next due date, **+ Add expense**, **Who's paid** and (for the commissioner, when anyone owes) **Text who owes**, a tile per category used, and the **Recent** expenses with **See all**
 - Amounts are typed like **65.00**
-- **Add expense** — big amount, what for, **16 categories** shown as illustrated icons (the same icons show on the hub tiles, expense rows, the summary bars and Your share) (Housing, Course fee, Tourney fee, Carts, Food, Drinks, Fuel, Car/rental, Air, Parking/tolls, Caddie, Tips, Trophies, Gifts, Range/balls, Misc — the commissioner can rename them or add his own), which day, then **Paid by you · Change** (whoever adds it paid — tap **Change** to pick someone else), and **Who's in**: everyone's bubble, A to Z, all on to start — tap a player to take him out. The split is **Split evenly**, **Custom amounts** or **By nights stayed** (once the trip has stays), with a live **"$X each"**. Add a **receipt photo**, mark it **Estimate**, or **Players pay this on their own** (tracked, not owed to anyone — when it's on, Paid by goes away). Who has paid *back* is tracked on **Who's paid**, not here
+- **Add expense** — big amount, what for, **16 categories** shown as illustrated icons (the same icons show on the hub tiles, expense rows, the summary bars and Your share) (Housing, Course fee, Tourney fee, Carts, Food, Drinks, Fuel, Car/rental, Air, Parking/tolls, Caddie, Tips, Trophies, Gifts, Range/balls, Misc — the commissioner can rename them or add his own), which day, then **Paid by you · Change** (whoever adds it paid — tap **Change** to pick someone else), and **Who's in**: everyone's bubble, A to Z, all on to start — tap a player to take him out, or use **Clear all / Select all**. Tapping **Split evenly** when it's on clears everyone too, so you can pick just a few. The split is **Split evenly**, **Custom amounts** or **By nights stayed** (once the trip has stays), with a live **"$X each"**. Add a **receipt photo**, mark it **Estimate**, or **Players pay this on their own** (tracked, not owed to anyone — when it's on, Paid by goes away). Who has paid *back* is tracked on **Who's paid**, not here
 - **Delete expense** — added one by mistake? Open it and tap **Delete expense** (red, at the bottom). In the New trip / Edit trip form, each saved expense in **Trip cost** has an **✕**. A stay's cost can't be deleted on its own: tapping it opens the stay
 - Anyone on the trip can add expenses; whoever added one and the commissioner can edit or delete it
 - **Tourney entry** — on a tourney's trip, the tourney's **Tournament entry** shows up by itself as a *Tourney entry* expense (entry × the tourney's players, split among the players — trip-only extras don't pay it), tagged **From the tourney**. Change the entry on the tourney and the expense follows; turn the entry off and it goes away. It is added on top of the cost-per-player estimate
@@ -2323,7 +2342,7 @@ Open a trip to see:
 
 ### Who's Paid
 
-- Everyone on the trip sees it. Filter **All / Owes me / Owes Max / Paid** — one chip for each person who is owed money (the commissioner and anyone who fronted something), so each sees exactly who owes *him*. **Only the person who got the money marks it paid**: you can tap and mark only the players who owe you. One tile per person: status chip, what he owes or has paid, a bar, **Deposit paid · Balance $X left**, the last payment (or **Fronted $X**), and **Reminded 2× · last Dec 18** once he's been texted
+- Everyone on the trip sees it. Filter **All / Owes me / Owes Max / Paid** — one chip for each person who is owed money (the commissioner and anyone who fronted something), so each sees exactly who owes *him*. Tap a name's chip and a box shows **his total and how many players owe him**. **Only the person who got the money marks it paid**: you can tap and mark only the players who owe you. One tile per person: status chip, what he owes or has paid, a bar, **Deposit paid · Balance $X left**, the last payment (or **Fronted $X**), and **Reminded 2× · last Dec 18** once he's been texted
 - A guest's **Log a payment** screen shows his **Guest link** (and when he last opened it) with **Turn off** — the old link stops working and the next text carries a new one
 - **Pay back whoever paid** trips show a **Settle up** list — the fewest payments that square everybody
 - The commissioner taps a tile to **Log a payment** (Full / $100 / Other, Cash · Check · Pay app · Other, date, note — the button reads **"Save · Name is paid in full"** when it covers the rest), confirm or reject **waiting** payments, log a **refund**, or **Remove from trip**
@@ -2352,7 +2371,9 @@ A trip opens on three tabs — **Expenses · Trip plan · Summary**. Once a trip
 - **Your stay tonight** — at the top of the plan: where you sleep tonight, your room and **your own door and gate code** (each player sees only the codes for places he is staying)
 - **Where we're staying** — a tile per stay with the app's illustrated icons: name, dates and nights, **N stayed · $X each** (or *Hotel*), **View listing** (opens the Airbnb / VRBO / hotel page), **Directions** (opens Maps), codes, and **room tiles** with who is in each room as player bubbles
 - **Day cards** — Before the trip, Day 1, Day 2 … with everything in time order, each line with its icon: the tourney's **tee times pull in by themselves** (course, number of groups, first tee, **your group's time and players**, *All tee times*), **Check in / Check out**, vans, and anything added — Travel, Tee time, Lodging, Food or Other, with a time, notes and a link
-- Anyone on the trip can **+ Add to the plan**; whoever added an item and the trip's admins can change or delete it
+- The commissioner and trip admins **+ Add to the plan**. Players can add **their own flight**, and what a player enters for his own flight wins over what the commissioner typed
+- Tee times show the course's **confirmation number** when the commissioner entered one
+- **Cancel this day's golf** (commissioner) calls off a rained-out day — see below
 - **Vehicles** — set the trip's vehicles once: **How many vehicles?**, then each one's name, **Van (8) / Car (4) / Bus (12)**, seats and its **driver** (tap the driver bubble, **Change** or **Pick a driver**). Each vehicle has an **✕** to remove it (its saved rides go with it; the last vehicle can't be removed). The screen keeps its place as you tap
 - **Rides** — a board per day: **Auto-fill by tee time** (groups stay together when they fit), a seats-used pill on every vehicle, the time it **leaves for the course** (first tee − 1 h to start) and one **Ride back** time. Tap a vehicle to edit it: pick the vehicle from the **dropdown of the trip's vehicles**, one highlighted **driver** with a **Change driver** button, **Groups in this van** shows only the groups riding in it (**+ Add a group** for more — picking a group fills in exactly those riders), and **Deselect all** clears the riders
 - **Changing a driver** — admins tap a van's driver line (**Change**) and pick anyone on the trip, or **No driver**. It changes that van's driver for the whole trip; if the new driver was riding, he leaves the rider lists and the old driver takes his seat. A driver is never counted as a rider too
@@ -2373,6 +2394,25 @@ Commissioner and trip admins: **+ Add a stay**. A trip can have **any mix of sta
 - **Rooms** — one card per room with its name, how many are in it and an **+ Add** button (opens everyone on the trip; tap to put him in or take him out). **Not in a room yet** lists anyone without a room. **Tap a person** to move him: a sheet slides up with **Move to** every room (and how many are in it), **A new room** or **Take out of the room**. One room per person, so moving him takes him out of the old one
 - **Book your own** — just the recommendation: name, address, link, dates and a **Note** (group rate, booking code, who to call). Nothing is added to the trip cost
 - The stay's cost becomes a **Housing** expense split by nights stayed (tagged **Lodging**; tapping it opens the stay). The **Lodging** screen shows every stay and a **Housing per player** table (nights and dollars). Who paid is tracked on **Who's paid**, not on the stay
+
+### Canceling a Trip and Money Back
+
+**Cancel trip** (commissioner, at the bottom of the trip or on **Summary**) is not the same as Delete. The trip stays on everyone's list marked **Canceled**, with every cost and payment on record, so you can track who gets what back.
+
+1. **Cancel trip.** Pick why (**Weather**, **Not enough players** or **Other**). If it has a tourney, choose **Cancel it too** or **Keep the tourney**.
+2. **Enter what came back.** **Money back** lists each expense: **All back**, **Some** (type the amount) or **None**. The person who paid for it, or a trip admin, can fill it in.
+3. **Pick who covers the rest.** If some didn't come back, split it the same way the expense was split, let the payer cover it, or type **Custom amounts**.
+4. **Send it back.** The app works out what each player is owed after what he already paid. Whoever collected the money sees **You send back** with each player's amount and his pay links; tap **Mark sent** as you go. **Text everyone** has the message ready.
+
+Players see **Canceled** and **You're owed $X** on the trip and on Home. The app never moves money or sends a text by itself.
+
+**Turn the trip back on** puts every cost back the way it was.
+
+**Just one day rained out?** Trip plan → that day → **Cancel this day's golf**, pick **Weather**, **Course closed** or **Other**, then enter what came back for that day's costs. **Show all expenses** brings in anything filed under another day.
+
+**One refund on a trip that's still on?** Open the expense and tap **Money back**.
+
+*Example: green fees were $1,280 for 8 players ($160 each) and the course gave it all back. Casey paid for it, so his list says to send $160 to each player who had already paid him. Anyone who hadn't paid simply owes $160 less.*
 
 ### Trip Summary
 
@@ -2579,19 +2619,45 @@ A Quota, Stableford or 11's pool that is split spells it out — the pool, the s
 
 **Settings → 🧳 Trip** turns a multi-day event into a trip: **where you're staying** (name, address, check-in/out), **rooms** — each room number and who's in it — the **itinerary** (date, time, what) and **notes** (gate codes and the like). Players get a **🧳 Trip** button on the event, with **Your room** shown at the top.
 
+### Whole-Event Pools
+
+On a multi-day event, **Whole-event pools** in setup run across every day: **Event Low Net, Quota, Stableford, Most GIRs** and **Fewest Putts**. Each has its own entry and goes to one winner or splits 80/20.
+
+- A player has to play **every day that counts** to win
+- **Scramble days are skipped**, because everyone shares one score
+- They settle when the last day is finished. Until then the leaderboard shows live standings under **Event pools · all days**. A **Quota pool · Day N** tile is that day's pool only
+
+### Tee Time Confirmation Numbers
+
+On a multi-day event the commissioner can type the course's **Confirmation #** on each tee time (optional). The first one you type fills every tee time at that course; change one and it's just for that tee time, or tap **Use for all tee times**. Players see it in Groups, the round details, the trip plan and the event book. It never shows on the public event page or the TV.
+
+### Canceling a Day or the Whole Tourney
+
+Rain, a closed course, a weekend that fell apart — the commissioner can call it off without deleting anything.
+
+- **Tourney settings → Cancel Day N** (or **Trip plan → Cancel this day's golf** on a linked trip). Pick **Weather**, **Course closed** or **Other**
+- Nothing from that day counts in the event: leaderboard, pools, cup points, TV board and event page all skip it. A round already started stays on each player's own card
+- **Cancel the tourney** calls off everything still to play. It stays on everyone's list marked **Canceled**, and days already played still count
+- Changed your mind, or the sun came out? **Turn it back on**
+- On a trip, the next screen is **Money back** for that day's costs (see Trips)
+
 ### 📸 Photos
 
 Every tournament has a shared **📸 Photos** album (leagues too — see Leagues).
 
-- **Add photos** from the album (pick several at once) or tap **📷** beside GPS on the scorecard — that photo is tagged with the hole.
+- **Add photos** from the album (pick several at once) or tap the **camera** beside GPS on the scorecard — that photo is tagged with the hole.
 - Everyone in the event sees photos as they come in. Tap one to view it full screen, swipe between them, and **⬆︎ Share** it.
 - **Up to 100 photos per tournament.** Photos are shrunk on your phone before upload.
 - **🗑️ Delete** (two taps) — the person who added it or the commissioner.
 - Multi-day events filter by **Day**.
 
-### 📺 TV Leaderboard
+### 📺 TV Leaderboard *(updated)*
 
 **Event leaderboard → 📺 TV board** fills the screen with a big, auto-updating leaderboard for a TV in the clubhouse: place (T for ties), name, **total net to par**, **today** on multi-day events, and **thru** (holes or F). Flights get a column each; a big field splits into two columns and long lists scroll themselves. It refreshes every 30 seconds and keeps the screen awake.
+
+- On a wide screen the day's **live scorecard fills the TV**, and a side window takes turns showing **who won what each day** and then the **all-days pools** — nothing to tap
+- On a phone held upright it's scrolling tiles; turn the phone sideways for the TV view
+- On a multi-day event, a player who missed a day sits below those who played it
 
 - **🔗 TV link** (commissioner) makes a private link — open it in any TV or smart-display browser and the board shows with **no login**. It shows scores and names only.
 - **🚫 Turn off TV link** (two taps) kills that link; any TV using it stops within 30 seconds. Tap TV link again for a fresh one.
@@ -2785,7 +2851,7 @@ Two ways a week's score reaches your league card:
 
 ### 📸 League Photos
 
-Every league has a **📸 Photos** button on its card — **one album for the season**, filtered **by week**, with up to **100 photos per week**. Add from the album or with **📷** on the scorecard during a league round (tagged with the week and the hole). The uploader or the commissioner can delete.
+Every league has a **📸 Photos** button on its card — **one album for the season**, filtered **by week**, with up to **100 photos per week**. Add from the album or with the **camera** on the scorecard during a league round (tagged with the week and the hole). The uploader or the commissioner can delete.
 
 ### Self-Scheduled rounds
 
@@ -3902,6 +3968,6 @@ Home used to download every event in the app for an admin. It now downloads only
 
 ---
 
-**End of Documentation — v2026.11.2250**
+**End of Documentation — v2026.11.2341**
 
 **For support or questions, contact support@officialbadgolf.com**
