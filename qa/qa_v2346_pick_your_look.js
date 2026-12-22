@@ -1,0 +1,44 @@
+// v2346 (Tyler 12/22): new players pick a photo or avatar at sign-up; optional; default guy / lady otherwise.  node qa/qa_v2346_pick_your_look.js golf-app.html [shots]
+const { chromium } = require('playwright'), path = require('path'), http = require('http'), fs = require('fs');
+(async () => {
+  const FILE = path.resolve(process.argv[2] || 'golf-app.html'), ROOT = path.dirname(FILE), SH = process.argv[3]; const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png', '.json': 'application/json', '.css': 'text/css', '.webp': 'image/webp' };
+  const srv = http.createServer((q, s) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (/^\/avatars\//.test(q.url) && !fs.existsSync(f)) f = path.join(ROOT, '..', q.url); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'text/plain' }); fs.createReadStream(f).pipe(s); });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r)); const b = await chromium.launch(); let n = 0; const bad = []; const ok = (c, m, d) => { n++; if (!c) bad.push(m + ' ' + JSON.stringify(d === undefined ? '' : d).slice(0, 400)); };
+  for (const [W, H, th] of [[390, 844, 'dark'], [320, 568, 'light']]) {
+    const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }); await ctx.route(/supabase\.co|jsdelivr/, r => r.abort()); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
+    await p.goto('http://127.0.0.1:' + srv.address().port + '/' + path.basename(FILE)); await p.waitForTimeout(2200);
+    const setup = (name, o) => p.evaluate(([name, o, th]) => { document.documentElement.setAttribute('data-theme', th); document.querySelectorAll('.modal-overlay.show').forEach(e => e.classList.remove('show')); window.__c = []; window.__t = []; showToast = m => __t.push(m);
+      bgMyAvPinClear(); localStorage.removeItem('golf:pick-look:u1'); const [f, l] = name.split(' '); localStorage.setItem(KEY_PLAYER_ROSTER, JSON.stringify(o.noRoster ? [{ id: 'z', name: 'Zed Other', firstName: 'Zed', lastName: 'Other' }] : [{ id: 'm', name, firstName: f, lastName: l, uid: 'u1' }])); invalidatePlayerRosterCache();
+      _authUser = { id: 'u1', email: '', created_at: new Date(Date.now() - (o.days || 0) * 864e5).toISOString() }; isSignedIn = () => true; getMeName = async () => name; state.game = o.game ? { code: 'X', players: [] } : null; saveMyAvatarToCloud = async d => { __c.push(d); return true; }; window._bgAvatarByName = {}; savePlayerRoster = async r => { localStorage.setItem(KEY_PLAYER_ROSTER, JSON.stringify(r)); invalidatePlayerRosterCache(); return true; };
+      supa = { from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => o.err ? { error: { message: 'x' } } : { data: { avatar: o.av || null, my_player: name }, error: null } }) }) }) }; }, [name, o || {}, th]);
+    const run = () => p.evaluate(async () => { window.__done = false; bgPickLookMaybe().then(() => { window.__done = true; }); await new Promise(r => setTimeout(r, 700)); return !!document.getElementById('bg-look-ov'); });
+    const res = () => p.evaluate(async () => { await new Promise(r => setTimeout(r, 1300)); const r = JSON.parse(localStorage.getItem(KEY_PLAYER_ROSTER)), m = r.find(x => x.id === 'm') || {}; return { open: !!document.getElementById('bg-look-ov'), done: __done, g: m.gender || '', av: (m.avatar || '').slice(0, 15), cloud: __c.length, prompts: window._uiPromptOpen || 0, seen: localStorage.getItem('golf:pick-look:u1'), def: bgDefaultAv(m, m.name), t: __t }; });
+    const tap = s => p.evaluate(s => document.querySelector('#bg-look-ov ' + s).click(), s); const src = () => p.evaluate(() => document.querySelector('.bg-look-me').getAttribute('src'));
+    await setup('Bob Bogey', { days: 10 }); ok(!(await run()), W + ' older account is not asked');
+    await setup('Bob Bogey', { game: 1 }); ok(!(await run()), 'never over a live round');
+    await setup('Bob Bogey', { av: 'data:x' }); ok(!(await run()), 'has a picture already');
+    await setup('Bob Bogey', { err: 1 }); ok(!(await run()) && !(await p.evaluate(() => localStorage.getItem('golf:pick-look:u1'))), 'profile not read: ask next time');
+    // skip
+    await setup('Bob Bogey'); ok(await run(), W + ' new player is asked'); ok(/default-guy/.test(await src()), 'preview is the guy');
+    const L = await p.evaluate(() => { const s = document.querySelector('#bg-look-ov .bdg-sheet'), d = document.querySelector('.bg-look-done').getBoundingClientRect(); return { sx: s.scrollWidth - s.clientWidth, doneVisible: d.bottom <= innerHeight && d.top > 0, small: [...document.querySelectorAll('#bg-look-ov .bg-btn')].filter(b => !b.hidden && b.getBoundingClientRect().height && b.getBoundingClientRect().height < 43).map(b => b.className), cells: document.querySelectorAll('.bg-av-cell').length, imgs: [...document.querySelectorAll('.bg-av-cell img')].filter(i => i.complete && i.naturalWidth).length }; });
+    ok(L.sx <= 0 && L.doneVisible && !L.small.length && L.cells === 12, W + ' layout', L); if (SH) await p.screenshot({ path: SH + '/look_' + W + '.png' });
+    await tap('.bg-look-skip'); let r = await res(); ok(!r.open && r.done && !r.g && !r.av && !r.cloud && r.seen && !r.prompts && /default-guy/.test(r.def), 'skip: default guy, nothing saved', r); ok(!(await run()), 'asked once only');
+    // female + skip = lady default, saved so friends see it
+    await setup('Sam Slice'); await run(); await tap('[data-g="F"]'); ok(/bg02/.test(await src()), 'lady default in the preview'); if (SH) await p.screenshot({ path: SH + '/lookF_' + W + '.png' }); await tap('.bg-look-skip'); r = await res(); ok(r.g === 'F' && /^data:image/.test(r.av) && r.cloud === 1 && /bg02/.test(r.def), 'Female then skip: lady default', r);
+    // lady's name guesses Female; Done keeps the default, no picture needed
+    await setup('Jennifer Fade'); await run(); ok(/bg02/.test(await src()), 'lady name starts on Female'); await tap('.bg-look-done'); r = await res(); ok(r.g === 'F' && !r.av && !r.cloud && /bg02/.test(r.def), 'Done with the default', r);
+    // avatar
+    await setup('Bob Bogey'); await run(); await tap('.bg-av-cell:nth-child(3)'); ok(/bg03/.test(await src()), 'tap shows it on top'); await tap('.bg-look-all'); ok(await p.evaluate(() => document.querySelectorAll('.bg-av-cell').length === BG_AVATAR_COUNT && document.querySelectorAll('.bg-look-on').length === 1), 'see all keeps the pick'); await tap('.bg-look-done'); r = await res(); ok(r.g === 'M' && /^data:image/.test(r.av) && r.cloud === 1, 'avatar saved', r);
+    // photo
+    await setup('Bob Bogey'); await run(); await p.setInputFiles('#bg-look-ov input[type=file]', path.join(ROOT, fs.existsSync(path.join(ROOT, 'BadGolfIcon.jpg')) ? 'BadGolfIcon.jpg' : '../BadGolfIcon.jpg')); await p.waitForFunction(() => /^data:/.test(document.querySelector('.bg-look-me').getAttribute('src')), null, { timeout: 5000 }).catch(() => {}); ok(/^data:/.test(await src()), 'photo shows on top'); await tap('.bg-look-done'); r = await res(); ok(/^data:image/.test(r.av) && r.cloud === 1, 'photo saved', r);
+    // joined from an invite: not in his own list yet
+    await setup('Bob Bogey', { noRoster: 1 }); await run(); await tap('.bg-av-cell'); await tap('.bg-look-done'); r = await res(); ok(r.cloud === 1 && !r.t.length, 'no list yet: still saved to the account', r);
+    // back button closes it like Skip
+    await setup('Bob Bogey'); await run(); await p.evaluate(() => bgDismissTop()); r = await res(); ok(!r.open && r.done && !r.cloud, 'back = skip', r);
+    await setup('Bob Bogey'); await run(); const x = await p.evaluate(() => { const b = [...document.querySelectorAll('#bg-look-ov button')].find(b => /close/i.test(b.getAttribute('aria-label') || '') || /^[\u2715\u00d7]$/.test(b.textContent.trim())); if (b) b.click(); return b ? b.outerHTML.slice(0, 160) : ''; }); r = await res(); ok(!!x && !r.open && r.done && !r.cloud && !r.prompts, 'X = skip', [x, r]);
+    // sign-up order: waits for the name box, never blocks
+    await setup('Bob Bogey'); const w = await p.evaluate(async () => { const m = document.getElementById('edit-name-modal'); m.classList.add('show'); let back = false; _bgPickLookAfterName().then(() => { back = true; }); await new Promise(r => setTimeout(r, 300)); const a = back && !document.getElementById('bg-look-ov'); m.classList.remove('show'); await new Promise(r => setTimeout(r, 2400)); return { a, b: !!document.getElementById('bg-look-ov') }; }); ok(w.a && w.b, 'comes after the name', w);
+    ok(!errs.length, 'page errors', errs); await ctx.close();
+  }
+  await b.close(); srv.close(); console.log((bad.length ? 'FAIL ' : 'PASS ') + (n - bad.length) + '/' + n); bad.forEach(x => console.log('  x ' + x)); process.exit(bad.length ? 1 : 0);
+})();

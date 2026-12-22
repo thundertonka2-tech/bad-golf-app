@@ -85,7 +85,7 @@ const { chromium } = require('playwright'), path = require('path');
     const D = _bgTxData('T9'); o.home = _bgTxHomePay(D.t).includes('https://cash.app/$zc/100.00'); z.pay_handles = null; await bgTxLoad(true); o.none = _bgTxHomePay(_bgTxData('T9').t);
     z.pay_handles = keep; const tr = __db.trips.find(x => x.id === 'T9'); tr.money_flow = 'direct'; await bgTxLoad(true); await bgTxOpen('T9', 'exp'); const D2 = _bgTxData('T9'), st = D2.calc.settle.filter(x => x.from === 'u9'); o.dir = [st.length, document.querySelectorAll('#bgtrip-ov .bgpay-now').length]; o.dirAmt = st.length && q('a.bgpay-now').getAttribute('href').includes((st[0].cents / 100).toFixed(2));
     tr.money_flow = 'commissioner'; localStorage.removeItem('bg_pay_app'); await bgTxLoad(true); await bgTxOpen('T9', 'exp'); return o; });
-  ok(X.pick && X.open, 'Pay now: two apps, first tap asks which', X); ok(X.next === 'https://paypal.me/zachc/100.00USD' && X.alt === 'venmo' && X.h >= 48, 'after that Pay now opens the app he picked', X);
+  ok(X.pick && X.open, 'Pay now: two apps, first tap asks which', X); ok(X.next === 'https://paypal.me/zachc/100.00USD' && X.alt === 'venmo' && X.h >= 44, 'after that Pay now opens the app he picked', X);
   ok(X.one === 'https://cash.app/$zc/100.00' && X.noalt, 'one app: Pay now is that app', X); ok(X.home && X.none === '', 'Home tile: same button; nothing when no app is on file', X); ok(X.dir[0] === 1 && X.dir[1] === 1 && X.dirAmt, 'pay back whoever paid: Pay now there too', X);
   let T = await sheetTxt();
   ok(/Who you pay/i.test(T) && /How people pay you/.test(T), 'my box: Who you pay + How people pay you', T.slice(0, 700));

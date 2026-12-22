@@ -47,6 +47,7 @@ Users access the sign-in screen — titled **"Bad Golf, Better Times"** — from
 
 **Account creation:**
 - Tap **Create account** on the sign-in modal
+- **Pick your look** *(new)*: right after your name, choose **Male** or **Female** and use a photo or tap a Bad Golf avatar. **Skip for now** is fine: you get the Bad Golf guy, or the lady if you chose Female, and you can change it any time in **Edit profile**. Male or Female also sets which course rating and slope your handicap uses
 - Enter email and password (minimum 6 characters)
 - Confirm the name you'll play as (see below)
 - **Already have an account with that email?** Instead of a raw error you get: *"An account already exists for that email. Try Login with Google or Apple, sign in with your password, or use "Forgot password"."*
@@ -3969,6 +3970,6 @@ Home used to download every event in the app for an admin. It now downloads only
 
 ---
 
-**End of Documentation — v2026.11.2345**
+**End of Documentation — v2026.11.2346**
 
 **For support or questions, contact support@officialbadgolf.com**
