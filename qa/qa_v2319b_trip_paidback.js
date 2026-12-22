@@ -116,6 +116,13 @@ const { chromium } = require('playwright'), path = require('path');
   ok(X.on === 2 && X.split === 'pick' && X.pick === 'u9,z9' && /\$32\.50 each/.test(X.live), 'tapping Kevin takes him out: 2 in, $32.50 each', X);
   await p.click('.bgtx-win[data-m="k9"]'); await p.waitForTimeout(250);
   X = await p.evaluate(() => _bgTxX.split); ok(X === 'equal', 'tapping him back makes it everyone again', X);
+  // v2338 (Tyler 12/21): unchecking Split evenly clears everyone; Clear all / Select all by the count
+  { const st = () => p.evaluate(() => ({ on: document.querySelectorAll('.bgtx-win.is-on').length, even: document.querySelector('.bgtx-sp[data-s="even"]').classList.contains('is-on'), btn: document.querySelector('.bgtx-wiall').textContent, live: document.getElementById('bgtx-live').textContent, cnt: document.querySelector('.bgtx-wicnt').textContent, amt: document.getElementById('bgtx-amt').value, w: document.documentElement.scrollWidth - innerWidth }));
+    const tap = async s => { await p.click(s); await p.waitForTimeout(200); return st(); }; const EV = '.bgtx-sp[data-s="even"]', AL = '.bgtx-wiall'; let s0 = await st(); ok(s0.btn === 'Clear all' && s0.even && s0.w <= 0, 'everyone in: button says Clear all', s0);
+    let s = await tap(EV); ok(s.on === 0 && !s.even && s.btn === 'Select all' && s.cnt === '0 of 3' && s.amt === '65.00' && /Pick at least one player/.test(s.live), 'unchecking Split evenly clears everyone', s); await p.screenshot({ path: SHOT + '/v2338_cleared.png' });
+    s = await tap('.bgtx-win[data-m="k9"]'); ok(s.on === 1 && s.even && /\$65(\.00)? each/.test(s.live), 'then pick just the ones who are in', s);
+    s = await tap(AL); ok(s.on === 0, 'Clear all', s); s = await tap(AL); ok(s.on === 3 && s.even, 'Select all', s); s = await tap(EV); s = await tap(EV); ok(s.on === 3 && s.even, 'tapping Split evenly again puts everyone back', s);
+    s = await tap('.bgtx-win[data-m="k9"]'); await p.click('.bgtx-sp[data-s="custom"]'); await p.waitForTimeout(200); s = await tap(EV); ok(s.on === 3 && s.even, 'back from Custom amounts: everyone, evenly', s); }
   await p.click('.bgtx-pbchg'); await p.waitForTimeout(250); await p.click('.bgtx-pp[data-m="z9"]'); await p.waitForTimeout(250);
   X = await p.evaluate(() => ({ by: _bgTxX.paidBy, pay: document.querySelector('.bgtx-payby').innerText, open: !!document.querySelector('.bgtx-pp') }));
   ok(X.by === 'z9' && /Paid by\s*Zach C/.test(X.pay) && !X.open, 'Change → pick Zach → "Paid by Zach C", picker closes', X);
