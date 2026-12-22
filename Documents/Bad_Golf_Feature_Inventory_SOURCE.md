@@ -2452,6 +2452,7 @@ Players see **Canceled** and **You're owed $X** on the trip and on Home. The app
 - **Roster cards** use the team logo, or the Bad Golf circle when there isn't one
 - **Team logo** — tap a team's logo to pick one: **Team avatars** (22 illustrated team badges — Team Coach, Team Rats, Putt Pirates, Par Bandits, Eagles, Sharks and more, men and women of every background; the one matching your team's name is first), an **emoji badge**, or **From my photos**. The logo shows everywhere the team does, and in the event book
 - **Event page**: the Leaderboard tab opens with the cup card (team totals, points by day, every match result by day, player records W-L-H). The Tee times tab becomes **Schedule**: course, format, tee-time range and CTP holes for each day, the vans (time, to the course / ride back, van driver, seats, riders) and every group with players in team colors and results
+- **Rides** *(new look)*: on the Schedule and on the trip plan, each outing (golf, dinner, night out, airport) has its picture, and each van is one tile with the time it leaves, the time it returns and a bubble for everyone in it, driver first. Your own van has a blue edge. If different people ride back, they show under **Riding back**. On the trip plan, tap a time to change that ride
 
 ### Creating a Tournament — Five Quick Questions
 
@@ -3968,6 +3969,6 @@ Home used to download every event in the app for an admin. It now downloads only
 
 ---
 
-**End of Documentation — v2026.11.2344**
+**End of Documentation — v2026.11.2345**
 
 **For support or questions, contact support@officialbadgolf.com**
