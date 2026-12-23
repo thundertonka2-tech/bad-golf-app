@@ -214,7 +214,9 @@ seed(7);
   const ids = g.players.map(p=>p.id);
   g.games = { girPool: Object.assign({ value:5 }, P(g)), puttsPool: Object.assign({ value:5 }, P(g)), lowNetPool: Object.assign({ value:5 }, P(g)) };
   // p0 has 9 GIRs, everyone else 0
-  g.players.forEach((p,i)=>{ for (let h=0;h<9;h++) g.girData[p.id][h] = i===0; });
+  // v2335: the chip counts greens the way the pool pays them (score and putts), not the old girData ticks
+  const setGir = (r, who) => { r.trackPutts = true; r.puttsData = r.puttsData || {}; r.players.forEach((p,i)=>{ r.puttsData[p.id] = r.puttsData[p.id] || []; for (let h=0;h<9;h++) { r.scores[p.id][h] = r.pars[h] + (i===who ? 0 : 1); r.puttsData[p.id][h] = 2; r.girData[p.id][h] = i===who; } }); };
+  setGir(g, 0);
   const s = statuses(g, ids[0], 10);
   const gir = find(s, 'girPool');
   check('GIR pool chip appears', gir.length === 1, JSON.stringify(gir));
@@ -223,7 +225,7 @@ seed(7);
   // key that reads nothing (everyone 0, stable sort) would still put p0 1st.
   { const g2 = mkRound('GP2', 4, {}, { thru: 9 }); const id2 = g2.players.map(p=>p.id);
     g2.games = { girPool: Object.assign({ value:5 }, P(g2)) };
-    g2.players.forEach((p,i)=>{ for (let h=0;h<9;h++) g2.girData[p.id][h] = i===2; });
+    setGir(g2, 2);
     const s2 = find(statuses(g2, id2[2], 10), 'girPool'), s0 = find(statuses(g2, id2[0], 10), 'girPool');
     check('F1: GIR pool chip ranks the THIRD player 1st when he has 9/9 GIRs', s2[0] && s2[0].text === '1st', s2[0] && s2[0].text);
     check('F1: ...and the player with 0 GIRs is not 1st', s0[0] && s0[0].text !== '1st', s0[0] && s0[0].text); }

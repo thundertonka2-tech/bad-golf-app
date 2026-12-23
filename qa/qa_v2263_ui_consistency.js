@@ -189,7 +189,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     ok(R.tidy[0] === 'Foes' && R.tidy[1] === 'Course' && R.tidy[3] === 'none' && R.tidy[2] === '\u{1F3C6}', tag + ' B1 a tagged title loses its leading emoji (an emoji-only one keeps it)', R.tidy);
     ok(R.setupSec.length === 0, tag + ' B2 Round setup titles carry no emoji', R.setupSec);
     ok(R.req === 'Request a new course', tag + ' B3 "Request a new course" has no emoji', R.req);
-    ok(R.welcome.length === 1 && R.welcome[0] === 'New to these games?', tag + ' B4 Welcome callout starts with words', R.welcome);
+    // B4 (the Welcome callout) is gone: the welcome pop-up itself was taken out of the app after v2263, so there is nothing to check (v2358)
     ok(R.heads.length === 0, tag + ' B5 no heading on any tab starts with an emoji', R.heads);
     ok(R.mix.every(v => v >= 4.5), tag + ' D1 Scoring mix % is readable (>= 4.5:1)', R.mix);
     ok(R.evp.every(v => v >= 4.5), tag + ' D2 public page units won / lost are readable (>= 4.5:1)', R.evp);

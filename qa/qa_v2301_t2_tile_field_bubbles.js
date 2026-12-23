@@ -14,6 +14,7 @@ const { chromium } = require('playwright'), path = require('path');
       const small = ['Gregory Jackson', 'Steve Miller', 'Don Stokely', 'Brian Meldrum', 'Hoon Choi'];
       localStorage.setItem('golf:t2-field', JSON.stringify({ big: { at: Date.now(), names: big }, small: { at: Date.now(), names: small } }));
       try { _bgT2FieldMem = null; } catch (e) {}
+      { const o = bgAvCircleHtml; bgAvCircleHtml = (q, ...r) => String(o(q, ...r)).replace(/^\s*<(\w+)/, '<$1 title="' + ((q && q.name) || '') + '"'); }   // v2335: no picture = the default golfer, not initials, so tag each bubble with its name
       const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:0;top:0;right:0;z-index:99999;background:#0f1720;padding:8px'; document.body.appendChild(host);
       const mk = (id, extra) => bgRoundTileHtml(Object.assign({ when: '2026-12-19', course: 'Buffalo Creek Golf Club', tname: 'Kerbo Group', type: 't', t2Id: id, gross: 82,
         others: [{ name: 'Brian', full: 'Brian Meldrum' }, { name: 'Hoon', full: 'Hoon Choi' }] }, extra || {}));

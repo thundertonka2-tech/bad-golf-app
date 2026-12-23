@@ -66,7 +66,7 @@ const { chromium } = require('playwright'), path = require('path');
   ok(/Barton Creek Fazio/.test(X.day1) && /2 groups · first tee 8:00/.test(X.day1) && /8:10 AM[\s\S]*Tyler/.test(X.day1), 'Day 1: tee times pulled from the tourney, my group shown', X.day1);
   ok(/Check in · Lake house/.test(X.day1) && /Dinner at Salt Lick/.test(X.day1) && /Van 1 · to the course/.test(X.day1) && /Van 2 · back from the course/.test(X.day1), 'Day 1: check in, dinner, vans', X.day1);
   ok(X.mine, 'my van is highlighted', 0);
-  ok(/To the course · leaves 7:15/.test(X.rides) && /Back from the course · leaves 2:30/.test(X.rides) && /Riders · Hoon|Riders · Tyler/.test(X.rides) && /(Flight|Arriving) · AA 1234/.test(X.rides) && /Lands Day 1/.test(X.rides), 'Rides card: vans to / from with times + riders, flying in', X.rides);
+  ok(/Van 1\s+Leaves\s+7:15 AM/.test(X.rides) && /Van 2\s+Returns\s+2:30 PM/.test(X.rides) && /Driver\s+Hoon C\s+Tyler O/.test(X.rides) && /* v2345 ride tiles: Leaves / Returns, the driver, then the riders */ /(Flight|Arriving) · AA 1234/.test(X.rides) && /Lands Day 1/.test(X.rides), 'Rides card: vans to / from with times + riders, flying in', X.rides);
   ok(/Check out · Lake house/.test(await p.evaluate(() => document.querySelectorAll('.bgtx-day')[3].innerText)), 'Day 4: check out', 0);
   await noSide('plan'); await p.screenshot({ path: SHOT + '/v2308_plan.png', fullPage: false });
   await p.evaluate(() => document.querySelector('.bgtx-rides').scrollIntoView()); await p.waitForTimeout(100); await p.screenshot({ path: SHOT + '/v2308_rides.png' });
@@ -145,7 +145,7 @@ const { chromium } = require('playwright'), path = require('path');
   ok(await p.evaluate(() => document.querySelector('.bgtx-tab.is-on').dataset.tab) === 'sum' && /Trip over/.test(await p.evaluate(() => document.querySelector('.bgtrip-sheet').innerText)), 'ended trip opens on its summary', 0);
   await p.evaluate(() => { _authUser = { id: 'K' }; bgTxPlan('T1'); }); await p.waitForTimeout(300);
   X = await p.evaluate(() => ({ add: !!document.querySelector('.bgtx-addstay'), tapStay: !!document.querySelector('.bgtx-stay.is-tap'), item: !!document.querySelector('.bgtx-additem'), din: !!document.querySelector('.bgtx-item.is-tap[data-item="i1"]'), van: !!document.querySelector('.bgtx-ride.is-tap[data-item="v1"]') }));
-  ok(!X.add && !X.tapStay && X.item && X.din && !X.van, 'player: sees stays, can add to the plan, edits only his own items', X);
+  ok(!X.add && !X.tapStay && !X.item && X.din && !X.van, 'player: sees stays, cannot add to the plan (commissioners only since v2335), edits only his own items', X);
 
   // 11) Home tile: Expenses + Trip plan buttons
   await p.evaluate(() => { _authUser = { id: 'K' }; let h = document.getElementById('home-trips-tile'); if (!h) { h = document.createElement('div'); h.id = 'home-trips-tile'; document.body.appendChild(h); } bgTxClose(); return bgTxHomeTile(); }); await p.waitForTimeout(300);

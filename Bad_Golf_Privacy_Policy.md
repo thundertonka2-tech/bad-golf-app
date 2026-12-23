@@ -24,6 +24,7 @@
 - **Profile information** — your display name, an optional profile photo or Bad Golf avatar, an optional nickname, an optional home course, and an optional gender setting used to apply the correct course rating and slope for handicap purposes. We don't ask for your own phone number; if an earlier version stored one on your account, email us and we'll remove it.
 - **Details you add about other players** — when you add someone new, you can enter their mobile number, and you can keep a short private note about a player. Both are optional. We use the number only to fill in the invitation text, which you send from your own phone. We don't text or call it, or use it for anything else. Other players can't see the numbers or notes you add. If someone added your number and you want it removed, email support@officialbadgolf.com.
 - **Trip payment details** — if you use Trips, we store the trip's costs, what each player owes, and the payments the group records. If you want people to pay you back, you can add your payment app username. It's optional, and you can change or remove it in the app. Players on that trip and our administrators can see these details. A guest who opens a personal trip link can see their own costs and payments, and the username of the person they owe.
+- **Trip plans** — if your group adds them, we store flights, the names and addresses of the places you're staying, door codes, rides and receipt photos. The players on that trip can see them, and our administrators can see trip details to help with a problem. A door code is shown only to the players staying at that place and the trip's organizers.
 - **Handicap information** — your handicap index, the handicap you typed at sign-up (marked TEMP until real rounds replace it), and the differentials computed from your round history.
 - **Golf data** — hole-by-hole scores, putts, greens in regulation, fairways hit, penalty strokes, sand saves, the games and formats you selected, and the units associated with them.
 - **Course information** — course names, pars, stroke indexes, tee names, ratings, slopes, yardages, and GPS mapping data. Course data is a shared, collaborative library.
@@ -94,7 +95,7 @@ The information you provide is used to:
 
 Bad Golf is a social app, so some information is shared by design. The boundaries are:
 
-- **Anyone with a round code** can read and modify that round's data, including the player names and scores in it. Share round codes only with your group.
+- **Live rounds** are shown to the people playing and their friends, and to players who were invited to the round or are in the same event or league. A round shared by link or text can also be seen by people who have that link.
 - **Other signed-in users** can see your **name, nickname, avatar and handicap** where you appear — a leaderboard, a friend search, a roster, or a round you are both in.
 - **Your email address is not readable by other users.** A restricted directory exposes only the fields listed above; your full profile row is visible to you alone.
 - **Anything you post** to the crew message board is visible to your accepted friends.
@@ -120,16 +121,19 @@ We do not authorise any of these providers to use your information for their own
 ## 9. Data retention and deletion
 
 - **You can delete your account from inside the app** — Account → **Delete account**. Your account and data are removed immediately. You can also email support@officialbadgolf.com with the subject "Bad Golf Account Deletion Request" from the address on your account, and we will process it within 30 days.
-- **What deletion removes:** your account and sign-in, your profile and player link, the notes and phone numbers you added about other players, your saved rounds, scores, statistics and handicap history, your game history and final-standing records, and your device push-notification tokens.
+- **What deletion removes:** your account and sign-in, your profile and player link, the notes and phone numbers you added about other players, your saved rounds, scores, statistics and handicap history, your game history and final-standing records, the payment names you added to trips, your place on trip flights, and your device push-notification tokens.
 - **What deletion does not remove:** rounds you played with other people remain in *their* round history, because their scorecards include the round you shared. Those rounds are no longer linked to any account of yours.
+- **Trips and tournaments you set up** stay for the other players. A co-admin, or another player with an account, takes over. If nobody else on it has an account, it is deleted with yours.
+- **Trips and tournaments other people set up** keep your name, and the scores, costs and payments the group recorded.
+- **Private notes and phone numbers** other players saved about you stay in their accounts.
 - **Photos and screenshots you uploaded** (album photos, event and sponsor logos, feedback screenshots) are stored as separate image files. Deleting your account removes your album entries; to have the image files themselves erased, email support@officialbadgolf.com.
-- **Crew message board threads** are deleted automatically 30 days after their last activity.
+- **Crew message board threads** are deleted automatically 5 days after their last activity.
 - **Course library data** is shared and collaborative, and is retained as part of the library.
 - We keep the rest of what you enter for as long as your account exists.
 
 ## 10. Security
 
-Data is transmitted over encrypted connections and stored with our hosting provider under access rules that restrict each account to its own data. No system is perfectly secure, and we cannot guarantee absolute security — in particular, round codes are short and anonymous by design, so anyone who has one can read that round.
+Data is transmitted over encrypted connections and stored with our hosting provider under access rules that limit what each account can see. No system is perfectly secure, and we cannot guarantee absolute security.
 
 ## 11. Children
 

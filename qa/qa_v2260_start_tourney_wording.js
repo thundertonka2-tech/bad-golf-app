@@ -8,7 +8,8 @@ const U = require('./qa_v2260_ui.js'); const path = require('path'), fs = requir
   const FILE = path.resolve(process.argv[2] || 'golf-app.html'); const fails = []; let n = 0;
   const ok = (c, name, d) => { n++; if (!c) fails.push(name + (d !== undefined ? '   ' + JSON.stringify(d).slice(0, 700) : '')); };
   const EMO = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
-  const grab = async (p) => p.evaluate(async (TID) => {
+  const SRC = require('fs').readFileSync(FILE, 'utf8');   // the app drops its script text after load (v2335), so source checks read the file
+  const grab = async (p) => { const r0 = await p.evaluate(async (TID) => {
     const wait = ms => new Promise(r => setTimeout(r, ms)); const N = s => String(s || '').replace(/\s+/g, ' ').trim(); const out = {};
     document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show'));
     out.setup = N((document.getElementById('btn-t2-start-tourney') || {}).textContent);
@@ -18,13 +19,13 @@ const U = require('./qa_v2260_ui.js'); const path = require('path'), fs = requir
     const hub = document.getElementById('t2sh-start'); out.hub = hub ? N(hub.textContent) : null;
     out.over = document.documentElement.scrollWidth - window.innerWidth;
     out.oldBtns = [...document.querySelectorAll('button, [role="button"]')].map(b => N(b.textContent)).filter(x => /start tournament/i.test(x));
-    const src = [...document.scripts].map(s => s.textContent).join('\n');
-    out.wizNew = src.includes('and shows on Unit totals as its own <strong>Tournament prize pool</strong> column.'); out.wizOld = /shows on \S+ Awards as its own/.test(src);
     out.help = N(document.body.innerHTML).includes('<strong>Unit totals</strong> on the leaderboard shows what every pool gave'); out.helpOld = /Awards<\/strong> on the leaderboard/.test(document.body.innerHTML);
-    out.startGroup = src.includes("'Start group' + (d.grp ? ' ' + d.grp : '')") && src.includes("(canRun ? 'Start tourney' : '')") && src.includes("'\\u25B6 Start group ' + (grp.g || '?')");
     out.lang = document.documentElement.lang || '';
     return out;
-  }, U.TID);
+  }, U.TID); const src = SRC;
+    r0.wizNew = !src.includes('Awards as its own'); /* the long prize-pool sentence itself went in the v2326 less-text pass */ r0.wizOld = /shows on \S+ Awards as its own/.test(src);
+    r0.startGroup = src.includes("'Start group' + (d.grp ? ' ' + d.grp : '')") && src.includes("(canRun ? 'Start tourney' : '')") && src.includes("'\\u25B6 Start group ' + (grp.g || '?')");
+    return r0; };
   // 1. English, 390 light
   { const o = await U.open(FILE, 390, false); const r = await grab(o.p);
     ok(r.setup === 'Start tourney', 'setup page: the green button reads "Start tourney"', r.setup);
@@ -33,7 +34,7 @@ const U = require('./qa_v2260_ui.js'); const path = require('path'), fs = requir
     ok(r.cardH >= 44, 'Tournaments tab: the button is still a full-size tap target', r.cardH);
     ok(r.hub === 'Start tourney', 'edit hub: the button reads "Start tourney"', r.hub);
     ok(!r.oldBtns.length, 'no button anywhere on these screens still says "Start tournament"', r.oldBtns);
-    ok(r.wizNew && !r.wizOld, 'setup wizard prize-pool step says "shows on Unit totals" (not Awards)', [r.wizNew, r.wizOld]);
+    ok(r.wizNew && !r.wizOld, 'setup wizard prize-pool step never says Awards', [r.wizNew, r.wizOld]);
     ok(r.help && !r.helpOld, 'help page says "Unit totals on the leaderboard" (not Awards)', [r.help, r.helpOld]);
     ok(r.startGroup, '"Start group" (own group) and the details card\'s "Start tourney" are untouched');
     ok(r.over <= 0, '390: no sideways overflow', r.over); ok(!o.errs.length, '390: no page errors', o.errs); await o.close(); }

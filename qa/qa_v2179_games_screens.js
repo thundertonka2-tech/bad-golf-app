@@ -1,10 +1,11 @@
 // qa/qa_v2179_games_screens.js -- every game on the Board, the Score screen tiles and the texted standings, in many
 // shapes of round: nothing reads NaN/undefined/Infinity, the tiles carry the engine's figures, Unit Totals and the text
 // pay exactly the engine's nets, a $0 game still shows its tile, and places read right with ties.
-//   node qa/qa_v2179_games_screens.js golf-app.html [--verbose]
+//   node qa/qa_v2179_games_screens.js golf-app.html [--verbose] [--part 1/4]   (--part: every 4th game, for a slow or shared machine; run all the parts)
 const { chromium } = require('playwright'), path = require('path'); const LIB = require('./qa_v2179_games_lib.js');
 (async () => {
   const FILE = path.resolve(process.argv[2] || 'golf-app.html'); const VERB = process.argv.includes('--verbose');
+  const PART = (process.argv[process.argv.indexOf('--part') + 1] || '').match(/^(\d+)\/(\d+)$/);
   const b = await chromium.launch(); const fails = []; let n = 0; const ok = (c, name, d) => { n++; if (!c) fails.push(name + (d !== undefined ? '   ' + JSON.stringify(d).slice(0, 700) : '')); };
   for (const [W, dark] of [[390, false], [320, true]]) {
     const ctx = await b.newContext({ viewport: { width: W, height: 844 }, isMobile: true, hasTouch: true }); await ctx.route(/supabase\.co/, r => r.abort());
@@ -13,7 +14,7 @@ const { chromium } = require('playwright'), path = require('path'); const LIB = 
     await p.evaluate((dark) => { if (dark) document.documentElement.setAttribute('data-theme', 'dark'); saveGame = async () => true; gpsResolveMyId = () => 'P2'; console.warn = () => {}; try { localStorage.setItem(KEY_AUTO_ADVANCE, 'off'); sessionStorage.removeItem('bg_gt_view'); } catch (e) {} }, dark);
     await p.evaluate('window.__G = (' + LIB.toString() + ')();');
     const tag = W + (dark ? 'dark' : '');
-    const keys = await p.evaluate(() => Object.keys(window.__G.cat(window.__G.mk({ n: 4 }))));
+    const keys = (await p.evaluate(() => Object.keys(window.__G.cat(window.__G.mk({ n: 4 }))))).filter((k, i) => !PART || i % Number(PART[2]) === Number(PART[1]) - 1);
     const shapes = W === 390 ? [{ n: 4, finished: true, seed: 5, t: '4p fin' }, { n: 4, thru: 12, seed: 6, t: '4p thru12' }, { n: 3, finished: true, seed: 7, t: '3p fin' }, { n: 4, finished: true, seed: 8, zero: true, t: '4p $0 fin' }, { n: 4, finished: true, tie: true, seed: 9, t: '4p all tied' }, { n: 5, finished: true, leaver: true, seed: 10, t: '5p leaver' }, { n: 2, finished: true, seed: 11, t: '2p fin' }, { n: 4, holes: 9, finished: true, seed: 12, t: '4p 9h fin' }, { n: 4, finished: true, pickup: true, diffTee: true, seed: 13, t: '4p pickup+tee' }]
       : [{ n: 4, finished: true, seed: 5, t: '4p fin' }, { n: 4, finished: true, seed: 8, zero: true, t: '4p $0 fin' }, { n: 4, finished: true, tie: true, seed: 9, t: '4p all tied' }];
     for (const k of keys) for (const sh of shapes) {

@@ -3,8 +3,8 @@
 --      commissioner's way in, but it did not take 'joinedRound' (the hole a late player starts on) and a new player had no score line.
 -- CHANGE: public.bg_t2_save_round only: 'joinedRound' added to the allowed keys; a player with no score line gets 18 blanks. It never touches a line that exists.
 -- SAFE FOR OLD BUILDS: v2341 sends the same keys as before; same result. A patch that has 'players' and full score lines is unchanged.
+-- APPLIED LIVE 12/23/2026 by the lead, self-tested there with the real rules.
 -- UNDO: run the function again without 'joinedRound' and without the v2358 block.
--- CHECKED: only against the offline stand-in (qa/qa_v2352_events_removed_stays_off.js). NOT run on the live database.
 CREATE OR REPLACE FUNCTION public.bg_t2_save_round(p_code text, p_patch jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql

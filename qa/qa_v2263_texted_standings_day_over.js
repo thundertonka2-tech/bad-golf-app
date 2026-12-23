@@ -76,7 +76,7 @@ const L = require('./qa_v2263_tourney_lib.js'); const path = require('path'); co
     T.ok(r.allFinished === false && /^⚠️ Play is over — 1 of 4 groups never finished\./.test(warn(r)) && !/PROVISIONAL —/.test(r.text), 'two-day event, one group never played, days past: "Play is over -- 1 of 4 groups never finished."', warn(r)); }
 
   // 7. the shared results picture's title line (in the source: the same check feeds it)
-  { const src = await p.evaluate(() => [...document.scripts].map(s => s.textContent).join('\n'));
+  { const src = require('fs').readFileSync(process.argv[2] || 'golf-app.html', 'utf8');   // v2358: read the file; the page empties its big script after load (memory), so document.scripts is blank
     T.ok(src.includes("' \\u00b7 day over, ' + o.never + ' of ' + o.total + ' never finished'") || src.includes("' · day over, ' + o.never + ' of ' + o.total + ' never finished'"), 'the shared picture\'s title says "day over, N of M never finished" on a finished day'); }
   T.ok(!errs.length, 'no page errors', errs);
   await b.close(); T.done();

@@ -1,38 +1,31 @@
-// qa_v2263_step_dots_display_only.js -- v2263 (tourney) 03, Tyler decision 13: on phones the tournament setup step dots
-// only SHOW progress (they are not tap targets); Back / Next move between steps. On a desktop the dots stay clickable.
+// qa_v2263_step_dots_display_only.js -- the tournament setup progress strip. v2358: rewritten. The numbered dots of v2263
+// (Tyler decision 13: only SHOW progress) were replaced in v2314 by a bar, section tiles and step chips that ARE buttons, so the
+// old checks had no dots to look at and crashed. Now: the strip shows where you are, a step already reached can be tapped, a step not
+// reached yet can not, Back / Next still move one step, nothing sideways.
 //   node qa_v2263_step_dots_display_only.js golf-app.html [shot.jpg]
 const L = require('./qa_v2263_tourney_lib.js'); const path = require('path');
 const OPEN = `(async (TID) => { const wait = ms => new Promise(r => setTimeout(r, ms)); ` + L.CLEAR + ` switchTab('tourneys'); await wait(400); await openT2Home(TID, { edit: true }); await wait(2000);
   _t2WizStep = 2; await renderT2Home(); await wait(900); })`;
-const READ = `(() => { const dots = [...document.querySelectorAll('.t2-wiz-dot')]; const r = b => { const q = b.getBoundingClientRect(); return { x: q.x + q.width / 2, y: q.y + q.height / 2, w: Math.round(q.width), h: Math.round(q.height) }; };
-  const d0 = dots[0]; const c = d0 ? r(d0) : null; const hit = c ? document.elementFromPoint(c.x, c.y) : null;
-  const btns = [...document.querySelectorAll('#t2-home-body button, .t2-wiz-nav button, button')].filter(b => b.offsetParent && /^(\\u2190 )?Back$|^Next/.test(b.textContent.trim()));
-  return { n: dots.length, step: _t2WizStep, c: c, pe: d0 ? getComputedStyle(d0).pointerEvents : '', after: d0 ? getComputedStyle(d0, '::after').display : '', afterW: d0 ? getComputedStyle(d0, '::after').width : '',
-    hitDot: !!(hit && hit.closest && hit.closest('.t2-wiz-dot')), cur: dots.findIndex(b => b.classList.contains('cur')), done: dots.filter(b => b.classList.contains('done')).length, vis: dots.every(b => b.getBoundingClientRect().width >= 26),
-    nav: btns.map(b => b.textContent.trim()), over: document.documentElement.scrollWidth - innerWidth }; })()`;
+const READ = `(() => { const v = b => b.getClientRects().length, st = [...document.querySelectorAll('.t2wz-step')].filter(v), se = [...document.querySelectorAll('.t2wz-sec')].filter(v), bar = document.querySelector('.t2wz-bar span');
+  return { step: _t2WizStep, dots: document.querySelectorAll('.t2-wiz-dot').length, secs: se.length, curSec: se.filter(b => b.classList.contains('cur')).length, steps: st.map(b => [+b.dataset.wi, b.classList.contains('cur'), b.disabled]), lock: se.filter(b => b.disabled).length,
+    bar: bar ? parseFloat(bar.style.width) : null, nav: [...document.querySelectorAll('button')].filter(b => v(b) && /^(\\u2190 )?Back$|^Next/.test(b.textContent.trim())).map(b => b.textContent.trim()), over: document.documentElement.scrollWidth - innerWidth }; })()`;
 (async () => {
   const FILE = path.resolve(process.argv[2] || 'golf-app.html'); const SHOT = process.argv[3] || ''; const T = L.runner('qa_v2263_step_dots_display_only');
   for (const [W, dark] of [[390, false], [320, true]]) {
-    const o = await L.U.open(FILE, W, dark); const tag = W + (dark ? ' dark' : ' light') + ' phone';
-    await o.p.evaluate(OPEN + '("' + L.TID + '")'); const a = await o.p.evaluate(READ);
-    T.ok(a.n >= 8 && a.step === 2 && a.cur === 2, tag + ': the wizard is on step 3 and its dot is the highlighted one', a);
-    T.ok(a.vis && a.done >= 1, tag + ': the dots still show (28px circles, done steps marked)', a);
-    T.ok(a.pe === 'none' && !a.hitDot, tag + ': a dot is not a tap target', { pe: a.pe, hitDot: a.hitDot });
-    T.ok(a.after === 'none', tag + ': the invisible 44px tap area is gone', [a.after, a.afterW]);
-    await o.p.touchscreen.tap(a.c.x, a.c.y); await o.p.waitForTimeout(700); const b = await o.p.evaluate(READ);
-    T.ok(b.step === 2, tag + ': tapping the first dot does not jump the wizard', b.step);
-    T.ok(a.nav.some(x => /Back/.test(x)) && a.nav.some(x => /^Next/.test(x)), tag + ': Back and Next are there to move between steps', a.nav);
-    await o.p.evaluate(() => { const bk = [...document.querySelectorAll('button')].find(x => x.offsetParent && /^(← )?Back$/.test(x.textContent.trim())); if (bk) bk.click(); }); await o.p.waitForTimeout(900);
-    const c = await o.p.evaluate(READ); T.ok(c.step === 1, tag + ': Back goes to the previous step', c.step);
+    const o = await L.U.open(FILE, W, dark); const tag = W + (dark ? ' dark' : ' light');
+    await o.p.evaluate(OPEN + '("' + L.TID + '")'); const a = await o.p.evaluate(READ), cur = a.steps.filter(s => s[1]);
+    T.ok(a.dots === 0 && a.secs >= 3 && a.curSec === 1 && a.bar > 0 && a.bar <= 100, tag + ': bar and section tiles, one section current', a);
+    T.ok(a.step === 2 && cur.length === 1 && cur[0][0] === 2, tag + ': the chip of the step on screen is the highlighted one', a.steps);
+    T.ok(a.nav.some(x => /Back/.test(x)) && a.nav.some(x => /^Next/.test(x)), tag + ': Back and Next are there', a.nav);
+    const first = a.steps.find(s => !s[1] && !s[2] && s[0] < 2);
+    T.ok(!!first, tag + ': an earlier step can be tapped', a.steps);
+    if (first) { await o.p.evaluate(i => document.querySelector('.t2wz-step[data-wi="' + i + '"]').click(), first[0]); await o.p.waitForTimeout(900); const b = await o.p.evaluate(READ); T.ok(b.step === first[0], tag + ': tapping it goes there', [first[0], b.step]); }
+    await o.p.evaluate(() => { const n = [...document.querySelectorAll('button')].find(x => x.getClientRects().length && /^Next/.test(x.textContent.trim())); if (n) n.click(); }); await o.p.waitForTimeout(1100);
+    const c = await o.p.evaluate(READ); T.ok(c.step === (first ? first[0] : 2) + 1, tag + ': Next goes one step on', c.step);
+    await o.p.evaluate(() => { const n = [...document.querySelectorAll('button')].find(x => x.getClientRects().length && /^(\u2190 )?Back$/.test(x.textContent.trim())); if (n) n.click(); }); await o.p.waitForTimeout(900);
+    const d = await o.p.evaluate(READ); T.ok(d.step === c.step - 1, tag + ': Back goes one step back', d.step);
     T.ok(a.over <= 0, tag + ': nothing sideways', a.over); T.ok(!o.errs.length, tag + ': no page errors', o.errs);
-    if (SHOT && W === 390) await o.p.screenshot({ path: SHOT, type: 'jpeg', quality: 85 });
-    await o.close();
+    if (SHOT && W === 390) await o.p.screenshot({ path: SHOT, type: 'jpeg', quality: 85 }); await o.close();
   }
-  { const o = await L.openDesktop(FILE, 1100, 850); const tag = 'desktop (mouse)';
-    await o.p.evaluate(OPEN + '("' + L.TID + '")'); const a = await o.p.evaluate(READ);
-    T.ok(a.step === 2 && a.pe !== 'none', tag + ': the dots are still buttons', a.pe);
-    await o.p.mouse.click(a.c.x, a.c.y); await o.p.waitForTimeout(900); const b = await o.p.evaluate(READ);
-    T.ok(b.step === 0, tag + ': clicking the first dot goes back to step 1, as today', b.step);
-    T.ok(!o.errs.length, tag + ': no page errors', o.errs); await o.close(); }
   T.done();
 })();

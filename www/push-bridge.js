@@ -177,6 +177,16 @@
             })();
             return;
           }
+          // v2359: a trip canceled / back on -> that trip.
+          if (data.trip_id && /^trip_/.test(type)) {
+            var _trid = String(data.trip_id), _trt = 0;
+            (function _goTr() {
+              try { if (typeof window.bgTxOpen === 'function' && typeof window.bgTxLoad === 'function') { window.bgTxLoad(true).then(function () { window.bgTxOpen(_trid); }, function () { window.switchTab('home'); }); return; } } catch (e) {}
+              if (++_trt > 30) { try { if (typeof window.switchTab === 'function') window.switchTab('home'); } catch (e) {} return; }
+              setTimeout(_goTr, 500);
+            })();
+            return;
+          }
           // Default (round_start / legacy / unknown) -> open that round if we have
           // a code, otherwise land on Home. Never a no-op: a tapped notification
           // that goes nowhere reads as a broken app.

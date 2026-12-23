@@ -49,7 +49,7 @@ const LIB = require('./qa_v2179_games_lib.js');
     out.score = scan(document.getElementById('panel-score'));
     switchTab('board'); renderBoard(); await new Promise(r => setTimeout(r, 900)); out.board = scan(document.getElementById('panel-board'));
     try { updateGpsMoneyMatch(); } catch (e) {} out.gps = scan(document.getElementById('gps-overlay') || document.body);
-    out.direct = [bgAvCircleHtml(g.players[1], 'bg-ss-av', 'bg-ss-av-photo', null, false), crewAvatarHtml(g.players[1], false), bgPickerChipHtml('🏌️ Émile D\'Arcy', true, '', ''), bgPickerChipHtml('Kevin Wells', false, '', '')].map(h => { const d = document.createElement('div'); d.innerHTML = h; return { t: (d.textContent || '').trim().slice(0, 12), broken: broken(h) }; });
+    out.direct = [bgAvCircleHtml(g.players[1], 'bg-ss-av', 'bg-ss-av-photo', null, false), crewAvatarHtml(g.players[1], false), bgPickerChipHtml('🏌️ Émile D\'Arcy', true, '', ''), bgPickerChipHtml('Kevin Wells', false, '', '')].map(h => { const d = document.createElement('div'); d.innerHTML = h; return { t: (d.textContent || '').trim().slice(0, 12) || (d.querySelector('img') ? 'IMG' : ''), broken: broken(h) }; });   // v2335: a player with no picture gets the default golfer, not initials
     document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show')); switchTab('score'); renderScoreEntry(); await new Promise(r => setTimeout(r, 900)); window.scrollTo(0, 0);
     return out;
   });
@@ -61,7 +61,7 @@ const LIB = require('./qa_v2179_games_lib.js');
   ok(R.score.circ.indexOf('ÉD') >= 0 && R.score.circ.indexOf('LP') >= 0, 'Score screen: the emoji players\' circles read ÉD and LP', R.score.circ.slice(0, 16));
   ok(R.board.circ.length >= 4 && R.board.bad.length === 0, 'Board: no broken character', R.board.bad.concat(['circles: ' + R.board.circ.length]));
   ok(R.gps.bad.length === 0, 'GPS chips: no broken character', R.gps.bad);
-  ok(R.direct.every(x => !x.broken) && /ÉD/.test(R.direct[0].t) && /ÉD/.test(R.direct[1].t) && /^ÉD/.test(R.direct[2].t) && /^KW/.test(R.direct[3].t), 'avatar circle, friends circle and picker chip built directly: ÉD / KW', R.direct);
+  ok(R.direct.every(x => !x.broken) && /ÉD|IMG/.test(R.direct[0].t) && /ÉD|IMG/.test(R.direct[1].t) && /^ÉD/.test(R.direct[2].t) && /^KW/.test(R.direct[3].t), 'avatar circle, friends circle and picker chip built directly: ÉD / KW', R.direct);
   ok(!errs.length, 'no page errors', errs);
   if (SHOT) await p.screenshot({ path: path.join(SHOT, 'initials_emoji_390.jpg'), type: 'jpeg', quality: 80 });
   await b.close();

@@ -25,7 +25,7 @@ const block = (() => { const d = js.indexOf("      const _fieldRows = (bgPotRows
   const i = js.lastIndexOf("    try {\n", d); const j = js.indexOf("    } catch (e) {}\n", d); return js.slice(i, j + "    } catch (e) {}\n".length); })();
 ok('new block present exactly once', js.split('const _fieldRows = (bgPotRowsForEvent(t, _rawRounds)').length-1 === 1);
 ok('calls the shared builder', /bgPotRowsForEvent\(t, _rawRounds\)/.test(block));
-ok('renders through the shared table', /_bgPotTableHtml\(_fieldRows, 'Tournament Summary'\)/.test(block));   // v1998: heading renamed in the de-gambling pass
+ok('renders through the shared table', /_bgPotTableHtml\(_fieldRows, 'Tournament [Ss]ummary'\)/.test(block));   // v1998: heading renamed in the de-gambling pass
 for (const dep of ['bgPotRowsForEvent','_bgPotTableHtml'])
   ok(`top-level function exists: ${dep}`, new RegExp('function\\s+'+dep+'\\s*\\(').test(js), dep);
 // _rawRounds is destructured out of a Promise.all inside openEventLeaderboard.

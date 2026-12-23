@@ -99,7 +99,7 @@ const { chromium } = require('playwright'), path = require('path');
   // ---- outings: dinner (from golf), night out (own list), airport (from flights) ----
   await p.evaluate(() => bgTxRides('T1', '1', 'dinner')); await p.waitForTimeout(500);
   X = await p.evaluate(() => { const f = _bgTxFleet(_bgTxData('T1')); return { tabs: document.querySelectorAll('.bgrd-out').length, car: _bgTxRd.veh[f[1].id].join(','), venue: !!document.querySelector('#bgrd-venue'), lv: _bgTxRd.leave[f[0].id], bk: _bgTxRd.backs[f[0].id] }; });
-  ok(X.tabs === 4 && X.car === 'c' && X.venue && X.lv === '18:30' && X.bk === '00:30', 'dinner starts from the golf riders, with a venue box, back 6 h later', X);
+  ok(X.tabs === 6 && X.car === 'c' && X.venue && X.lv === '18:30' && X.bk === '00:30', 'dinner starts from the golf riders, with a venue box, back 6 h later', X);
   await p.fill('#bgrd-venue', 'Salt Lick'); await p.click('.bgrd-save'); await p.waitForTimeout(900);
   X = await p.evaluate(() => window.__db.trip_plan_items.filter(x => x.kind === 'car' && x.data && x.data.outing === 'dinner').map(x => [x.data.dir, x.data.venue]));
   ok(X.length === 4 && X.every(r => r[1] === 'Salt Lick'), 'dinner rides saved with the venue', X);
@@ -170,10 +170,12 @@ const { chromium } = require('playwright'), path = require('path');
   X = await p.evaluate(() => Array.from(document.querySelectorAll('.bgfl-v')).map(r => [!!r.querySelector('.bgdp-cur'), getComputedStyle(r.querySelector('.bgfl-drv')).display]));
   ok(X.length && X.every(x => x[0] && x[1] === 'none'), 'v2321 Vehicles screen: driver bubble, no dropdown', X);
   await p.screenshot({ path: SHOT + '/v2321_fleet.png' });
+  await p.setViewportSize({ width: 390, height: 460 }); await p.waitForTimeout(300);   // the v2345 screen fits a full phone, so make it one that has to scroll
   await p.evaluate(() => { document.querySelector('#bgtrip-ov .bdg-sheet').scrollTop = 300; }); await p.waitForTimeout(100);
   X = await p.evaluate(() => document.querySelector('#bgtrip-ov .bdg-sheet').scrollTop);
   await p.evaluate(() => document.querySelectorAll('.bgfl-sp')[1].click()); await p.waitForTimeout(250);
   const X2 = await p.evaluate(() => document.querySelector('#bgtrip-ov .bdg-sheet').scrollTop);
+  await p.setViewportSize({ width: 390, height: 844 });
   ok(X > 0 && Math.abs(X2 - X) < 10, 'v2321 Vehicles screen stays put after a tap (no jump to the top)', [X, X2]);
   ok(!errs.length, 'no page errors', errs);
   console.log((n - fails.length) + '/' + n + ' passed'); fails.forEach(f => console.log('FAIL ' + f));

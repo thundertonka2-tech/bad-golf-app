@@ -41,7 +41,7 @@ const { chromium } = require('playwright'), path = require('path');
     return { rows: out, missing: r.missing }; }, d);
   let R = await rows();
   const d1 = R.rows.filter(x => x.startsWith('Day1')).map(x => x.split(':')[1]);
-  ok(d1.slice(0, 4).join('|') === 'Date|Course|Match type|Matches' && d1.indexOf('Groups') < 0, 'team day rows: Date, Course, Match type, Matches — no Groups', d1);
+  ok(d1.slice(0, 5).join('|') === 'Date|Course|Course logo|Match type|Matches' && d1.indexOf('Groups') < 0, 'team day rows: Date, Course, Course logo (added v2310), Match type, Matches — no Groups', d1);
   ok(R.rows.some(x => /Day1:Match type:fmt\|1:ok/.test(x)), 'Match type shows the creation default (Singles) as picked', R.rows);
   ok(R.missing.indexOf('Matches (Day 1)') >= 0 && R.missing.indexOf('Groups (Day 1)') < 0, 'Start readiness needs Matches, not Groups', R.missing);
   // Day 1 -> Four-ball
@@ -130,7 +130,7 @@ const { chromium } = require('playwright'), path = require('path');
     await _bgTxFillDates(F, 'TT', [{ day_number: 1, play_date: '2027-01-23' }, { day_number: 2 }, { day_number: 3 }]);
     return { f, start: F.start, end: F.end };
   });
-  ok(TR.f.join('|') === '1,500|1,500|1,234.50||150025' && TR.start === '2027-01-23' && TR.end === '2027-01-25', 'trip money shows 1,500 style; dates come from the tourney (3 days)', TR);
+  ok(TR.f.join('|') === '1,500.00|1,500.00|1,234.50||150025' && TR.start === '2027-01-23' && TR.end === '2027-01-25', 'trip money shows 1,500.00 style (cents always, v2329+); dates come from the tourney (3 days)', TR);
   // Individual event unchanged
   const I = await p.evaluate(async () => { const t = Object.assign({}, _t2Current, { settings: Object.assign({}, _t2Current.settings, { type: 'oneday' }) }); const r = await bgT2QuickChecklist(t, await t2GetDays('T'), await t2GetPlayers('T')); return { groups: /data-act="carts\|1"/.test(r.html), fmt: /data-act="fmt\|1"/.test(r.html) }; });
   ok(I.groups && !I.fmt, 'individual event keeps the Groups row', I);

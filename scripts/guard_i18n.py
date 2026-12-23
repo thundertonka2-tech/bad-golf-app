@@ -28,6 +28,10 @@ CODEY = re.compile(r"(=>|function\s*\(|\breturn\b|===|!==|&&|\|\||\bconst\b|px;|
 CSS_FONT = re.compile(r"^(?:(?:normal|italic|oblique|bold|bolder|lighter|\d{3})\s+)+\d+(?:\.\d+)?(?:px|pt|em|rem|%)\b")
 # v1998: course-data labels ("_label": "Butler's Golf Course", _label: 'Medinah Country Club') are
 # proper nouns; the glossary says proper nouns stay as they are, so they are not "untranslated".
+# v2358: CSS lengths / grid columns ("2.7em 2.7em") and a string literal cut in half by a ?: inside a class name
+# ("Live' : 'bg-pill-final") are code, never text on screen.
+CSS_LEN = re.compile(r"^(?:[\d.]+(?:px|r?em|%|fr|v[hw]|deg|s|ms)\s*)+$")
+SPLIT_LIT = re.compile(r"['\"]\s*[:+?]\s*['\"]")
 LABEL_KEY = re.compile(r"""["']?_label["']?\s*:\s*$""")
 
 
@@ -73,6 +77,8 @@ def candidates(src):
         for p in parts:
             p = norm(p)
             if len(p) < 6 or not SENTENCE.search(p) or CODEY.search(p) or ' ' not in p:
+                continue
+            if CSS_LEN.search(p) or SPLIT_LIT.search(p):
                 continue
             if CSS_FONT.search(p):
                 continue                               # v1998: CSS font shorthand
