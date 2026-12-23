@@ -91,31 +91,23 @@ const { chromium } = require('playwright'), path = require('path');
 
   // ---------- 4) Text who owes: default picks, fields, preview, one each, guest link, reminded ----------
   await p.click('.bgtx-wtext'); await p.waitForTimeout(300);
-  const T = await p.evaluate(() => ({ picks: _bgTxT.pick.slice(), rows: document.querySelectorAll('.bgtx-tpk').length, prev: document.querySelector('.bgtx-tprev').textContent, switches: /alert|auto-remind/i.test(document.querySelector('.bgtrip-sheet').innerText) }));
-  ok(T.picks.join() === 'b,c,e' && T.rows === 3, 'Text who owes: everyone who owes ticked (not the commissioner)', T);
-  ok(!T.switches, 'no in-app alert / auto-remind switches', 0);
-  ok(/^Hi Kevin,\nMyrtle Beach 2027: you owe \$1,000\.\nBalance \$1,000 due Apr 1\nSee your breakdown in Bad Golf → Trips$/.test(T.prev), 'preview text for Kevin', T.prev);
-  await p.click('.bgtx-tf[data-k="bd"]'); await p.fill('#bgtx-tnote', 'Venmo me @tyler'); await p.waitForTimeout(400);
-  await p.screenshot({ path: SHOT + '/v2304_text.png' });
-  await p.click('.bgtx-tgo'); await p.waitForTimeout(400);
-  const S1 = await p.evaluate(() => ({ q: _bgTxT.q.map(x => x.body), btn: document.querySelector('.bgtx-sgo').textContent }));
-  ok(S1.q.length === 3 && /Open Messages · 1 of 3/.test(S1.btn), 'send screen: Open Messages · 1 of 3', S1.btn);
-  ok(/Trip cost \$1,200/.test(S1.q[0]) && /Venmo me @tyler/.test(S1.q[0]), 'breakdown + note in the text', S1.q[0]);
-  ok(/See your breakdown: https:\/\/officialbadgolf\.com\/app\/\?tx=tok_c_/.test(S1.q[1]) && !/tx=/.test(S1.q[0]) && !/tx=/.test(S1.q[2]), 'only the guest gets his own link', S1.q);
-  ok(/Deposit \$200 due Mar 1 · Balance \$1,000 due Apr 1/.test(S1.q[1]), 'guest text names deposit + balance', S1.q[1]);
-  await p.screenshot({ path: SHOT + '/v2304_send.png' });
-  // tap Open Messages (navigation to sms: is swallowed in headless)
+  // v2352: no checkmarks -- a Text button per player, and one Group text
   await p.evaluate(() => { _bgTxCanSms = () => false; navigator.clipboard.writeText = async (x) => { window.__sms.push(x); }; });
-  await p.click('.bgtx-sgo'); await p.waitForTimeout(700);
-  const S2 = await p.evaluate(() => ({ i: _bgTxT.i, btn: (document.querySelector('.bgtx-sgo') || {}).textContent, rpc: __rpc.filter(x => x[0] === 'trip_mark_reminded').map(x => x[1].p_members.join()), sms: __sms.length, rc: BG_TRIPS.members.T1.find(m => m.id === 'b').reminded_count }));
-  ok(S2.i === 1 && /2 of 3/.test(S2.btn) && S2.rpc.join('|') === 'b' && S2.sms === 1 && S2.rc === 3, 'after the 1st: next is ready, Kevin logged reminded', S2);
-  await p.click('.bgtx-sskip'); await p.waitForTimeout(200); await p.click('.bgtx-sgo'); await p.waitForTimeout(700);
-  const S3 = await p.evaluate(() => ({ done: /Done/.test(document.querySelector('.bgtrip-sheet').innerText), txt: document.querySelector('.bgtrip-sheet').innerText }));
-  ok(S3.done && /2 texts/.test(S3.txt), 'done screen counts 2 sent (one skipped)', S3.txt.slice(0, 120));
-  // group text
-  await p.evaluate(() => bgTxText('T1')); await p.waitForTimeout(200); await p.click('.bgtx-tmode[data-v="group"]'); await p.waitForTimeout(200);
-  const G = await p.evaluate(() => document.querySelector('.bgtx-tprev').textContent);
-  ok(/^Myrtle Beach 2027 — still owed:\nKevin W?\.? ?\$1,000|Kevin/.test(G) && /Hoon.*\$1,200/.test(G) && /Deposit \$200 due Mar 1 · Balance due Apr 1/.test(G) && !/tx=/.test(G), 'group text: whole list, no guest links', G);
+  const T = await p.evaluate(() => { const o = document.querySelector('.bgtrip-sheet'); return { ids: [...o.querySelectorAll('.bgtx-t1')].map(b => b.dataset.m), chk: o.querySelectorAll('[aria-pressed],.bgtx-check,textarea').length, grp: !!o.querySelector('.bgtx-tgrp'), txt: o.innerText, wide: o.scrollWidth > o.clientWidth + 1, h: Math.min(...[...o.querySelectorAll('.bgtx-t1')].map(b => b.getBoundingClientRect().height)) }; });
+  ok(T.ids.join() === 'b,c,e' && !T.chk && T.grp && !T.wide && T.h >= 30, 'Text who owes: a Text button for everyone who owes, nothing to tick', T);
+  await p.screenshot({ path: SHOT + '/v2304_text.png' });
+  await p.click('.bgtx-t1[data-m="b"]'); await p.waitForTimeout(500);
+  const A = await p.evaluate(() => ({ sms: __sms.slice(), rpc: __rpc.filter(x => x[0] === 'trip_mark_reminded').map(x => x[1].p_members.join()), rc: BG_TRIPS.members.T1.find(m => m.id === 'b').reminded_count, row: document.querySelector('.bgtx-trow').innerText }));
+  ok(A.sms.length === 1 && /^Hi Kevin,\nMyrtle Beach 2027: you owe \$1,000\.\nBalance \$1,000 due Apr 1\nSee your breakdown in Bad Golf → Trips$/.test(A.sms[0]), 'one tap: his own text', A.sms[0]);
+  ok(A.rpc.join('|') === 'b' && A.rc === 3 && /Texted /.test(A.row), 'logged once, the row says when', A);
+  await p.click('.bgtx-t1[data-m="c"]'); await p.waitForTimeout(500);
+  const A2 = await p.evaluate(() => __sms[1] || ''); ok(/See your breakdown: https:\/\/officialbadgolf\.com\/app\/\?tx=tok_c_/.test(A2) && /Deposit \$200 due Mar 1 · Balance \$1,000 due Apr 1/.test(A2), 'a guest gets his own page + deposit and balance', A2);
+  const PL = await p.evaluate(async () => { const o = _bgTxHandlesOf; _bgTxHandlesOf = () => ({ venmo: 'tyler-oc' }); const D = _bgTxData('T1'), n = _bgTxPayLines(D, D.calc.byId.b).join('\n'); await bgTxTextOne('T1', 'b'); _bgTxHandlesOf = o; return { n, sms: __sms[2] || '' }; });
+  ok(/venmo/i.test(PL.sms) && /1000/.test(PL.sms), 'his text carries the pay link with the amount', PL);
+  await p.click('.bgtx-tgrp'); await p.waitForTimeout(400); await p.screenshot({ path: SHOT + '/v2304_send.png' });
+  const G = await p.evaluate(() => document.querySelector('#bgtx-sbody').value);
+  ok(/still owed:/.test(G) && /Kevin.*\$1,000/.test(G) && /Hoon.*\$1,200/.test(G) && G.indexOf('$1,200') < G.indexOf('$1,000') && !/tx=|venmo/i.test(G), 'group text: who owes what, most first, no links', G);
+  await p.click('.bgtx-sgo'); await p.waitForTimeout(700); ok(await p.evaluate(() => /Done/.test(document.querySelector('.bgtrip-sheet').innerText)), 'group text done');
 
   // ---------- 5) Log a payment for a guest: guest link row ----------
   await p.evaluate(() => bgTxLogPay('T1', 'c')); await p.waitForTimeout(500);

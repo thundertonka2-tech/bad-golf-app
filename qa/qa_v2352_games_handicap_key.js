@@ -1,0 +1,19 @@
+'use strict';
+// qa_v2352_games_handicap_key.js -- handicap numbers against an answer key worked out here in whole numbers (no decimals drift):
+// differential to the nearest tenth (.x5 up), index bands (WHS 5.2a), 20 newest rounds, switched-off rounds, course handicap, allowance,
+// a weather round saved by an older build. node qa/qa_v2352_games_handicap_key.js golf-app.html
+const path = require('path'), { loadApp } = require('./app.js'); const log = console.log.bind(console); console.warn = console.error = () => {};
+const { qa } = loadApp(path.resolve(process.argv[2] || 'golf-app.html')); const F = n => qa.fn(n); let n = 0, bad = 0; const by = {};
+const ok = (k, c, d) => { n++; const b = by[k] = by[k] || [0, 0, []]; b[0]++; if (!c) { bad++; b[1]++; if (b[2].length < 4) b[2].push(JSON.stringify(d())); } };
+const near = (a, b) => a != null && b != null && Math.abs(a - b) < 1e-9; let S = 7; const R = (a, b) => { S = (Math.imul(S, 1664525) + 1013904223) >>> 0; return a + Math.floor(S / 4294967296 * (b - a + 1)); };
+const halfUp = (num, den) => Math.floor((2 * num + den) / (2 * den));   // whole numbers
+const diff = F('calcDifferential'), idx = F('calcHandicapIndex'), cch = F('computeCourseHcp'), pct = F('bgHcpPct');
+for (let s = 55; s <= 155; s++) for (let r = 640; r <= 760; r += 3) for (let g = 66; g <= 108; g += 1) { const w = halfUp(113 * (g * 10 - r), s) / 10, a = diff(g, r / 10, s); ok('differential', near(a, w), () => [g, r / 10, s, 'app', a, 'want', w]); }
+const band = [0, 0, 0, [1, -20], [1, -10], [1, 0], [2, -10], [2, 0], [2, 0], [3, 0], [3, 0], [3, 0], [4, 0], [4, 0], [4, 0], [5, 0], [5, 0], [6, 0], [6, 0], [7, 0], [8, 0]];
+for (let i = 0; i < 6000; i++) { const k = R(0, 30), H = []; for (let j = 0; j < k; j++) { const t = R(-40, 320); H.push({ date: 1000 + R(0, 1e6) * 100 + j, differential: t / 10, differentialRaw: R(0, 3) ? t / 10 : undefined, holesScored: 18, complete: true, hcpOff: R(0, 9) === 0 }); if (H[j].differentialRaw === undefined) delete H[j].differentialRaw; }
+  const L = H.filter(x => !x.hcpOff).sort((a, b) => b.date - a.date).slice(0, 20).map(x => Math.round(x.differential * 10)).sort((a, b) => a - b), m = L.length, B = band[m], w = m < 3 ? null : halfUp(L.slice(0, B[0]).reduce((a, b) => a + b, 0) + B[1] * B[0], B[0]) / 10, a = idx(H).index; ok('index', w == null ? a == null : near(a, w), () => [m, 'app', a, 'want', w, L]); }
+ok('index needs 54 holes', idx([1, 2, 3].map(d => ({ date: d, differential: 9, holesScored: 9 }))).index == null, () => 0);
+for (let i = 0; i < 20000; i++) { const x = R(-60, 540), s = R(60, 155), r = R(640, 760), p = R(69, 73), w = halfUp(x * s + 113 * (r - p * 10), 1130), a = cch(x / 10, { rating: r / 10, slope: s }, p); ok('course handicap 18', near(a, w), () => [x / 10, s, r / 10, p, 'app', a, 'want', w]); const w9 = halfUp(x * s + 2 * 113 * (Math.round(r / 2) - 360), 2260), a9 = cch(x / 10, { rating: Math.round(r / 2) / 10, slope: s }, 36); ok('course handicap 9', near(a9, w9), () => [x / 10, s, 'app', a9, 'want', w9]); }
+for (let h = -8; h <= 54; h++) for (let q = 0; q <= 100; q += 5) ok('allowance', near(pct(h, q), halfUp(h * q, 100)), () => [h, q, pct(h, q)]);
+try { const W = F('bgNoWeather'); for (let i = 0; i < 500; i++) { const g = R(70, 110), r = R(660, 750) / 10, s = R(100, 145), ca = R(-3, 3), raw = diff(g, r, s), rec = { gross: g, rating: r, slope: s, ca, differential: diff(g - ca, r, s), differentialRaw: raw }; W([rec]); ok('older weather round reads the GHIN number', near(rec.differential, raw) && near(rec.differentialRaw, raw) && !rec.ca, () => rec); } } catch (e) { log('no bgNoWeather in this build'); }
+Object.keys(by).forEach(k => { log((by[k][1] ? 'FAIL ' : 'ok   ') + k + ' ' + by[k][0] + ' checked, ' + by[k][1] + ' wrong'); by[k][2].forEach(x => log('     ' + x)); }); log(bad ? 'FAILED ' + bad + '/' + n : 'ALL ' + n + ' OK'); process.exit(bad ? 1 : 0);

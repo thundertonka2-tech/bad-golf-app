@@ -46,6 +46,17 @@
     setTimeout(function () { _flushToken(tries + 1); }, 2500);
   }
 
+  // v2352: tapping a notification while the app was closed fires BEFORE the app script (12 MB) has
+  // run and before the saved sign-in is back, so round / friend / handicap taps found no function to
+  // call and just opened Home. Wait for both (up to ~15 s); an app that is already up routes at once.
+  function whenAppUp(go, n) {
+    n = n || 0;
+    var up = false;
+    try { up = typeof window.switchTab === 'function' && document.readyState !== 'loading' && !!(window._authUser && window._authUser.id); } catch (e) {}
+    if (up || n >= 30) return go();
+    setTimeout(function () { whenAppUp(go, n + 1); }, 500);
+  }
+
   ready(function (Push) {
     try {
       Push.addListener('registration', function (t) { if (t && t.value) upsertToken(t.value); });
@@ -65,7 +76,7 @@
       // wager feature was removed in v1461, so the old default branch called a
       // function that no longer exists and the tap silently did nothing. Legacy
       // wager_round_code payloads can still arrive from before the removal.)
-      Push.addListener('pushNotificationActionPerformed', function (ev) {
+      Push.addListener('pushNotificationActionPerformed', function (ev) { whenAppUp(function () {
         try {
           var data = (ev && ev.notification && ev.notification.data) || {};
           var type = data.type || '';
@@ -101,6 +112,12 @@
             // type is deliberately NOT in the edge function's pref map, so it is
             // ALWAYS delivered (action-required, not an FYI).
             if (typeof window.switchTab === 'function') return window.switchTab('home');
+          }
+          // 'tourney_added' stays on Home on purpose: the invite is handled there, and an account that is not in the
+          // event yet cannot read it (openT2Home would report it deleted).
+          // v2352: the other league pushes: a sub invite, a commissioner invite, changed or reopened weeks.
+          if (data.kind === 'league_sub_invite' || data.league || (/^league_/.test(type) && type !== 'league_reminder' && type !== 'league_week_complete')) {
+            if (typeof window.switchTab === 'function') return window.switchTab('league');
           }
           if (type === 'friend_request') {
             if (typeof window.switchTab === 'function') return window.switchTab('crew');
@@ -158,7 +175,7 @@
           if (code && typeof window.openCrewRound === 'function') return window.openCrewRound(code);
           if (typeof window.switchTab === 'function') return window.switchTab('home');
         } catch (e) {}
-      });
+      }); });
       // v1792 (Tyler): no more Apple/Android Allow popup the instant the app opens -- before
       // sign-in, with no reason given, and a "Don't Allow" there can never be asked again. The
       // app script (bgPushNudge) asks after sign-in with its own explanation first. Here we only

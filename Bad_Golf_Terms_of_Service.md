@@ -1,6 +1,6 @@
 # Bad Golf App — Terms of Service
 
-**Effective date:** September 3, 2026  **Last updated:** November 2, 2026
+**Effective date:** September 3, 2026  **Last updated:** December 23, 2026
 
 Welcome to Bad Golf. These Terms of Service ("Terms") are a contract between you and **KRWellsGolf LLC, doing business as Bad Golf** ("Bad Golf," "we," "us," or "our"), and they govern your use of the Bad Golf mobile application and web app (collectively, the "Service"). By using the Service, you agree to these Terms. If you don't agree, don't use the Service.
 
@@ -18,7 +18,7 @@ Bad Golf is a golf scorekeeping, GPS and statistics utility. It helps you:
 
 Bad Golf is **not**:
 
-- **A payment service.** The Service does not transfer, hold, escrow or process funds of any kind, and contains no payment feature, payment link, or connection to any payment provider.
+- **A payment service.** The Service does not transfer, hold, escrow or process funds of any kind. On a golf trip, a "Pay now" button can open your own payment app with the amount filled in. You pay there, not in Bad Golf, and that payment is between you, the person you pay and that app.
 - **A gambling or wagering service.** See Section 2.
 - **A financial advisor.** The numbers are arithmetic performed on the inputs you provide. Verify them before relying on them.
 - **An authoritative source on golf rules.** Use USGA or R&A rules for actual rulings.
