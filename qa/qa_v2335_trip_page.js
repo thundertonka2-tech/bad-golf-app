@@ -2,8 +2,8 @@
 const { chromium } = require('playwright'), path = require('path');
 module.exports = async (file, o) => { o = o || {};
   const browser = await chromium.launch(); const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, colorScheme: 'dark', userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148' });
-  await c.route(/^https?:/, r => r.abort()); const page = await c.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
-  await page.goto('file://' + path.resolve(file)); await page.waitForTimeout(2500);
+  await c.route(/^https?:/, r => (o.url && r.request().url().startsWith(o.url)) ? r.continue() : r.abort()); const page = await c.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
+  await page.goto(o.url ? o.url + '/app.html' : 'file://' + path.resolve(file)); await page.waitForTimeout(2500);
   await page.evaluate(() => {
     document.querySelectorAll('.modal-overlay.show').forEach(e => e.classList.remove('show'));
     window.__ops = []; window.__toasts = []; window.__fail = null; window.__delay = 0; window.__rpc = {}; let seq = 0;

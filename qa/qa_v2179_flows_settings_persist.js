@@ -44,7 +44,7 @@ const { chromium } = require('playwright'), path = require('path');
     await p.reload(); await boot();
     const after = await read();
     // cloud-only switches: offline (or signed out) they must go back and say why -- never look saved
-    const CLOUD = /^(pref-share-highlights|pref-public-events|np-friend-starts|np-friend-completes|np-event-pushes|np-teetime-preview|np-admin-remap)$/;
+    const CLOUD = /^(pref-share-highlights|pref-public-events|np-friend-starts|np-friend-completes|np-event-pushes|np-league-pushes|np-teetime-preview|np-admin-remap)$/;
     for (const id of boxes) {
       if (CLOUD.test(id)) { ok(mid[id] === before[id] && after[id] === before[id], tag + ' ' + id + ' (cloud-only, offline) goes back instead of pretending to save', [before[id], mid[id], after[id]]); continue; }
       ok(mid[id] === !before[id], tag + ' ' + id + ' flips on tap', [before[id], mid[id]]);

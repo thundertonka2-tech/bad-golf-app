@@ -62,7 +62,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     ok(R.secs.length >= 8 && R.secs.every(draws), tag + ' I1 Info: every group / section icon box is an outline sprite icon (no emoji)', R.secs);
     const map = {}; R.secs.forEach(s => { map[s.ttl] = s.href; });
     ok(map['Single games'] === '#bn2-user' && map['Team games'] === '#bn2-crew' && map['Junk'] === '#bn2-cards' && map['Extras'] === '#bn2-target' && map['Handicap rules'] === '#bn2-book' && map['How handicaps work'] === '#bn2-chart' && map['Tournaments'] === '#bn2-trophy', tag + ' I2 Info: the right icon per section', map);
-    ok(R.docs.length >= 4 && R.docs.every(draws) && R.docs.some(d => d.t === 'User documentation') && R.docs.some(d => d.t === 'Admin documentation'), tag + ' I3 Info: documentation / legal links lead with an outline icon, no emoji', R.docs);
+    ok(R.docs.length >= 3 && R.docs.every(draws) && R.docs.some(d => d.t === 'User documentation') && !R.docs.some(d => d.t === 'Admin documentation') /* v2356: the Admin guide button was taken out */, tag + ' I3 Info: documentation / legal links lead with an outline icon, no emoji', R.docs);
     ok(R.tiles.n >= 3 && R.tiles.ours === 0, tag + ' I4 Info: the game tiles inside a group are left alone (their icon is not part of Q30)', R.tiles);
     ok(!R.missing.length, tag + ' I5 every #bn- / #bn2- sprite reference resolves', R.missing);
     ok(!errs.length, tag + ' Z no page errors', errs);

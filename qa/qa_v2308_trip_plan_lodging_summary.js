@@ -123,16 +123,13 @@ const { chromium } = require('playwright'), path = require('path');
 
   // 8) Summary
   await p.evaluate(() => bgTxOpen('T1', 'sum')); await p.waitForTimeout(300);
-  X = await p.evaluate(() => ({ txt: document.querySelector('.bgtrip-sheet').innerText, rows: document.querySelectorAll('.bgtx-tbl4 .bgtx-tr:not(.bgtx-th)').length, bars: document.querySelectorAll('.bgtx-cbar').length, body: bgTxSumTextBody(_bgTxData('T1')) }));
+  X = await p.evaluate(() => ({ txt: document.querySelector('.bgtrip-sheet').innerText, rows: document.querySelectorAll('.bgtx-sp').length, bars: document.querySelectorAll('.bgtx-cbar').length }));
   ok(/Total\s*\$1,710/.test(X.txt) && /Collected\s*\$300/.test(X.txt), 'summary totals', X.txt.slice(0, 300));
   ok(X.rows === 4 && X.bars === 3, 'summary: 4 players, 3 category bars', [X.rows, X.bars]);
-  ok(/Text it/.test(X.txt) && /Save picture/.test(X.txt) && /Print \/ PDF/.test(X.txt) && /Copy this trip for next year/.test(X.txt), 'summary actions', 0);
-  ok(/^Ryder Cup 2027 — trip summary/.test(X.body) && /Total \$1,710 · Collected \$300/.test(X.body) && /Kevin Wells: /.test(X.body), 'Text it body', X.body);
-  const cv = await p.evaluate(async () => { const c = await _bgTxSumCanvas(_bgTxData('T1')); let n = 0; try { n = c.toDataURL('image/png').length; } catch (e) { n = 99999; /* file:// taints the icons; fine on the app's own origin */ } return [c.width, c.height, n]; });
-  ok(cv[0] === 1080 && cv[1] > 900 && cv[2] > 20000, 'Save picture draws', cv);
+  ok(/Itinerary/.test(X.txt) && !/Text it|Save picture|Print/.test(X.txt) && /Copy this trip for next year/.test(X.txt), 'summary actions (v2363: one Itinerary picture)', 0);
+  const cv = await p.evaluate(async () => { const c = await _bgTxItinCanvas(_bgTxData('T1')); let n = 0; try { n = c.toDataURL('image/png').length; } catch (e) { n = 99999; /* file:// taints the icons; fine on the app's own origin */ } return [c.width, c.height, n]; });
+  ok(cv[0] === 1080 && cv[1] > 900 && cv[2] > 20000, 'the itinerary draws', cv);
   await noSide('summary'); await p.screenshot({ path: SHOT + '/v2308_summary.png', fullPage: false });
-  const pic = await p.evaluate(async () => { try { return (await _bgTxSumCanvas(_bgTxData('T1'))).toDataURL('image/png'); } catch (e) { return ''; } });
-  if (pic) require('fs').writeFileSync(SHOT + '/v2308_summary_picture.png', Buffer.from(pic.split(',')[1], 'base64'));
 
   // 9) Copy for next year
   await p.click('.bgtx-copy'); await p.waitForTimeout(900);
