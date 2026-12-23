@@ -95,7 +95,7 @@ const tap = label => { const b = Array.from(sheet().querySelectorAll('.wfp-btn')
     for (let i = 0; i < 8 && !sheet(); i++) await tick();
     tap('Tommy');
     for (let i = 0; i < 30 && !w.__saves.length; i++) await tick();
-    check('picking Tommy saves the pick as part of finishing', w.__saves.length >= 1 && /"18":\{"choice":"partner","partnerId":"to"\}/.test(w.__saves[0]), JSON.stringify(w.__saves).slice(0, 200));
+    check('picking Tommy saves the pick as part of finishing', w.__saves.length >= 1 && /"18":\{"choice":"partner","partnerId":"to"[,}]/.test(w.__saves[0]), JSON.stringify(w.__saves).slice(0, 200));
     check('the flow moved on past the Wolf gate (no pick is missing any more)', w.wolfHolesMissingPicks(live).length === 0 && !sheet());
   }
 

@@ -11,7 +11,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
     await p.goto('file://' + FILE); await p.waitForTimeout(2300); await p.addStyleTag({ content: '#edit-name-modal,#auth-modal{display:none!important}' });
     const R = await p.evaluate(async () => {
-      const out = {}; let removed = 0, accepted = 0; removeFriendship = () => { removed++; }; acceptFriend = async () => { accepted++; }; renderCrewFriends = () => {}; checkPendingInvites = () => {};
+      const out = {}; let removed = 0, accepted = 0; removeFriendship = () => { removed++; }; declineFriend = async () => { removed++; return true; }; acceptFriend = async () => { accepted++; }; renderCrewFriends = () => {}; checkPendingInvites = () => {};
       const geo = id => { const m = document.getElementById(id), x = m.querySelector('.bg-shx'), box = m.querySelector('.modal').getBoundingClientRect(), r = x.getBoundingClientRect(), h = m.querySelector('h2').getBoundingClientRect();
         return { shown: m.classList.contains('show'), w: Math.round(r.width), h: Math.round(r.height), topRight: r.right <= box.right && r.right > box.right - 30 && r.top >= box.top && r.top < box.top + 30, titleClear: h.right - parseFloat(getComputedStyle(m.querySelector('h2')).paddingRight) <= r.left + 1, glyph: getComputedStyle(x, '::before').content, label: x.getAttribute('aria-label') }; };
       out.f1 = showIncomingFriendRequest({ id: 7 }, 'Kevin Wells'); await new Promise(r => setTimeout(r, 400)); out.fGeo = geo('friend-request-modal');
