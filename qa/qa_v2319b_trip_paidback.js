@@ -87,7 +87,7 @@ const { chromium } = require('playwright'), path = require('path');
   ok(/Kevin Wells/.test(T) && /Groceries/.test(T) && /\$30\b/.test(T) && /What he.s paid you/i.test(T) && /Nothing yet/.test(T) && /Text him the breakdown/.test(T), 'v2323 breakdown: Groceries $30, nothing paid yet, Text him', T.slice(0, 700));
   await noSide('v2323 breakdown fits');
   await p.screenshot({ path: SHOT + '/v2323_owe_sheet.png', fullPage: false });
-  await p.fill('.bgtx-ows-amt', '10'); await p.click('.bgtx-ows-mark'); await p.waitForTimeout(900);
+  await p.fill('.bgtx-ows-amt', '10'); ok(await p.textContent('.bgtx-ows-mark') === 'Mark as partly paid', 'v2356: part of it -> the button says partly', 0); await p.click('.bgtx-ows-mark'); await p.waitForTimeout(900);
   X = await p.evaluate(() => ({ ins: __ops.filter(o => o[0] === 'insert' && o[1] === 'trip_payments').map(o => o[2]), txt: (document.querySelector('#bgtrip-ov .bgtrip-sheet') || {}).innerText || '' }));
   let r0 = X.ins[0] && (Array.isArray(X.ins[0]) ? X.ins[0][0] : X.ins[0]);
   ok(r0 && r0.amount_cents === 1000 && r0.member_id === 'k9' && r0.to_member_id === 'u9', 'v2323 part paid logs $10 Kevin -> me', r0);
