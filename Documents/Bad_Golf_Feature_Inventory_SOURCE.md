@@ -3983,6 +3983,6 @@ Home used to download every event in the app for an admin. It now downloads only
 ## Adding players (v2349)
 
 - Typing a name anywhere (trips, tourneys, leagues, rounds, tee times) shows the accounts that match first, with picture, handicap, last month on the app, friends in common and your private note. Adding someone new is the last choice.
-- Two accounts with one name are listed separately; when a second player with the same name joins a round, trip or event, he needs a one-word nickname, which shows instead of his name (v2350). His account, stats and profile name do not change, and his real name stays in your private note.
+- Two accounts with one name are listed separately; when a second player with the same name joins a round, trip or event, he needs a one-word nickname, which shows instead of his name (v2350). His account, stats and profile name do not change, and his real name stays in your private note. A player can set his own nickname under Edit profile; then it is used by itself and nobody has to type one (v2351).
 - A new player on a trip or tourney can be texted a personal link right away, or later from Invite guests. A guest who already has an account shows Check, which connects the two.
 - Notes and phone numbers you add are only visible to you.

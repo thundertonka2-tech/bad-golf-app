@@ -1,6 +1,6 @@
 # Bad Golf App — Privacy Policy
 
-**Effective date:** September 3, 2026  **Last updated:** November 2, 2026
+**Effective date:** September 3, 2026  **Last updated:** December 23, 2026
 
 **KRWellsGolf LLC, doing business as Bad Golf** ("Bad Golf," "we," "us," or "our") operates the Bad Golf mobile application and web app (the "Service"). This Privacy Policy explains what information we collect, how we use it, and the choices you have. We've tried to write it in plain English. If anything is unclear, contact us at support@officialbadgolf.com.
 
@@ -21,7 +21,8 @@
 ### Information you provide
 
 - **Account information** — the email address you sign up with, or the account identifier supplied by Google or Apple if you use those. If you use Apple's *Hide My Email*, we receive Apple's relay address, not your real one. Passwords are handled by our authentication provider and are never visible to us.
-- **Profile information** — your display name, an optional profile photo or Bad Golf avatar, an optional home course, and an optional gender setting used to apply the correct course rating and slope for handicap purposes. We don't ask for a phone number; if an earlier version stored one on your account, email us and we'll remove it.
+- **Profile information** — your display name, an optional profile photo or Bad Golf avatar, an optional nickname, an optional home course, and an optional gender setting used to apply the correct course rating and slope for handicap purposes. We don't ask for your own phone number; if an earlier version stored one on your account, email us and we'll remove it.
+- **Details you add about other players** — when you add someone new, you can enter their mobile number, and you can keep a short private note about a player. Both are optional. We use the number only to fill in the invitation text, which you send from your own phone. We don't text or call it, or use it for anything else. Other players can't see the numbers or notes you add. If someone added your number and you want it removed, email support@officialbadgolf.com.
 - **Handicap information** — your handicap index, the handicap you typed at sign-up (marked TEMP until real rounds replace it), and the differentials computed from your round history.
 - **Golf data** — hole-by-hole scores, putts, greens in regulation, fairways hit, penalty strokes, sand saves, the games and formats you selected, and the units associated with them.
 - **Course information** — course names, pars, stroke indexes, tee names, ratings, slopes, yardages, and GPS mapping data. Course data is a shared, collaborative library.
@@ -93,7 +94,7 @@ The information you provide is used to:
 Bad Golf is a social app, so some information is shared by design. The boundaries are:
 
 - **Anyone with a round code** can read and modify that round's data, including the player names and scores in it. Share round codes only with your group.
-- **Other signed-in users** can see your **name, avatar and handicap** where you appear — a leaderboard, a friend search, a roster, or a round you are both in.
+- **Other signed-in users** can see your **name, nickname, avatar and handicap** where you appear — a leaderboard, a friend search, a roster, or a round you are both in.
 - **Your email address is not readable by other users.** A restricted directory exposes only the fields listed above; your full profile row is visible to you alone.
 - **Anything you post** to the crew message board is visible to your accepted friends.
 - **Anyone with an event's web page link** can see that event's leaderboard, tee times, groups, scores, unit totals and photos, with players' full names, without an account. The page isn't listed anywhere, but anyone the link is passed to can open it. To stay off every event page, turn off "Show me on public event pages" in your Profile settings.
@@ -118,7 +119,7 @@ We do not authorise any of these providers to use your information for their own
 ## 9. Data retention and deletion
 
 - **You can delete your account from inside the app** — Account → **Delete account**. Your account and data are removed immediately. You can also email support@officialbadgolf.com with the subject "Bad Golf Account Deletion Request" from the address on your account, and we will process it within 30 days.
-- **What deletion removes:** your account and sign-in, your profile and player link, your saved rounds, scores, statistics and handicap history, your game history and final-standing records, and your device push-notification tokens.
+- **What deletion removes:** your account and sign-in, your profile and player link, the notes and phone numbers you added about other players, your saved rounds, scores, statistics and handicap history, your game history and final-standing records, and your device push-notification tokens.
 - **What deletion does not remove:** rounds you played with other people remain in *their* round history, because their scorecards include the round you shared. Those rounds are no longer linked to any account of yours.
 - **Photos and screenshots you uploaded** (album photos, event and sponsor logos, feedback screenshots) are stored as separate image files. Deleting your account removes your album entries; to have the image files themselves erased, email support@officialbadgolf.com.
 - **Crew message board threads** are deleted automatically 30 days after their last activity.
