@@ -5,7 +5,7 @@
 // This is a pin, not a fix: it passes on v2262 and must keep passing.
 //   node qa_v2263_pin_banker_ctp_takes_bank.js golf-app.html
 const { chromium } = require('playwright'), path = require('path');
-const LIB = require((process.env.BG_REPO || '/home/claude/bad-golf-app') + '/qa/qa_v2179_games_lib.js');
+const LIB = require('./qa_v2179_games_lib.js');
 (async () => {
   const FILE = path.resolve(process.argv[2] || 'golf-app.html');
   const b = await chromium.launch(); const fails = []; let n = 0;

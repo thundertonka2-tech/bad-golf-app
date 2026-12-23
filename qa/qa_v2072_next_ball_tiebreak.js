@@ -210,13 +210,14 @@ ok('4 v 4 goes to the fourth ball', H([3, 4, 5, 8], [3, 4, 5, 7]) > 0);
   g.puttsData = {}; g.fairwaysData = {}; g.players.forEach(p => { g.puttsData[p.id] = PARS.map(() => 2); g.fairwaysData[p.id] = PARS.map(() => true); });
   const strip = s => String(s || '').replace(/<[^>]+>/g, ' ');
   let h = strip(w._t2BuildFieldPuttsGirHtml([{ data: g }], null));
-  ok('field block, no putts / GIR game: fairways only', /Fairways/.test(h) && !/putts/.test(h) && !/GIR/.test(h), h.slice(0, 200));
+  // Tyler 12/21 (v2335): putts and greens show whenever they are tracked; replaces the 11/26 "only when a game pays" rule
+  ok('field block, no putts / GIR game: everything tracked is listed', /Fairways/.test(h) && /36 putts/.test(h) && /GIR/.test(h), h.slice(0, 200));
   const gp = JSON.parse(JSON.stringify(g)); gp.games.puttsPool = { value: 5, mode: 'pool' };
   h = strip(w._t2BuildFieldPuttsGirHtml([{ data: gp }], null));
-  ok('field block, Fewest Putts pool on: putts listed, GIR not', /36 putts/.test(h) && !/GIR/.test(h), h.slice(0, 200));
+  ok('field block, Fewest Putts pool on: both listed', /36 putts/.test(h) && /GIR/.test(h), h.slice(0, 200));
   const gg = JSON.parse(JSON.stringify(g)); gg.games.girPool = { value: 5, mode: 'pool' };
   h = strip(w._t2BuildFieldPuttsGirHtml([{ data: gg }], null));
-  ok('field block, GIR pool on: GIR listed, putts not', /GIR/.test(h) && !/putts/.test(h), h.slice(0, 200));
+  ok('field block, GIR pool on: both listed', /GIR/.test(h) && /36 putts/.test(h), h.slice(0, 200));
   const tSP = { id: 'x', settings: { tourneySidePots: { putts: { on: true, value: 5 } } } };
   h = strip(w._t2BuildFieldPuttsGirHtml([{ data: g }], tSP));
   ok('field block, event putts side pool: putts listed', /36 putts/.test(h));

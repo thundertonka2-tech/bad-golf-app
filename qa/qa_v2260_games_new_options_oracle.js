@@ -12,7 +12,7 @@
 //   Skins: natural birdie beats a net tie x carry / split / none;  Group Nassau: Push or Carry on a tied side
 //   node qa_v2260_games_new_options_oracle.js golf-app.html
 const { chromium } = require('playwright'), path = require('path');
-const LIB = require('/home/claude/bad-golf-app/qa/qa_v2179_games_lib.js');
+const LIB = require('./qa_v2179_games_lib.js');
 (async () => {
   const FILE = path.resolve(process.argv[2] || 'golf-app.html');
   const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); await ctx.route(/supabase\.co/, r => r.abort());

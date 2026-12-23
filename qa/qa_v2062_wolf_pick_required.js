@@ -75,7 +75,7 @@ const tap = label => { const b = Array.from(sheet().querySelectorAll('.wfp-btn')
   check('... and sends wolfData with the save', /wolfData: g\.wolfData \} : \{ finishedAt: g\.finishedAt, t2: g\.t2 \}/.test(ff));
   const ee = SRC.slice(SRC.indexOf('async function t2EndEventEarly('), SRC.indexOf('async function t2EndEventEarly(') + 9000);
   check('End event early asks for every group’s picks first and sends wolfData', /for \(const g of rounds\) \{ try \{ if \(!g\.finishedAt && wolfHolesMissingPicks\(g\)\.length\)/.test(ee) && /_wolfFixed\[g\.code\] \? \{ games: g\.games, finishedAt: g\.finishedAt, t2: g\.t2, wolfData: g\.wolfData \}/.test(ee));
-  check('the manager save path lets wolfData through', /'settledMoney', 't2', 'wolfData'\]\.indexOf\(k\)/.test(SRC));
+  check('the manager save path lets wolfData through', /'settledMoney', 't2', 'wolfData'[^\]]*\]\.indexOf\(k\)/.test(SRC));
   check('the last hole gets the reminder as soon as it is scored', /allHolesScored\(g\) && wolfPickMissingOnHole\(g, h\)/.test(SRC) && /Pick before you finish\./.test(SRC));
 
   console.log('\n=== 5. THE REAL FINISH FLOW (bgFinishRoundFlow, end to end) ===');

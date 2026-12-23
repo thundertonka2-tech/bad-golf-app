@@ -6,7 +6,7 @@
 // 07: on the scorecard's Units tab an extra Quota bet settles at the end like Quota (it was dumped on the last hole).
 //   node qa_v2260_breakdown_lines_add_up.js golf-app.html
 const { chromium } = require('playwright'), path = require('path');
-const LIB = require('/home/claude/bad-golf-app/qa/qa_v2179_games_lib.js');
+const LIB = require('./qa_v2179_games_lib.js');
 (async () => {
   const FILE = path.resolve(process.argv[2] || 'golf-app.html');
   const b = await chromium.launch(); const fails = []; let n = 0;

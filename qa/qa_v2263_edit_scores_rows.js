@@ -5,7 +5,7 @@
 // grid must leave identical scores and make the same number of saves.
 //   node qa_v2263_edit_scores_rows.js golf-app.html        (QA_SHOTS=dir saves a picture)
 const { chromium } = require('playwright'), path = require('path');
-const LIB = require((process.env.BG_REPO || '/home/claude/bad-golf-app') + '/qa/qa_v2179_games_lib.js');
+const LIB = require('./qa_v2179_games_lib.js');
 const SAVE_FN_HASH = '39d0e211:3272';   // djb2 of onScoreCellEdit.toString() on v2262 -- the save function must stay untouched
 (async () => {
   const FILE = path.resolve(process.argv[2] || 'golf-app.html'); const SHOT = process.env.QA_SHOTS || '';

@@ -77,31 +77,16 @@ ok('card: Total line kept', card && /Total:/.test(card.textContent));
   ok('group card: Out = front nine points, Tot = result', R && R[kev] && R[kev][0].row.out === String(sum(kPts.slice(0, 9))) && R[kev][0].row.tot === sign(n.totals.a.pts - n.totals.a.quota), R && R[kev] && (R[kev][0].row.out + ' / ' + R[kev][0].row.tot));
   ok('group card: Steve (no bet) has no line', R && !R[A.players[1].id]); }
 
-// 4. Putts & greens only when a game pays on it
+// 4. Putts & greens. Tyler 12/21 (v2335): they show whenever they are tracked. That replaced the 11/26 rule this block
+//    used to check (only when a game pays on them).
 { const g = JSON.parse(JSON.stringify(A)); delete g.t2; g.trackPutts = true; g.trackGirs = true;
   g.puttsData = {}; g.players.forEach(p => { g.puttsData[p.id] = PARS.map(() => 2); });
   const rowsOf = (gg, o) => fn('bgStatRowsForRounds')([gg], o);
-  ok('no putts / GIR game: no table', rowsOf(g).length === 0 && fn('bgStatTableHtml')(rowsOf(g)) === '');
-  const gP = JSON.parse(JSON.stringify(g)); gP.games.puttsPool = { value: 5, mode: 'pool' };
-  let r = rowsOf(gP); let h = fn('bgStatTableHtml')(r);
-  ok('Fewest Putts pool: Putts column only', r.length === 2 && r.every(x => x.puttHoles === 18 && x.girHoles === 0) && />Putts</.test(h) && !/>GIR</.test(h), h.replace(/<[^>]+>/g, ' ').slice(0, 200));
-  const gG = JSON.parse(JSON.stringify(g)); gG.games.girPool = { value: 5, mode: 'pool' };
-  r = rowsOf(gG); h = fn('bgStatTableHtml')(r);
-  ok('GIR pool: GIR column only', r.length === 2 && r.every(x => x.girHoles === 18 && x.puttHoles === 0) && />GIR</.test(h) && !/>Putts</.test(h), h.replace(/<[^>]+>/g, ' ').slice(0, 200));
-  const gS = JSON.parse(JSON.stringify(g)); gS.games.junk = { snake: 1 };
-  ok('Snake: putts shown', rowsOf(gS).length === 2 && rowsOf(gS)[0].puttHoles === 18 && rowsOf(gS)[0].girHoles === 0);
-  const gJ = JSON.parse(JSON.stringify(g)); gJ.games.junk = { gir: 1 };
-  ok('GIR junk: greens shown', rowsOf(gJ).length === 2 && rowsOf(gJ)[0].girHoles === 18 && rowsOf(gJ)[0].puttHoles === 0);
-  const gB = JSON.parse(JSON.stringify(g)); gB.games.puttsPool = { value: 5 }; gB.games.girPool = { value: 5 };
-  h = fn('bgStatTableHtml')(rowsOf(gB));
-  ok('both pools: both columns, "Putts & greens"', />Putts</.test(h) && />GIR</.test(h) && /Putts &amp; greens/.test(h));
-  const tSP = { id: 'x', settings: { tourneySidePots: { putts: { on: true, value: 5 }, girs: { on: false } } } };
-  r = rowsOf(g, { t: tSP });
-  ok('event Fewest Putts side pool: putts shown for a cart with no game of its own', r.length === 2 && r[0].puttHoles === 18 && r[0].girHoles === 0);
-  ok('event with no putts / GIR pool: nothing', rowsOf(g, { t: t }).length === 0);
-  const use = fn('bgStatBetUse');
-  ok('Hot Potato on 3-putts uses putts; on doubles does not', use([{ games: { hotPotato: { mode: 'putt' } } }]).putts === true && use([{ games: { hotPotato: { mode: 'double' } } }]).putts === false);
-  ok('Umbrella uses greens', use([{ games: { umbrella: { value: 1 } } }]).gir === true); }
+  const both = (r, m) => { const h = fn('bgStatTableHtml')(r); ok(m, r.length === 2 && r.every(x => x.puttHoles === 18 && x.girHoles === 18) && />Putts</.test(h) && />GIR</.test(h) && /Putts &amp; greens/.test(h), h.replace(/<[^>]+>/g, ' ').slice(0, 200)); };
+  both(rowsOf(g), 'no putts / GIR game: tracked putts and greens are listed');
+  [['Fewest Putts pool', { puttsPool: { value: 5 } }], ['GIR pool', { girPool: { value: 5 } }], ['Snake', { junk: { snake: 1 } }]].forEach(x => { const gg = JSON.parse(JSON.stringify(g)); Object.assign(gg.games, x[1]); both(rowsOf(gg), x[0] + ': the same two columns'); });
+  both(rowsOf(g, { t: t }), 'event with no putts / GIR pool: listed too');
+  const gN = JSON.parse(JSON.stringify(g)); gN.trackPutts = false; gN.trackGirs = false; delete gN.puttsData; ok('nothing tracked: no table', rowsOf(gN).length === 0 && fn('bgStatTableHtml')(rowsOf(gN)) === ''); }
 
 console.log((fails ? 'FAILED ' : 'OK ') + (checks - fails) + '/' + checks + ' checks');
 process.exit(fails ? 1 : 0);

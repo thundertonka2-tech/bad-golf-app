@@ -4,7 +4,7 @@
 // chip, and the Greenie keeps its game tile on the Score screen on every hole.
 //   node qa_v2263_greenie_chip_par3_only.js golf-app.html
 const { chromium } = require('playwright'), path = require('path');
-const LIB = require((process.env.BG_REPO || '/home/claude/bad-golf-app') + '/qa/qa_v2179_games_lib.js');
+const LIB = require('./qa_v2179_games_lib.js');
 (async () => {
   const FILE = path.resolve(process.argv[2] || 'golf-app.html');
   const b = await chromium.launch(); const fails = []; let n = 0;

@@ -61,7 +61,9 @@ const K = { id: 'k', name: 'Kevin Wells', hcp: 10, tee: 'White' }, T = { id: 't'
   // v2024 (by the book): per-point pays at the end -- the loser pays the winner the gap on the cut quotas (+9 vs -2 = 11)
   ok('per-point: Kevin pays Tyler the 11-point gap at the end', r.money.t === 11 && r.money.k === -11 && live.money.t === 0, r.money.t + ' / live ' + live.money.t);
   const ev = Object.assign(clone(fin), { t2: { tournamentId: 'ev1', day: 1 } });
-  ok('event round: unchanged here (events use the early-finish rule)', w.calcQuota(ev).quotas.k === 26);
+  // Stale since v2335/v2336: a cart's OWN Quota in an event is judged on the holes it played, like any round. Only the whole-field game keeps the full quota.
+  ok("event round, the cart's own Quota: cut to the holes played", w.calcQuota(ev).quotas.k === 7);
+  const evF = clone(ev); evF.games.quota._t2field = 1; ok('event round, whole-field Quota: full quota (the event has its own early-finish rule)', w.calcQuota(evF).quotas.k === 26);
   const lg = Object.assign(clone(fin), { lg: { sid: 'season-1' } });
   ok('league round: full quota', w.calcQuota(lg).quotas.k === 26);
   const full = Object.assign(clone(fin), { scores: { k: BC.map(p => p + 1), t: BC.map(p => p) } });

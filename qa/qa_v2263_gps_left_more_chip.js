@@ -3,7 +3,7 @@
 // screen. Before, chips past six were silently dropped. Six or fewer chips: nothing changes.
 //   node qa_v2263_gps_left_more_chip.js golf-app.html
 const { chromium } = require('playwright'), path = require('path');
-const LIB = require((process.env.BG_REPO || '/home/claude/bad-golf-app') + '/qa/qa_v2179_games_lib.js');
+const LIB = require('./qa_v2179_games_lib.js');
 (async () => {
   const FILE = path.resolve(process.argv[2] || 'golf-app.html'); const SHOT = process.env.QA_SHOTS || '';
   const b = await chromium.launch(); const fails = []; let n = 0;

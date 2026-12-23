@@ -131,6 +131,9 @@ const MAIN = require.main === module;
 // ---------- A. each game against its answer key ----------
 const mkFor = (k, extra) => { const d = G[k]; let n = ri(d.n[0], d.n[1]); if (d.even && n % 2) n++; return mk(n, Object.assign({ leave: ch(d.leave || 0) ? 1 : 0 }, extra)); };
 if (MAIN) Object.keys(G).forEach(k => { for (let i = 0; i < N; i++) { const g = mkFor(k); G[k].set(g); (G[k].rows || [G[k].key || k]).forEach(r => cmp('A ' + r, g, r, G[k].want(g, r))); } });
+// ---------- A2. (v2352) the same games with some holes picked up: the box is blank, the pick-up is net double bogey (own par + 2 + strokes) ----------
+if (MAIN) Object.keys(G).forEach(k => { for (let i = 0; i < Math.ceil(N / 3); i++) { const g = mkFor(k); G[k].set(g); if (!g.finishedAt) continue; const blank = {}, pk = {}; ids(g).forEach(id => { blank[id] = g.scores[id].slice(); g._o.seq.forEach(h => { if (sc(g, id, h) == null || !ch(.15)) return; const p = P(g, id), v = pr(g, p, h) + 2 + st(g, p, h); g.scores[id][h - 1] = v; blank[id][h - 1] = null; (pk[id] = pk[id] || {})[h - 1] = { v, at: 1 }; }); });
+  const app = Object.assign({}, g, { scores: blank, pickedUp: pk }); (G[k].rows || [G[k].key || k]).forEach(r => { const want = G[k].want(g, r); let got = null; try { got = GET(app, r); } catch (e) {} check('A2 picked up: ' + r, got && ids(g).every(id => near(got[id], want[id])), () => 'app ' + JSON.stringify(got) + ' want ' + JSON.stringify(want) + ' ' + JSON.stringify({ mode: g._o.mode, st: g._o.state, left: g.leftRound, cfg: g.games, pk }).slice(0, 900)); }); } });
 // ---------- B. every game the engine knows: alone, pairs, combos; group games; cap; whole totals ----------
 const TT = g => ({ teamA: ['p0', 'p1'], teamB: ['p2', 'p3'] }), all = g => ({ participants: ids(g) }), v = () => pick([1, 2, 5, 0.5]);
 const REG = {

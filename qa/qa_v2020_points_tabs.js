@@ -273,8 +273,9 @@ for (let it = 0; it < 220; it++) {
     }
   }
   // place: rank 1 is the max
-  const mx = Math.max(...m.ids.map(id => m.rows[id].pts));
-  ok(key + ' #' + it + ': 1st is the top total', m.ids.every(id => (m.rows[id].rank === 1) === (Math.abs(m.rows[id].pts - mx) < 1e-9)));
+  // v2352 round 2 (12/23): a player who left has no place, so 1st is the top total among the ones still in
+  const stay = m.ids.filter(id => !m.rows[id].left), rk = stay.length ? stay : m.ids, mx = Math.max(...rk.map(id => m.rows[id].pts));
+  ok(key + ' #' + it + ': 1st is the top total', m.ids.every(id => rk.includes(id) ? (m.rows[id].rank === 1) === (Math.abs(m.rows[id].pts - mx) < 1e-9) : m.rows[id].rank === 0));
   ok(key + ' #' + it + ': units unchanged', money(g) === before);
 }
 ok('random rounds exercised', rounds > 180, String(rounds));

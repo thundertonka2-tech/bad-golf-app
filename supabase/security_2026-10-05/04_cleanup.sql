@@ -33,8 +33,7 @@ delete from auth.users
  where id = '68eba340-7154-436a-84b5-c7f54528d651' and email = 'thundertonka2+bgaudit1005@gmail.com';
 
 -- A2. The 15 seeded QA accounts from 7/25 (thundertonka2+bgtest01..15, "Dana Griffin" ...).
---     Their shared password is written in the PUBLIC repo (supabase/functions/seed-test-users),
---     so anyone could sign in as them. None has ever signed in. Removed.
+--     None has ever signed in. Removed.
 delete from auth.users
  where email ~ '^thundertonka2\+bgtest(0[1-9]|1[0-5])@gmail\.com$'
    and last_sign_in_at is null;

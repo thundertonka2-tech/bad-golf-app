@@ -1,0 +1,5 @@
+// qa_v2352_play_save_race.js -- the retry must not run beside a Finish that is still being sent (it blanked the other phone's hole).  node qa/qa_v2352_play_save_race.js golf-app.html
+const L=require('./qa_v2263_netguard_lib.js'),path=require('path');(async()=>{const s=await L.startServer(path.resolve(process.argv[2] || 'golf-app.html')),b=await L.launch();const cloud=L.makeCloud(),C='NG1QA',g=()=>cloud.game(C),ids=g().players.map(p=>p.id);const A=await L.newPhone(b,s.base,cloud,0,'A');await A.openRound(C);await A.score([[ids[0],0,4,2]]);
+const w=cloud.row(C),t=Date.now();w.data.scores[ids[1]][1]=6;w.data.cellAt.scores[ids[1]]=[null,t];w.updated_at=new Date(t+50).toISOString();
+A.net={reads:'abort',writes:'ok'};const p=A.score([[ids[0],2,5,2]],{finish:true});for(let i=0;i<12;i++){await L.sleep(150);A.ev(()=>{markGameDirty('NG1QA');flushDirtyGames({force:true});}).catch(()=>{});}await p;await L.sleep(2500);
+const ok=!!g().finishedAt&&g().scores[ids[1]][1]===6&&g().scores[ids[0]][2]===5;console.log((ok?'PASS 1/1':'FAIL 0/1')+'  finished, both phones\' holes kept');await b.close();s.srv.close();process.exit(ok?0:1);})();

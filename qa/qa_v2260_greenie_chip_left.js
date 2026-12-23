@@ -5,7 +5,7 @@
 // game -- so it hopped sides hole by hole. Every other game keeps its side.
 //   node qa_v2260_greenie_chip_left.js golf-app.html
 const { chromium } = require('playwright'), path = require('path');
-const LIB = require('/home/claude/bad-golf-app/qa/qa_v2179_games_lib.js');
+const LIB = require('./qa_v2179_games_lib.js');
 (async () => {
   const FILE = path.resolve(process.argv[2] || 'golf-app.html');
   const b = await chromium.launch(); const fails = []; let n = 0;

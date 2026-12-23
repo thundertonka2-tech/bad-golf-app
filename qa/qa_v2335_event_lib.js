@@ -1,7 +1,7 @@
 'use strict';
 // qa/qa_v2335_event_lib.js -- shared by the qa_v2335_event_* tests. Harness: real app in a Node VM (qa/app.js) + a fake database. Fixture builders only; the oracles live in the tests.
 const path = require('path');
-const REPO = '/home/claude/bad-golf-app';
+const REPO = require('path').resolve(__dirname, '..');
 const QA = [process.env.BG_QA, __dirname, path.join(__dirname, 'qa'), path.join(REPO, 'qa')].find(d => d && require('fs').existsSync(path.join(d, 'app.js')));
 const HTML = path.resolve(process.argv[2] || 'golf-app.html');
 const { loadApp } = require(path.join(QA, 'app.js'));

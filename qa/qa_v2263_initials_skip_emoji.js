@@ -4,7 +4,7 @@
 // an initial uses it. Ordinary names must give exactly what they gave before.
 //   node qa_v2263_initials_skip_emoji.js golf-app.html        (QA_SHOTS=dir saves a picture)
 const { chromium } = require('playwright'), path = require('path');
-const LIB = require((process.env.BG_REPO || '/home/claude/bad-golf-app') + '/qa/qa_v2179_games_lib.js');
+const LIB = require('./qa_v2179_games_lib.js');
 (async () => {
   const FILE = path.resolve(process.argv[2] || 'golf-app.html'); const SHOT = process.env.QA_SHOTS || '';
   const b = await chromium.launch(); const fails = []; let n = 0;

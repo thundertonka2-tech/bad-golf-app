@@ -4,7 +4,7 @@
 // text are untouched (they were already the capped ones). An event text names the group.
 //   node qa_v2263_text_unit_cap_line.js golf-app.html
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
-const REPO = process.env.BG_REPO || '/home/claude/bad-golf-app';
+const REPO = process.env.BG_REPO || require('path').resolve(__dirname, '..');
 const LIB = require(REPO + '/qa/qa_v2179_games_lib.js');
 const EV = JSON.parse(fs.readFileSync(REPO + '/qa/fixtures/badwed_1202_event.json', 'utf8'));
 (async () => {
