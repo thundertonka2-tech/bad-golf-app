@@ -9,7 +9,7 @@
 - **You need an account.** Bad Golf uses email and password, Sign in with Google, or Sign in with Apple. There is no SMS login.
 - **We collect what the app needs to keep score** — your name, your handicap, your rounds, and the courses you play.
 - **Location is used while you're playing**, for the GPS rangefinder and shot tracking. It is used to draw distances, not to build a profile of where you go.
-- **We do not process payments.** The Service holds no funds, has no payment feature, and contains no connection to any payment provider. The one-tap payment buttons that earlier versions offered have been removed.
+- **We do not process payments.** The Service never holds or moves money. On a golf trip, a "Pay now" button can open your own payment app with the amount filled in. You pay there, not in Bad Golf.
 - **We don't use advertising trackers, advertising identifiers, or third-party marketing SDKs.** We don't sell your information.
 - **Other players see less about you than you might think.** Your email address is not readable by other users.
 - **Some pages are public by design.** An event's web page and a round's follow-along leaderboard can be opened by anyone with the link, without an account. You can keep yourself off event pages in your Profile settings.
@@ -23,6 +23,7 @@
 - **Account information** — the email address you sign up with, or the account identifier supplied by Google or Apple if you use those. If you use Apple's *Hide My Email*, we receive Apple's relay address, not your real one. Passwords are handled by our authentication provider and are never visible to us.
 - **Profile information** — your display name, an optional profile photo or Bad Golf avatar, an optional nickname, an optional home course, and an optional gender setting used to apply the correct course rating and slope for handicap purposes. We don't ask for your own phone number; if an earlier version stored one on your account, email us and we'll remove it.
 - **Details you add about other players** — when you add someone new, you can enter their mobile number, and you can keep a short private note about a player. Both are optional. We use the number only to fill in the invitation text, which you send from your own phone. We don't text or call it, or use it for anything else. Other players can't see the numbers or notes you add. If someone added your number and you want it removed, email support@officialbadgolf.com.
+- **Trip payment details** — if you use Trips, we store the trip's costs, what each player owes, and the payments the group records. If you want people to pay you back, you can add your payment app username. It's optional, and you can change or remove it in the app. Players on that trip and our administrators can see these details. A guest who opens a personal trip link can see their own costs and payments, and the username of the person they owe.
 - **Handicap information** — your handicap index, the handicap you typed at sign-up (marked TEMP until real rounds replace it), and the differentials computed from your round history.
 - **Golf data** — hole-by-hole scores, putts, greens in regulation, fairways hit, penalty strokes, sand saves, the games and formats you selected, and the units associated with them.
 - **Course information** — course names, pars, stroke indexes, tee names, ratings, slopes, yardages, and GPS mapping data. Course data is a shared, collaborative library.
@@ -68,7 +69,7 @@ If you use the Apple Watch app, the watch starts a **golf workout session** whil
 
 ## 5. What we do NOT collect
 
-- **We do not collect payment information.** The Service processes no payments, holds no funds, and has no payment feature or payment-provider connection of any kind.
+- **We do not collect card or bank account information.** The Service processes no payments and holds no funds. The "Pay now" button on a trip opens a payment app with the recipient, the amount and, in some apps, the trip name filled in. What you do there is between you and that app, under its own privacy policy.
 - **We do not collect government-issued identifiers**, financial account numbers, or precise health information.
 - **We do not use advertising identifiers** (IDFA, AAID) or any cross-app tracking.
 - **We do not use third-party analytics or marketing SDKs** — no Google Analytics, Mixpanel, Firebase Analytics, or similar.
