@@ -1666,7 +1666,7 @@ Five points a hole, **each worth the hole number** — 1 apiece on hole 1, 18 ap
 *The two GIR points need GIR tracking turned on for the round.*
 
 #### **🪙 Pot of Gold**
-- **A separate prize pool rides on every hole**, and the low score wins that hole's prize pool. You decide the 18 values before the round: bulk-set one flat amount, hand-edit any hole, or tap **Auto-weight** to size each hole's prize pool by difficulty — the hardest hole (stroke index 1) is worth 18, down to 1 on the easiest. On a nine the weights scale to the nine.
+- **A separate prize pool rides on every hole**, and the low score wins that hole's prize pool. You set one **base value** before the round. Each hole is worth the base × its difficulty: **18×** on the hardest hole (stroke index 1), down to **1×** on the easiest.
 - **One prize pool per hole.** Each hole's value is one prize pool that everyone chips into equally — an **8-unit hole in a four-ball is 2 from each of the other three, so the winner nets +6**. Want a bigger game? Raise the base value. *(The old "per player" option was removed; rounds saved before v1605 still settle the old way.)*
 - **🐦 Birdie bonus (optional):** winning a hole with a **gross** birdie is worth **2×** that hole's prize pool (carry included); an eagle or better is worth **3×**. A net birdie doesn't count. The GPS bubble shows "· 🐦×2 🦅×3" when it's on.
 - **Carryover (optional):** a tied hole's prize pool rolls onto the next hole until someone wins it outright. Off, a tie splits that hole's prize pool. A carry left at the end settles on low total, and voids if the total is still tied.
