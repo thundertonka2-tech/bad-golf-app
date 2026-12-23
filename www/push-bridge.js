@@ -15,10 +15,18 @@
     setTimeout(function () { ready(cb, tries + 1); }, 500);
   }
 
-  var _lastToken = null;
+  var _lastToken = null, _forgot = false;
+  // v2352: signing out must stop this phone's notifications. The row stayed behind, so a signed-out phone kept
+  // getting that account's pushes, and the next person to sign in on it could not take the row over (it belongs
+  // to the old account). The app's sign-out calls this first, while the account may still delete its own row.
+  window.bgPushForget = async function () {
+    _forgot = true;   // nothing below may put it back; the app reloads right after a sign-out
+    try { if (_lastToken && window.supa && window._authUser) await window.supa.from('push_tokens').delete().eq('token', _lastToken); } catch (e) {}
+  };
   async function upsertToken(token) {
     try {
       if (token) _lastToken = token;
+      if (_forgot) return false;
       var u = window._authUser;
       // The APNs `registration` event usually fires on launch, BEFORE sign-in
       // finishes, so _authUser was null and the token never reached push_tokens —

@@ -8,6 +8,9 @@ const path = require('path'), L = require('./qa_v2263_netguard_lib.js');
   try { const cloud = L.makeCloud(), h0 = cloud.handle; const g = () => cloud.game(C);
     cloud.handle = (r, P) => (P.deny && /rpc\/bg_save_game/.test(r.request().url()) && r.request().method() === 'POST') ? r.fulfill({ status: 403, headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json' }, body: JSON.stringify({ code: '42501', message: 'permission denied for function bg_save_game' }) }) : h0(r, P);
     const A = await L.newPhone(b, s1.base, cloud, 0, 'A'), B = await L.newPhone(b, s2.base, cloud, 1, 'B'), ids = g().players.map(p => p.id);
+    // another phone's hole lands in the row while my save is on the wire: it must reach this screen
+    { let arm = true; const h1 = cloud.handle; cloud.handle = (r, P) => { if (arm && /rpc\/bg_save_game/.test(r.request().url()) && r.request().method() === 'POST') { arm = false; const w = cloud.row(C), t = Date.now(); w.data.scores[ids[3]][5] = 6; w.data.cellAt = w.data.cellAt || {}; w.data.cellAt.scores = w.data.cellAt.scores || {}; const a = []; a[5] = t; w.data.cellAt.scores[ids[3]] = a; w.data.updatedAt = t; w.updated_at = new Date(t + 5).toISOString(); } return h1(r, P); };
+      await A.openRound(C); await A.score([[ids[2], 5, 4, 2]]); await A.poll(C); await L.sleep(400); ok((await A.local(C)).state.scores[ids[3]][5] === 6, "a hole saved by the other phone at the same moment shows here too"); cloud.handle = h1; }
     const settle = async P => { for (let i = 0; i < 8 && (await P.local(C)).dirty; i++) { await P.flush(); await L.sleep(500); } };
     await A.openRound(C); await B.openRound(C);
     // clocks
