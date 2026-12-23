@@ -1,4 +1,4 @@
--- v2358_events_2_commissioner_posts_cards.sql   (written 12/23, NOT applied: the lead applies it)
+-- v2358_events_2_commissioner_posts_cards.sql   (written 12/23, applied 12/23)
 -- WHY: league cards are posted by the phone that taps "Save & return home" after Finish. When that phone is closed first, the round is finished
 --   but the week shows "No card yet". From v2358 the app posts them when somebody opens the week, but the server only lets a person who was in
 --   that round (or owns it) do it: the commissioner gets LEAGUE_ROUND_NOT_YOURS, and cannot close the week.
