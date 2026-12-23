@@ -1,5 +1,5 @@
 # Bad Golf App — Complete User Documentation
-**Build Version:** v2026.11.2250
+**Build Version:** v2026.11.2364
 **Documentation Date:** December 2026
 **Audience:** Non-technical users, Kevin, and support staff
 
@@ -58,7 +58,7 @@ Users access the sign-in screen — titled **"Bad Golf, Better Times"** — from
 
 **Rounds that haven't synced yet.** If a round on this phone hasn't reached the cloud, **Sign out** asks first — **"Unsaved rounds"**: signing out now would delete it from this phone. Tap **"Stay signed in"** and let it sync (a bar of signal is enough), or **"Sign out anyway"** if you're sure.
 
-**Signed out means nothing loads from the cloud.** A device that hasn't signed in reads only what's stored on that phone. It used to be able to pick up a shared, app-wide list of recent rounds — everybody's rounds — and even prune its own history against it. Anything you save while signed out is written to your own account on the first sync after you sign in.
+**Signed out means nothing loads from the cloud.** A device that hasn't signed in reads only what's stored on that phone. Anything you save while signed out is written to your own account on the first sync after you sign in.
 
 ### "You'll Play As…" — Confirming Your Name
 
@@ -111,11 +111,11 @@ New players are asked for their handicap the first time they sign in — **inclu
 
 Your index replaces the placeholder automatically as soon as you have real rounds.
 
-### No Phone Numbers
+### Phone Numbers
 
-**Bad Golf no longer collects phone numbers anywhere.** The phone field is gone from sign-up and from Edit profile, and adding a player to a round, tournament or league asks for **First name · Last name · HCP** only. Invites reach people with the app as a notification; everyone else gets the join link — you send it from your own Messages app, so the app never needs a number. (The **📲 Text final standings** and share buttons still open Messages with no recipient filled in.)
+**Bad Golf never asks for your own phone number**, and there is no SMS login: signing in is email, Google or Apple only.
 
-**There is no SMS login.** Signing in is email, Google or Apple only.
+When you add someone new to a round, tourney, league or trip, you can type **his mobile number if you want to**. It is optional and only you can see it. The app uses it to fill in the text you send him from your own Messages app; Bad Golf never sends texts itself.
 
 ### Profile Editing
 
@@ -123,13 +123,13 @@ Your index replaces the placeholder automatically as soon as you have real round
 
 The Account card lists **Edit profile → Sign out → Delete account**.
 
-> **If you ever saw "Could not save phone (run Profile_Phone.sql?)", that's fixed — and it was never about your phone number.** For a stretch, **every save to your own profile was failing, for every user, on every platform**: your phone number, **My clubs**, your **tracked-shot log**, your avatar, the player you map yourself to, your stats-visibility setting and your home course. It was fixed on the server, so no app update was needed. The message no longer names a SQL file either — it shows the real error — clearing the phone field genuinely clears it, and the app reads your row back after saving, so a write that silently changed nothing is reported as a failure instead of a green tick.
 
 **What you can edit:**
 - **Profile photo** — tap **"📷 Add / change photo"** to upload an image from your device, or **"🙂 Pick a Bad Golf avatar"** to choose one of **20 built-in avatars** (men and women, a range of ages, all wearing the Bad Golf logo on the hat or polo). Either one shows as your avatar on the roster, in Friends and on every leaderboard
   - **The change shows the moment you tap.** The preview, your Home photo and your circle on every tile update straight away and the picker closes; the save to your account runs behind it. With no signal you'll see **"Saved on this device — it will sync when you are back online"** and it is sent the next time the app opens. Your newest choice is the one that sticks — on this device and on your other devices.
   - **A picture is only saved if it opens.** Some browser privacy / anti-tracking extensions scramble pictures a web page creates. The app checks the picture first and works around it; if the browser blocks it completely you'll see **"This browser is blocking the picture from being saved"** and nothing is changed — turn the extension off for the site, or use the phone app.
 - **Display name** — first and last name (32-character limit)
+- **Nickname (optional)** *(new)* — one word, up to 14 letters. It shows instead of your name only when somebody else in the same round, trip or event has the same name as you
 - **Email** — view the address on the account. If you used Apple's *Hide My Email*, this reads **"Signed in with Apple"** rather than a scrambled relay address
 - **Password** — New password + Update password (email sign-in only; the fields sit below the fold — the modal scrolls)
 - **Home course** — see [Your Home Course](#your-home-course) below. **Choose** / **Change** (the old Clear button is gone — Change covers it)
@@ -138,11 +138,9 @@ The Account card lists **Edit profile → Sign out → Delete account**.
 **Crew photo / avatar visibility:**
 - Your photo displays as a small circle avatar in crew lists, live leaderboards, and the highlights feed
 - If no photo is set, the system shows a "?" placeholder — and your own row carries a small **camera badge** nudging you to add one, which disappears the moment you do
-- Names can't contain `<` or `>` (a security rule — no real name is affected)
+- Names can't contain `<` or `>`
 
-**Your profile is private now.** Every signed-in account used to be able to read every other account's full profile row — phone number, clubs, tracked shots, role. That's closed. You see your own row; everyone else sees only what's needed to show your **name, avatar and handicap** on a leaderboard, in friend search, or on a round you're both in. **Your phone number and email are no longer readable by other players.** Admin user-management screens are unchanged.
-
-> **If names ever come up blank** in friend search or on a leaderboard for a non-admin, that's the symptom of this rule biting — a denied read comes back as an empty list rather than an error. Four accounts still on builds older than v991 will lose cross-user name lookup until they update the app.
+**Your profile is private.** Other players see only what is needed to show your **name, avatar and handicap** on a leaderboard, in friend search, or on a round you are both in. Your email is never shown to other players.
 
 ### Forms Remember What You Were Typing
 
@@ -390,6 +388,7 @@ A single card near the top of Home holds your crew's social feed.
 - Rounds currently in progress by you and your accepted friends, refreshing in real time
 - **Player names**, **course**, and **status** (holes scored so far)
 - Tap a row to **spectate** — watch their GPS live and see scores update
+- A live round can be watched by its players, their friends, anyone invited to it, and people in the same event or league. Nobody else sees it
 - Live rows carry a **red** border and tint so an in-progress round can't be confused with a finished one
 - A round you deleted disappears immediately, and a finished round can no longer masquerade as LIVE
 - A past event with a group that launched but never finished no longer shows a pulsing **"live"** pill
@@ -827,6 +826,9 @@ Scores you enter with no signal are kept on the phone and reach the group as soo
 
 - **Closed the app before you got signal back?** Your holes are still there when you open it. They are added to whatever the rest of the group has scored, then sent up — neither set replaces the other
 - **Two people scoring?** Holes scored on different phones are combined
+- **Finish counts too** *(new)*. Tap **Finish** with no signal, even if you then close the app, and the round finishes for everyone as soon as you're back in range
+- **Settings changed with no signal are kept** *(new)* — a handicap, a game or a value you changed goes up when signal returns, unless someone changed the same thing after you
+- **Taking a mark off sticks** *(new)*. Junk, Bingo Bango Bongo and Animals marks, Wolf picks, Hammers and team scores keep the newest edit, whichever phone made it
 - **Running a tourney with a weak signal?** If the app can't read the tourney's saved settings, it holds your change and tries again instead of saving over the other settings. The player list works the same way
 
 ### Two Phones Scoring the Same Round
@@ -980,7 +982,7 @@ Every scorecard in the app — Games screen, Score tab, the GPS mini-card, the r
 - The button can't be double-tapped into a duplicate archive or a doubled "completed a round" push
 - **Everyone else sees the award too.** When the scorer finishes, every other phone opens the same award summary rather than just getting a toast and being dropped home
 - **"📤 Share results"** on the recap sends **both** images — the scorecard **and** the every-game card. It used to send only the scorecard
-- **The round summary appears once.** Finishing a tournament round used to be able to pop a second identical summary a moment after you closed the first. *(If a second screen does appear after **"Save & return home"** on a tournament round, that's the **event leaderboard**, and it's meant to.)*
+- **The round summary appears once.** *(If a second screen does appear after **"Save & return home"** on a tournament round, that's the **event leaderboard**, and it's meant to.)*
 - **Finishing a tournament round lands you on the event leaderboard and the tournament results** — not back in the setup wizard. Commissioners were being dumped on wizard step "players", or on **"⚙️ Configure games · Step 6 of 6"**, after every single group finished. The wizard now only reopens if you explicitly tap Edit
 - **"🏁 Finish round" on a round that's already closed says so** — **"That round is already closed — open it from Rounds to reopen or review it"** — and switches you to the Rounds tab. It used to do nothing whatsoever
 
@@ -1186,9 +1188,9 @@ The GPS is the marquee feature — satellite view of every hole with live distan
 
 **Spectate mode:** from the **Live now** card on Home, tap **👀 Spectate** on a friend's live round to open GPS read-only, following that player. *(A round you are in is not listed there — it is in **Your rounds** with **Join now**.)*
 
-**It works offline on iPhone.** The map library is bundled on the device, so a course with no signal still draws the map.
+**That's you on the map** *(new)*: where you're hitting from is your own picture, with the line running to your target. When you spectate, it's the player you're watching.
 
-*Two cosmetic changes to the GPS screen worth recognising in a screenshot: the club name in the caddie pill is now **yellow in both light and dark mode** (it used to be dark navy on black, and unreadable at night), and the bottom row — HOLE / Score / PAR, the **Track shot** button, the units chips and the Est. Drive / Long Putt stack — sits slightly higher, opening a gap above the gear / clubs / hazard / satellite chips. Nothing moved tabs and nothing was renamed.*
+**It works offline on iPhone.** The map library is bundled on the device, so a course with no signal still draws the map.
 
 ### Distances to Green
 
@@ -1867,7 +1869,7 @@ The **Info** tab (More → 💡 Info) is the app's built-in **rulebook and help 
 - **🏅 Leagues** — seven tiles: what a league is (6–12 weeks, the two formats, playoff weeks are extra) · joining one · weeks and missing one (the daily 9 am reminder, auto-close, no excused week, subs) · scoring and handicaps · side games in a league (the seven pools) · **League fees and prize pools** (units, the held-back share) · running one (**+ Create a league**, the non-playing commissioner, ⚙️ Edit settings, 🛺 Configure carts, 🔁 Update players, 📨 Text everyone the link).
 - **How-to videos** — a list of short videos, one per game (Stroke play through Marks), plus the Nassau Huckle and Banker presses. Tap one to watch it right in the app. A game's explainer also has a **Watch how it works** link when it has a video.
 - **🧭 Good to know** — per-game participants, **🚶 A player leaves mid-round**, **🗑️ Deleting a round, tournament or league** (remove from my list vs. delete for everyone), and ending a round early.
-- **Documentation & legal** — links to this Player Guide PDF, the Admin Guide (admins only), the Privacy Policy and the Terms of Service. All four are served from **officialbadgolf.com** and open in a new page (on the phone, an in-app browser sheet with **Done**).
+- **Documentation & legal** — links to this Player Guide PDF, the Privacy Policy and the Terms of Service. All three are served from **officialbadgolf.com** and open in a new page (on the phone, an in-app browser sheet with **Done**).
 
 **Support and legal details, as they read everywhere in the app:**
 
@@ -1986,7 +1988,7 @@ A plain card at the **top of the Profile tab** with three buttons: **System · L
 
 ### 🔔 Push Notifications
 
-**📅 Event pushes** (new) switches off every tournament reminder — tee time tomorrow, sign-ups closing, join requests and approvals. **🌐 Show me on public event pages** (Profile) keeps your name and scores off any tournament's shareable event page.
+**📅 Event pushes** (new) switches off every tournament reminder — tee time tomorrow, sign-ups closing, join requests and approvals. It also covers **cancellations** *(new)*: when a tourney, a day of golf or a trip is canceled, every player with the app is told, with the reason, and told again if it's back on. **League notifications** have their own switch *(new)*. **🌐 Show me on public event pages** (Profile) keeps your name and scores off any tournament's shareable event page.
 
 One card covers everything Bad Golf pushes, split into what goes out and what comes in. Turn any of them on or off at any time. *(On iPhone you also need to allow notifications for Bad Golf in your phone's Settings — see below. In-app alerts always show while the app is open.)*
 
@@ -2140,7 +2142,6 @@ Worth knowing, because a tile you used to see may now read **N/A** — that's th
 - **Putts/Round and GIR% were being extrapolated from partial data.** A round where a single hole of putts was tracked was stretched across all 18, producing impossible numbers like *18.0 Putts/Rd* or *5% GIR*. Both stats now require the full round to have been tracked, and show **N/A** otherwise
 - **Some rounds recorded "0 greens hit in 18 fully tracked holes"** — often physically impossible, and it was dragging real GIR averages down. A manually tracked round where the green chip was never tapped now reads as untracked rather than as a hard zero
 
-*A player's stat sheets (Rounds, Avg score, Putts/Rd, GIR%, Fairway%, Best Round) used to be able to show fewer rounds than the tile above them claimed — the sheets read only the local device's copy while the tile read the merged history. They agree now.*
 
 > **A round marked unranked stays out of your handicap index — but it still counts in your stat tiles.** Rounds, Avg score, GIR % and Fairway % all include it. If your average score looks worse than your index suggests it should, an unranked round is the usual reason. This is a known gap, not a setting you can change.
 
@@ -2291,13 +2292,19 @@ Delete lives on the round's Games sheet.
 
 ## Trips Tab (Trip Expenses)
 
-**More → Trips** (replaced the old Times tab in v2302). A trip is a group outing — a golf weekend, a buddies trip, a tourney away from home — with its money in one place. A trip can be **tied to a tourney** (its players and dates fill in) or stand on its own.
+**More → Trips**. A trip is a group outing — a golf weekend, a buddies trip, a tourney away from home — with its money in one place. A trip can be **tied to a tourney** (its players and dates fill in) or stand on its own.
 
 ### Your Trips
 
 - **"+ New trip"** on top, then **Upcoming** and **Past trips** as tiles: date, name, **Tourney** pill, dates · place · players, and your money line — **"You owe $310 · due Mar 1"**, **"Paid in full"** or **"Owed back $X"**
 - Only tourneys that have trip money set up show here; weekly one-day tourneys stay off
-- **Home Trips tile** — shows every trip you're on or run that is under way or coming up (a finished trip leaves Home 30 days after it ends), with a **Group N% paid** bar. There are no alerts or pushes about money owed; the Home tile is the reminder
+- **Home shows every trip you're going on** that is under way or coming up, as a card: the trip's logo, dates and place, a **countdown** (*Fun begins in 164 days*), who's going, your money line with **Pay now**, and a small **Video** button when the trip has one. Tap the card to open the trip. A finished trip leaves Home 30 days after it ends. A trip you only run, and aren't going on, stays under **Trips**. There are no alerts or pushes about money owed
+
+### Trip Logo, Countdown and Video *(new)*
+
+- **Logo** — every trip starts with a round badge made from its name, place and year. The commissioner or a co-admin opens the trip and taps **Make a logo** (later **Edit logo**) to change the words, picture and colors, or use their own photo. It shows on Home, in Trips, on all three trip tabs and on the itinerary picture
+- **Countdown** — the days until the trip starts. While it's on, it shows which day you're on
+- **Trip video** — the commissioner or a co-admin taps **+ Add a trip video** and picks a file (up to 100 MB) or pastes a link. Only the people on the trip can watch a video you upload. Everyone gets **Watch the trip video** in the trip and a small **Video** button on Home
 
 ### New Trip
 
@@ -2343,8 +2350,10 @@ Open a trip to see:
 
 ### Who's Paid
 
-- Everyone on the trip sees it. Filter **All / Owes me / Owes Max / Paid** — one chip for each person who is owed money (the commissioner and anyone who fronted something), so each sees exactly who owes *him*. Tap a name's chip and a box shows **his total and how many players owe him**. **Only the person who got the money marks it paid**: you can tap and mark only the players who owe you. One tile per person: status chip, what he owes or has paid, a bar, **Deposit paid · Balance $X left**, the last payment (or **Fronted $X**), and **Reminded 2× · last Dec 18** once he's been texted
+- Everyone on the trip sees it. Filter **All / Owes me / Owes Max / Paid** — one chip for each person who is owed money (the commissioner and anyone who fronted something), so each sees exactly who owes *him*. Tap a name's chip and a box shows **his total and how many players owe him**. **You can mark only the players who owe you**; the commissioner and co-admins can log any payment. One tile per person: status chip, what he owes or has paid, a bar, **Deposit paid · Balance $X left**, the last payment (or **Fronted $X**), and **Reminded 2× · last Dec 18** once he's been texted
 - A guest's **Log a payment** screen shows his **Guest link** (and when he last opened it) with **Turn off** — the old link stops working and the next text carries a new one
+- **Tap any player in Who's going** *(new)* to see every cost he has a part of, his payments and what he still owes. The commissioner and co-admins can log a payment from there
+- **Co-admins can log payments too** *(new)*, including money paid to the commissioner. If the amount is less than he owes, the button says **Mark as partly paid**
 - **Pay back whoever paid** trips show a **Settle up** list — the fewest payments that square everybody
 - The commissioner taps a tile to **Log a payment** (Full / $100 / Other, Cash · Check · Pay app · Other, date, note — the button reads **"Save · Name is paid in full"** when it covers the rest), confirm or reject **waiting** payments, log a **refund**, or tap **He's out** when a player drops
 - **Someone drops out** — Who's paid → tap the player → **He's out**, or **Replace** beside his name in **Edit trip**, or the **×** on the tourney's player list. Three choices:
@@ -2355,15 +2364,15 @@ Open a trip to see:
 - **Short a player at the start?** Add a guest named **Open 1** so costs split the right way from day one, then fill the spot when you find him
 - **Someone joins late** — after costs were split, the Expenses tab says so: **Add to N costs** splits them again with him in, or **Leave it**
 
-### Text Who Owes
+### Text Who Owes *(updated)*
 
-- From the hub or Who's paid (commissioner and trip admins). Everyone who owes is ticked to start; untick anyone
-- **One text each** (each person sees only his own amount) or **Group text** (the whole list)
-- **Put in the text:** Name, Amount due, Due date (deposit and balance), Breakdown by category — plus **Add a note** for payment details. A preview shows exactly what goes out
-- **Pay links in the text** — each person's text carries *"Pay Zach C $100:"* with a Venmo, Cash App and PayPal link (amount filled in) for the commissioner and anyone who fronted something
-- Texts go from **your own phone's Messages**, one at a time: **Open Messages · 1 of 5**, send it, come back and the next one is ready (or **Skip**). Every message can be edited before it opens. Bad Golf collects no phone numbers — a saved number for a friend is filled in, otherwise pick him in Messages. On a computer it copies the text instead
-- Players with the app get *"See your breakdown in Bad Golf → Trips"*; a **guest** gets his own private link
-- No alerts or automatic reminders — only the texts you send
+- From the hub or Who's paid (commissioner and trip admins): a list of everyone who still owes, with his picture, the amount, and when you last texted him
+- **Text** beside a name opens your phone's Messages with his amount, what's due and links to pay already written. Edit it before you send
+- **Group text** makes one message with who owes what, the most first
+- If you saved a player's number it's filled in; otherwise pick him in Messages. On a computer the text is copied instead
+- Players with the app are pointed to **Trips**; a **guest** gets his own private link
+- An open spot is never on the list
+- No automatic reminders — only the texts you send
 
 ### Guest Page
 
@@ -2373,7 +2382,7 @@ Open a trip to see:
 
 ### Trip Plan
 
-A trip opens on three tabs — **Expenses · Trip plan · Summary**. Once a trip is over it opens on its Summary and moves under **Past trips**. The Home Trips tile has **Expenses** and **Trip plan** buttons, and a tourney's Expenses tab has a **Trip plan** button (its **Trip** button opens the plan too).
+A trip opens on three tabs — **Expenses · Trip plan · Summary**. Once a trip is over it opens on its Summary and moves under **Past trips**. A tourney's Expenses tab has a **Trip plan** button (its **Trip** button opens the plan too).
 
 - **Your stay tonight** — at the top of the plan: where you sleep tonight, your room and **your own door and gate code** (each player sees only the codes for places he is staying)
 - **Where we're staying** — a tile per stay with the app's illustrated icons: name, dates and nights, **N stayed · $X each** (or *Hotel*), **View listing** (opens the Airbnb / VRBO / hotel page), **Directions** (opens Maps), codes, and **room tiles** with who is in each room as player bubbles
@@ -2411,7 +2420,7 @@ Commissioner and trip admins: **+ Add a stay**. A trip can have **any mix of sta
 3. **Pick who covers the rest.** If some didn't come back, split it the same way the expense was split, let the payer cover it, or type **Custom amounts**.
 4. **Send it back.** The app works out what each player is owed after what he already paid. Whoever collected the money sees **You send back** with each player's amount and his pay links; tap **Mark sent** as you go. **Text everyone** has the message ready.
 
-Players see **Canceled** and **You're owed $X** on the trip and on Home. The app never moves money or sends a text by itself.
+Players with the app get a notification that the trip is off *(new)*, and see **Canceled** and **You're owed $X** on the trip and on Home. The app never moves money or sends a text by itself.
 
 **Turn the trip back on** puts every cost back the way it was.
 
@@ -2421,10 +2430,12 @@ Players see **Canceled** and **You're owed $X** on the trip and on Home. The app
 
 *Example: green fees were $1,280 for 8 players ($160 each) and the course gave it all back. Casey paid for it, so his list says to send $160 to each player who had already paid him. Anyone who hadn't paid simply owes $160 less.*
 
-### Trip Summary
+### Trip Summary *(updated)*
 
-- **Total** in its own tile, **Collected / Open** side by side, a bar per category, and every player's **share, paid and status** (A to Z). **Paid** counts what a player paid the commissioner plus what he fronted for the group; a player who fronted more than his share shows *"· gets back $X"*
-- Buttons in a 2 × 2 grid: **Text it** (the whole summary in a text from your phone), **Save picture** (a branded picture that opens on any phone or computer), **Print / PDF** (a branded page with the Bad Golf logo, stat tiles, category bars and a player table in the app's colors) and **Event book (PDF)** on a tourney trip
+- **Total** in its own tile, **Collected / Open** side by side, a bar per category, and a tile per player: his picture, **Paid $200 of $525**, a bar and his status. A player who fronted more than his share shows *"gets back $X"*
+- **Tap a player or a category** for the costs behind it. The commissioner can edit a cost, add one for that player or log a payment, then **Back** returns to the summary
+- **Itinerary** *(new)* makes one picture of the whole trip: the trip's logo, where you're staying, each day's tee times, rides and plans, and who's in. On a phone, **Text it or save it** opens the share menu; on a computer, **Save picture** or **Copy picture**. Door and gate codes, flights and money are left off, so it's safe to pass around
+- **Event book (PDF)** is there too on a tourney trip
 - **Copy this trip for next year** (commissioner / admins) — the people, stays, categories and plan come along **52 weeks later on the same weekdays** as a plain trip; nothing paid, no stay prices and no door codes are copied
 
 
@@ -2646,7 +2657,8 @@ Rain, a closed course, a weekend that fell apart — the commissioner can call i
 - **Tourney settings → Cancel Day N** (or **Trip plan → Cancel this day's golf** on a linked trip). Pick **Weather**, **Course closed** or **Other**
 - Nothing from that day counts in the event: leaderboard, pools, cup points, TV board and event page all skip it. A round already started stays on each player's own card
 - **Cancel the tourney** calls off everything still to play. It stays on everyone's list marked **Canceled**, and days already played still count
-- Changed your mind, or the sun came out? **Turn it back on**
+- **Every player with the app gets a notification** with the reason *(new)*. **Text everyone** then comes up for guests
+- Changed your mind, or the sun came out? **Turn it back on**, and the same players are told
 - On a trip, the next screen is **Money back** for that day's costs (see Trips)
 
 ### 📸 Photos
@@ -2672,7 +2684,7 @@ Every tournament has a shared **📸 Photos** album (leagues too — see Leagues
 
 ### 🖨️ Printables
 
-**Settings → 🖨️ Printables** makes **letter-size PDFs with the Bad Golf logo** that you save, share or print from your phone. Pick the day on a multi-day event.
+**Settings → 🖨️ Printables** makes **letter-size PDFs** that you save, share or print from your phone. Pick the day on a multi-day event. They carry **your tourney's own logo** *(new)*: the picture you set under **Name & logo**, or the logo of the trip it belongs to. With neither, the Bad Golf logo is used.
 
 - **📝 Scorecards** — **one page per group**: par, stroke index, each player's playing handicap and **dots on the holes where they get strokes**, boxes to write scores, Out / In / Total / Net. When the day has **Closest to the Pin, Long Drive or Long Putt**, the card adds **write-in boxes** for each one — the hole, who has it and how far.
 - **🛺 Cart signs** — two per page: **Group N**, the **tee time** (or **starting hole** on a shotgun day) and every name, big.
@@ -2736,7 +2748,7 @@ When players tie for **Low Net** in a tournament, the prize goes to a **USGA car
 - **"Is this you?" on Home.** When a player signs in and an event has an open spot with their first name (or a nickname the crew uses for them), Home shows a card: *"Is this you? — [event], [name]"*. One tap claims the spot and links the round they are already being scored in.
 - The same link works from the invite text and from the Home card.
 
-**Quick-setup events:** invites and the join link open after your first **💾 Save** (see the checklist above). **Full-setup events:** invites are sent from the **Review & start** step. The first time you reach it with every step done, the app asks once: *"Your event is set. Send the invites now? Players with the app get a notification; everyone else gets the link by text."* → **📨 Send invites** / Later. **✉️ Personal invites** on the Review step resends any single one; the invite icon is 📨 everywhere. There are no phone numbers to type — the text invite opens your own Messages app, and it says what you're playing (*"We're playing Skins and Low Net Pool"*).
+**Quick-setup events:** invites and the join link open after your first **💾 Save** (see the checklist above). **Full-setup events:** invites are sent from the **Review & start** step. The first time you reach it with every step done, the app asks once: *"Your event is set. Send the invites now? Players with the app get a notification; everyone else gets the link by text."* → **📨 Send invites** / Later. **✉️ Personal invites** on the Review step resends any single one; the invite icon is 📨 everywhere. The text invite opens your own Messages app, and it says what you're playing (*"We're playing Skins and Low Net Pool"*).
 
 **The invite lists every pool and side game.** Both **Copy tourney link** and **📨 Invite all players** spell out what the day is playing, in two blocks:
 
@@ -2768,6 +2780,8 @@ Each event on the Tourney tab is one card: the name, date and tee time, then a s
 - **Every tournament card has a "▴ Collapse" bar**; your own group's fold opens by default. The Review step shows the real game count — *"🏆 Prize pools: Skins 5 · Long Putt 1 · Low Net 1 · Most GIRs 1 · Fewest Putts 1"* and per day *"🎮 Games: CTP 1 (hole 17)"*.
 
 ### 🙋 Who's In the Side games — Late Changes on a Live Event *(new)*
+
+**Somebody turns up late?** The commissioner can add him to a group that's already playing, even if the commissioner isn't on that card *(new)*. A player who was replaced and has no scores comes off the card by himself.
 
 Plans change on the first tee. The **commissioner and event admins** can add or remove players from the day's **side games** after the event has started — **Birdie Bump, Closest to the Pin / Par-3 Greenie, Long Putt**, and the **Low Net / Most GIRs / Fewest Putts** pools — from a **"🙋 Who's in the side games"** sheet on the event home (under *Day started*) and on the **Event leaderboard**. A change counts for **all 18 holes**, as if it had been set up that way; every group's round picks it up on its next save, finished groups included. Skins and the main games are not on this sheet, and a game can't be saved with nobody in it. Days that are already complete can't be changed.
 
@@ -2844,6 +2858,10 @@ Leagues are **invite only**. There is no join code to type.
 - **No tee times are collected.** Setup and the week screen ask only for the **day** — the card reads "Tue, Sep 1", not a time. Tee times are between you and the pro shop.
 - **Nine-hole leagues rotate front and back nine automatically**, and a week card shows a front/back picker. **Eighteen-hole leagues** don't show that picker at all.
 - Rainouts use **"Change the day"** on the Schedule screen, which moves a week's date without touching its pairings or numbering.
+
+### If You Miss a Week
+
+When the league counts your best weeks (the standings say so: *"Best 5 of 6 weeks count"*), **a missed week is the one that gets dropped**. In a net-to-par race the standings tell you how many weeks you can miss; miss more than that and you're out of the season race.
 
 ### Entering Your Card
 
@@ -3030,7 +3048,7 @@ Tap **"+ Create a league"** under **More → ⛳ League**. **The create screen a
 
 **Entering somebody's card by hand.** The commissioner's **"Save their card"** screen carries an optional **per-hole putts** box, shown whenever a putts or GIR pool is switched on. League cards now record per-hole **putts, GIRs and fairways**, so a hand-entered league round produces real statistics for that player instead of a bare score.
 
-**The week, for the commissioner.** **Start Week / Open the week** on the week card; **[Pick a round] [Enter card]** beside every "No card yet" row (you can pick a round for any member); **Finalize** names anyone still missing a score — *"Dana Griffin and Marcus Deleon are missing a score for week 3. Finalize anyway?"* → **Finalize without them** / Wait. A finalized week reads *"This week is finished…"* with **Week N results**. Leagues where players post their own rounds get a **daily 9 am reminder** until the card is in and **close the week automatically** once every card is posted; everyone gets *"Week N is final. Tap to see the standings."* The last week flips the season to **complete**: the league card collapses to **League standings**, and **Full schedule** shows the read-only season.
+**The week, for the commissioner.** **Start Week / Open the week** on the week card, and **Start this round** on a match you aren't playing in, such as the final *(new)*. Cards post when the round finishes; if somebody closed the app too soon, they post when a player from that round, or the commissioner, opens the week; **[Pick a round] [Enter card]** beside every "No card yet" row (you can pick a round for any member); **Finalize** names anyone still missing a score — *"Dana Griffin and Marcus Deleon are missing a score for week 3. Finalize anyway?"* → **Finalize without them** / Wait. A finalized week reads *"This week is finished…"* with **Week N results**. Leagues where players post their own rounds get a **daily 9 am reminder** until the card is in and **close the week automatically** once every card is posted; everyone gets *"Week N is final. Tap to see the standings."* The last week flips the season to **complete**: the league card collapses to **League standings**, and **Full schedule** shows the read-only season.
 
 **The standings screen** shows **Final standings** with a green "final · N weeks" pill on a complete season; a **Playoffs** card with three states (not built / built with "▶ Open week N — start it there" / 🏆 Champions) and the prize pool as fee × entrants − reserve; the units card as *League fees → Held back — ‹label› → Season prize pool (net)*; the **Matches** card with team names, net, 🏆 and a hole-by-hole **Scorecard**; and **Scorecards by week** — a team picker for team leagues, or per-week leaderboards with a player picker, "T5" ties, **Card** and **View all N cards — Week N** for field leagues.
 
@@ -3056,6 +3074,19 @@ Tap **"+ Create a league"** under **More → ⛳ League**. **The create screen a
 The Friends tab is your player roster and your friend network. It's free — the whole social layer is. *(The **Live now** list is on Home.)*
 
 **Order on the tab:** Find a friend → Bad Golf users → **Player stats** (with the picked player's badges row) → Compare to a friend. The Player stats picker shows each player's profile circle and full name, with you pinned first as "(me)".
+
+### Adding Players Anywhere *(new)*
+
+Typing a name works the same way in rounds, tee times, tourneys, leagues and trips:
+
+- **Accounts that match come first**, with picture, handicap, when they last used the app, friends in common and your own private note, so you pick the right person. Adding someone new is the last choice.
+- **Two players with the same name?** The second one needs a one-word **nickname**, which shows instead of his name in that round, trip or event. His account, stats and profile name don't change. A player can set his own nickname under **Edit profile**; then nobody has to type one.
+- **A new player** on a trip or tourney can be texted a personal link right away, or later from **Invite guests**. If a guest already has an account, tap **Check** to connect the two.
+- Notes and phone numbers you add are only visible to you.
+
+### Friend Requests and Invites
+
+A friend request pops up with both players' pictures, his name and how many more are waiting; answer one and the next comes up. **✕** means *not now*: it stays in the **Friends** tab, where each request is a tile. A request waits if you have another screen open or are typing. A round invite shows who sent it, the course and everybody on the card.
 
 ### Friends List
 
@@ -3500,8 +3531,6 @@ Other corrections worth knowing:
 **Crew board moderation:** admins can edit or delete any message. Deleting a message that has replies removes the whole thread.
 
 ### Profile Privacy — What Changed and What It Breaks
-
-Every signed-in user used to be able to read **every** profile row in the database — stored phone numbers, role, clubs, tracked shots, Pro flags and last-seen data. That's closed.
 
 - A normal signed-in user sees **only their own profile row** (their own phone, clubs and handicap still show in Settings)
 - Names for friend search, leaderboards and round participants come from a **restricted directory** exposing name, avatar and handicap fields and **no phone, role, clubs, shots or email**
@@ -3976,13 +4005,6 @@ Home used to download every event in the app for an admin. It now downloads only
 
 ---
 
-**End of Documentation — v2026.11.2346**
+**End of Documentation — v2026.11.2364**
 
 **For support or questions, contact support@officialbadgolf.com**
-
-## Adding players (v2349)
-
-- Typing a name anywhere (trips, tourneys, leagues, rounds, tee times) shows the accounts that match first, with picture, handicap, last month on the app, friends in common and your private note. Adding someone new is the last choice.
-- Two accounts with one name are listed separately; when a second player with the same name joins a round, trip or event, he needs a one-word nickname, which shows instead of his name (v2350). His account, stats and profile name do not change, and his real name stays in your private note. A player can set his own nickname under Edit profile; then it is used by itself and nobody has to type one (v2351).
-- A new player on a trip or tourney can be texted a personal link right away, or later from Invite guests. A guest who already has an account shows Check, which connects the two.
-- Notes and phone numbers you add are only visible to you.
