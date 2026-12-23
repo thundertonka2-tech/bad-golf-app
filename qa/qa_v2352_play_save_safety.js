@@ -34,6 +34,10 @@ const path = require('path'), L = require('./qa_v2263_netguard_lib.js');
     await A.ev(async () => { uiConfirm = async () => true; await bgReopenRoundFlow(); }); await L.sleep(1500); ok(!g().finishedAt, 'reopened');
     if (same) { await B.ev(async j => { await saveGame(JSON.parse(j)); }, bf); await L.sleep(800); ok(!g().finishedAt, 'a phone that still holds the finished copy does not close it again'); }
     await skew(A, -600000); await A.score([[ids[0], 5, 5, 2]], { finish: true }); await settle(A); ok(!!g().finishedAt && h(g(), ids[0])[5] === '5', 'the reopened round finishes again, even with a slow clock'); 
+    // the app is closed while the Finish is still waiting for signal
+    { const D = 'NG2QA', id2 = cloud.game(D).players.map(p => p.id); await skew(A, 0); await A.ev(() => { state.game = null; }); await A.openRound(D); await A.ev(ids => { for (const i of ids) for (let h = 0; h < 18; h++) { state.game.scores[i][h] = 4; _bgStampCell(state.game, 'scores', i, h); } return saveGame(state.game); }, id2);
+      A.net.reads = 'hang'; A.net.writes = 'hang'; A.ev(() => { state.game.finishedAt = Date.now(); saveGame(state.game); }).catch(() => {}); await L.sleep(1200); await A.page.reload({ waitUntil: 'domcontentloaded' }).catch(() => {}); up(A); await L.sleep(4500); for (let i = 0; i < 4 && !cloud.game(D).finishedAt; i++) { await A.flush(); await L.sleep(700); }
+      ok(!!cloud.game(D).finishedAt, 'app closed while the Finish waited for signal: it is sent when the app opens again'); }
     ok(!A.pageerrors.length && !B.pageerrors.length, 'no page errors', A.pageerrors.concat(B.pageerrors).slice(0, 3));
   } catch (e) { fails.push('crashed: ' + String(e && e.stack || e).slice(0, 500)); }
   await b.close(); s1.srv.close(); s2.srv.close(); fails.forEach(f => console.log('  x ' + f)); console.log((fails.length ? 'FAIL ' : 'PASS ') + (n - fails.length) + '/' + n); process.exit(fails.length ? 1 : 0); })();
