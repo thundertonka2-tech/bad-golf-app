@@ -34,7 +34,7 @@ const LIB = require('./qa_v2179_games_lib.js');
         if (tile) { const tg = tile.querySelector('[data-gt-toggle]'); if (tg && !tile.classList.contains('bg-gt-open')) tg.click(); await sleep(150); r.tile = tile.innerText.replace(/\n+/g, ' / '); r.tileBad = /NaN|undefined|null|Infinity/.test(r.tile); }
         r.over = document.documentElement.scrollWidth > innerWidth + 1;
         if (!g.finishedAt) { state.viewOnlyMode = false; switchTab('score'); renderScoreEntry(); await sleep(800); document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show'));
-          r.scoreTiles = [...document.querySelectorAll('#score-game-tiles .bg-gt-card')].map(c => (c.querySelector('.bg-gt-name') || c).textContent.trim()); r.scoreOpen = document.querySelectorAll('#score-game-tiles .bg-gt-card.bg-gt-open').length; r.overScore = document.documentElement.scrollWidth > innerWidth + 1; }
+          r.scoreTiles = [...document.querySelectorAll('#score-game-tiles .bg-gt-card')].filter(c => c.dataset.gtKey !== 'putts-gir' /* v2335 (Tyler 12/21): tracked putts and greens have their own tile; this counts games */).map(c => (c.querySelector('.bg-gt-name') || c).textContent.trim()); r.scoreOpen = document.querySelectorAll('#score-game-tiles .bg-gt-card.bg-gt-open:not([data-gt-key="putts-gir"])').length; r.overScore = document.documentElement.scrollWidth > innerWidth + 1; }
         out[label] = r; };
       const pool = (g, C, extra) => Object.assign({}, C.ctp, { mode: 'pool', holes: [4, 8, 12, 17] }, extra || {});
       await board('liveStart', { thru: 0 }, (g, C) => { g.games.ctp = pool(g, C); g.ctpData = {}; });

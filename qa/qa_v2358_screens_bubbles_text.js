@@ -1,13 +1,13 @@
 // qa/qa_v2358_screens_bubbles_text.js -- v2358: player bubbles in league / tourney lists, 48 px tile buttons at 320,
 // one ring on the trip amount box, badge names left in English, no literal <br> in the game help, score-row labels that fit.
 //   node qa/qa_v2358_screens_bubbles_text.js golf-app.html       (fake Supabase, nothing live)
-const L = require('./lib_mobile.js'), { SURFACES, PRE, RESET } = require('./mobile_surfaces.js');
+const L = require('./lib_mobile.js'), { SURFACES, PRE, RESET, MARK_BOOT } = require('./mobile_surfaces.js');
 const S = {}; SURFACES.forEach(s => { S[s.name] = 'await (' + s.open.toString() + ')();'; });
 const T = 'aaaaaaaa-0000-4000-8000-000000000001';
 const fails = []; let n = 0; const ok = (c, m, d) => { n++; if (!c) fails.push(m + '   ' + JSON.stringify(d === undefined ? '' : d).slice(0, 300)); };
 (async () => {
   const { srv, base } = await L.startServer(process.argv[2] || 'golf-app.html'); const b = await L.launch();
-  const page = async (w, o) => { const p = await L.newPage(b, base, { width: w, height: w < 360 ? 568 : 844 }, o || {}); await L.boot(p, base); return p; };
+  const page = async (w, o) => { const p = await L.newPage(b, base, { width: w, height: w < 360 ? 568 : 844 }, o || {}); await L.boot(p, base); await p.evaluate(MARK_BOOT); return p; };
   const go = async (p, body) => { await p.evaluate('(' + RESET.toString() + ')()').catch(() => {}); await p.evaluate('(async()=>{' + PRE + body + '})()'); await p.waitForTimeout(250); };
   const bub = p => p.evaluate(() => ({ n: [...document.querySelectorAll('.bg-nma')].filter(e => e.getClientRects().length).length, over: document.documentElement.scrollWidth - innerWidth }));
   for (const [w, dark] of [[390, false], [320, true]]) {

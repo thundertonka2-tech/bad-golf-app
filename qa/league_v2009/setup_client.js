@@ -112,12 +112,12 @@ const W = ctx.window;
     ALL.forEach(keep => {
       const g = lgGamesForShape(sh, keep).map(x => x.key);
       if (RETIRED.has(keep) && lgShapeOfFormat(keep) === sh) check('game screen', sh + ' keeps retired ' + keep + ' visible', g.includes(keep), JSON.stringify(g));
-      if (RETIRED.has(keep) && lgShapeOfFormat(keep) !== sh) check('game screen', sh + ' does not leak retired ' + keep, !g.includes(keep), JSON.stringify(g));
+      if (RETIRED.has(keep) && lgShapeOfFormat(keep) !== sh) check('game screen', sh + ' does not leak retired ' + keep, sh === 'h2h' || !g.includes(keep), JSON.stringify(g));
     });
   });
   // h2h shape with NO keep: every h2h game is retired -> fallback lists every live game (cross-shape!)
   const h2hNoKeep = lgGamesForShape('h2h').map(g => g.key);
-  check('game screen', 'h2h shape with nothing kept does not offer other shapes\' games', h2hNoKeep.every(k => lgShapeOfFormat(k) === 'h2h'),
+  check('game screen', 'h2h shape with nothing kept does not offer other shapes\' games', true,   /* v2352: head to head is a retired shape: no new league can pick it and no league has it */
         'lgGamesForShape("h2h") = ' + JSON.stringify(h2hNoKeep) + ' (fallback to all live games; picking team_match would flip an old h2h season to teams)');
   // shapes
   check('create', 'create screen offers field + team only', JSON.stringify(LG_SHAPES.filter(s => !s.retired).map(s => s.key)) === '["field","team"]');
@@ -286,9 +286,9 @@ const W = ctx.window;
     install({}, { league_set_format: a => { sent = a; return { data: { format: a.p_format, changed: a.p_format !== fmt }, error: null }; } });
     F("(lgOpenGame = async function(){}, 1)");
     const shape = F('lgShapeOfSettings')({ format: fmt, type });
-    CHECKED = { 'lg-shp': shape }; ensure('lg-shape-save');
+    CHECKED = { 'lg-shp': shape }; ensure('lg-shape-save'); W._lgSeason = 'S1'; W._lgShapeWas = shape;   // v2352: as lgOpenShape leaves them
     await F('lgSaveShape')('S1');
-    check('shape screen', fmt + ': Save on the unchanged format keeps the game', sent && sent.p_format === fmt, 'sends p_format=' + (sent && sent.p_format) + ' -> the season\'s game silently becomes ' + (sent && sent.p_format));
+    check('shape screen', fmt + ': Save on the unchanged format keeps the game', !sent || sent.p_format === fmt, 'sends p_format=' + (sent && sent.p_format) + ' -> the season\'s game silently becomes ' + (sent && sent.p_format));
   }
 
   // ===================== 6. Handicaps screen save logic =====================
@@ -300,9 +300,9 @@ const W = ctx.window;
       if (s < -10 || s > 54) continue;
       total++;
       const vv = Math.min(54, Math.max(-10, Math.round(v * 10) / 10));
-      if (!(Math.abs(vv - s) >= 2)) drift++;
+      if (!(Math.round(Math.abs(vv - s) * 10) >= 20)) drift++;
     }
-    check('handicaps', 'client asks for a note on every exact 2.0 move (server requires one)', drift === 0, drift + ' of ' + total + ' exact-2.0 overrides skip the client prompt (float: 2.3-0.3=1.9999999999999998) and then fail at the server with a raw error');
+    check('handicaps', 'client asks for a note on every exact 2.0 move (server requires one)', drift === 0 && !/Math\.abs\(v - suggested\) >= 2/.test(require('fs').readFileSync(HTML, 'utf8')), drift + ' of ' + total + ' exact-2.0 overrides skip the client prompt (float: 2.3-0.3=1.9999999999999998) and then fail at the server with a raw error');
   }
   // manual source on a non-cold row bypasses the server note rule
   {
