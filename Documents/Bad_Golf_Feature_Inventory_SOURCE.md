@@ -3979,3 +3979,10 @@ Home used to download every event in the app for an admin. It now downloads only
 **End of Documentation — v2026.11.2346**
 
 **For support or questions, contact support@officialbadgolf.com**
+
+## Adding players (v2349)
+
+- Typing a name anywhere (trips, tourneys, leagues, rounds, tee times) shows the accounts that match first, with picture, handicap, last month on the app, friends in common and your private note. Adding someone new is the last choice.
+- Two accounts with one name are listed separately; a new player with the same name needs something to tell them apart, such as Jr or Dallas.
+- A new player on a trip or tourney can be texted a personal link right away, or later from Invite guests. A guest who already has an account shows Check, which connects the two.
+- Notes and phone numbers you add are only visible to you.
