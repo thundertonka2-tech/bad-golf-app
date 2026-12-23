@@ -62,7 +62,22 @@ const { chromium } = require('playwright'), path = require('path');
   await p.screenshot({ path: SHOT + '/v2333_view_player.png' });
   await p.evaluate(() => { _authUser = { id: 'K' }; return bgTxLoad(true); }); await p.waitForTimeout(300);
   const k = await read('exp'); ok(k.seg === '', 'a player never sees the switch', k.seg);
-  await p.evaluate(() => { _authUser = { id: 'U' }; localStorage.setItem('bg_tx_view', 'commish'); return bgTxLoad(true); });
+  // v2354 (Tyler 12/23): Max did not see the switch -- every kind of commissioner gets it on every tab; players never do
+  const who = [['creator, trip on its own', 'X', { created_by: 'X', admins: [], tournament_id: null }, { commissioner_id: 'U', settings: {} }, true],
+    ['co-admin, trip on its own', 'X', { created_by: 'U', admins: ['X'], tournament_id: null }, { commissioner_id: 'U', settings: {} }, true],
+    ['creator, trip linked to someone else\u2019s tourney', 'X', { created_by: 'X', admins: [], tournament_id: 'TT' }, { commissioner_id: 'U', settings: {} }, true],
+    ['tourney commissioner, trip made by someone else', 'X', { created_by: 'U', admins: [], tournament_id: 'TT' }, { commissioner_id: 'X', settings: {} }, true],
+    ['tourney co-admin', 'X', { created_by: 'U', admins: null, tournament_id: 'TT' }, { commissioner_id: 'U', settings: { admins: ['X'] } }, true],
+    ['commissioner, canceled trip', 'X', { created_by: 'X', admins: [], tournament_id: null, canceled_at: '2026-12-20T00:00:00Z' }, { commissioner_id: 'U', settings: {} }, true],
+    ['player only', 'X', { created_by: 'U', admins: [], tournament_id: 'TT', canceled_at: null }, { commissioner_id: 'U', settings: { admins: ['K'] } }, false]];
+  for (const w of who) { for (const mem of [true, false]) { for (const tab of ['exp', 'plan', 'sum']) {
+    await p.evaluate(async ([w, mem]) => { _authUser = { id: w[1] }; localStorage.removeItem('bg_tx_view'); Object.assign(__db.trips.find(t => t.id === 'T1'), { canceled_at: null }, w[2]); Object.assign(__db.tournaments[0], w[3]);
+      __db.trip_members.find(m => m.id === 'c').user_id = mem ? w[1] : null; await bgTxLoad(true); }, [w, mem]);
+    const s = await read(tab); ok(s.seg === (w[4] ? 'Player view|Commissioner view*' : ''), w[0] + (mem ? '' : ' (not going himself)') + ' / ' + tab, s.seg); } } }
+  await p.evaluate(() => { _authUser = { id: 'U' }; localStorage.setItem('bg_tx_view', 'commish'); Object.assign(__db.trips[0], { created_by: 'U', admins: [], tournament_id: 'TT', canceled_at: null }); return bgTxLoad(true); });
+  for (const [th, w] of [['dark', 390], ['light', 390], ['dark', 320]]) { await p.setViewportSize({ width: w, height: 844 }); await p.evaluate(t => { try { if (typeof setTheme === 'function') setTheme(t); } catch (e) {} document.documentElement.setAttribute('data-theme', t); document.body.classList.toggle('light', t === 'light'); }, th);
+    await read('exp'); const g = await p.evaluate(() => [...document.querySelectorAll('.bgtx-vbtn')].map(b => { const r = b.getBoundingClientRect(); return [Math.round(r.height), b.scrollWidth <= b.clientWidth + 1]; }));
+    ok(g.length === 2 && g.every(x => x[0] >= 48 && x[1]), 'switch is big and fits at ' + w + ' ' + th, g); await p.screenshot({ path: SHOT + '/v2354_view_' + th + w + '.png' }); }
   ok(!errs.length, 'no page errors', errs.slice(0, 4));
   console.log(fails.length ? fails.map(f => '  \u2717 ' + f).join('\n') : ''); console.log((fails.length ? 'FAIL ' : 'PASS ') + (n - fails.length) + '/' + n);
   await b.close(); process.exit(fails.length ? 1 : 0);
