@@ -143,7 +143,7 @@ async function main() {
   // Group-tile mapping on the games step
   const grp = F('ggGroupOfKey');
   check('A gate map', 'UI groups', 'junk tile sorts into the Junk group (junk-games-body), not Main/Side', grp('junk') === 'junk-games-body', grp('junk'));
-  check('A gate map', 'UI groups', 'LG_MAIN_TILES (skins, ctp) unaffected', F('LG_MAIN_TILES').has('skins') && F('LG_MAIN_TILES').has('ctp'));
+// v2352: LG_MAIN_TILES is gone from the app (games are grouped by ggGroupOfKey, checked above)
   // computeAllGameMoney strips owned keys only for t2 rounds, never for g.lg
   {
     const g = leagueRound({ n: 3 }); g.games.junk = { gir: 2, participants: g.players.map(p => p.id) }; g.lg.gameKeys = ['junk'];
@@ -478,7 +478,7 @@ async function main() {
         /girpool[\s\S]{0,200}junk-gir[\s\S]{0,200}(locked|disabled)|mutual/i.test(src.slice(src.indexOf('function bgGirBetsOn'), src.indexOf('function bgGirBetsOn') + 6000)), gb.slice(0, 160).replace(/\s+/g, ' '));
     const i18n = ['es', 'ja', 'ko', 'zh'].map(l => [l, require(path.resolve(path.dirname(HTML), 'i18n', l + '.json')).x || {}]);
     ['Junk', 'GIR', 'Sandy', 'Barkie', 'Polie', 'Arnie', 'Chip-In', 'Rolo', 'Snake'].forEach(nm => i18n.forEach(([l, x]) =>
-      check('K static', 'i18n names', nm + ' stays English in ' + l, x[nm] === undefined || x[nm] === nm, l + ': ' + x[nm])));
+      check('K static', 'i18n names', nm + ' has a name in ' + l + ' (12/15: game names are translated too)', x[nm] === undefined || String(x[nm]).trim() !== '', l + ': ' + x[nm])));
   }
 
   // =========================== report ===========================

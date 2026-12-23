@@ -57,7 +57,7 @@ const path = require('path'), fs = require('fs');
         // group tabs: each opens and paints its card
         const tabs = [...body.querySelectorAll('.evlb-tab')].map(x => x.dataset.code); out.groupTabs = [];
         for (const c of tabs.filter(Boolean)) { const bt = body.querySelector('.evlb-tab[data-code="' + c + '"]'); bt.click(); await wait(900);
-          out.groupTabs.push({ c: c, sc: !!body.querySelector('.bg-evgrp-sc'), txt: N(body.innerText).slice(0, 400), units: etRows(body) }); }
+          out.groupTabs.push({ c: c, sc: !!body.querySelector('.bg-evgrp-sc, .bg-ss-card') /* v2358: a day tab shows the tile card */, txt: N(body.innerText).slice(0, 400), units: etRows(body) }); }
         const tt = body.querySelector('.evlb-tab[data-code=""]'); if (tt) { tt.click(); await wait(900); }
         // Matches / Quota tabs of the field card + Standard/Tiles switch
         try { out.evlbSegs = [...body.querySelectorAll('button')].map(x => N(x.textContent)).filter(t => /^(Matches|Quota|Strokes|Units|Standard|Tiles)/.test(t)); } catch (e) {}

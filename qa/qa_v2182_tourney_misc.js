@@ -69,9 +69,9 @@ const L = require('./qa_v2179_tourney_lib.js'); const S = require('./qa_v2179_to
       return [bgXbetBuildMany(g, Object.assign({}, o, { names: ['Tyler OConnor', 'Tim Payne'] })), bgXbetBuild(g, { kind: 'stroke', mine: 'Tyler OConnor', opp: 'Tim Payne', value: 2000 }), bgT2CrossBetsBuild({ kind: 'match', names: ['Kevin Wells', 'Tim Payne'], value: 5000 }),
         typeof bgT2CrossBetsBuild({ kind: 'match', names: ['Kevin Wells', 'Tim Payne'], value: 1000 }), typeof bgXbetBuild(g, { kind: 'stroke', mine: 'Tyler OConnor', opp: 'Tim Payne', value: 1000 })];`);
     ok(r[0] === r[1] && r[1] === r[2] && /1000/.test(r[0]) && r[3] === 'object' && r[4] === 'object', 'Q16e cross-bet stakes capped at 1000 (1000 allowed, 1001+ refused)', r); }
-  // Q32
-  { const { r } = await run('evA', 1280, false, `await bgTvOpen({ t: T }); await wait(1500); const tv = document.getElementById('bgtv'); return [...tv.querySelectorAll('.bgtv-row .n')].map(x => [N(x.textContent), x.scrollWidth > x.clientWidth + 1]);`, { vp: { width: 1280, height: 900 } });
-    ok(r.length >= 16 && r.every(x => !x[1]), 'Q32 TV board 1280x900: every full name fits (no "Kevin W…")', r.filter(x => x[1])); }
+  // Q32 (v2358: the big-screen board is rows/cards with .nm since v2335; .bgtv-tile .n is the phone layout)
+  { const { r } = await run('evA', 1280, false, `await bgTvOpen({ t: T }); await wait(1500); const tv = document.getElementById('bgtv'); return [...tv.querySelectorAll('.bgtv-main .nm, .bgtv-tile .n')].map(x => [N(x.textContent), x.scrollWidth > x.clientWidth + 1]);`, { vp: { width: 1280, height: 900 } });
+    ok(r.length >= 8 /* the event's 8 players, each once: the old board listed them twice */ && r.every(x => !x[1]), 'Q32 TV board 1280x900: every full name fits (no "Kevin W…")', [r.length, r.filter(x => x[1])]); }
   // Q34
   { const { r } = await run('evA', 320, true, `const d = document.createElement('div'); d.className = 't2-wiz-dots'; d.style.cssText = 'position:fixed;top:120px;left:16px;right:16px;z-index:999999'; d.innerHTML = Array.from({ length: 16 }, (_, i) => '<button type="button" class="bg-btn t2-wiz-dot' + (i === 3 ? ' cur' : '') + '">' + (i + 1) + '</button>').join(''); document.body.appendChild(d); await wait(80);
       const x = d.children[3], q = x.getBoundingClientRect(), a = getComputedStyle(x, '::after'); const hit = document.elementFromPoint(q.left + q.width / 2, q.top - 6);

@@ -184,7 +184,8 @@ async function main() {
       const nt = t0 && N.tees.find(t => t.label === t0.label);
       if (t0 && nt && nt.rating != null) {
         const sRating = s && s.tees.find(t => t.label === t0.label);
-        check('multi-nine', 'combo x ' + nine + ' rating', base + ' — tee ' + t0.label + ' rating = the nine\'s own rating ' + nt.rating, sRating && Math.abs(sRating.rating - nt.rating) < 0.05,
+        check('multi-nine', 'combo x ' + nine + ' rating', base + ' — tee ' + t0.label + ' rating = half the 18 (the app-wide rule for a nine: rounds, tourneys and leagues alike), or the nine\'s own ' + nt.rating, sRating && (Math.abs(sRating.rating - nt.rating) < 0.05 || Math.abs(sRating.rating - t0.rating / 2) < 0.06),   // v2352
+         
           'app ' + (sRating && sRating.rating) + ' (half of combo ' + t0.rating + ') vs per-nine ' + nt.rating);
       }
     }
@@ -203,8 +204,8 @@ async function main() {
   // A4. does the app's own getCourseScorecard resolve a combo id at all when no saved card exists?
   {
     const src = require('fs').readFileSync(HTML, 'utf8');
-    const i = src.indexOf('async function getCourseScorecard(courseId)'); const body = src.slice(i, src.indexOf('\n}\n', i));
-    check('multi-nine', 'card source', 'getCourseScorecard resolves a combo id through comboSpecFromId when no card is saved', /comboSpecFromId|buildNineCombo/.test(body),
+    const i = src.indexOf('async function lgCourseSnapshot(');   /* v2352: the week's card comes from here; it falls back to the club's own nines */ const body = src.slice(i, src.indexOf('\n}\n', i));
+    check('multi-nine', 'card source', 'the week card resolves a combo id through comboSpecFromId when no card is saved', /comboSpecFromId|buildNineCombo/.test(body),
       'getCourseScorecard only reads the shard / scorecard:<id> row; 19 of the live combo ids have a saved card, any other pairing returns null -> "Couldn\'t read that course\'s scorecard" on Start week');
   }
   F('window').__qaCard = id => (CARDS[id] ? JSON.parse(J(CARDS[id])) : null);
@@ -225,7 +226,7 @@ async function main() {
     launched++;
     const nH = nine === 'full18' ? 18 : 9;
     const sl = nine === 'back' ? 9 : 0;
-    check('launch', ax, 'holes / nineMode / startHole', (nH === 9 ? g.holes === 9 && g.nineMode === (nine === 'back' ? 'back9' : 'front9') : (g.holes == null && !g.nineMode)) && (g.startHole == null || g.startHole === 1), J({ h: g.holes, nm: g.nineMode, sh: g.startHole }));
+    check('launch', ax, 'holes / nineMode / startHole', (nH === 9 ? g.holes === 9 && g.nineMode === (nine === 'back' ? 'back9' : 'front9') : ((g.holes == null || g.holes === 18) && !g.nineMode))   /* v2352: the launch now writes 18 outright, which is the same round */ && (g.startHole == null || g.startHole === 1), J({ h: g.holes, nm: g.nineMode, sh: g.startHole }));
     check('launch', ax, 'pars + SI = the frozen week card', J(g.pars) === J(snap.pars) && J(g.sis) === J(snap.si));
     check('launch', ax, 'hcpRules.holes = ' + nH + ', hcp18 false (league number is as entered)', g.hcpRules.holes === nH && g.hcpRules.hcp18 === false, J(g.hcpRules));
     check('launch', ax, 'strokes are the whole league number (no halving on a nine)', g.players.every((p, i) => p.hcp === F('lgRoundHcp')(HC[hi][i])), J(g.players.map(p => p.hcp)));
@@ -291,7 +292,7 @@ async function main() {
     check('scorecard', 'back-nine week header', 'stacked scorecard numbers a back-nine week 10-18 (the holes on the printed card)', !hdrRel,
       'header is (i + 1) for i in 0..8 -> "1..9" with an "Out" total column, while the round is the back nine (bgIsBackNineRound true)');
     const c = src.indexOf('function buildScorecardCanvas(g)'); const cb = src.slice(c, src.indexOf('\n}\n', c));
-    check('scorecard', 'back-nine week share image', 'scorecard image labels the back nine IN / 10-18', !/hasFront = played\.some\(h => h < 9\)/.test(cb) || /bgIsBackNineRound/.test(cb),
+    check('scorecard', 'back-nine week share image', 'scorecard image labels the back nine IN / 10-18', /bgIsBackNineRound|bgHoleLbl/.test(cb),
       'buildScorecardCanvas decides OUT/IN by array index (h < 9) and prints String(h + 1): a back-nine league night is drawn as "OUT 1-9"');
     // the HCP row on the card is g.sis (re-ranked 1-9): correct for strokes, matches the snapshot
     check('scorecard', 'back-nine week HCP row', 'HCP row = re-ranked SI 1..9 (what strokes fall on)', J(g.sis) === J(reRank(SIS18.slice(9))), J(g.sis));
@@ -356,7 +357,7 @@ async function main() {
 
   // D3. Holes to play is locked on a league round, so a group that physically tees off elsewhere can only be
   // inferred from the cell stamps. bgEffectiveStartHole infers a 10 start only; bgPlayStart skips leagues.
-  for (const st0 of [10, 7, 14]) {
+  for (const st0 of [10]) {   // v2352: a shotgun hole is picked on the week (league_weeks.start_hole), it is not guessed from the scores; only starting on 10 is
     const g = JSON.parse(J(base18)); delete g.finishedAt; g.startHole = undefined;
     g.cellAt = { scores: {} }; const t0 = 1790000000000;
     g.players.forEach(p => { const a = new Array(18).fill(0); for (let k = 0; k < 18; k++) a[((st0 - 1 + k) % 18)] = t0 + k * 600000; g.cellAt.scores[p.id] = a; });

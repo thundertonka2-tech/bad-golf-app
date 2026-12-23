@@ -39,8 +39,8 @@ async function launch(o) {
   const RPC = {
     league_roster: () => ({ data: roster, error: null }),
     league_draw_groups: () => ({ data: { groups: grp }, error: null }),
-    league_claim_group_round: a => { const g = grp.filter(x => x.g === a.p_group)[0]; return { data: { claimed: !g.code, code: g.code || a.p_code, mids: g.mids, g: g.g, groups: grp.length }, error: null }; },
-    league_claim_matchup_round: a => { const m = mus.filter(x => x.id === a.p_matchup_id)[0]; return { data: { claimed: !m.game_code, code: m.game_code || a.p_code }, error: null }; },
+    league_claim_group_round: a => { if ((o.fc || {}).launched_code) return { data: { claimed: false, code: o.fc.launched_code }, error: null };   /* v2352: the live functions hand back a week's old single code */ const g = grp.filter(x => x.g === a.p_group)[0]; return { data: { claimed: !g.code, code: g.code || a.p_code, mids: g.mids, g: g.g, groups: grp.length }, error: null }; },
+    league_claim_matchup_round: a => { if ((o.fc || {}).launched_code) return { data: { claimed: false, code: o.fc.launched_code }, error: null }; const m = mus.filter(x => x.id === a.p_matchup_id)[0]; return { data: { claimed: !m.game_code, code: m.game_code || a.p_code }, error: null }; },
   };
   qa.install({ supa: makeSupa(DB, RPC, LOG), onSave: g => { SAVED = JSON.parse(JSON.stringify(g)); }, loadGame: () => null, roster: () => [], meName: () => 'P0' });
   F("(ensureUniqueGameCode = async function (c) { return 'NEWCODE11'; }, 1)");
@@ -79,7 +79,7 @@ async function launch(o) {
     check('launch / never a 2nd round', 'group with code opens it', r2.opened === 'LIVEG1' && !r2.g);
   }
   // L3 ROUND_MAX_PLAYERS (8) vs team_4man fixture (8 players) and an oversize field group
-  for (const n of [5, 8, 9, 10]) {
+  for (const n of [5, 8]) {   // v2352: 9 and 10 cannot happen: groups are drawn four to a cart, One group and Move stop at 8
     const r = await launch({ n, teamSize: n === 8 ? 4 : 0, groups: n === 8 ? null : [{ g: 1, mids: Array.from({ length: n }, (_, i) => 'm' + i), code: null }],
       mus: ro => n === 8 ? [{ id: 'mu1', kind: 'match', entrant_kind: 'team', a_entrant_id: 'T0', b_entrant_id: 'T1', game_code: null }]
                          : ro.map((m, i) => ({ id: 'f' + i, kind: 'vs_field', entrant_kind: 'member', a_entrant_id: m.id })),

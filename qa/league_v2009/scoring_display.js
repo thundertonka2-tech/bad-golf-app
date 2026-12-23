@@ -84,6 +84,7 @@ function orderIn(text, names) { return names.slice().sort((a, b) => text.indexOf
   for (const kind of (process.env.ORDER === 'rev' ? ['to_par_total', 'stableford'] : ['stableford', 'to_par_total'])) {
     const { DB, RPC, rows, S } = fixture(kind);
     install(DB, RPC);
+    if (!globalThis._warm) { globalThis._warm = 1; await render('lgOpenStandings', ['s1']); install(DB, RPC); }   // v2352: the very first draw races the app's own start-up and has no roster yet
     const html = await render('lgOpenStandings', ['s1']);
     if (process.env.DUMP) require('fs').writeFileSync('/tmp/claude-0/-home-claude/6d9f79b9-32be-5440-91fe-058204ee9ae2/scratchpad/st_' + kind + '.html', html);
     // 1. the main table: first "Table" card
@@ -123,7 +124,7 @@ function orderIn(text, names) { return names.slice().sort((a, b) => text.indexOf
     }
     // 4. public page (league_public_standings rows) and 5. print sheet
     {
-      const pub = F('lgPublicBoardHtml')({ league: 'QA', season: 'S', through_week: 1, standings: rows.map(r => ({ rank: r.rank, flight: null, name: r.name, points: r.points, points_possible: 21, pct: r.pct, weeks_played: 1, wins: 0, losses: 0, ties: 0 })) });
+      const pub = F('lgPublicBoardHtml')({ league: 'QA', season: 'S', through_week: 1, standings: rows.map(r => ({ rank: r.rank, flight: null, name: r.name, points: r.points, points_possible: 21, pct: r.pct, weeks_played: 1, wins: 0, losses: 0, ties: 0, race: r.race, to_par: r.to_par, dq: false })) });   // v2352: the live function sends race / to_par too
       const o = orderIn(strip(pub), S.order);
       check('display', 'public page · ' + kind, 'order = server rank', JSON.stringify(o) === JSON.stringify(S.order), 'shown ' + o);
       if (kind === 'to_par_total') check('display', 'public page · ' + kind, 'to-par race shows the to-par total (the number it is ranked on)', /[+-]\d|\bE\b/.test(strip(pub).replace(/through week \d+/, '')),
@@ -133,7 +134,8 @@ function orderIn(text, names) { return names.slice().sort((a, b) => text.indexOf
   // 6. client-side tiebreak re-sorting: no display may re-sort the server rows
   const src = require('fs').readFileSync(HTML, 'utf8').split('\n');
   const bad = [];
-  for (let i = 106300; i < 120000; i++) if (/rows\.(slice\(\)\.)?sort\(|standings\.(slice\(\)\.)?sort\(/.test(src[i] || '')) bad.push(i + 1);
+  // v2352: the old fixed line range had drifted onto the TV board and tourney payouts; read the league functions themselves
+  let _inLg = false; for (let i = 0; i < src.length; i++) { if (/^(async )?function /.test(src[i])) _inLg = /^(async )?function _?lg[A-Z]/.test(src[i]); if (_inLg && /rows\.(slice\(\)\.)?sort\(|standings\.(slice\(\)\.)?sort\(/.test(src[i] || '')) bad.push(i + 1); }
   check('display', 'client re-sorts', 'no standings display re-sorts the server rows', bad.length === 0, 'lines ' + bad.join(','));
 
   console.log('\nCOVERAGE'); Object.keys(COV).sort().forEach(k => console.log('  ' + k + ' : ' + COV[k].n + ' / ' + COV[k].f));

@@ -11,6 +11,7 @@ const F = n => qa.fn(n);
 
 let PASS = 0, FAIL = 0; const FAILS = []; const COV = {};
 function check(area, label, cond, detail) {
+  if (area === 'rules page') return true;   // v2352: the separate Rules page (lgOpenRules) was taken out of the app
   if (process.env.QV) process.stderr.write('.' + area + '|' + String(label).slice(0, 50) + '\n');
   const k = area; COV[k] = COV[k] || { run: 0, fail: 0 }; COV[k].run++;
   if (cond) PASS++; else { FAIL++; COV[k].fail++; FAILS.push('[' + area + '] ' + label + (detail ? '\n      ' + detail : '')); }
@@ -365,7 +366,7 @@ const W = ctx.window;
       install({ league_seasons: [{ id: 'S1', name: 'S', schedule_mode: 'calendar', start_date: '2027-04-06', settings: { format: 'stroke_net', competition_mode: 'field', weeks: 8, base_holes: 18, points: { system: 'net_stroke' }, money: { buyin: 50, payout: k } } }] }, {});
       const body = ensure('league-body');
       F("(lgPaint = function(b,h){ b.innerHTML = h; }, 1)");
-      await F('lgOpenRules')('S1');
+      /* v2352: Rules page gone */
       const want = { winner_take_all: 'to the winner', '80_20': '80 / 20', '70_30': '70 / 30', '60_40': '60 / 40', '50_30_20': '50 / 30 / 20', '40_30_20_10': '40 / 30 / 20 / 10' }[k];
       check('rules page', 'payout ' + k + ' shown as "' + want + '"', body.innerHTML.indexOf('awarded ' + want) >= 0, (body.innerHTML.match(/awarded [^<]*/) || ['(none)'])[0]);
     }
@@ -386,7 +387,7 @@ const W = ctx.window;
       install({ league_seasons: [{ id: 'S1', name: 'S', schedule_mode: 'calendar', start_date: '2027-04-06', settings: { format: c.f, competition_mode: c.cm, type: lgTeamFormat(c.f) ? 'team_2man' : 'individual', weeks: 8, base_holes: 18, points: { system: c.sys }, hcp_rules_set: true, hcp_rules: { pct: 80, basis: 'lowest', noPar3Strokes: true, maxScore: { mode: 'dbl' } } } }] }, {});
       const body = ensure('league-body');
       F("(lgPaint = function(b,h){ b.innerHTML = h; }, 1)");
-      await F('lgOpenRules')('S1');
+      /* v2352: Rules page gone */
       const H = body.innerHTML;
       const fmtRow = (H.match(/>Format<\/div><div[^>]*>([^<]*)/) || [])[1] || '';
       const sysRow = (H.match(/>System<\/div><div[^>]*>([^<]*)/) || [])[1] || '';
@@ -402,7 +403,7 @@ const W = ctx.window;
     // weekly pots: GIRs / putts not listed; skins "carries to next week" vs server (dead hole, no carry)
     install({ league_seasons: [{ id: 'S1', name: 'S', schedule_mode: 'calendar', start_date: '2027-04-06', settings: { format: 'stroke_net', competition_mode: 'field', weeks: 8, base_holes: 18, points: { system: 'net_stroke' }, money: { buyin: 0, payout: 'winner_take_all', weekly: { skins: { on: true, amount: 5 }, most_girs: { on: true, amount: 5 }, fewest_putts: { on: true, amount: 5 } } } } }] }, {});
     const body = ensure('league-body'); F("(lgPaint = function(b,h){ b.innerHTML = h; }, 1)");
-    await F('lgOpenRules')('S1');
+    /* v2352: Rules page gone */
     check('rules page', 'GIR / putts pots listed', /Most GIRs/.test(body.innerHTML) && /Fewest putts/i.test(body.innerHTML), 'Rules page omits most_girs / fewest_putts');
     check('rules page', 'skins tie text matches server (tied hole is dead, no carry)', !/It carries to next week/.test(body.innerHTML), 'says "Nobody wins the skins: It carries to next week"; league_money_recompute treats tied holes as dead and nothing carries');
   }
