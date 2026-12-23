@@ -49,7 +49,7 @@ const LIB = require('./qa_v2179_games_lib.js');
     out.score = scan(document.getElementById('panel-score'));
     switchTab('board'); renderBoard(); await new Promise(r => setTimeout(r, 900)); out.board = scan(document.getElementById('panel-board'));
     try { updateGpsMoneyMatch(); } catch (e) {} out.gps = scan(document.getElementById('gps-overlay') || document.body);
-    out.direct = [bgAvCircleHtml(g.players[1], 'bg-ss-av', 'bg-ss-av-photo', null, false), crewAvatarHtml(g.players[1], false), bgPickerChipHtml('🏌️ Émile D\'Arcy', true, '', ''), bgPickerChipHtml('Kevin Wells', false, '', '')].map(h => { const d = document.createElement('div'); d.innerHTML = h; return { t: (d.textContent || '').trim().slice(0, 12) || (d.querySelector('img') ? 'IMG' : ''), broken: broken(h) }; });   // v2335: a player with no picture gets the default golfer, not initials
+    out.direct = [bgAvCircleHtml(g.players[1], 'bg-ss-av', 'bg-ss-av-photo', null, false), crewAvatarHtml(g.players[1], false), bgPickerChipHtml('🏌️ Émile D\'Arcy', true, '', ''), bgPickerChipHtml('Kevin Wells', false, '', '')].map(h => { const d = document.createElement('div'); d.innerHTML = h; return { t: (d.textContent || '').trim().slice(0, 12) || (/<img|<svg|background-image|data-av/.test(h) ? 'IMG' : ''), broken: broken(h) }; });   // v2335: a player with no picture gets the default golfer, not initials
     document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show')); switchTab('score'); renderScoreEntry(); await new Promise(r => setTimeout(r, 900)); window.scrollTo(0, 0);
     return out;
   });

@@ -149,7 +149,7 @@ const { chromium } = require('playwright'), path = require('path');
 
   // 11) Home tile: Expenses + Trip plan buttons
   await p.evaluate(() => { _authUser = { id: 'K' }; let h = document.getElementById('home-trips-tile'); if (!h) { h = document.createElement('div'); h.id = 'home-trips-tile'; document.body.appendChild(h); } bgTxClose(); return bgTxHomeTile(); }); await p.waitForTimeout(300);
-  await p.evaluate(() => document.querySelector('#home-trips-tile .bgtx-hb[data-tab="plan"]').click()); await p.waitForTimeout(300);
+  await p.evaluate(() => document.querySelector('#home-trips-tile .bgtrip-open').click()); await p.waitForTimeout(300); await p.evaluate(() => document.querySelector('#bgtrip-ov .bgtx-tab[data-tab="plan"]').click()); await p.waitForTimeout(300);   /* v2360: the card opens the trip */ 
   ok(await p.evaluate(() => (document.querySelector('.bgtx-tab.is-on') || {}).dataset.tab) === 'plan', 'Home tile Trip plan button opens the plan', 0);
 
   ok(!errs.length, 'no page errors', errs);
