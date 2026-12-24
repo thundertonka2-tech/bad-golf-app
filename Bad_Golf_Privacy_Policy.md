@@ -96,6 +96,7 @@ The information you provide is used to:
 Bad Golf is a social app, so some information is shared by design. The boundaries are:
 
 - **Live rounds** are shown to the people playing and their friends, and to players who were invited to the round or are in the same event or league. A round shared by link or text can also be seen by people who have that link.
+- **Friends of anyone in an event** can see that event's results: every group's players, scores, games and unit totals, including groups still playing.
 - **Other signed-in users** can see your **name, nickname, avatar and handicap** where you appear — a leaderboard, a friend search, a roster, or a round you are both in.
 - **Your email address is not readable by other users.** A restricted directory exposes only the fields listed above; your full profile row is visible to you alone.
 - **Anything you post** to the crew message board is visible to your accepted friends.
