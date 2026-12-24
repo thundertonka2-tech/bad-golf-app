@@ -214,8 +214,9 @@ function oCart(C, bugs) {
       if (!av.length || !bv.length) { comp = false; continue; } pl++; const x = Math.min(...av), y = Math.min(...bv); at += x; bt += y; if (x < y) aw++; else if (y < x) bw++; }
     const la = allLeft(A), lb = allLeft(B);
     if (pl || la !== lb) {
-      let ab = KEY === 'teamMatch' ? split(aw > bw, bw > aw) : split(at < bt, bt < at); ab = sideForfeit(ab);
+      let ab = KEY === 'teamMatch' ? split(aw > bw, bw > aw) : split(at < bt, bt < at);
       const closedTM = KEY === 'teamMatch' && Math.abs(aw - bw) > (nH - pl);   // v2332: a match play match up by more holes than are left is decided (e.g. 3&2), finished round or not
+      if (!closedTM) ab = sideForfeit(ab);   // v2336 (12/21): leaving forfeits a match "not already won" -- one closed out first stands
       M.push({ a: ab[0], b: ab[1], dec: comp || fin || closedTM, who: A.concat(B).map(p => p.id) });
     }
     if (KEY === 'teamLowball' && I.value > 0) {   // the cart's own 2 v 2 bet (11/5): lower best-ball total, value a head
@@ -232,7 +233,7 @@ function oCart(C, bugs) {
       const x = d.teamA - teamStrokesFor(g, th.a, h, A, bugs.D3), y = d.teamB - teamStrokesFor(g, th.b, h, B, bugs.D3); done++; doneSet.add(h); at += x; bt += y; if (x < y) aw++; else if (y < x) bw++; }
     const byStroke = I.scoring === 'stroke';
     if (done) {
-      let ab = byStroke ? split(at < bt, bt < at) : split(aw > bw, bw > aw); if (!bugs.L1) ab = sideForfeit(ab);
+      let ab = byStroke ? split(at < bt, bt < at) : split(aw > bw, bw > aw); if (!bugs.L1 && (byStroke || Math.abs(aw - bw) <= nH - done)) ab = sideForfeit(ab);   // v2336: a match closed out before they left stands
       M.push({ a: ab[0], b: ab[1], dec: done >= nH || fin, who: A.concat(B).map(p => p.id) });
     }
     if (I.value > 0 && done) {

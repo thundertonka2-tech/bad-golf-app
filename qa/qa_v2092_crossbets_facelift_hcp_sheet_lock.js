@@ -37,9 +37,10 @@ const { chromium } = require('playwright'), path = require('path');
     let s2 = await p.evaluate(() => { const l = document.getElementById('t2he-list'); return { left: l.scrollLeft, top: l.scrollTop }; });
     ok(s2.top > s1.top + 40 && s2.left === 0, 'A5 ' + tag + ' an up swipe still scrolls the list', { s1, s2 });
     await p.evaluate(() => { document.getElementById('t2he-list').scrollTop = 0; }); await p.waitForTimeout(150);
+    const was = await p.evaluate(() => parseFloat(document.querySelector('#t2he-list .t2he-input').value));   // v2369: rows are A-Z now, so read whoever is first
     await p.locator('#t2he-list .t2he-row').nth(0).locator('.t2he-step[data-dir="1"]').tap(); await p.waitForTimeout(1000);
     const v = await p.evaluate(() => ({ val: document.querySelector('#t2he-list .t2he-input').value, set: window.__set.slice(-1)[0] }));
-    ok(parseFloat(v.val) === 9 && v.set && v.set[0] === 'p0' && v.set[1] === 9, 'A6 ' + tag + ' the + button still raises the handicap and saves it', v);
+    ok(was >= 0 && parseFloat(v.val) === was + 1 && v.set && /^p\d+$/.test(v.set[0]) && v.set[1] === was + 1, 'A6 ' + tag + ' the + button still raises the handicap and saves it', v);
     ok(p._errs.length === 0, 'A7 ' + tag + ' no page errors', p._errs);
     await p.context().close();
   }

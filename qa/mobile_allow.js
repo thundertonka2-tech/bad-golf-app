@@ -4,6 +4,7 @@
 module.exports = {
   /* Rule 1 -- strips that are MEANT to slide sideways inside themselves (the page itself never moves). */
   sideScroll: [
+    '.t2wz-steps',                    // Tourney setup: the steps of one day, one line; the current step is kept in view (v2369)
     '#badges-body .bgb-strip',        // Badges: "Recently earned" carousel
     '.evlb-tabs',                     // Tournament leaderboard: Tournament / Group 1 / Group 2 ... tab strip (v1589)
     '#score-edit-body',               // Edit scores card: 9 holes + OUT per table, slides inside the sheet (see Questions for Tyler)

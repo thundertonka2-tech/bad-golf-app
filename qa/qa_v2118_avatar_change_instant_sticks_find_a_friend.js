@@ -40,7 +40,7 @@ const { chromium } = require('playwright'), path = require('path'), http = requi
         pin: pin && pin.av === NEW && pin.uid === 'u-me' && pin.pending === true,
         circleSnap: bgAvCircleHtml({ id: 'zz', name: 'Tyler OConnor', uid: 'u-me', avatar: A.OLD }, 'bg-ss-av', 'bg-ss-av-photo', null, false).indexOf(NEW.slice(-80)) >= 0,
         circleOtherUid: bgAvCircleHtml({ id: 'zy', name: 'Tyler OConnor', uid: 'someone-else', avatar: A.OTHER }, 'bg-ss-av', 'bg-ss-av-photo', null, false).indexOf(A.OTHER.slice(-80)) >= 0,
-        circleKevin: bgAvCircleHtml({ id: 'g2', name: 'Kevin Wells' }, 'bg-ss-av', 'bg-ss-av-photo', null, false).indexOf('<img') < 0 }; });
+        circleKevin: (h => h.indexOf(NEW.slice(-80)) < 0 && h.indexOf(A.OLD.slice(-80)) < 0)(bgAvCircleHtml({ id: 'g2', name: 'Kevin Wells' }, 'bg-ss-av', 'bg-ss-av-photo', null, false)) }; });   // v2369: no picture = the default golfer (12/21), never mine
     ok(S.toast === 'Avatar set' && S.ms != null && S.ms < 1500, 'A1 ' + tag + ' the tap is confirmed straight away ("Avatar set" inside 1.5 s) with the cloud unreachable', { toast: S.toast, ms: S.ms });
     ok(S.ov === 'none', 'A2 ' + tag + ' the picker closes on the tap', S.ov);
     ok(S.changed && S.preview, 'A3 ' + tag + ' the profile preview and this device\'s roster carry the new picture', { changed: S.changed, preview: S.preview, len: S.len });

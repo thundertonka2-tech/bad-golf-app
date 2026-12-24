@@ -117,9 +117,9 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
   S = await sheet();
   ok(S && S.rows.length === 6 && S.rows[4].who === 'Tyler & Kevin' && S.rows[4].val === 'E' && S.rows[4].sel === 'k' && S.rows[5].sel === 'x' && /low ball/.test(S.rows[4].text), 'with Team 11\'s on too, the teams are on the same sheet (low ball, same suggestion rule)', S && S.rows.map(r => r.who + ':' + r.val + ':' + r.sel));
   await p.locator('#bg-el-sh-gps').tap(); await p.waitForTimeout(600);
-  const tm = await p.evaluate(() => { const g = state.game; const sp = document.getElementById('game-banners'); return [g.elevensData['T:A'][1].v, g.elevensData['T:B'][1].v, state.currentHole, !!document.getElementById('bg-el-sheet'), !!(sp && sp.offsetParent), ['p0','p1','p2','p3'].every(id => g.elevensData[id] && g.elevensData[id][1])]; });
+  const tm = await p.evaluate(() => { const g = state.game; const sp = document.getElementById('game-banners'); return [g.elevensData['T:A'][1].v, g.elevensData['T:B'][1].v, state.currentHole, !!document.getElementById('bg-el-sheet'), !!(sp && sp.offsetParent), ['p0','p1','p2','p3'].every(id => g.elevensData[id] && g.elevensData[id][1]), (document.getElementById('toast') || {}).innerText || '']; });
   ok(tm[0] === 'k' && tm[1] === 'x' && tm[5], '"Next hole -> GPS" answers players and teams in one tap', tm);
-  ok(tm[2] === 2 && !tm[3] && tm[4] === false, '...and goes to hole 2 on the GPS screen (the score screen is no longer showing)', tm);
+  ok(tm[2] === 2 && !tm[3] && (tm[4] === false || /Could not load the map/.test(tm[6])), '...and goes to hole 2 on the GPS screen; with no signal it stays on scoring and says the map could not load', tm);   // v2369
   // last hole: nowhere to go next, so the sheet has a plain Done
   const last = await p.evaluate(() => { const g = state.game; g.players.forEach(pl => { for (let h = 0; h < 18; h++) g.scores[pl.id][h] = g.pars[h]; }); state.currentHole = 18; const cn = bgElevensSheetCanNext(g, 18); const cn5 = (state.currentHole = 5, bgElevensSheetCanNext(g, 5)); return [cn, cn5]; });
   ok(last[0] === false && last[1] === false, 'when there is no next hole to play the sheet keeps a plain Done', last);

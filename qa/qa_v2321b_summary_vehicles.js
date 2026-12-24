@@ -60,7 +60,7 @@ const { chromium } = require('playwright'), path = require('path');
       return { cut: bs.map(b => [b.textContent, b.scrollWidth > b.clientWidth + 1]), acts: acts.map(a => { const r = a.getBoundingClientRect(); return [a.textContent, Math.round(r.left), Math.round(r.top), Math.round(r.width), a.scrollWidth > a.clientWidth + 1]; }) }; });
     console.log(W, JSON.stringify(X));
     ok(X.cut.length === 3 && X.cut.every(c => !c[1] && !/\u2026|\.\.\./.test(c[0])), W + ' totals show in full', X.cut);
-    ok(X.acts.length === 4 && X.acts.every(a => !a[4]) && X.acts[0][2] === X.acts[1][2] && X.acts[2][2] === X.acts[3][2] && Math.abs(X.acts[0][3] - X.acts[3][3]) < 2, W + ' four summary buttons in a 2 x 2, same size, text fits', X.acts);
+    ok(X.acts.length === 2 && X.acts.every(a => !a[4]) && X.acts[0][2] === X.acts[1][2] && Math.abs(X.acts[0][3] - X.acts[1][3]) < 2, W + ' Itinerary and Event book side by side, same size, text fits (Tyler 12/23)', X.acts);
     await p.evaluate(() => { const b = document.querySelector('.bgtx-sum-acts'); if (b) b.scrollIntoView({ block: 'center' }); });
     await p.screenshot({ path: SHOT + '/sum_' + W + '.png' });
     await p.evaluate(() => { const b = document.querySelector('.bgtx-sumt'); if (b) b.scrollIntoView({ block: 'center' }); }); await p.screenshot({ path: SHOT + '/sumt_' + W + '.png' });

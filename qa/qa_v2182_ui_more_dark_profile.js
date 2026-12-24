@@ -55,7 +55,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(R.more.every(t => t.bubble && t.below && t.inside && !t.clip && t.h >= 44), tag + ' M2 each tile = icon bubble with its label under it, label not clipped, tap area >= 44px', R.more.filter(t => !(t.bubble && t.below && t.inside && !t.clip && t.h >= 44)));
     // Q36
     if (dark) {
-      ok(R.rl.bg === 'rgb(47, 111, 176)', tag + ' D1 live-round card is #2f6fb0 in dark mode', R.rl);
+      ok(R.rl.bg !== 'rgb(47, 111, 176)', tag + ' D1 live-round card is the normal dark tile, not solid blue (Tyler 12/20)', R.rl);
       ok(cr(R.rl.fg, R.rl.bg) >= 4.5 && cr(R.rl.btnFg, R.rl.btnBg) >= 4.5 && cr(R.rl.tagFg, R.rl.tagBg) >= 4.5, tag + ' D2 white text on the card and the blue text on its white button / tag are >= 4.5:1', { card: cr(R.rl.fg, R.rl.bg).toFixed(2), btn: cr(R.rl.btnFg, R.rl.btnBg).toFixed(2), tag: cr(R.rl.tagFg, R.rl.tagBg).toFixed(2) });
       ok(R.pb.bg === 'rgb(53, 133, 204)' && cr(R.pb.fg, R.pb.bg) >= 4.5, tag + ' D3 dark primary button is #3585cc with >= 4.5:1 text', Object.assign({ cr: cr(R.pb.fg, R.pb.bg).toFixed(2) }, R.pb));
     } else {

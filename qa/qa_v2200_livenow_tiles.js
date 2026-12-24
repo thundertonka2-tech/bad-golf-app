@@ -21,7 +21,7 @@ const { chromium } = require('playwright'), path = require('path');
       document.querySelectorAll('.panel.active').forEach(x => x.classList.remove('active')); document.getElementById('panel-home').classList.add('active');
       await renderCrewLive();
       const card = document.getElementById('home-livenow-card'); card.style.display = ''; card.scrollIntoView();
-      const read = () => [...document.querySelectorAll('#crew-live .bg-ss-card')].map(t => ({ nm: t.querySelector('.bg-ss-name').textContent, big: t.querySelector('.bg-ss-big').textContent, sub: t.querySelector('.bg-ss-sub').textContent, rank: t.querySelector('.bg-ss-rank').textContent, img: !!t.querySelector('.bg-ss-av img'), av: !!t.querySelector('.bg-ss-av'), open: t.classList.contains('bg-ss-open'), h: t.querySelector('.bg-ss-row').getBoundingClientRect().height, sw: t.scrollWidth, cw: t.clientWidth }));
+      const read = () => [...document.querySelectorAll('#crew-live .bg-ss-card')].map(t => ({ nm: t.querySelector('.bg-ss-name').textContent, big: t.querySelector('.bg-ss-big').textContent, sub: t.querySelector('.bg-ss-sub').textContent, rank: t.querySelector('.bg-ss-rank').textContent, img: !!t.querySelector('.bg-ss-av img'), src: ((t.querySelector('.bg-ss-av img') || {}).src || '').slice(-60), mine: AV.slice(-60), av: !!t.querySelector('.bg-ss-av'), open: t.classList.contains('bg-ss-open'), h: t.querySelector('.bg-ss-row').getBoundingClientRect().height, sw: t.scrollWidth, cw: t.clientWidth }));
       const r = read(); window.__opened = []; openCrewRound = c => window.__opened.push(c);
       const was = JSON.stringify(_bgScStand.open);
       document.querySelectorAll('#crew-live .bg-ss-row')[1].click(); const r2 = read(); const holes = document.querySelectorAll('#crew-live .bg-ss-open .bg-ss-cell').length;
@@ -36,7 +36,7 @@ const { chromium } = require('playwright'), path = require('path');
     const tag = dark ? 'dark' : 'light';
     const by = n => S.r.find(x => x.nm.indexOf(n) === 0) || {};
     ok(S.r.length === 3, '1 ' + tag + ' a tile per player', S.r);
-    ok(by('Apple').img && by('IDrive').av && !by('IDrive').img, '2 ' + tag + ' photo when set, initials circle otherwise', S.r);
+    ok(by('Apple').img && by('Apple').src === by('Apple').mine && by('IDrive').av && by('IDrive').src !== by('Apple').mine, '2 ' + tag + ' his own photo when set, the default golfer (or initials) otherwise', S.r);   // v2369: default golfer since 12/21
     ok(S.r.slice(0, 2).every(x => /^(E|[+\u2212]\d+)$/.test(x.big) && /gross/.test(x.sub) && x.rank) && S.r[2].big === '\u2014' && S.r[2].sub === 'No scores yet', '3 ' + tag + ' score to par big, gross under it, dash before a score', S.r);
     ok(S.r.every(x => x.sw <= x.cw + 1 && x.h >= 44) && S.side <= 0, '4 ' + tag + ' nothing overflows', S.r);
     ok(S.r.every(x => !x.open) && S.r2.filter(x => x.open).length === 1 && S.r2[1].open && S.holes === 18, '6 ' + tag + ' closed to start, a tap opens that card', [S.r2, S.holes]);

@@ -54,7 +54,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       const h = document.createElement('h3'); h.textContent = '🎲 Games later'; document.body.appendChild(h);
       const h2 = document.createElement('h2'); h2.textContent = '🏆'; document.body.appendChild(h2); await W8(150);
       // dark mode: the white TOURNEY tag on the live card keeps readable text
-      let tagC = null; try { const d = document.createElement('div'); d.className = 'bg-rl bg-rl--t'; d.innerHTML = '<span class="bg-rl-tag">TOURNEY</span>'; document.body.appendChild(d); await W8(400); tagC = getComputedStyle(d.firstChild).color; d.remove(); } catch (e) {}
+      let tagC = null; try { const d = document.createElement('div'); d.className = 'bg-rl bg-rl--t'; d.innerHTML = '<span class="bg-rl-tag">TOURNEY</span>'; document.body.appendChild(d); await W8(400); const _t = getComputedStyle(d.firstChild); tagC = [_t.color, _t.backgroundColor]; d.remove(); } catch (e) {}
       // GPS "not mapped" title on the dark panel
       const gt = document.getElementById('gps-setup-title'); const gtc = gt ? getComputedStyle(gt).color : null;
       // v2182 Q37: the admin sweep banners and the Sips / scorekeeper style callouts start with words, not an emoji
@@ -65,7 +65,9 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     }, { EV, dark });
     ok(R.bad.length === 0, tag + ' A: no emoji in any title or at the start of any button label on the main screens', R.bad.slice(0, 20));
     ok(R.later === 'Games later' && R.solo === '🏆', tag + ' B: a title added later loses its emoji; an emoji-only one keeps it', [R.later, R.solo]);
-    ok(!/74, 222, 128|255, 140, 66/.test(R.tagC || ''), tag + ' C: the white TOURNEY tag on the live card is not repainted bright green/orange in dark mode', R.tagC);
+    /* v2369: the live card is no longer solid blue (12/20), so the tag is green on dark green; what matters is that it reads */
+    const _cr = (a, b) => { const L = c => { const v = c.match(/[\d.]+/g).slice(0, 3).map(x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; }, x = L(a), y = L(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+    ok(R.tagC && _cr(R.tagC[0], R.tagC[1]) >= 4.5, tag + ' C: the TOURNEY tag on the live card is easy to read (4.5:1 or better)', R.tagC);
     ok(R.gtc === 'rgb(123, 182, 232)', tag + ' D: GPS "not mapped" title reads on the dark panel', R.gtc);
     ok(R.callouts.length === 2 && !R.calloutBad.length && /^TX SWEEP COMPLETE$/.test(R.callouts[0]), tag + ' E: the admin sweep banners start with words, not ✅ / ❌ (v2182 Q37)', R.callouts);
     ok(!errs.length, tag + ' Z: no page errors', errs);
