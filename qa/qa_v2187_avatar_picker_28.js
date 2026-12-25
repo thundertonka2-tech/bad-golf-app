@@ -23,7 +23,7 @@ const { chromium } = require('playwright'), path = require('path');
       const stick = cr.top >= sr.top - 1 && cr.top < sr.top + 80 && [...box.querySelectorAll('.bg-rt-chip')].every(c => c.getBoundingClientRect().right <= innerWidth && c.getBoundingClientRect().height >= 40);
       return { uniq: new Set(imgs.map(i => i.getAttribute('src'))).size, groups: box.querySelectorAll('.bg-avg').length, heads: [...box.querySelectorAll('.t2-av-lbl')].every(h => h.textContent.trim()), stick, n: imgs.length, loaded: imgs.filter(i => i.naturalWidth >= 200).length, last: imgs.length ? imgs[imgs.length - 1].getAttribute('src') : '', fits: imgs.every(i => i.getBoundingClientRect().right <= gr.right + 1), sx: document.documentElement.scrollWidth > innerWidth + 1 };
     }, dark);
-    ok(R.n === 154 && R.loaded === 154 && R.uniq === 154, tag + ' picker shows 154 avatars (v2392), each once, and every one loads', R);
+    ok(R.n === 155 && R.loaded === 155 && R.uniq === 155, tag + ' picker shows 155 avatars (v2397), each once, and every one loads', R);
     ok(R.groups === 7 && R.heads && R.stick, tag + ' seven named groups, chips stay on screen (v2394)', R);
     ok(R.fits && !R.sx, tag + ' grid fits, nothing sideways', R);
     ok(!errs.length, tag + ' no page errors', errs);
