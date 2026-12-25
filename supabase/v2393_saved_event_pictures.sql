@@ -1,4 +1,4 @@
--- NOT APPLIED YET (needs Tyler's OK). Until it runs, the app shows the pictures already on your own events and skips the rest.
+-- APPLIED 12/25/2026 in the Supabase SQL Editor (Tyler asked). Do not run again.
 -- v2393 (Tyler 12/25/2026): saved tourney pictures. Adds only; no existing row is changed except one copy (last statement).
 -- event_pics = pictures people uploaded for an event, kept so they can be picked again. You see your own and your friends'.
 create table if not exists public.event_pics (
