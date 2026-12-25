@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path'); const U = 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, '../assets/event-pics/seniorsunday.jpg')).toString('base64');
 const run = async ({ page, ev, ok, tag, shot }) => {
   const R = await ev(async (U) => {
-    const id = '3b8e22ba-151d-4431-b8c2-19b7c596f43c', no = '11111111-151d-4431-b8c2-19b7c596f43c'; window._eventImgs = {}; localStorage.removeItem('golf:event-images'); let calls = 0; _bgEvpAt = 0; getEventImgs = async () => { calls++; await W(300); return { [id]: U, bad: 'javascript:1' }; };
+    const id = '3b8e22ba-151d-4431-b8c2-19b7c596f43c', no = '11111111-151d-4431-b8c2-19b7c596f43c'; window._eventImgs = {}; localStorage.removeItem('golf:event-images'); let calls = 0; _bgEvpAt = 0; _bgEvImgsCloud = async () => { calls++; await W(300); return { [id]: U, bad: 'javascript:1' }; };
     const o = document.createElement('div'); o.id = 'lg-t'; o.style.cssText = 'position:fixed;inset:0;z-index:999999;background:var(--bg-canvas,#f3f6fa);padding:14px;overflow:auto';
     const ppl = [{ name: 'Al', full: 'Al Ace' }, { name: 'Bo', full: 'Bo Birdie' }];
     o.innerHTML = bgRoundLiveCardHtml({ course: 'Buffalo Creek', type: 't', t2Id: id, tname: 'SR Sunday Invitational 12/27', sub: 'Tyler 41 · Steve 44', meName: 'Tyler', btnHtml: '<button class="bg-btn bg-btn--sm small" type="button">Resume scoring</button>' })
