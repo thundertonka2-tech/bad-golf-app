@@ -1,6 +1,6 @@
 # Bad Golf App — Privacy Policy
 
-**Effective date:** September 3, 2026  **Last updated:** December 23, 2026
+**Effective date:** September 3, 2026  **Last updated:** December 25, 2026
 
 **KRWellsGolf LLC, doing business as Bad Golf** ("Bad Golf," "we," "us," or "our") operates the Bad Golf mobile application and web app (the "Service"). This Privacy Policy explains what information we collect, how we use it, and the choices you have. We've tried to write it in plain English. If anything is unclear, contact us at support@officialbadgolf.com.
 
@@ -100,7 +100,7 @@ Bad Golf is a social app, so some information is shared by design. The boundarie
 - **Other signed-in users** can see your **name, nickname, avatar and handicap** where you appear — a leaderboard, a friend search, a roster, or a round you are both in.
 - **Your email address is not readable by other users.** A restricted directory exposes only the fields listed above; your full profile row is visible to you alone.
 - **Anything you post** to the crew message board is visible to your accepted friends.
-- **Anyone with an event's web page link** can see that event's leaderboard, tee times, groups, scores, unit totals and photos, with players' full names, without an account. The page isn't listed anywhere, but anyone the link is passed to can open it. To stay off every event page, turn off "Show me on public event pages" in your Profile settings.
+- **Anyone with an event's web page link** can see that event's leaderboard, tee times, groups, scores, unit totals and photos, with players' full names, without an account. If a player picked a Bad Golf avatar, the page shows it. A profile photo a player uploaded is not shown to anyone who isn't signed in. The page isn't listed anywhere, but anyone the link is passed to can open it. To stay off every event page, turn off "Show me on public event pages" in your Profile settings.
 - **Anyone with a round's follow-along link** can see that round's players, scores, games and unit totals, without an account. A player in the round shares the link; email addresses and account identifiers are never included.
 - **Administrators** can see account information, including email addresses (and any phone number an earlier version stored), in the user-management tools used to merge duplicate accounts and provide support.
 
