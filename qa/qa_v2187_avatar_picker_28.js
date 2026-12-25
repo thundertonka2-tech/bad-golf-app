@@ -21,7 +21,7 @@ const { chromium } = require('playwright'), path = require('path');
       const g = document.querySelector('#bg-avatar-pick-ov .bg-av-grid'); const gr = g.getBoundingClientRect();
       return { n: imgs.length, loaded: imgs.filter(i => i.naturalWidth >= 200).length, last: imgs.length ? imgs[imgs.length - 1].getAttribute('src') : '', fits: imgs.every(i => i.getBoundingClientRect().right <= gr.right + 1), sx: document.documentElement.scrollWidth > innerWidth + 1 };
     }, dark);
-    ok(R.n === 148 && R.loaded === 148 && /bg148\.jpg$/.test(R.last), tag + ' picker shows 148 avatars (v2391) and every one loads', R);
+    ok(R.n === 154 && R.loaded === 154 && /bg154\.jpg$/.test(R.last), tag + ' picker shows 154 avatars (v2392) and every one loads', R);
     ok(R.fits && !R.sx, tag + ' grid fits, nothing sideways', R);
     ok(!errs.length, tag + ' no page errors', errs);
     if (W === 390) await p.screenshot({ path: '/tmp/v2187_picker.png' });
