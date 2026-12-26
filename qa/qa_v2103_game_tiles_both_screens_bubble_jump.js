@@ -27,7 +27,8 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     return { n: cards.length, srcN: srcCards.length, listShown: vis(list), srcShown: vis(src), keys: cards.map(c => c.dataset.gtKey), open: cards.filter(c => c.classList.contains('bg-gt-open')).map(c => c.dataset.gtKey),
       names: cards.map(c => c.querySelector('.bg-gt-name').innerText.trim()), rowH: cards.map(c => Math.round(c.querySelector('.bg-gt-row').getBoundingClientRect().height)),
       clip: (() => { const bad = []; cards.forEach(c => { const cr = c.getBoundingClientRect(); c.querySelectorAll('*').forEach(e => { const r = e.getBoundingClientRect(); if (r.width && (r.right > cr.right + 1 || r.left < cr.left - 1)) bad.push(c.dataset.gtKey + ':' + String(e.className || e.tagName).slice(0, 24)); }); const nm = c.querySelector('.bg-gt-name'); if (nm.scrollWidth > nm.clientWidth + 1) bad.push(c.dataset.gtKey + ':name-clipped'); }); return bad.slice(0, 8); })(),
-      parity: cards.map((c, i) => { if (!c.classList.contains('bg-gt-open')) return null; const want = nums(srcCards[i].innerText), have = nums(c.innerText); const pool = have.slice(); return want.filter(x => { const k = pool.indexOf(x); if (k >= 0) { pool.splice(k, 1); return false; } return true; }); }),
+      sfRows: [...document.querySelectorAll('.bg-gt-card')].filter(c => /Stableford/.test(c.textContent) && c.querySelector('.bg-wf-r')).map(c => [...c.querySelectorAll('.bg-bk-tot')].filter(r => r.querySelector('.bg-ss-av')).length)[0],
+      parity: cards.map((c, i) => { if (!c.classList.contains('bg-gt-open')) return null; const want = nums((() => { const w = document.createTreeWalker(srcCards[i], NodeFilter.SHOW_TEXT), t = []; while (w.nextNode()) t.push(w.currentNode.nodeValue); return t.join(' '); })()), have = nums(c.innerText); const pool = have.slice(); return want.filter(x => { const k = pool.indexOf(x); if (k >= 0) { pool.splice(k, 1); return false; } return true; }); }),
       plRows: cards.map(c => c.querySelectorAll('.bg-gt-pl, .bg-gt-fq').length), avs: cards.map(c => c.querySelectorAll('.bg-gt-pl .bg-gt-av, .bg-gt-fq .bg-gt-av').length),   /* v2263: a Quota tile's player rows are the points · quota · pace rows (.bg-gt-fq) */ holes: cards.map(c => c.querySelectorAll('.bg-gt-hl').length),
       over: document.documentElement.scrollWidth > innerWidth, time: [(document.getElementById('score-round-duration') || {}).textContent, (document.getElementById('round-duration') || {}).textContent], tabs: document.querySelectorAll('#bg-sc-stand .bg-ss-tab').length }; }, where);
   for (const [W, dark] of [[390, false], [320, true]]) {
@@ -48,7 +49,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     ok(S.open.length === S.n, 'A6 ' + tag + ' a tap opens each tile', S.open);
     ok(S.parity.every(x => x && x.length === 0), 'A7 ' + tag + ' every number the Standard view shows for a game is in its tile', S.parity);
     const qi = S.names.indexOf('Quota'), si = S.names.indexOf('Stableford'), ki = S.names.indexOf('Skins');
-    ok(S.plRows[qi] === 4 && S.avs[qi] === 4 && S.plRows[si] === 4, 'A8 ' + tag + ' Quota and Stableford are a row per player, each with his circle', { pl: S.plRows, av: S.avs });
+    ok(S.plRows[qi] === 4 && S.avs[qi] === 4 && S.sfRows === 4, 'A8 ' + tag + ' Quota and Stableford are a row per player, each with his circle', { pl: S.plRows, av: S.avs });
     ok(S.holes[ki] >= 1, 'A9 ' + tag + ' Skins is a row per hole', S.holes);
     ok(S.clip.length === 0 && !S.over, 'A10 ' + tag + ' open: nothing leaves its tile, no name is clipped, nothing runs off the side', S.clip);
     const before = S.holes[ki]; const pb = p.locator('#score-game-tiles [data-gt-key="skins"] .bg-gt-btn');
