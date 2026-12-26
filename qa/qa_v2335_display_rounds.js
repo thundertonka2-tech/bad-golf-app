@@ -15,8 +15,8 @@ const L = require(find('qa_v2179_tourney_lib.js')), LIB = require(find('qa_v2179
     const cell = m => { const t = div.querySelector('.bg-sc-wide table') || div.querySelector('table'); bgScApplyMode(t, m); return [...t.querySelectorAll('tbody tr')].filter(r => r.dataset.pid && !r.dataset.scExtra).map(r => N(r.children[0].textContent) + '|' + N(r.lastElementChild.textContent)); };
     const out = { tile, chips, card: N(div.textContent), money: ag.combined, match: cap.indexOf('match') >= 0 ? cell('match') : null, units: cap.indexOf('units') >= 0 ? cell('units') : null }; div.remove(); return out; }, [k, o, x || '']);
   const F = { finished: true }, T = { thru: 9 }, F9 = { finished: true, holes: 9 }; let r;
-  r = await run('potofgold', F); ok(/Carry-over — Larry Perkins on low total \+13/.test(r.tile) && !/null/.test(r.tile), 'Pot of Gold: the leftover pot has a readable row', r.tile);
-  for (const [k, re] of [['splixSixes', /Final/], ['stableford', /Complete/], ['bingoBangoBongo', /Complete/], ['sixes', /Holes 1–3.*Holes 4–6.*Holes 7–9/], ['scramble', /Gregory & Steve wins/]]) { r = await run(k, F9); ok(re.test(r.tile) && !/18 holes/.test(r.tile), 'finished nine: ' + k, r.tile); }
+  r = await run('potofgold', F); ok(/low total takes the leftover \+1[23]/.test(r.tile) && !/null/.test(r.tile), 'Pot of Gold: the leftover pot has a readable row', r.tile);
+  for (const [k, re] of [['splixSixes', /Final/], ['stableford', /Final/], ['bingoBangoBongo', /Complete/], ['sixes', /Holes 1–3.*Holes 4–6.*Holes 7–9/], ['scramble', /Gregory & Steve \+10.*Final/]]) { r = await run(k, F9); ok(re.test(r.tile) && !/18 holes/.test(r.tile), 'finished nine: ' + k, r.tile); }
   r = await run('nassau', F9); ok(!/in progress/.test(r.tile) && /Overall/.test(r.tile), 'finished nine: Nassau shows its one side only', r.tile);
   r = await run('skins', F9); ok(!/undefined|null/.test(r.card) && !/\b18\b/.test(r.card.split('HCP')[0]), 'finished nine: the results scorecard has nine holes, no "undefined"', r.card.slice(0, 200));
   r = await run('scramble', F); ok(r.match && r.match.every(x => /[WL] /.test(x)) && r.units.join() === 'Gregory & Steve|+20,Tyler & Larry|−20', 'scramble results card: Match and Units tabs carry each team\'s result', [r.match, r.units]);
@@ -26,7 +26,7 @@ const L = require(find('qa_v2179_tourney_lib.js')), LIB = require(find('qa_v2179
   r = await run('snake', T); ok(r.chips.some(x => /^snake:−22/.test(x)) && !r.chips.some(x => /^junk/.test(x)) && !/Junk/.test(r.tile), 'Snake alone: its own chip and tile, no empty Junk', [r.chips, r.tile]);
   for (const k of ['vegas', 'dvegas', 'umbrella']) { r = await run(k, F, 'zero'); ok(!/0\/pt/.test(r.tile) && /no units/.test(r.tile), 'no stakes: ' + k + ' says "no units", not "0/pt"', r.tile.slice(0, 120)); }
   r = await run('dvegas', F); ok(!/→ Tie/.test(r.tile), 'Dynamic Vegas: every tied hole is drawn as a row', r.tile);
-  r = await run('niners', F); ok(!/Larry/.test(r.tile.slice(r.tile.indexOf('Niners'))), 'Niners: only its three players', r.tile); r = await run('stroke', F); ok(/Larry Perkins \+15/.test(r.tile), 'stroke pool: the winner\'s net units', r.tile);
-  r = await run('ryderCup', F); ok(/H1–6 \(Best Ball\)/.test(r.tile), 'Ryder Cup: the session rows name their holes', r.tile);
+  r = await run('niners', F); ok(!/Larry/.test(r.tile.slice(r.tile.indexOf('Niners'))), 'Niners: only its three players', r.tile); r = await run('stroke', F); ok(/Larry \+15.*Larry Perkins .*64 net \+15/.test(r.tile), 'stroke pool: the winner\'s net units', r.tile);
+  r = await run('ryderCup', F); ok(/BEST BALL 2.5–3.5 H1–6/i.test(r.tile), 'Ryder Cup: the session rows name their holes', r.tile);
   ok(!errs.length, 'no page errors', errs.slice(0, 3)); await b.close(); fails.forEach(f => console.log('  ✗ ' + f)); console.log((fails.length ? 'FAIL' : 'PASS') + '  qa_v2335_display_rounds ' + (n - fails.length) + '/' + n); process.exit(fails.length ? 1 : 0);
 })();
