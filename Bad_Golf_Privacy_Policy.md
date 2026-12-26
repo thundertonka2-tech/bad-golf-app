@@ -1,6 +1,6 @@
 # Bad Golf App — Privacy Policy
 
-**Effective date:** September 3, 2026  **Last updated:** December 25, 2026
+**Effective date:** September 3, 2026  **Last updated:** December 26, 2026
 
 **KRWellsGolf LLC, doing business as Bad Golf** ("Bad Golf," "we," "us," or "our") operates the Bad Golf mobile application and web app (the "Service"). This Privacy Policy explains what information we collect, how we use it, and the choices you have. We've tried to write it in plain English. If anything is unclear, contact us at support@officialbadgolf.com.
 
@@ -22,7 +22,7 @@
 
 - **Account information** — the email address you sign up with, or the account identifier supplied by Google or Apple if you use those. If you use Apple's *Hide My Email*, we receive Apple's relay address, not your real one. Passwords are handled by our authentication provider and are never visible to us.
 - **Profile information** — your display name, an optional profile photo or Bad Golf avatar, an optional nickname, an optional home course, and an optional gender setting used to apply the correct course rating and slope for handicap purposes. We don't ask for your own phone number; if an earlier version stored one on your account, email us and we'll remove it.
-- **Details you add about other players** — when you add someone new, you can enter their mobile number, and you can keep a short private note about a player. Both are optional. We use the number only to fill in the invitation text, which you send from your own phone. We don't text or call it, or use it for anything else. Other players can't see the numbers or notes you add. If someone added your number and you want it removed, email support@officialbadgolf.com.
+- **Details you add about other players** — when you add someone new, you can enter their mobile number and email address, and you can keep a short private note about a player. All are optional. We use the number only to fill in the invitation text, which you send from your own phone. We use the email only to connect that player to their spot when they sign in with the same address. We don't text, call or email them, or use these details for anything else. Other players can't see the numbers, emails or notes you add. If someone added your number or email and you want it removed, email support@officialbadgolf.com.
 - **Trip payment details** — if you use Trips, we store the trip's costs, what each player owes, and the payments the group records. If you want people to pay you back, you can add your payment app username. It's optional, and you can change or remove it in the app. Players on that trip and our administrators can see these details. A guest who opens a personal trip link can see their own costs and payments, and the username of the person they owe.
 - **Trip plans** — if your group adds them, we store flights, the names and addresses of the places you're staying, door codes, rides and receipt photos. The players on that trip can see them, and our administrators can see trip details to help with a problem. A door code is shown only to the players staying at that place and the trip's organizers.
 - **Handicap information** — your handicap index, the handicap you typed at sign-up (marked TEMP until real rounds replace it), and the differentials computed from your round history.
@@ -122,11 +122,11 @@ We do not authorise any of these providers to use your information for their own
 ## 9. Data retention and deletion
 
 - **You can delete your account from inside the app** — Account → **Delete account**. Your account and data are removed immediately. You can also email support@officialbadgolf.com with the subject "Bad Golf Account Deletion Request" from the address on your account, and we will process it within 30 days.
-- **What deletion removes:** your account and sign-in, your profile and player link, the notes and phone numbers you added about other players, your saved rounds, scores, statistics and handicap history, your game history and final-standing records, the payment names you added to trips, your place on trip flights, and your device push-notification tokens.
+- **What deletion removes:** your account and sign-in, your profile and player link, the notes, phone numbers and emails you added about other players, your saved rounds, scores, statistics and handicap history, your game history and final-standing records, the payment names you added to trips, your place on trip flights, and your device push-notification tokens.
 - **What deletion does not remove:** rounds you played with other people remain in *their* round history, because their scorecards include the round you shared. Those rounds are no longer linked to any account of yours.
 - **Trips and tournaments you set up** stay for the other players. A co-admin, or another player with an account, takes over. If nobody else on it has an account, it is deleted with yours.
 - **Trips and tournaments other people set up** keep your name, and the scores, costs and payments the group recorded.
-- **Private notes and phone numbers** other players saved about you stay in their accounts.
+- **Private notes, phone numbers and emails** other players saved about you stay in their accounts.
 - **Photos and screenshots you uploaded** (album photos, event and sponsor logos, feedback screenshots) are stored as separate image files. Deleting your account removes your album entries; to have the image files themselves erased, email support@officialbadgolf.com.
 - **Crew message board threads** are deleted automatically 5 days after their last activity.
 - **Course library data** is shared and collaborative, and is retained as part of the library.

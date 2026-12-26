@@ -1,0 +1,8 @@
+-- v2424 (2026-12-26). Applied through apply_migration; full SQL in supabase_migrations.schema_migrations:
+--   v2424_guest_match_by_email, v2424b_no_link_by_email_rpc, v2424c_join_by_code_respects_email
+-- Tyler: "can you have it look at the email instead to keep us from having conflicts?"
+--   player_notes.email              private to whoever typed it (RLS: owner only)
+--   _bg_t2_email_state(spot, uid)   match / other / none, from the organizer's and co-admins' notes for that guest name (confirmed sign-in email; Apple hidden addresses = none)
+--   bg_t2_my_spot_offers()          match = offered as 'sure' (the app takes it at once); other = never offered; none = by name, as a question
+--   bg_t2_claim_offer()             straight in only on an email match or a name an admin merged into the account; a name on its own asks the organizer
+--   _bg_t2_req_approve()            joining by code never takes the spot of a guest whose email is somebody else's
