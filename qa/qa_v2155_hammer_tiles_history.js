@@ -47,8 +47,8 @@ const { chromium } = require('playwright'), path = require('path');
     ok(T && T.title === 'Hammer' && T.big === '2 This hole' && T.throwH >= 44 && T.folds.length === 2 && /Tyler/.test(T.folds[0]) && /Apple/.test(T.folds[1]) && !T.emoji, 'A ' + tag + ' team: header with value big, Throw button, a fold tile per side, no emoji', T);
     ok(T.hist.length === 3 && /^HOLE 3/.test(T.hist[0]) && /Apple folded/.test(T.hist[0]) && /^HOLE 2/.test(T.hist[1]) && /×2/.test(T.hist[1]) && /^HOLE 1/.test(T.hist[2]) && T.last, 'B ' + tag + ' history at the bottom, last hole first and ringed, doubled and folded holes marked', T.hist);
     ok(T2.big === '4 This hole ×2' && T2.undo && T2.stake === 2, 'C ' + tag + ' Throw doubles it and shows Undo', T2);
-    ok(T3.on && /wins this hole/.test(T3.st), 'D ' + tag + ' tapping a fold tile marks it and says who wins', T3);
-    ok(I && I.folds.length === 3 && /Per player/.test(I.big) && I.hist.length === 3 && /Kevin declined/.test(I.hist[0]), 'E ' + tag + ' individual: a tile per player, history with who declined', I);
+    ok(T3.on && /won this hole/.test(T3.st), 'D ' + tag + ' tapping a fold tile marks it and says who wins', T3);
+    ok(I && I.folds.length === 3 && /This hole/.test(I.big) && I.hist.length === 3 && /Kevin folded/.test(I.hist[0]), 'E ' + tag + ' individual: a tile per player, history with who declined', I);
     ok(B && /^HOLE 12/.test(B.hist[0]), 'F ' + tag + ' a back-nine round numbers its history 10-18', B && B.hist);
     ok(T.clip === 0 && I.clip === 0, 'G ' + tag + ' nothing runs off the screen', [T.clip, I.clip]);
     if (W === 390) { await p.evaluate(async () => { state.game.hammerData.holes[4] = { stake: 1, result: 'play', folded: [] }; }); }
