@@ -1,0 +1,9 @@
+-- v2422 (2026-12-26). Applied through apply_migration; the full SQL is in supabase_migrations.schema_migrations as
+--   v2422_unlinked_spot_not_offered_again  and  v2422b_weak_name_match_needs_organizer.
+-- Why: a new account "Jeff" tapped "That's me" on another Jeff's guest spot and was put straight into the tourney.
+--   t2_spot_not(player_id, user_id)    who was unlinked from (or declined for) a spot; filled by trigger bg_t2_spot_unlinked and bg_t2_req_decide
+--   bg_t2_my_spot_offers()             skips t2_spot_not, test events, and a spot he already asked for
+--   bg_t2_claim_offer(p_player)        links at once only on _bg_t2_strong_match (same first + last name, or a merged alias);
+--                                      otherwise adds a tournament_join_requests row with claim_player_id, tells the organizers, returns null
+--   _bg_t2_req_approve                 honours claim_player_id without a second name check
+--   trigger bg_t2_link_guard           a direct app write may not link an unlinked person back, nor a one-word guest name to a non-friend

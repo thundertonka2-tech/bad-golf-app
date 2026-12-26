@@ -100,7 +100,7 @@ O.teamQuota = (g, c) => { const m = Z(g); const A = g.players.filter(p => c.team
   A.forEach(p => m[p.id] = (a - b) * c.value); B.forEach(p => m[p.id] = -(a - b) * c.value); return m; };
 O.ctp = (g, c) => { const P = parts(g, c), m = Z(g); (c.holes || []).forEach(h => { const d = (g.ctpData || {})[h]; if (!d || !d.pid) return; const w = d.pid; if (c.parReq || c.heroTax) { const s = gross(g, w, h - 1); if (s == null) return; if (s > g.pars[h - 1]) { if (c.heroTax) P.forEach(p => { if (p.id !== w) { m[p.id] += c.value; m[w] -= c.value; } }); return; } } P.forEach(p => { if (p.id !== w) { m[p.id] -= c.value; m[w] += c.value; } }); }); return m; };
 O.p3greenie = (g, c) => { const P = parts(g, c), m = Z(g); for (let h = 1; h <= NH(g); h++) { if (g.pars[h - 1] !== 3) continue; const d = (g.p3greenieData || {})[h]; if (!d || !d.winners || !d.winners.length) continue; const w = d.winners[0];
-    if ((d.threePutts || []).indexOf(w) >= 0) { if (c.bfEnabled !== false && c.bfValue > 0) P.forEach(p => { if (p.id !== w) { m[w] -= c.bfValue; m[p.id] += c.bfValue; } }); continue; }
+    if ((d.threePutts || []).indexOf(w) >= 0 || (g.trackPutts && g.puttsData && g.puttsData[w] && g.puttsData[w][h - 1] >= 3)) { /* v2422: putts on the card */ if (c.bfEnabled !== false && c.bfValue > 0) P.forEach(p => { if (p.id !== w) { m[w] -= c.bfValue; m[p.id] += c.bfValue; } }); continue; }
     const s = gross(g, w, h - 1); if (s == null || s > 3) continue; P.forEach(p => { if (p.id !== w) { m[w] += c.value; m[p.id] -= c.value; } }); } return m; };
 // ---------------- the run ----------------
 (async () => {

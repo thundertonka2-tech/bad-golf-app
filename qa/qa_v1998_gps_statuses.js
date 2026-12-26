@@ -193,7 +193,7 @@ seed(7);
   ctx.window._t2FieldLead = { T1: { at: Date.now(), fb: { perDay: [{ day: 1, rows: [{ name: g.players[0].name, made: 2, money: 0, live: 100 }, { name: g.players[1].name, made: 0, money: 0, live: -10 }] }] } } };
   ctx._t2RefreshFieldLead = () => {};
   let s = find(statuses(g, ids[0], 9), 'birdiePool');
-  check('field birdie bump chip uses live figure "2 × +100"', s[0] && s[0].text === '2 × +100' && s[0].cls === 'pos', JSON.stringify(s[0]));
+  check('field birdie bump chip uses live figure "2 birdies +100"', s[0] && s[0].text === '2 × +100' && s[0].cls === 'pos', JSON.stringify(s[0]));
   s = find(statuses(g, ids[1], 9), 'birdiePool');
   check('field birdie bump chip for a payer "−10"', s[0] && s[0].text === '−10' && s[0].cls === 'neg', JSON.stringify(s[0]));
   s = find(statuses(g, ids[2], 9), 'birdiePool');
