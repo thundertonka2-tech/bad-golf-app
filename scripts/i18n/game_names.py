@@ -89,6 +89,7 @@ N = {  # English: es, ko, ja, zh
  "Closest to Pin": ("Más cerca de la bandera", "니어핀", "ニアピン", "最近洞奖"),
  "CTPs": ("CTP", "니어핀", "ニアピン", "最近洞奖"),
  "CTP": ("CTP", "니어핀", "ニアピン", "最近洞奖"),
+ "Long Drive Pool": ("Pool de drive más largo", "롱기스트 풀", "ドラコンプール", "最远开球奖池"),
  "Long Putt": ("Putt más largo", "롱 퍼트", "ロングパット", "最远推杆"),
  "Long Drive": ("Drive más largo", "롱기스트", "ドラコン", "最远开球"),
  "Huckles": ("Huckles", "허클", "ハックル", "哈克"),

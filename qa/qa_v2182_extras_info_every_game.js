@@ -49,7 +49,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(R.boxes.length >= 40 && missing.length === 0, tag + ' every setup game checkbox has an Info tile', { n: R.boxes.length, missing });
     const dv = R.boxes.find(x => x.id === 'game-dvegas');
     ok(dv && dv.retired && /dynamic — partners reshuffle every hole/i.test(R.body['vegas'] || ''), tag + ' Dynamic Vegas (retired tile) is explained inside Vegas', dv);
-    ok((R.secs['Extras'] || []).indexOf("11's") >= 0 && (R.secs['Extras'] || []).indexOf("Team 11's") >= 0, tag + " 11's and Team 11's tiles sit with the pools (Extras)", R.secs['Extras']);
+    ok((R.secs['Single games'] || []).indexOf("11's") >= 0 && (R.secs['Team games'] || []).indexOf("Team 11's") >= 0, tag + " v2423 (Tyler 12/26): 11's is a single game, Team 11's a team game", R.secs);
     ok(['Field pools', 'Group games', 'Cross games'].every(x => (R.secs['Tournaments'] || []).indexOf(x) >= 0), tag + ' Tournaments: Field pools, Group games, Cross games', R.secs['Tournaments']);
     const fp = R.body['field pools'] || '';
     ok(['Quota pool', 'Stableford pool', 'Skins', 'Low Net', 'Most GIRs', 'Fewest Putts', 'Long Putt', 'Closest to the Pin', 'Par 3 Greenie', 'Long Drive', 'Birdie Bump', "11's", 'Scramble', 'Shamble', 'Team Quota'].every(x => fp.indexOf(x) >= 0), tag + ' Field pools names every day pool', fp.slice(0, 300));

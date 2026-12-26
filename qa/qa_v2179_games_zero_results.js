@@ -14,7 +14,7 @@ const { chromium } = require('playwright'), path = require('path'); const LIB = 
     await p.evaluate('window.__G = (' + LIB.toString() + ')();');
     const R = await p.evaluate(async () => {
       const { mk, cat } = window.__G; const out = {};
-      const NAME = { hammer: 'Hammer', niners: 'Niners', highLow: 'High & Low', marks: 'Marks', hotPotato: 'Hot Potato', birdiePool: 'Birdie Bump', longDrive: 'Long Drive', longPutt: 'Long Putt', girPool: 'GIR Pool', puttsPool: 'Fewest Putts Pool', lowNetPool: 'Low Net Pool', junk: 'Junk', potofgold: 'Pot of Gold' };
+      const NAME = { hammer: 'Hammer', niners: 'Niners', highLow: 'High & Low', marks: 'Marks', hotPotato: 'Hot Potato', birdiePool: 'Birdie Bump', longDrive: 'Long Drive Pool', longPutt: 'Long Putt Pool', girPool: 'GIR Pool', puttsPool: 'Fewest Putts Pool', lowNetPool: 'Low Net Pool', junk: 'Junk', potofgold: 'Pot of Gold' };
       for (const k of Object.keys(NAME)) for (const sh of [{ n: 4, finished: true, seed: 5, zero: true, t: '$0 fin' }, { n: 3, finished: true, seed: 6, zero: true, t: '$0 3p fin' }, { n: 4, thru: 12, seed: 7, zero: false, t: 'staked thru12' }]) {
         if (k === 'niners' && sh.n !== 3) continue;
         const g = mk(sh); g.games[k] = cat(g, sh.zero)[k]; state.game = g; state.viewOnlyMode = !!sh.finished; switchTab('board'); renderBoard(); await new Promise(r => setTimeout(r, 200)); _bgGT.closedBoard = {}; try { bgGtPaint(true); } catch (e) {}
@@ -29,7 +29,7 @@ const { chromium } = require('playwright'), path = require('path'); const LIB = 
       ok(!!r.tile, tag + ' ' + k + ': the game has its tile', r);
       if (!r.tile) return;
       ok(!/No units yet|No holes decided yet|Nothing to show yet/.test(r.tile), tag + ' ' + k + ': the tile shows the result, not an empty placeholder', r.tile);
-      if (r.zero && r.fin) ok(/ won\b| won \(|Tied|held it|\+0/.test(r.tile), tag + ' ' + k + ': a finished $0 game says who won / tied', r.tile);
+      if (r.zero && r.fin) ok(/ won\b| won \(|[Tt]ied|held it|\+0/.test(r.tile), tag + ' ' + k + ': a finished $0 game says who won / tied', r.tile);
       if (r.zero) ok(!r.moved, tag + ' ' + k + ': $0 moves no units');
       ok(!/NaN|undefined|Infinity|null/.test(r.tile), tag + ' ' + k + ': no NaN/undefined', r.tile);
       ok(!r.over, tag + ' ' + k + ': nothing runs off the tile');

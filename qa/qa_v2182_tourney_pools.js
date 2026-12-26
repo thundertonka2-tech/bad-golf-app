@@ -50,7 +50,7 @@ const L = require('./qa_v2179_tourney_lib.js'); const S = require('./qa_v2179_to
       ok(/^You:/.test(r.now) && r.pills[0] === '', 'Q31 ' + tag + ' Quota pool: no leader pill beside the "You:" line', [r.now, r.pills[0]]);
       ok(r.clip === 0 && !errs.length, 'Q13 ' + tag + ' fits, no page errors', [r.clip, errs]); }
     { const { r } = await run('evB', W, dark, boardPools);
-      ok(JSON.stringify(r.names.slice(0, 5)) === JSON.stringify(['Quota pool', 'Long Putt', 'Par 3 Greenie', 'Low Net', 'Birdie Bump']), 'Q13 ' + tag + ' evB Pools: Quota, Long Putt, Greenie, Low Net, Birdie Bump', r.names); }
+      ok(JSON.stringify(r.names.slice(0, 5)) === JSON.stringify(['Quota pool', 'Long Putt Pool', 'Par 3 Greenie', 'Low Net', 'Birdie Bump']), 'Q13 ' + tag + ' evB Pools: Quota, Long Putt Pool, Greenie, Low Net, Birdie Bump', r.names); }
     { const { r } = await run('fixture', W, dark, boardPools, W === 320 ? ['#board-pools-card', SHOT + '/v2182_pools_badwed_320d.png'] : null);
       ok(r.names[0] === 'Quota pool' && r.names[1] === 'Closest to Pin' && r.pills[0] === '', 'Q13/Q31 ' + tag + ' Bad Golf Wednesday: CTP pool tile after the Quota pool; no "Tied 0" pill beside You:', { names: r.names, pills: r.pills }); }
     // ---- Q29: Event Leaderboard Quota block = the pool tile's rows ----

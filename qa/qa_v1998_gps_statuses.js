@@ -147,12 +147,12 @@ seed(7);
   g.scores[ids[0]][0] = 3; g.scores[ids[0]][2] = 4;   // two birdies for p0
   let s = find(statuses(g, ids[0], 9), 'birdiePool');
   check('birdie bump chip appears', s.length === 1, JSON.stringify(s));
-  check('birdie bump chip = "2 × +60" (2 birdies × 10 × 3 payers)', s[0] && s[0].text === '2 × +60' && s[0].cls === 'pos', s[0] && s[0].text);
+  check('birdie bump chip = "2 birdies +60" (2 birdies × 10 × 3 payers)', s[0] && s[0].text === '2 birdies +60' && s[0].cls === 'pos', s[0] && s[0].text);
   const o = find(statuses(g, ids[1], 9), 'birdiePool');
   check('non-birdier reads −20', o[0] && o[0].text === '−20' && o[0].cls === 'neg', o[0] && o[0].text);
   g.scores[ids[1]][5] = 3;  // live: p1 birdies 6
   const s2 = find(statuses(g, ids[0], 9), 'birdiePool');
-  check('birdie bump updates live (p0 now 2 × +50)', s2[0] && s2[0].text === '2 × +50', s2[0] && s2[0].text);
+  check('birdie bump updates live (p0 now 2 birdies +50)', s2[0] && s2[0].text === '2 birdies +50', s2[0] && s2[0].text);
   delete g.games.birdiePool;
   check('birdie bump clears when removed', find(statuses(g, ids[0], 9), 'birdiePool').length === 0);
 }
@@ -193,7 +193,7 @@ seed(7);
   ctx.window._t2FieldLead = { T1: { at: Date.now(), fb: { perDay: [{ day: 1, rows: [{ name: g.players[0].name, made: 2, money: 0, live: 100 }, { name: g.players[1].name, made: 0, money: 0, live: -10 }] }] } } };
   ctx._t2RefreshFieldLead = () => {};
   let s = find(statuses(g, ids[0], 9), 'birdiePool');
-  check('field birdie bump chip uses live figure "2 birdies +100"', s[0] && s[0].text === '2 × +100' && s[0].cls === 'pos', JSON.stringify(s[0]));
+  check('field birdie bump chip uses live figure "2 birdies +100"', s[0] && s[0].text === '2 birdies +100' && s[0].cls === 'pos', JSON.stringify(s[0]));
   s = find(statuses(g, ids[1], 9), 'birdiePool');
   check('field birdie bump chip for a payer "−10"', s[0] && s[0].text === '−10' && s[0].cls === 'neg', JSON.stringify(s[0]));
   s = find(statuses(g, ids[2], 9), 'birdiePool');
