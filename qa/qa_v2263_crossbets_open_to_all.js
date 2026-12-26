@@ -117,12 +117,12 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     ok(S && S.bets.length === 3 && /Hunter v Kevin/.test((S.bets[2] || {}).t || "") && /set by Gregory/.test((S.bets[2] || {}).t || "") && !(S.bets[2] || {}).rm && !(S.bets[2] || {}).ed, 'E7 it joins the list, "set by Gregory" -- and he cannot change or remove it (he is not in it)', S && S.bets);
     // change the bet he is in
     await tapIn(p, '#t2xb-list .t2xb-ed', 0); S = await xs(p);
-    ok(S.save === 'Save changes' && S.close === 'Cancel change' && S.kind === 'nassau' && S.val === '2' && S.picked.slice().sort().join() === 'Gregory Jackson,Kevin Wells' && S.locked === 8, 'E8 the pencil loads the bet: its game, units and players (players locked), button reads "Save changes"', S);
+    ok(S.save === 'Save changes' && S.close === 'Cancel change' && S.kind === 'nassau' && S.val === '2' && S.picked.slice().sort().join() === 'Gregory Jackson,Kevin Wells' && S.locked === 0, 'E8 the pencil loads the bet: its game, units and players (v2405: players can be changed), button reads "Save changes"', S);
     await shot(p, '02_editor_change_bet_after', '#t2-xbets-ov .modal');
     await tapIn(p, '.bg-xb-step', 1); await tapIn(p, '.bg-xb-step', 1); await tapIn(p, '[data-xb-for="t2xb-kind"] .bg-xb-opt[data-v="stroke"]'); await tapIn(p, '[data-xb-for="t2xb-pay"] .bg-xb-opt[data-v="per"]');
     await tapIn(p, '#t2xb-save'); await p.waitForTimeout(300);
     let C = await rpc(p, 'bg_t2_crossbets_change'); S = await xs(p);
-    ok(C.length === 1 && C[0].p_id === 'xb2' && C[0].p_bet.kind === 'stroke' && C[0].p_bet.value === 4 && C[0].p_bet.per === true && !('names' in C[0].p_bet) && !('carry' in C[0].p_bet), 'E9 Save changes sends the new game and terms for that game id (players are not part of a change)', C[0]);
+    ok(C.length === 1 && C[0].p_id === 'xb2' && C[0].p_bet.kind === 'stroke' && C[0].p_bet.value === 4 && C[0].p_bet.per === true && (C[0].p_bet.names || []).join() === 'Gregory Jackson,Kevin Wells' && !('carry' in C[0].p_bet), 'E9 Save changes sends the new game and terms for that game id (v2405: with its players)', C[0]);
     ok(S.bets.length === 3 && /Gregory v Kevin/.test((S.bets[1] || {}).t || "") && /Stroke play/.test((S.bets[1] || {}).t || "") && /4 per stroke/.test((S.bets[1] || {}).t || "") && /set by Kevin/.test((S.bets[1] || {}).t || "") && S.save !== 'Save changes' && S.locked === 0, 'E10 the list shows the changed game (still "set by Kevin") and the form is back to adding', S.bets);
     // remove a bet he is in but did not set
     await tapIn(p, '#t2xb-list .t2xb-rm', 0); await p.waitForTimeout(300);
@@ -160,8 +160,18 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     await install(p, { me: 'org', started: [1, 2] }); o = await open(p); let S = await xs(p);
     ok(o && S.bets.length === 2 && S.bets.every(x => x.rm && x.ed), 'E19 the organizer can change and remove every game', S && S.bets);
     await tapIn(p, '#t2xb-list .t2xb-ed', 0); await tapIn(p, '.bg-xb-step', 1); await tapIn(p, '#t2xb-save'); await p.waitForTimeout(300);
-    const C = await rpc(p, 'bg_t2_crossbets_change'); S = await xs(p);
+    let C = await rpc(p, 'bg_t2_crossbets_change'); S = await xs(p);
     ok(C.length === 1 && C[0].p_id === 'xb1' && C[0].p_bet.value === 6 && /Tyler v Britt/.test((S.bets[0] || {}).t || "") && /6 · net/.test((S.bets[0] || {}).t || ""), 'E20 the organizer changes a game he is not in (5 -> 6)', { C, bets: S.bets });
+    // v2405 (Tyler 12/25): add a forgotten player to a Nassau that is already set, then take one out
+    const seen = await (async () => { await tapIn(p, '#t2xb-list .t2xb-ed', 1); return p.evaluate(() => [...document.querySelectorAll('#t2-xbets-ov .bg-xb-pl')].filter(e => e.getBoundingClientRect().height > 0).length); })();
+    ok(seen === 8, 'E30 changing a game shows every player, not only the ones in it', seen);
+    await tapIn(p, pl('Hunter Montgomery')); S = await xs(p); ok(/Changing to .*Hunter/.test(S.sum) && S.save === 'Save changes' && !S.saveDis && !(await p.evaluate(() => { const m = document.getElementById('t2xb-mode-wrap'); return m.getBoundingClientRect().height > 0; })), 'E31 the line names the new line-up', S);
+    await shot(p, '10_add_player_to_set_nassau', '#t2-xbets-ov .modal');
+    await tapIn(p, '#t2xb-save'); await p.waitForTimeout(300); C = await rpc(p, 'bg_t2_crossbets_change'); S = await xs(p); let CL = C[C.length - 1];
+    ok(CL.p_id === 'xb2' && CL.p_bet.kind === 'nassau' && CL.p_bet.names.slice().sort().join() === 'Gregory Jackson,Hunter Montgomery,Kevin Wells' && S.bets.length === 2 && /Hunter/.test(S.bets[1].t) && /low score takes each side/.test(S.bets[1].t), 'E32 the player is in the same game, no second game made', { CL, b: S.bets });
+    await tapIn(p, '#t2xb-list .t2xb-ed', 1); await tapIn(p, pl('Gregory Jackson')); await tapIn(p, pl('Tyler OConnor')); await tapIn(p, '#t2xb-save'); await p.waitForTimeout(300); C = await rpc(p, 'bg_t2_crossbets_change'); CL = C[C.length - 1]; S = await xs(p);
+    ok(CL.p_bet.names.slice().sort().join() === 'Hunter Montgomery,Kevin Wells,Tyler OConnor' && !/Gregory/.test(S.bets[1].t) && S.save !== 'Save changes', 'E33 swap one player for another', { CL, b: S.bets });
+    await tapIn(p, '#t2xb-list .t2xb-ed', 1); await tapIn(p, pl('Hunter Montgomery')); await tapIn(p, pl('Kevin Wells')); S = await xs(p); ok(S.saveDis && /at least two/.test(S.sum), 'E34 one player left: cannot save', S); await tapIn(p, '#t2xb-close'); S = await xs(p); ok(/Hunter/.test(S.bets[1].t) && /Kevin/.test(S.bets[1].t), 'E35 cancel leaves the game alone', S.bets);
     await p.context().close();
   } catch (e) { ok(false, 'section stopped: ' + String(e && e.message || e).split('\n')[0].slice(0, 160)); }
   // the server has not had the update yet: clear words, nothing written, nothing shown as saved
@@ -357,6 +367,11 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     }
     D = await openCard('org');
     ok(D.xb, 'D6 ' + tag + ' the organizer has the button too', D);
+    // v2405 (Tyler 12/25): Home's copy is old -- a game was taken off and set again with one more player; the card shows what is set now
+    await p.evaluate(() => { const g = window.__srv.T.settings.crossBets[1]; window.t2GetX = t2GetX = async () => { await new Promise(r => setTimeout(r, 700)); const T = JSON.parse(JSON.stringify(window.__srv.T)); T.settings.dayGames = { 1: {} }; const b = T.settings.crossBets[1]; b.xb2.off = true; b.nw = Object.assign({}, b.xb2, { off: false, names: ['Gregory Jackson', 'Kevin Wells', 'Bo Peterson'], savedAt: 99 }); return { ok: true, data: T }; }; });
+    D = await openCard('u1'); const before = D.bets.some(x => /Bo P/.test(x)); await p.waitForTimeout(900);
+    const N = await p.evaluate(() => ({ shown: document.getElementById('bg-rd-ov').style.display !== 'none', bets: [...document.querySelectorAll('#bg-rd-ov .bg-rd-bet')].map(x => x.innerText.replace(/\s+/g, ' ').trim()) }));
+    ok(!before && N.shown && N.bets.some(x => /Nassau/.test(x) && /Bo P/.test(x)) && N.bets.filter(x => /Nassau/.test(x)).length === 1, 'D9 ' + tag + ' an old copy is replaced by the games as they are set now', N);
     D = await openCard(null);
     ok(!D.xb, 'D7 ' + tag + ' signed-out: no button', D);
     ok(p._errs.length === 0, 'D8 ' + tag + ' no page errors', p._errs);
