@@ -23,11 +23,12 @@ const { chromium } = require('playwright'), path = require('path');
   });
   await p.waitForTimeout(300);
   await p.click('.t2tn-logo[data-team="A"]'); await p.waitForTimeout(200);
-  const L = await p.evaluate(() => { const pn = document.getElementById('t2-logo-panel'); const r = pn && pn.querySelector('.t2-logo-stock').getBoundingClientRect(); const hit = r && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return { open: !!pn, onTop: !!(hit && hit.closest('#t2-logo-panel')), title: pn && pn.querySelector('h3').textContent }; });
+  const L = await p.evaluate(() => { const pn = document.getElementById('t2-logo-panel'); const r = pn && pn.querySelector('.t2-av').getBoundingClientRect(); const hit = r && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return { open: !!pn, onTop: !!(hit && hit.closest('#t2-logo-panel')), title: pn && pn.querySelector('h3').textContent }; });
   ok(L.open && L.onTop, 'logo picker opens ON TOP of the Team names screen (was hidden behind it)', L);
   ok(/Bad Golfers/.test(L.title), 'picker names the team', L.title);
   await p.screenshot({ path: SHOT + '/v2305_logo.png' });
-  await p.click('#t2-logo-panel .t2-logo-stock[data-i="2"]'); await p.waitForTimeout(400);
+  await p.evaluate(() => { t2AvatarDataUrl = async () => 'data:image/jpeg;base64,AAAA'; });   // file:// can't read a picture back
+  await p.click('#t2-logo-panel .t2-av[data-k="tanked"]'); await p.waitForTimeout(400);
   const L2 = await p.evaluate(() => ({ panel: !!document.getElementById('t2-logo-panel'), saved: !!_t2Current.settings.logoA, shown: (document.querySelector('.t2tn-logo[data-team="A"]') || {}).innerHTML || '' }));
   ok(!L2.panel && L2.saved && !/<svg/.test(L2.shown), 'pick saves and the Team names screen shows the new logo at once', L2);
   await p.click('#t2tn-done'); await p.waitForTimeout(600);
