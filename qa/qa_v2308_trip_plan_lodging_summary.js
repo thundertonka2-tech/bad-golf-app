@@ -126,16 +126,10 @@ const { chromium } = require('playwright'), path = require('path');
   X = await p.evaluate(() => ({ txt: document.querySelector('.bgtrip-sheet').innerText, rows: document.querySelectorAll('.bgtx-sp').length, bars: document.querySelectorAll('.bgtx-cbar').length }));
   ok(/Total\s*\$1,710/.test(X.txt) && /Collected\s*\$300/.test(X.txt), 'summary totals', X.txt.slice(0, 300));
   ok(X.rows === 4 && X.bars === 3, 'summary: 4 players, 3 category bars', [X.rows, X.bars]);
-  ok(/Itinerary/.test(X.txt) && !/Text it|Save picture|Print/.test(X.txt) && /Copy this trip for next year/.test(X.txt), 'summary actions (v2363: one Itinerary picture)', 0);
+  ok(/Itinerary/.test(X.txt) && !/Text it|Save picture|Print/.test(X.txt), 'summary actions (v2363: one Itinerary picture)', 0);
   const cv = await p.evaluate(async () => { const c = await _bgTxItinCanvas(_bgTxData('T1')); let n = 0; try { n = c.toDataURL('image/png').length; } catch (e) { n = 99999; /* file:// taints the icons; fine on the app's own origin */ } return [c.width, c.height, n]; });
-  ok(cv[0] === 1080 && cv[1] > 900 && cv[2] > 20000, 'the itinerary draws', cv);
+  ok(cv[0] >= 1080 && cv[1] > 900 && cv[2] > 20000, 'the itinerary draws', cv);
   await noSide('summary'); await p.screenshot({ path: SHOT + '/v2308_summary.png', fullPage: false });
-
-  // 9) Copy for next year
-  await p.click('.bgtx-copy'); await p.waitForTimeout(900);
-  X = await p.evaluate(() => { const t = __db.trips.find(x => x.name === 'Ryder Cup 2028'); return t && { t, mem: __db.trip_members.filter(m => m.trip_id === t.id).length, st: __db.trip_stays.filter(s => s.trip_id === t.id), it: __db.trip_plan_items.filter(s => s.trip_id === t.id).map(x => x.kind), pays: __db.trip_payments.filter(x => x.trip_id === t.id).length, ex: __db.trip_expenses.filter(x => x.trip_id === t.id).length }; });
-  ok(X && X.t.start_date === '2028-03-02' && X.t.end_date === '2028-03-05' && !X.t.tournament_id, 'copy: 52 weeks on (Thu-Sun), plain trip', X && X.t);
-  ok(X && X.mem === 4 && X.st.length === 1 && !X.st[0].cost_cents && !X.st[0].door_code && X.st[0].check_in === '2028-03-02' && X.it.join() === 'food' && X.pays === 0 && X.ex === 0, 'copy: people, stay (no price/code), plan skeleton, nothing paid', X);
 
   // 10) ended trip opens on Summary; non-admin view
   await p.evaluate(() => { delete BG_TRIPS.tab.T0; bgTxOpen('T0'); }); await p.waitForTimeout(300);

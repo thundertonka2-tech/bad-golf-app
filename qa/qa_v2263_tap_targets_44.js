@@ -7,7 +7,7 @@ const L = require('./qa_v2263_tourney_lib.js'); const path = require('path');
   const FILE = path.resolve(process.argv[2] || 'golf-app.html'); const SHOT = process.argv[3] || ''; const T = L.runner('qa_v2263_tap_targets_44');
   for (const [W, dark] of [[390, false], [320, true]]) {
     const o = await L.U.open(FILE, W, dark); const tag = W + (dark ? ' dark' : ' light');
-    const t = await o.p.evaluate(`(async () => { ${L.CLEAR} const wait = ms => new Promise(r => setTimeout(r, ms)); switchTab('tourneys'); await wait(2500);
+    const t = await o.p.evaluate(`(async () => { ${L.CLEAR} const wait = ms => new Promise(r => setTimeout(r, ms)); switchTab('tourneys'); await wait(2500); { const r0 = document.querySelector('#t2-list .t2-collapsed-row'); if (r0) { r0.click(); await wait(1500); } }
       const sz = b => b ? { w: Math.round(b.getBoundingClientRect().width), h: Math.round(b.getBoundingClientRect().height) } : null; const out = {};
       out.make = sz(document.querySelector('#t2-list .t2wl-make')); out.col = sz(document.querySelector('#t2-list .t2-collapse-row'));
       const hd = document.querySelector('#t2-list .t2-row.bg-t2x-hd'); out.hdH = hd ? Math.round(hd.getBoundingClientRect().height) : 0;
