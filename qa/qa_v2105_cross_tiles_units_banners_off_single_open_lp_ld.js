@@ -79,9 +79,9 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       return out; });
     ok(!C.banners.some(t => /cross-group/.test(t)), 'C1 ' + tag + ' the Score screen no longer has a banner per cross bet', C.banners);
     const M = C.live.match, S = C.live.stroke, Q = C.live.quota;
-    ok(M && JSON.stringify(M.rows) === JSON.stringify([['Tyler OConnor', '+5'], ['Kevin Wells', '-5']]) && /if it ended now/.test(M.cap), 'C2 ' + tag + ' Match (5): Tyler is up, so +5 / -5 "if it ended now"', M);
-    ok(S && JSON.stringify(S.rows) === JSON.stringify([['Tyler OConnor', '+40'], ['Britt Hogland', '-40']]), 'C3 ' + tag + ' Stroke play (40 flat): the leader +40, the other -40', S);
-    ok(Q && JSON.stringify(Q.rows.map(r => r[1])) === JSON.stringify(['+20', '-10', '-10']) && Q.rows[0][0] === 'Tyler OConnor' && C.lead.q.join() === 'tyler oconnor', 'C4 ' + tag + ' 3-way Quota (10): one game, the leader takes 10 from each of the other two', Q);
+    ok(M && JSON.stringify(M.rows) === JSON.stringify([['Tyler OConnor', '+5'], ['Kevin Wells', '−5']]) && /if it ended now/.test(M.cap), 'C2 ' + tag + ' Match (5): Tyler is up, so +5 / -5 "if it ended now"', M);
+    ok(S && JSON.stringify(S.rows) === JSON.stringify([['Tyler OConnor', '+40'], ['Britt Hogland', '−40']]), 'C3 ' + tag + ' Stroke play (40 flat): the leader +40, the other -40', S);
+    ok(Q && JSON.stringify(Q.rows.map(r => r[1])) === JSON.stringify(['+20', '−10', '−10']) && Q.rows[0][0] === 'Tyler OConnor' && C.lead.q.join() === 'tyler oconnor', 'C4 ' + tag + ' 3-way Quota (10): one game, the leader takes 10 from each of the other two', Q);
     ok([M, S, Q].every(t => t && t.av === t.rows.length && t.clip === 0 && t.cut === 0) && !C.over, 'C5 ' + tag + ' every player has his circle (other carts too); nothing cut off', { M, S, Q });
     if (W === 390) { try { await p.locator('#score-games-section').screenshot({ path: '/tmp/v2105_cross.png' }); } catch (e) {} }
     // finished: the engine's settled figures, labelled final
@@ -91,7 +91,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       const get = rx => { const c = [...document.querySelectorAll('#score-game-tiles .bg-gt-card')].find(c => rx.test(c.dataset.gtKey)); if (!c) return null; if (!c.classList.contains('bg-gt-open')) c.querySelector('.bg-gt-row').click(); const c2 = [...document.querySelectorAll('#score-game-tiles .bg-gt-card')].find(c => rx.test(c.dataset.gtKey)); const o = {}; [...c2.querySelectorAll('.bg-gt-pl')].forEach(r => { o[N(r.querySelector('.bg-gt-pn').textContent)] = N(r.querySelector('.bg-gt-pv').textContent); }); return { o, cap: N((c2.querySelector('.bg-gt-cap') || {}).textContent) }; };
       const fmt = v => Math.abs(v) < 0.005 ? '—' : signed(v);
       return { q: get(/^x-quota/), s: get(/^x-stroke/), wantQ: { 'Tyler OConnor': fmt(G.netByKey['tyler oconnor']), 'Larry Perkins': fmt(G.netByKey['larry perkins']), 'Britt Hogland': fmt(G.netByKey['britt hogland']) }, wantS: { 'Tyler OConnor': fmt(nn.aNet), 'Britt Hogland': fmt(nn.bNet) }, settled: [G.settled, nn.settled] }; });
-    ok(F.settled[0] && F.settled[1] && F.q && JSON.stringify(F.q.o) === JSON.stringify(F.wantQ) && F.s && JSON.stringify(F.s.o) === JSON.stringify(F.wantS) && /final/.test(F.q.cap), 'C6 ' + tag + ' when the rounds are finished the tiles show the engine\'s settled units, labelled final', F);
+    ok(F.settled[0] && F.settled[1] && F.q && JSON.stringify(F.q.o) === JSON.stringify(F.wantQ).replace(/"-/g, '"−') && F.s && JSON.stringify(F.s.o) === JSON.stringify(F.wantS).replace(/"-/g, '"−') && /final/.test(F.q.cap), 'C6 ' + tag + ' when the rounds are finished the tiles show the engine\'s settled units, labelled final', F);
     ok(errs.length === 0, 'Z ' + tag + ' no page errors', errs);
     await ctx.close();
   }

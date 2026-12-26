@@ -62,10 +62,10 @@ const LIB = require('./qa_v2179_games_lib.js');
     ok(JSON.stringify(R.fin.money) === '[-5,15,-5,-5]' && R.fin.row === 1, tag + ' finished: hand check -- Steve +15, the others -5 (unchanged)', R.fin.money);
     ok(R.fin.card && /4 of 4 logged/.test(R.fin.card) && !/not logged yet/.test(R.fin.card), tag + ' finished: "4 of 4 logged", no "not logged yet"', R.fin.card);
     ok(R.fin.card && /H4: Steve Miller \(5' 0"\)/.test(R.fin.card) && /H8: Steve Miller \(3' 0"\)/.test(R.fin.card) && /H17: Gregory Jackson \(9' 1"\)/.test(R.fin.card), tag + ' finished: each logged hole names its winner and distance', R.fin.card);
-    ok(R.fin.card && /Steve Miller: most CTPs \(2\) \+15/.test(R.fin.card), tag + ' finished: the pool line -- Steve Miller: most CTPs (2) +15', R.fin.card);
+    ok(R.fin.card && /Steve Miller: 2 CTPs \+15/.test(R.fin.card), tag + ' finished: the pool line -- Steve Miller: most CTPs (2) +15', R.fin.card);
     ok(R.fin.tile && /Nobody on the green/.test(R.fin.tile) && /Steve Miller/.test(R.fin.tile) && !/Not logged yet/.test(R.fin.tile) && !R.fin.tileBad, tag + ' finished: the tile reads the same', R.fin.tile);
     // 0 units / nothing logged / all square: still a tile, never a payout
-    ok(R.finZero.card && /Steve Miller: most CTPs \(2\)/.test(R.finZero.card) && JSON.stringify(R.finZero.money) === '[0,0,0,0]' && R.finZero.row === 0, tag + ' a 0-unit pool shows who took the most CTPs and moves nothing', R.finZero);
+    ok(R.finZero.card && /Steve Miller: 2 CTPs/.test(R.finZero.card) && JSON.stringify(R.finZero.money) === '[0,0,0,0]' && R.finZero.row === 0, tag + ' a 0-unit pool shows who took the most CTPs and moves nothing', R.finZero);
     ok(R.finNothing.card && /0 of 4 logged/.test(R.finNothing.card) && /no CTP logged, no units move/.test(R.finNothing.card) && JSON.stringify(R.finNothing.money) === '[0,0,0,0]', tag + ' nothing logged: the tile says the pool is void', R.finNothing);
     ok(R.finSquare.card && /all square, no units move/.test(R.finSquare.card) && JSON.stringify(R.finSquare.money) === '[0,0,0,0]', tag + ' all square: the tile says so, nothing moves', R.finSquare);
     // 3. pay each hole

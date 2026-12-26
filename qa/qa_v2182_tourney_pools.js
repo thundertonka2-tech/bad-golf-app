@@ -46,7 +46,7 @@ const L = require('./qa_v2179_tourney_lib.js'); const S = require('./qa_v2179_to
       const ctp = r.txt[2] || '', skins = r.txt[1] || '', low = r.txt[3] || '';
       ok(/Heath Stanley/.test(ctp) && /\+35/.test(ctp) && /Not logged yet/.test(ctp) && /3 of 4 logged/.test(ctp), 'Q13 ' + tag + ' CTP tile: each hole, winner, units, the unlogged hole', ctp);
       ok(/Kevin Wells 5 skins \+12/.test(skins) && /Tied · 5 skins/.test(skins), 'Q13 ' + tag + ' Skins tile: skins and units per player', skins);
-      ok(/MC Donk 65 net \+70/.test(low) && /Tyler OConnor 77 net -10/.test(low), 'Q13 ' + tag + ' Low Net tile: net score and units per player', low);
+      ok(/MC Donk 65 net \+70/.test(low) && /Tyler OConnor 77 net −10/.test(low), 'Q13 ' + tag + ' Low Net tile: net score and units per player', low);
       ok(/^You:/.test(r.now) && r.pills[0] === '', 'Q31 ' + tag + ' Quota pool: no leader pill beside the "You:" line', [r.now, r.pills[0]]);
       ok(r.clip === 0 && !errs.length, 'Q13 ' + tag + ' fits, no page errors', [r.clip, errs]); }
     { const { r } = await run('evB', W, dark, boardPools);
