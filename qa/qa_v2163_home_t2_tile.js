@@ -53,7 +53,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(a && c, tag + ' both tournament days are tiles titled by the event', H.tiles.map(x => x.crs));
     ok(a && a.g === '1:00' && /PM/.test(a.gl) && c && c.g === '7:00' && /AM/.test(c.gl), tag + ' tee time big on the right', [a && [a.g, a.gl], c && [c.g, c.gl]]);
     ok(a && /Buffalo Creek Golf Club · Group 1/.test(a.sub) && /SCHEDULED/i.test(a.sub), tag + ' sub: SCHEDULED + course · Group 1', a && a.sub);
-    ok(!a && a.pn, tag + ' bubbles only, no player names (v2431)', a && a.pn);
+    ok(a && !a.pn, tag + ' bubbles only, no player names (v2431)', a && a.pn);
     ok(a && a.tag === 'TOURNEY' && /bg-rt--t/.test(a.cls), tag + ' green TOURNEY tile', a && [a.tag, a.cls]);
     ok(H.tiles.every(x => x.inside) && !H.sx, tag + ' inside the card, no sideways scroll');
     ok(a && /bg-rt--sched/.test(a.cls) && c && /bg-rt--sched/.test(c.cls), tag + ' v2185: scheduled tiles carry the blue tint (bg-rt--sched)', H.tiles.map(x => x.cls));
