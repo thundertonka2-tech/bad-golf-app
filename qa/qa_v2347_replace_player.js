@@ -44,7 +44,7 @@ const open = require('./qa_v2335_trip_page'), path = require('path');
     await page.evaluate(async () => { await __as('K'); bgTxOpen('T', 'exp'); }); await w(); ok(!(await page.evaluate(() => !!document.querySelector('.bgtx-ott[data-log]'))), 'players do not get them');
     // a co-admin can open Who's paid tiles and log money paid to the commissioner; a plain player can't
     await seed({ pay: 0 }); await page.evaluate(async () => { __db.trip_payments = []; __db.trip_expenses = __db.trip_expenses.filter(e => e.paid_by === 'z'); __db.trips[0].admins = ['K']; await __as('K'); bgTxWho('T', 'all'); }); await w();
-    await click('.bgtx-wt[data-m="t"]'); await w(); t = await txt(); ok(/Log a payment/.test(t) && /Money paid to Zach C/.test(t), 'co-admin sheet', t.slice(0, 250));
+    await click('.bgtx-wt[data-m="t"]'); await w(); t = await txt(); ok(/Log a payment/.test(t) && /Paid to Zach Cole/.test(t), 'co-admin sheet', t.slice(0, 250));
     await click('.bgtx-psave'); await w(600); ok(await page.evaluate(() => { const p = __db.trip_payments; return p.length === 1 && p[0].member_id === 't' && p[0].to_member_id === null && p[0].amount_cents === 20000 && p[0].status === 'confirmed' && _bgTxData('T').calc.byId.t.owed === 0; }), 'co-admin payment saved', await page.evaluate(() => __db.trip_payments));
     await click('.bgtx-wt[data-m="k"]'); await w(); ok(/Log a payment/.test(await txt()), 'co-admin own tile');
     await page.evaluate(async () => { __db.trips[0].admins = []; await __as('K'); bgTxWho('T', 'all'); }); await w(); const nt = await page.evaluate(() => { __toasts = []; bgTxLogPay('T', 't'); return __txt(); }); ok(!/Log a payment/.test(nt), 'plain player cannot', nt.slice(0, 120));
