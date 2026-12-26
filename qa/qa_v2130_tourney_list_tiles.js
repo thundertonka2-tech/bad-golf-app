@@ -13,9 +13,9 @@ const { chromium } = require('playwright'), path = require('path');
     await p.addStyleTag({ content: '#edit-name-modal,#auth-modal{display:none!important}' });
     const R = await p.evaluate(`(async () => {
       if (${dark}) document.documentElement.setAttribute('data-theme', 'dark');
-      const T = [['t1', 'Sr Sunday Invitational', '2026-11-30'], ['t2', 'Kerbo Group - Saturday', '2026-11-28'], ['t3', 'Frosty Post Turkey Day', '2026-11-27'], ['t4', 'TEST - Sunday Best Ball (fake scores) with a much longer name than usual', '2026-11-22']];
+      const T = [['t1', 'Sr Sunday Invitational', '2026-11-30'], ['t2', 'Kerbo Group - Saturday', '2026-11-28'], ['t3', 'Frosty Post Turkey Day', '2026-11-27'], ['t4', 'TEST - Sunday Best Ball (fake scores) with a much longer name than usual', '2026-11-22'], ['t5', 'Next summer', '2027-06-05', 'setup']];
       _authUser = { id: 'me' }; isSignedIn = () => true; supa = {};
-      t2ListMine = async () => T.map(x => ({ id: x[0], name: x[1], status: x[0] === 't1' ? 'live' : x[0] === 't2' ? 'setup' : 'complete', num_days: 1, created_at: x[2] + 'T10:00:00Z', created_by: 'me', settings: {} }));
+      t2ListMine = async () => T.map(x => ({ id: x[0], name: x[1], status: x[3] || 'complete', num_days: 1, created_at: x[2] + 'T10:00:00Z', created_by: 'me', settings: {} }));
       getEventImgs = async () => ({ t2: 'avatars/' + 'x.png' });
       _bgRead = async () => ({ ok: true, data: T.map(x => ({ tournament_id: x[0], day_number: 1, play_date: x[2] })) });
       window._t2ShowPast = true;
@@ -31,10 +31,10 @@ const { chromium } = require('playwright'), path = require('path');
     })()`);
     const Rw = R.rows || [];
     ok(Rw.length >= 3 && Rw.every(x => x.tile && x.radius === '16px'), tag + ': event rows are tiles', R);
-    ok(Rw[0] && Rw[0].mon === 'NOV' && Rw[0].day === '30', tag + ': date block = first play day', Rw[0]);
+    { const q = Rw.find(x => /Invitational/.test(x.ttl)); ok(q && q.mon === 'NOV' && q.day === '30', tag + ': date block = first play day', q); }
     ok(Rw.every(x => parseFloat(x.ttlFs) >= 14 && x.ttlLines <= 2), tag + ': name 14px+, at most 2 lines (v2283 Home round tile)', Rw.map(x => [x.ttlFs, x.ttlLines]));
     ok(Rw.every(x => !x.thumb), tag + ': every event leads with its date block (v2283 Home round tile; the picture thumb is gone)', Rw.map(x => x.thumb));
-    ok(Rw.length === 4 && /Live/.test(Rw.map(x => x.pill).join()) && /Scheduled/.test(Rw.map(x => x.pill).join()) && /Finished/.test(Rw.map(x => x.pill).join()), tag + ': live, scheduled and finished all start folded (Tyler 12/26)', Rw.map(x => [x.pill, x.meta]));
+    ok(/Scheduled/.test(Rw.map(x => x.pill).join()) && /Finished/.test(Rw.map(x => x.pill).join()), tag + ': scheduled and finished all start folded (Tyler 12/26)', Rw.map(x => [x.pill, x.meta]));
     ok(Rw.every(x => x.inside) && !R.sx, tag + ': nothing past the edge, nothing sideways');
     ok(errs.length === 0, tag + ': no page errors', errs);
     await p.locator('#t2-list').screenshot({ path: '/tmp/v2130_t2_' + W + (dark ? '_dark' : '') + '.png' }).catch(() => {});

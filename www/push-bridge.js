@@ -114,6 +114,11 @@
               return;
             }
           }
+          if (type === 'course_logo') {   // v2428: a course logo waiting for approval
+            var _lt = 0;
+            (function _goL() { try { if (typeof window.bgCourseLogoReview === 'function') return window.bgCourseLogoReview(); } catch (e) {} if (++_lt < 30) setTimeout(_goL, 500); })();
+            return;
+          }
           if (type === 'round_added') {
             // Added-to-a-round consent push (v626): land on Home — the incoming
             // invite modal (Accept / Decline) surfaces there on its own. This

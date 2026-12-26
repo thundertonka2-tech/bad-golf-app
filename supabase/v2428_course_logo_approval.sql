@@ -1,0 +1,6 @@
+-- v2428: course logos go to Tyler and Kevin first (applied live 2026-12-26 as v2428_course_logo_approval + v2428b_course_logo_gate_tight).
+-- course_logo_requests: one open row per course and player, read by him and admins, written only through the functions.
+-- course_logo_submit(course, name, img): admin -> on the shared list at once; anyone else -> a request + a push to the admins.
+-- course_logo_decide(id, ok): admins only; the first answer stands. Approve copies it to course_logos and tells the player.
+-- bg_course_logo_gate (before insert/update on course_logos): an older app writing straight to the shared list files a request instead.
+-- Full text: Supabase migrations of the same names.
