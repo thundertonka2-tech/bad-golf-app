@@ -177,7 +177,7 @@ function oSkinsX(rounds, cfg) {
     const tot = sumv(won), net = {}; P.forEach(x => net[x.k] = 0);
     if (per) aw.forEach(a => { const pay = P.filter(x => x.k !== a.k && x.net[a.h] != null); pay.forEach(x => net[x.k] -= a.amt * V); net[a.k] += a.amt * V * pay.length; });
     else { const pot = cfg.mode === 'total' ? V : V * N; const sv = tot > 0 ? pot / tot : 0, ct = tot > 0 ? pot / N : 0; P.forEach(x => net[x.k] = won[x.k] * sv - ct); }
-    const complete = oGate(rs); perDay[day] = { complete, tot };
+    const complete = per ? oGate(rs) : oGate(rs, true);   /* v2420: a pool never settles early */ perDay[day] = { complete, tot };
     if (complete) P.forEach(x => out[x.k] = (out[x.k] || 0) + net[x.k]);
   });
   return { totals: out, perDay };

@@ -86,7 +86,7 @@ function oSkinsX(rounds, cfg) {
       const sv = tot > 0 ? pot / tot : 0, contrib = tot > 0 ? pot / N : 0;
       P.forEach(x => net[x.k] = won[x.k] * sv - contrib);
     }
-    const complete = oGate(rs);
+    const complete = per ? oGate(rs) : oGate(rs, true);   /* v2420: a pool never settles early */
     perDay[day] = { complete, won, net, tot, outc };
     if (complete) P.forEach(x => out[x.k] = (out[x.k] || 0) + net[x.k]);
   });

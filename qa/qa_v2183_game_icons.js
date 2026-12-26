@@ -103,7 +103,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       if (ov) ov.classList.remove('open'); document.body.classList.remove('gps-open');
       return { cr, bL, bTxt, card }; });
     ok(G.cr.length >= 3 && G.cr.every(c => c.k && c.k.w > 0), tag + ' G1 GPS left stack: every game chip leads with the illustrated icon', G.cr);
-    ok(G.cr.some(c => c.k && c.k.k === 'nassau') && G.bL && G.bL.k === 'quota' && G.cr.every(c => c.lab && /\S/.test(c.lab)), tag + ' G2 GPS chips: Nassau icon on its chip, Quota on its bubble (v2217: a whole-group Quota is a bubble, not a chip); the chip text keeps its emoji for the chip -> tile matcher', G.cr.map(c => [c.k && c.k.k, c.lab]));
+    ok(G.cr.some(c => c.k && c.k.k === 'rocket') && G.bL && G.bL.k === 'quota' && G.cr.every(c => c.lab && /\S/.test(c.lab)), tag + ' G2 GPS chips: rocket (v2420) on the Nassau chip, Quota on its bubble (v2217: a whole-group Quota is a bubble, not a chip); the chip text keeps its emoji for the chip -> tile matcher', G.cr.map(c => [c.k && c.k.k, c.lab]));
     ok(G.bL && G.bL.k === 'quota' && G.bL.w > 0 && /Tyler/.test(G.bTxt), tag + ' G3 GPS right-stack bubble: the icon image + " · Name"', [G.bL, G.bTxt]);
     ok(G.card.length >= 6 && G.card.every(x => x.w > 0), tag + ' G4 GPS Card: the game tiles carry the icon images', G.card);
 
