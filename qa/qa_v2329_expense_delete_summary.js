@@ -71,7 +71,7 @@ const { chromium } = require('playwright'), path = require('path');
   await p.evaluate(() => bgTxStayEdit('T1', null, 'plan')); await p.waitForTimeout(400);
   await p.click('.bgts-kind[data-k="hotel"]'); await p.waitForTimeout(300);
   X = await p.evaluate(() => ({ door: !!document.querySelector('#bgts-door'), gate: !!document.querySelector('#bgts-gate'), fp: !!document.querySelector('.bgts-fp'), pay: !!document.querySelector('.bgts-pp'), std: !!document.querySelector('#bgts-std'), plus: !!document.querySelector('.bgts-rn-plus') }));
-  ok(!X.door && !X.gate && !X.fp && !X.pay && X.std && X.plus, 'hotel: no door/gate/floor plan/who paid; rooms count + standard rate', X);
+  ok(!X.door && !X.gate && !X.fp && !X.pay && X.std && X.plus, 'hotel: no door/gate/floor plan; rooms count + standard rate', X);
   for (let i = 0; i < 3; i++) { await p.click('.bgts-rn-plus'); await p.waitForTimeout(150); }
   await p.fill('#bgts-std', '200'); await p.dispatchEvent('#bgts-std', 'change'); await p.waitForTimeout(250);
   await p.fill('.bgts-rrate[data-i="1"]', '275'); await p.dispatchEvent('.bgts-rrate[data-i="1"]', 'input'); await p.waitForTimeout(150);
