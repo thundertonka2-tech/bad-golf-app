@@ -15,7 +15,7 @@ function serve(file) { const here = path.dirname(file); return new Promise(res =
   srv.listen(0, '127.0.0.1', () => res({ srv, base: 'http://127.0.0.1:' + srv.address().port })); }); }
 async function open(file, W, dark, opts) { opts = opts || {};
   const { srv, base } = await serve(path.resolve(file)); const b = await chromium.launch({ args: ['--no-sandbox'] });
-  const ctx = await b.newContext({ viewport: { width: W, height: opts.H || 844 }, isMobile: true, hasTouch: true, colorScheme: dark ? 'dark' : 'light' });
+  const ctx = await b.newContext({ viewport: { width: W, height: opts.H || 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: opts.dpr || 1, colorScheme: dark ? 'dark' : 'light' });
   await ctx.route(u => !String(u).startsWith(base) && !/^data:|^blob:/.test(String(u)), r => r.abort());
   await ctx.addInitScript((a) => { try { if (!sessionStorage.getItem('__qa')) { sessionStorage.setItem('__qa', '1');
       const ls = { 'golf:has-signed-in': '1', 'golf:me-name': 'IDrive Bombs', 'golf:me-name-uid': '11111111-1111-4111-8111-111111111111', 'golf:auth-uid-last': '11111111-1111-4111-8111-111111111111', 'golf:welcome-seen-v1': '1', 'golf:getstarted-seen-v1': '1', 'golf:pro-badge-seen-v1': '1', 'golf:photo-onboard-seen-v1': '1', 'golf:homecourse-onboard-seen-v1': '1', 'golf:my-home-course': JSON.stringify({ id: 'buffalo-creek', name: 'Buffalo Creek Golf Club', city: 'Heath', st: 'TX' }) };

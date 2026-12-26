@@ -71,7 +71,7 @@ const L_A = "if (fmt === 'singles' && gp.length >= 2) {", L_B = "} // 'stroke' =
 const li = SRC.indexOf(L_A), lj = SRC.indexOf(L_B, li);
 if (li < 0 || lj < 0 || lj - li > 5000 || SRC.indexOf(L_A, li + 1) >= 0) fail('legacy launch switch anchors not found (t2LaunchDayRounds, "games = {}; if (fmt === \'singles\' ..." through "// \'stroke\' = leaderboard-only day")');
 const LEGACY_SRC = SRC.slice(li, lj + 1);
-const LEGACY = new Function('fmt', 'gp', 'Aids', 'Bids', '_kA', '_kB', 'players', 'let games = {};\n' + LEGACY_SRC + '\nreturn games;');
+const LEGACY = new Function('fmt', 'gp', 'Aids', 'Bids', '_kA', '_kB', 'players', 'let games = {}; const bgT2DayStrokes = () => false, t = null, ctx = {};\n' + LEGACY_SRC + '\nreturn games;');
 const C_A = 'games = t2RemapGamesToGroup(_dayGamesCfg, gp, Aids, Bids, [_kA, _kB]);';
 // v2332: since v2307 the Configure Day branch ends at "    }" followed by the match-type step (was "} else { games = {};")
 const ci0 = SRC.indexOf(C_A), cj0 = (() => { const a = SRC.indexOf('\n    } else {\n      games = {};', ci0), b = SRC.indexOf('\n    }\n    // v2307: a day whose Match type', ci0); return a >= 0 && (b < 0 || a < b) ? a : b; })();
@@ -234,7 +234,7 @@ function oCart(C, bugs) {
     const byStroke = I.scoring === 'stroke';
     if (done) {
       let ab = byStroke ? split(at < bt, bt < at) : split(aw > bw, bw > aw); if (!bugs.L1 && (byStroke || Math.abs(aw - bw) <= nH - done)) ab = sideForfeit(ab);   // v2336: a match closed out before they left stands
-      M.push({ a: ab[0], b: ab[1], dec: done >= nH || fin, who: A.concat(B).map(p => p.id) });
+      M.push({ a: ab[0], b: ab[1], dec: done >= nH || fin || (!byStroke && Math.abs(aw - bw) > nH - done), who: A.concat(B).map(p => p.id) });   // v2403: won 3&2 = counted, Finish or not
     }
     if (I.value > 0 && done) {
       const m = {}; g.players.forEach(p => m[p.id] = 0); const la = allLeft(A), lb = allLeft(B);
@@ -266,8 +266,9 @@ function oCart(C, bugs) {
     };
     const r = pts(bugs.D1 ? 'hole' : 'play');
     if (r.played) {
-      let ab = split(r.ap > r.bp, r.bp > r.ap); if (!bugs.L1) ab = sideForfeit(ab);
-      M.push({ a: ab[0], b: ab[1], dec: r.played >= nH || fin, who: A.concat(B).map(p => p.id) });
+      const cl = Math.abs(r.ap - r.bp) > nH - r.played;   // v2403: won 3&2 = counted, and it stands if they head in
+      let ab = split(r.ap > r.bp, r.bp > r.ap); if (!bugs.L1 && !cl) ab = sideForfeit(ab);
+      M.push({ a: ab[0], b: ab[1], dec: r.played >= nH || fin || cl, who: A.concat(B).map(p => p.id) });
       if (fmt === 'rydercup' && g.startHole && g.startHole !== 1) extra.playOrder = true;   // D1 coverage counter
       if (useTH && g.teeSis && g.teeSis.Red && (A.every(p => p.teeLabel === 'Red') || B.every(p => p.teeLabel === 'Red'))) extra.redSi = true;   // D3 coverage counter
       if (I.value > 0 && !(allLeft(A) || allLeft(B))) { const m = {}; g.players.forEach(p => m[p.id] = 0); const d = r.ap - r.bp; A.forEach(p => m[p.id] += d * I.value); B.forEach(p => m[p.id] -= d * I.value); money.ryderCup = m; }
