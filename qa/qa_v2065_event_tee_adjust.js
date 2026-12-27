@@ -70,11 +70,11 @@ check('event rules otherwise intact (100%, own handicap, no par-3 strokes)', r18
 check('strokesOnHole on a nine with hcp18:false does not halve again (7 -> 7 strokes over SI 1-7)', (function () { const S = F('strokesOnHole'); let n = 0; for (let si = 1; si <= 9; si++) n += S(7, si, 4, r9, 9); return n === 7; })());
 
 console.log('\n== 3. wiring (source) ==');
-check('launch: each card player is built from _t2CourseHcpAtLaunch, carrying eventIndex', /const h = _t2CourseHcpAtLaunch\(_idx, _teeLbl, tees, pars, tp\.display_name\);[\s\S]{0,400}hcp: h, rawHcp: h, eventIndex: _idx, playsGross: false/.test(SRC));
+check('launch: each card player is built from _t2CourseHcpAtLaunch, carrying eventIndex', /const h = _t2CourseHcpAtLaunch\(_idx, _teeLbl, bgHcpTees\(_t2DayHcpRules\(t, ctx\.dayNumber, pars\), tees\), pars, tp\.display_name\);[\s\S]{0,400}hcp: h, rawHcp: h, eventIndex: _idx, playsGross: false/.test(SRC));
 check('launch: Math.round(parseFloat(tp.handicap)) is gone from the card builder', !/const h = Math\.round\(parseFloat\(tp\.handicap\) \|\| 0\);/.test(SRC));
-check('paper cards print the same course handicap', /raw: _t2CourseHcpAtLaunch\(parseFloat\(p\.handicap\) \|\| 0, _tl, \(sc && sc\.tees\) \|\| \[\], pars, p\.display_name\)/.test(SRC));
+check('paper cards print the same course handicap', /raw: _t2CourseHcpAtLaunch\(parseFloat\(p\.handicap\) \|\| 0, _tl, bgHcpTees\([^;]{0,80}\(sc && sc\.tees\) \|\| \[\]\), pars, p\.display_name\)/.test(SRC));
 check('Assign tees sheet: HCP · Adj readout per player, refreshed on change and on Apply to all', /class="pt-adj" data-pid=/.test(SRC) && /* the row became a tile */ /addEventListener\('change', _ptRefresh\)/.test(SRC) && /s\.value = v;[^\n]*?\}\);[^\n]*?_ptRefresh\(\)/.test(SRC));
-check('casual rounds untouched: gatherSetup still converts index -> course handicap and keeps the v1719 event-box rule', /const courseHcp = _fixedHcp \? Math\.round\(hcpIndex\) : computeCourseHcp\(hcpIndex, teeObj, _parTotalP, bgSetupGender\(name\)\);/.test(SRC));
+check('casual rounds untouched: gatherSetup still converts index -> course handicap and keeps the v1719 event-box rule', /const courseHcp = _fixedHcp \? Math\.round\(hcpIndex\) : \(_noCrsG && hcpIndex != null\) \? bgPlainHcp\(hcpIndex, pars\.length === 9\) : computeCourseHcp\(hcpIndex, teeObj, _parTotalP, bgSetupGender\(name\)\);/.test(SRC));
 check('leagues untouched: league launch still stamps hcp18 false with the number as entered', /_lgRules\.hcp18 = false;/.test(SRC));
 
 console.log('\n== 4. SR SUNDAY TEAM BEST BALL replayed with the tee-adjusted handicaps (real scores, 11/22) ==');

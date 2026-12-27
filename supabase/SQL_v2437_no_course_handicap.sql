@@ -1,0 +1,5 @@
+-- v2437 (applied 2026-12-27): bg_settled_round_to_stats stamps hcpOff / hcpOffWhy 'nocourse' / hcpSetAt on a record it creates
+-- for a round whose hcpRules.noCourse is on (and handicaps are on). Inserted after v_rec is built:
+--   if coalesce(v_d->'hcpRules'->>'noCourse','false') = 'true' and coalesce(v_d->'hcpRules'->>'noHandicaps','false') <> 'true' then
+--     v_rec := v_rec || jsonb_build_object('hcpOff', true, 'hcpOffWhy', 'nocourse', 'hcpSetAt', v_at);
+--   end if;
