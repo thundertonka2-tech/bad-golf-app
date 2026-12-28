@@ -425,7 +425,7 @@ function mkRound(cond) {
   }
   const g = { code, players, scores, pars: c.pars.slice(), sis: c.sis.slice(), tees: [{ label: 'Blue', slope: 127, rating: 72 }, { label: 'Red', slope: 120, rating: 70 }],
     hcpRules: { pct: cond.pct || 100, basis: 'full', holes: n, noHandicaps: !!cond.noHcp, noPar3Strokes: !!cond.noPar3 }, games: {},
-    createdAt: 1786800000000, updatedAt: 1786800000000, finishedAt: 1786820000000 };
+    createdAt: 1786800000000, updatedAt: 1786800000000, finishedAt: 1800000000000 };
   Object.assign(g, c.extra);
   if (cond.mixedTees) { g.teePars = { Red: c.rp.slice() }; g.teeSis = { Red: c.rs.slice() }; }
   const seq = oSeq(g);
@@ -565,7 +565,7 @@ function hand(code, specs, extra) {
   const players = specs.map((s, k) => ({ id: 'h' + k + code, name: s.name || ('H' + k + ' X'), hcp: s.hcp || 0, teeLabel: s.tee || 'Blue', playsGross: false }));
   const scores = {}; players.forEach((p, k) => scores[p.id] = specs[k].scores.slice());
   const g = Object.assign({ code, players, scores, pars: flat(18, 4), sis: Array.from({ length: 18 }, (_, i) => i + 1), tees: [{ label: 'Blue' }, { label: 'Red' }],
-    hcpRules: { pct: 100, basis: 'full', holes: 18 }, games: {}, finishedAt: 1786820000000 }, extra || {});
+    hcpRules: { pct: 100, basis: 'full', holes: 18 }, games: {}, finishedAt: 1800000000000 }, extra || {});
   return g;
 }
 const ids = g => g.players.map(p => p.id);

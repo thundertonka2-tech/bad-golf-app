@@ -92,7 +92,7 @@ function mkG(code, spec, o) {
     tees: [{ label: 'Blue', slope: 127, rating: 72.2 }, { label: 'Red', slope: 121, rating: 70.1 }],
     hcpRules: Object.assign({ pct: 100, basis: 'full', holes: nH, noHandicaps: false, noPar3Strokes: false }, o.rules || {}),
     course: 'QA', courseId: 'qa', games: o.games || {}, createdAt: 1786800000000, updatedAt: 1786800000000,
-    finishedAt: o.unfinished ? null : 1786820000000,
+    finishedAt: o.unfinished ? null : 1800000000000,
   };
   if (o.teeSis) g.teeSis = o.teeSis; if (o.teePars) g.teePars = o.teePars;
   if (o.startHole) g.startHole = o.startHole; if (o.nineMode) g.nineMode = o.nineMode;
@@ -580,7 +580,7 @@ const STROKE_MISS = [], LOWNET_MISS = [];
     const v = bgApplyPickup(g, 'p2BF', 6);
     check(BF, 'picked up: the card holds 7 on hole 7, flagged', v === 7 && g.scores.p2BF[6] === 7 && bgIsPickedUp(g, 'p2BF', 6) && g.pickedUp.p2BF[6].v === 7);
     check(BF, 'after the pick-up the round can finish', bgFinishCanComplete(g) === true);
-    g.finishedAt = 1786820000000;
+    g.finishedAt = 1800000000000;
     // engines now settle on the picked-up value: Steve's card is full, net = 17 x 5 + 7 - 18 = 74; Tyler 72 wins.
     const ln = appLowNet(g), st = appStroke(g);
     check(BF, 'Low Net settles with the pick-up (Tyler +30, Hoon the leaver pays)', ln && cents(ln.p0BF) === 30 && cents(ln.p3BF) === -10 && cents(ln.p2BF) === -10, fmt(g, ln));
@@ -594,10 +594,10 @@ const STROKE_MISS = [], LOWNET_MISS = [];
     const done = bgAutoPickupBlanks(g2, 'admin-uid');
     check(BF, 'force-finish: every blank picked up automatically and logged (auto, by)', done.length === 1 && g2.pickedUp.p2BF2[6].auto === true && g2.pickedUp.p2BF2[6].by === 'admin-uid' && bgFinishCanComplete(g2));
     check(BF, 'force-finish: the pick-up rides in g.t2.pickedUp (the only key the manager RPC can patch)', g2.t2.pickedUp && g2.t2.pickedUp.p2BF2 && g2.t2.pickedUp.p2BF2[6].v === 7);
-    const stored = JSON.parse(JSON.stringify(mk('BF2'))); stored.t2 = JSON.parse(JSON.stringify(g2.t2)); stored.finishedAt = 1786820000000;   // server row: old scores + patched t2
+    const stored = JSON.parse(JSON.stringify(mk('BF2'))); stored.t2 = JSON.parse(JSON.stringify(g2.t2)); stored.finishedAt = 1800000000000;   // server row: old scores + patched t2
     bgMaterializePickups(stored);
     check(BF, 'a finished round read back from the server gets the pick-up written into the card', stored.scores.p2BF2[6] === 7 && bgIsPickedUp(stored, 'p2BF2', 6));
-    const m3 = quiet(() => computeAllGameMoney(JSON.parse(JSON.stringify(Object.assign(mk('BF3'), { finishedAt: 1786820000000 })))));
+    const m3 = quiet(() => computeAllGameMoney(JSON.parse(JSON.stringify(Object.assign(mk('BF3'), { finishedAt: 1800000000000 })))));
     check(BF, 'unresolved blank on a finished round is never what the engines see once a pick-up exists (computeAllGameMoney materialises)', (() => { const x = JSON.parse(JSON.stringify(stored)); x.scores.p2BF2[6] = null; const r = quiet(() => computeAllGameMoney(x)); return x.scores.p2BF2[6] === 7 && r && r.combined; })());
     check(BF, 'merge rule registered for pickedUp (holeMap)', qa.fn('BG_MERGE_RULES') && qa.fn('BG_MERGE_RULES').pickedUp === 'holeMap');
     check(BF, 'team-ball rounds (scramble) are not blocked by empty individual cards', (() => { const x = mk('BF4'); x.games = { scramble: { value: 1 } }; return bgFinishBlanks(x).length === 0; })());

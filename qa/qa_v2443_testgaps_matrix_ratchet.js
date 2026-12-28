@@ -23,8 +23,11 @@ const PARSE = {
 };
 const now = {}, problems = []; let n = 0;
 for (const fam of Object.keys(PARSE)) {
-  const r = cp.spawnSync(process.execPath, [path.join(DIR, fam + '.js'), FILE], { encoding: 'utf8', maxBuffer: 1 << 28, timeout: 900000 });
-  const out = (r.stdout || '') + (r.stderr || ''), p = PARSE[fam](out);
+  // v2448: into a file, not a pipe -- the suites end with process.exit(), which cuts a pipe short: the first baseline held 99 of the 271 tourney lines
+  // (so this test went red whenever the whole list happened to get through)
+  const tmp = path.join(require('os').tmpdir(), 'matrix_' + process.pid + '_' + fam + '.txt'), fd = fs.openSync(tmp, 'w');
+  cp.spawnSync(process.execPath, [path.join(DIR, fam + '.js'), FILE], { stdio: ['ignore', fd, fd], timeout: 900000 }); fs.closeSync(fd);
+  const out = fs.readFileSync(tmp, 'utf8'), p = PARSE[fam](out); fs.unlinkSync(tmp);
   if (!p) { problems.push(fam + ': the suite did not finish (no totals line)   ' + out.split('\n').filter(Boolean).slice(-2).join(' | ').slice(0, 300)); continue; }
   now[fam] = p; console.log('  ' + fam.padEnd(8) + String(p.total).padStart(7) + ' checks, ' + String(p.fail).padStart(5) + ' not matching');
 }

@@ -439,7 +439,7 @@ function build(ax) {
   }
   const N = pars.length;
   const g = { code: 'Q' + ri(1000, 9999), course: 'QA', pars, sis, tees: [{ label: 'Blue', slope: 120, rating: 70 }, { label: 'Red', slope: 115, rating: 68 }], players, games: {}, hcpRules: rules, scores: {},
-    nineMode, startHole: start, createdAt: 1, updatedAt: 1, finishedAt: 1786820000000 };
+    nineMode, startHole: start, createdAt: 1, updatedAt: 1, finishedAt: 1800000000000 };
   if (holes === 9) g.holes = 9;
   if (ax.hcp === 'mixedTees') {
     g.teePars = { Red: pars.map((x, i) => (x === 4 && i % 4 === 1) ? 5 : x) };

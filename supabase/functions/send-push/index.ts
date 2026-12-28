@@ -291,7 +291,28 @@ Deno.serve(async (req) => {
           console.log(`send-push RATE-LIMITED caller=${who.sub} calls=${calls} rcpts=${rcpts}`);
           return new Response("rate limited", { status: 429, headers: CORS_HEADERS });
         }
-        await supaSvc.from("push_audit").insert({ caller: who.sub, n: user_ids.length, ntype });
+        // v2448 (Tyler 12/28): only people the caller has a connection with (friends, same round / tourney / league / trip). public.bg_push_allowed
+        // answers; the rest are dropped without a word to the caller, and written down. If the question itself fails, the push goes out as before.
+        const asked = user_ids.length; let dropped: string[] = [];
+        try {
+          const { data: okRows, error: okErr } = await supaSvc.rpc("bg_push_allowed", { p_from: who.sub, p_to: user_ids, p_ref: String((body.data && (body.data.tt || body.data.tourney_id)) || "").slice(0, 80) || null });
+          if (okErr) throw okErr;
+          const how = new Map<string, string>(((okRows || []) as any[]).map((r) => [String(r.uid).toLowerCase(), String(r.how)]));
+          const yes = user_ids.filter((id) => how.get(id.toLowerCase()) === "yes");
+          // an open friend request is the only link: only that push, in our own words
+          const reqd = ntype === "friend_request" ? user_ids.filter((id) => how.get(id.toLowerCase()) === "request") : [];
+          dropped = user_ids.filter((id) => !yes.includes(id) && !reqd.includes(id));
+          user_ids = yes;
+          if (reqd.length) {
+            let nm = "";
+            try { const { data: me } = await supaSvc.from("profiles").select("my_player").eq("id", who.sub).maybeSingle(); nm = String((me as any)?.my_player || "").trim(); } catch (_) {}
+            if (!nm || nm.includes("@")) nm = "Someone";
+            await sendPushCore({ user_ids: reqd, title: "Bad Golf", body: nm.slice(0, 60) + (String(body.collapse_id || "").startsWith("frx:") ? " is still waiting on your Bad Golf friend request" : " wants to be friends on Bad Golf"), data: { type: "friend_request" }, collapse_id: body.collapse_id ?? null });
+          }
+          if (dropped.length) console.log(`send-push DROPPED no connection type=${ntype} caller=${who.sub} to=${dropped.join(",")}`);
+        } catch (e) { console.log("send-push connection check skipped: " + ((e as any)?.message || e)); }
+        await supaSvc.from("push_audit").insert({ caller: who.sub, n: asked, ntype, ...(dropped.length ? { dropped } : {}) });
+        if (!user_ids.length) return new Response(JSON.stringify({ sent: {} }), { headers: { ...CORS_HEADERS, "content-type": "application/json" } });
       } catch (e) { console.log("send-push audit skipped: " + e); }
     }
     const out = await sendPushCore({

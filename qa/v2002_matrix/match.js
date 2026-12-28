@@ -85,7 +85,7 @@ function mkRound(code, specs, opts) {
   const g = { code, players, scores, pars: crs.pars.slice(), sis: crs.sis.slice(), tees,
     hcpRules: { pct, basis: 'full', holes: nH, noHandicaps: !!opts.noHandicaps, noPar3Strokes: !!opts.noPar3 },
     course: 'QA', courseId: 'qa', games: opts.games || {}, createdAt: 1786800000000, updatedAt: 1786800000000,
-    finishedAt: opts.unfinished ? null : 1786820000000 };
+    finishedAt: opts.unfinished ? null : 1800000000000 };
   if (specs.some(s => s.tee === 'Red') && crs.rs) {
     tees.push({ label: 'Red', slope: 120, rating: 70 });
     g.teeSis = { Red: crs.rs.slice() }; g.teePars = { Red: crs.rp.slice() };
@@ -579,7 +579,7 @@ const NAS = (g, o) => { const i = inst(g, o); return { nassau: Object.assign({},
   check('match.blank', 'T12 3 up with 3 still to play (holes 5,17,18) is DORMIE, not closed', r && r.app.matches[0].closedHole == null, 'app closedHole=' + (r && r.app.matches[0].closedHole) + ' label=' + (r && r.app.matches[0].closedScore));
   // later fill-in: hole 5 won by B, 17 and 18 won by B -> all square, the match must follow the late entry
   const g2 = JSON.parse(JSON.stringify(g)); const [A, B] = g2.players.map(p => p.id);
-  g2.scores[A][4] = 5; g2.scores[B][4] = 4; g2.scores[A][16] = 5; g2.scores[B][16] = 4; g2.scores[A][17] = 5; g2.scores[B][17] = 4; g2.finishedAt = 1786820000000;
+  g2.scores[A][4] = 5; g2.scores[B][4] = 4; g2.scores[A][16] = 5; g2.scores[B][16] = 4; g2.scores[A][17] = 5; g2.scores[B][17] = 4; g2.finishedAt = 1800000000000;
   const r2 = compare('match.blank', 'T12b money after the blank hole is filled in', g2, 'match');
   check('match.blank', 'T12b filled-in hole 5 counts: match ends AS', r2 && r2.app.matches[0].finalUp === 0 && r2.am[A] === 0, JSON.stringify(r2 && { up: r2.app.matches[0].finalUp, lbl: r2.app.matches[0].closedScore })); }
 // T13 Match play 9-hole round all 9 played, unfinished flag: must read complete, not provisional
