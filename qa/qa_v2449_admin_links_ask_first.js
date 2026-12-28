@@ -1,0 +1,30 @@
+'use strict';
+// qa_v2449_admin_links_ask_first -- v2449 (Tyler 12/28): an admin maintenance link (?statsreset=1, ?stateimport=TX, ?sweepimport=TX ...) starts nothing
+// until an app admin has said yes. Made-up cloud, phone size.   node qa/qa_v2449_admin_links_ask_first.js golf-app.html
+const http = require('http'), fs = require('fs'), path = require('path'); const { chromium } = require('playwright'); const FILE = path.resolve(process.argv[2] || 'golf-app.html');
+const lib = fs.readFileSync(path.join(__dirname, 'qa_v2335_speed_lib.js'), 'utf8'), fakeSrc = lib.slice(lib.indexOf('function fake() {'), lib.indexOf('if (require.main === module)'));
+let n = 0; const fails = [], ok = (c, m, d) => { n++; if (!c) fails.push(m + (d === undefined ? '' : '   ' + JSON.stringify(d).slice(0, 300))); };
+(async () => {
+  const html = fs.readFileSync(FILE), dir = path.join(__dirname, '..'); let ROLE = 'user';
+  const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]); if (u === '/app.html') { r.setHeader('content-type', 'text/html; charset=utf-8'); return r.end(html); }
+    if (u === '/lib/supabase.min.js') { r.setHeader('content-type', 'text/javascript'); return r.end('(' + fakeSrc + ')();(function(){ __DB.profiles.forEach(function(p){ if (p.id === __IDS.ME) p.role = ' + JSON.stringify(ROLE) + '; }); })();'); }
+    const f = path.join(dir, path.normalize(u)); if (f.startsWith(dir) && fs.existsSync(f) && fs.statSync(f).isFile()) { r.setHeader('content-type', { '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.js': 'text/javascript', '.json': 'application/json' }[path.extname(f)] || 'application/octet-stream'); return fs.createReadStream(f).pipe(r); } r.statusCode = 404; r.end(); });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r)); const base = 'http://127.0.0.1:' + srv.address().port, b = await chromium.launch();
+  const open = async (role, q) => { ROLE = role; const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' }); await c.route(u => u.hostname !== '127.0.0.1' && /^http/.test(u.protocol), r => r.abort()); const p = await c.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(String(e.message).slice(0, 140))); p.toasts = [];
+    await p.addInitScript(() => { window.__started = []; const iv = setInterval(() => { ['bgStatsReset', 'bgImportState', 'bgCourseCleanup'].forEach(k => { const f = window[k]; if (f && !f.__w) { const w = function () { window.__started.push(k); }; w.__w = 1; window[k] = w; } }); if (typeof window.showToast === 'function' && !window.showToast.__w) { const s = window.showToast; window.__toasts = []; window.showToast = function (m) { window.__toasts.push(String(m)); return s.apply(this, arguments); }; window.showToast.__w = 1; } }, 20); });
+    await p.goto(base + '/app.html' + q, { waitUntil: 'load' }); await p.waitForTimeout(6500); return p; };
+  const st = p => p.evaluate(() => ({ url: location.search + location.hash, started: window.__started, toasts: window.__toasts || [], ask: (() => { const m = [...document.querySelectorAll('.modal-overlay.show, .modal-overlay')].filter(x => x.offsetWidth && /Start this admin tool/.test(x.textContent))[0]; return m ? m.textContent.replace(/\s+/g, ' ').trim() : ''; })() }));
+  const tap = (p, t) => p.evaluate(t => { const x = [...document.querySelectorAll('button')].filter(e => e.offsetWidth && e.textContent.trim() === t).pop(); if (x) x.click(); return !!x; }, t);
+  try {
+    let p = await open('user', '?statsreset=1'), s = await st(p); ok(!s.started.length && !s.ask && s.url === '' && s.toasts.some(t => /admins only/.test(t)), 'a player who opens the link: nothing starts, he is told it is for admins', s); ok(!p.errs.length, 'no page errors', p.errs); await p.context().close();
+    p = await open('admin', '?statsreset=1'); s = await st(p); ok(!s.started.length && /statsreset/.test(s.ask), 'an admin is asked first, nothing has started', s); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'the question fits the phone');
+    ok(await tap(p, 'Cancel'), 'Cancel is there'); await p.waitForTimeout(3500); s = await st(p); ok(!s.started.length && !s.ask && s.url === '', 'Cancel: nothing starts', s); await p.context().close();
+    p = await open('admin', '?stateimport=TX'); await tap(p, 'Start'); await p.waitForTimeout(7000); s = await st(p); ok(s.started.join() === 'bgImportState' && !s.ask && s.url === '?stateimport=TX', 'Start: the tool runs once, with the whole address, and does not ask again', s);
+    await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(6500); s = await st(p); ok(!s.started.length && /stateimport/.test(s.ask), 'opening the link again asks again', s); await p.context().close();
+    p = await open('admin', '#?osmimport=TX'); s = await st(p); ok(/osmimport/.test(s.ask) && s.url === '', 'a link behind a # is held too', s); await p.context().close();
+    p = await open('user', '?lat=20'); s = await st(p); ok(s.url === '?lat=20' && !s.ask && !s.toasts.some(t => /admins only/.test(t)), 'every other address is left alone', s); await p.context().close();
+    const src = html.toString(), rx = new RegExp(/const BG_ADMIN_LINK_RX = \/(.*)\/i;/.exec(src)[1], 'i'); const used = [...new Set([...src.matchAll(/location\.search\.match\(\/\[\?&\]\(?(?:\?:)?([a-z|]+)\)?=/g)].flatMap(m => m[1].split('|')).concat([...src.matchAll(/\/\[\?&\]([a-z]+)=1\/\.test\(location\.search\)/g)].map(m => m[1])))].filter(k => !['force', 'cleanup'].includes(k));
+    ok(used.length >= 14 && used.every(k => rx.test('?' + k + '=TX')), 'every tool that starts from the address is behind the gate', used.filter(k => !rx.test('?' + k + '=TX')));
+  } catch (e) { n++; fails.push('FATAL ' + String(e && e.stack || e).slice(0, 400)); }
+  await b.close(); srv.close(); console.log((fails.length ? fails.length + ' FAILED of ' + n : 'All ' + n + ' checks passed') + '  (qa_v2449_admin_links_ask_first on ' + path.basename(FILE) + ')'); fails.forEach(f => console.log('  - ' + f)); process.exit(fails.length ? 1 : 0);
+})();
