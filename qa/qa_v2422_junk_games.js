@@ -1,3 +1,5 @@
+// v2445 (old rounds keep the rules of their day): the finished test rounds here were dated 12/26 9:46-10:01 AM; they are now dated after every rule
+// change (1800000000000), so the suite keeps holding TODAY's rules. Expected numbers untouched. For this suite: needed: Par 3 Greenie / Hot Potato (v2422, 1:30 PM) and Marks head to head (v2426, 2:56 PM) went out after 10:01 AM, so these rounds now keep the rules before them and 17 checks failed.
 // qa_v2422_junk_games.js -- Par 3 Greenie, Junk, Birdie Bump, Animals, Marks, Hot Potato worked out here from the rules: every option, 2-6 players, only some of the card in the game, nines, starts on any hole,
 // forgotten scores, players who left, a cart's own game in an event, same first names -- held against the settle, the tile, the GPS chip, the summary figure, the auto-fill and the taps.   node qa/... [file] [rounds per game] [only]
 const L = require('./qa_v2403_mi_lib.js'), FILE = process.argv[2] || 'golf-app.html', N = +process.argv[3] || 3000, ONLY = process.argv[4];
@@ -21,7 +23,7 @@ function make(k, i) {
     if (k === 'p3greenie' && yes(.85)) { const w = pick(ids), d = p3[h] = { winners: [w], threePutts: yes(.25) ? [w] : [] }; if (yes(.2)) d.birdieWinner = pick(ids); if (yes(.1)) d.noSteal = true; if (yes(.3)) d.birdieOnGreen = { [pick(ids)]: yes(.6) }; } });
   if (thru > 1 && yes(.12)) scores[pick(ids)][seq[thru - 1] - 1] = null;
   const own = yes(.2) && k !== 'birdiePool', g = { code: 'JG' + k + i, course: 'Test', players: ps, pars, sis, holes: n, startHole: s0, tees: [], scores, hcpRules: R, games: own ? {} : { [k]: cfg }, trackPutts: tp, trackGirs: tp, trackSands: yes(.5), puttsData: pu, sandData: sand, cellAt: { scores: cs, puttsData: cp }, junkData: jd, p3greenieData: p3, animalData: an, marksData: mk, potatoData: po, createdAt: Date.now(), updatedAt: Date.now() };
-  if (own) { g.groupGames = { [k]: cfg }; g.t2 = { tournamentId: 'x', day: 1 }; } if (Object.keys(left).length) g.leftRound = { at: 1, byId: left }; if (thru > 0 && yes(thru === n ? .7 : .2)) g.finishedAt = 1798300900000;
+  if (own) { g.groupGames = { [k]: cfg }; g.t2 = { tournamentId: 'x', day: 1 }; } if (Object.keys(left).length) g.leftRound = { at: 1, byId: left }; if (thru > 0 && yes(thru === n ? .7 : .2)) g.finishedAt = 1800000000000;
   return { k, g, seq, n, thru, left, cfg, own, on, inn, key: own ? 'grp:' + k : k };
 }
 // a finished round: a scored hole with no putts is a 0 for anyone who counts putts (Tyler, v1800), or a 3 when it was tapped as a 3-putt

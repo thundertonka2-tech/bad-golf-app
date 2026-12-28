@@ -1,3 +1,5 @@
+// v2445 (old rounds keep the rules of their day): the finished test rounds here were dated 12/26 9:46-10:01 AM; they are now dated after every rule
+// change (1800000000000), so the suite keeps holding TODAY's rules. Expected numbers untouched. For this suite: it passed with either date; Niners' v2423 row went out at 2:13 PM, so dated after it to keep holding today's build.
 // qa_v2423_elevens_niners_bbb.js -- 11's, Team 11's, Niners and Bingo Bango Bongo worked out here from the rules: every option, 2-6 players, part of the card in the game, nines, starts on any hole, forgotten scores,
 // players who left, a cart's own game in an event, same first names -- held against the settle, the tile, the GPS bubble, the summary figure, score entry, and which menu group each game sits in.   node qa/... [file] [rounds per game] [only]
 const L = require('./qa_v2403_mi_lib.js'), FILE = process.argv[2] || 'golf-app.html', N = +process.argv[3] || 2000, ONLY = process.argv[4];
@@ -17,7 +19,7 @@ function make(k, i) {
   seq.slice(0, thru).forEach(h => { ids.forEach(id => { if (on(id, h)) scores[id][h - 1] = Math.max(1, pars[h - 1] + pick([-2, -1, -1, 0, 0, 0, 1, 1, 2, 3])); }); if (yes(.9)) bbb[h] = { bingo: yes(.85) ? pick(ids) : null, bango: yes(.85) ? pick(ids) : null, bongo: yes(.85) ? pick(ids) : null }; Object.keys(el).forEach(z => { if (yes(.95)) el[z][h] = { v: yes(.63) ? 'k' : 'x', at: 1 }; }); });
   if (thru > 1 && yes(.12)) scores[pick(ids)][seq[thru - 1] - 1] = null;
   const own = yes(.2), g = { code: 'EN' + k + i, course: 'Test', players: ps, pars, sis, holes: n, startHole: s0, tees: [], scores, hcpRules: R, games: own ? {} : { [k]: cfg }, bbbData: bbb, elevensData: el, puttsData: {} };
-  if (own) { g.groupGames = { [k]: cfg }; g.t2 = { tournamentId: 'x', day: 1 }; } if (Object.keys(left).length) g.leftRound = { at: 1, byId: left }; if (thru > 0 && yes(thru === n ? .7 : .2)) g.finishedAt = 1798300900000;
+  if (own) { g.groupGames = { [k]: cfg }; g.t2 = { tournamentId: 'x', day: 1 }; } if (Object.keys(left).length) g.leftRound = { at: 1, byId: left }; if (thru > 0 && yes(thru === n ? .7 : .2)) g.finishedAt = 1800000000000;
   return { k, g, seq, n, thru, left, cfg, own, on, inn, key: own ? 'grp:' + k : k };
 }
 function answer(c) {

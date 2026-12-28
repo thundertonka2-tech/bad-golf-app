@@ -1,3 +1,5 @@
+// v2445 (old rounds keep the rules of their day): the finished test rounds here were dated 12/26 9:46-10:01 AM; they are now dated after every rule
+// change (1800000000000), so the suite keeps holding TODAY's rules. Expected numbers untouched. For this suite: it passed with either date; the Closest to the Pin pool's v2425 leaver rule went out at 2:45 PM, so dated after it to keep holding today's rule.
 // qa_v2425_extras_pools.js -- Closest to the Pin, Long Drive Pool, Long Putt Pool, Low Net Pool, GIR Pool, Fewest Putts Pool worked out here from the rules, in a round (every option, 2-6 players, part of the card in the game,
 // nines, starts on any hole, forgotten scores and putts, exact ties, players who left, a cart's own game in an event) and across a whole tourney (1-4 carts, picked players, ties inside a cart and between carts, card-off).
 // Held against the settle, the tile, the summary figure and the score entry.   node qa/... [file] [rounds per game] [only]
@@ -19,7 +21,7 @@ function make(k, i, o) { o = o || {};
   if (thru > 1 && !o.n && yes(.1)) scores[pick(ids)][seq[thru - 1] - 1] = null;
   const lp = {}, ld = {}; if (thru && yes(.85)) { lp.pid = pick(ids); lp.ft = 10 + Math.floor(rnd() * (o.n ? 4 : 40)); lp.in = pick([0, 0, 6]); if (yes(.25)) lp.co = [pick(ids.filter(z => z !== lp.pid))]; } if (thru && yes(.85)) { ld.pid = pick(ids); ld.yds = 220 + Math.floor(rnd() * 90); if (yes(.25)) ld.co = [pick(ids.filter(z => z !== ld.pid))]; else if (yes(.5)) { ld.marks = {}; ids.forEach(id => { if (yes(.7)) ld.marks[id] = { yds: 240 + Math.floor(rnd() * 6) }; }); if (!Object.keys(ld.marks).length) delete ld.marks; } }
   const own = !o.n && yes(.2), g = { code: 'XP' + k + i + 'c' + at, course: 'Test', players: ps, pars, sis, holes: n, startHole: s0, tees: [], scores, hcpRules: R, games: own ? {} : { [k]: cfg }, trackPutts: true, trackGirs: true, puttsData: pu, girData: {}, ctpData: ctp, longPuttData: lp.pid ? lp : null, longDriveData: ld.pid ? ld : null };
-  if (own) { g.groupGames = { [k]: cfg }; g.t2 = { tournamentId: 'x', day: 1 }; } if (Object.keys(left).length) g.leftRound = { at: 1, byId: left }; if (o.n || (thru > 0 && yes(thru === n ? .75 : .3))) g.finishedAt = 1798300900000;
+  if (own) { g.groupGames = { [k]: cfg }; g.t2 = { tournamentId: 'x', day: 1 }; } if (Object.keys(left).length) g.leftRound = { at: 1, byId: left }; if (o.n || (thru > 0 && yes(thru === n ? .75 : .3))) g.finishedAt = 1800000000000;
   return { k, g, seq, n, thru, left, cfg, own, on, inn, key: own ? 'grp:' + k : k };
 }
 function fill(c) { const g = c.g; if (g.finishedAt) g.players.forEach(q => { const u = g.puttsData[q.id]; if (!u.some(v => v != null)) return; g.scores[q.id].forEach((s, i) => { if (s != null && u[i] == null) u[i] = 0; }); }); return c; }   // a finished round: a blank putts box is a 0 for anyone who logged putts

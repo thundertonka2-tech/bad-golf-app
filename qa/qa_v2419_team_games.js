@@ -1,3 +1,5 @@
+// v2445 (old rounds keep the rules of their day): the finished test rounds here were dated 12/26 9:46-10:01 AM; they are now dated after every rule
+// change (1800000000000), so the suite keeps holding TODAY's rules. Expected numbers untouched. For this suite: needed: High & Low's partner-who-left rule went out at 12:32 PM (v2420), so a round finished at 9:46 AM now keeps the rule before it and 9 checks failed.
 // qa_v2419_team_games.js -- the eleven team games worked out here from the rules: Team Match, Team Low Ball, Shamble, Team Quota, Team 11's, Scramble, Ryder Cup, Vegas, Dynamic Vegas,
 // High & Low, Umbrella. Every option, nines, starts on any hole, short rounds, forgotten scores, partners who left, a cart's own game in an event, same first names -- held against the settle,
 // the tile, the GPS chip and the result line.   node qa/qa_v2419_team_games.js golf-app.html [rounds per game] [only this game]
@@ -23,7 +25,7 @@ function make(k, i) {
     ['T:A', 'T:B'].forEach(t => { if (yes(.95)) el[t][h] = { v: yes(.6) ? 'k' : 'x' }; }); });
   if (thru > 1 && yes(.15)) { scores[pick(o)][seq[thru - 1] - 1] = null; }
   const code = 'TG' + k + i, g = { code, course: 'Test', players: ps, pars, sis, holes: n, startHole: s0, tees: [], scores, hcpRules: R, games: own ? {} : { [k]: cfg }, trackPutts: true, trackGirs: true, puttsData: pu, shambleData: dr, scrambleData: sc, ryderCupData: sc, elevensData: el, createdAt: Date.now(), updatedAt: Date.now() };
-  if (own) { g.groupGames = { [k]: cfg }; g.t2 = { tournamentId: 'x', day: 1 }; } if (Object.keys(left).length) g.leftRound = { at: 1, byId: left }; if (thru > 0 && yes(thru === n ? .7 : .25)) g.finishedAt = 1798300000000;
+  if (own) { g.groupGames = { [k]: cfg }; g.t2 = { tournamentId: 'x', day: 1 }; } if (Object.keys(left).length) g.leftRound = { at: 1, byId: left }; if (thru > 0 && yes(thru === n ? .7 : .25)) g.finishedAt = 18000000000000;
   return { k, g, seq, n, thru, left, cfg, own, on, key: own ? 'grp:' + k : k };
 }
 function answer(c) {
