@@ -28,7 +28,7 @@ function likeLive(cloud) { const gone = {}, orig = cloud.handle; cloud.refused =
       const va = await view(A); ok(!cloud.game(C) && va.panel === 'panel-rounds' && !/by the host/.test(va.toast), w + 'the host deletes it for everyone and is not told "deleted by the host" himself', va);
       H.net.reads = H.net.writes = 'ok'; if (probeDown) cloud.rpcFail.bg_row_exists = true;
       await L.sleep(1000); await tap(H, ids[2], 2, 6); await L.sleep(9000); let v = await view(H);
-      ok(cloud.refused.length > 0 && !cloud.game(C), w + 'the server stores nothing for the deleted round', cloud.refused);
+      ok((cloud.refused.length > 0 || v.game !== C) && !cloud.game(C), w + 'the server stores nothing for the deleted round (v2446: or the 12 second check has already closed it before he could score)', [cloud.refused, v.game]);   // v2446 (Tyler 12/28): the check now gets there first when the server can be asked
       if (probeDown) { ok(v.game === C, w + 'the round is left alone', v); cloud.rpcFail.bg_row_exists = false; await tap(H, ids[2], 3, 5); await L.sleep(9000); v = await view(H); }
       ok(v.game !== C && v.panel === 'panel-home', w + 'his next score closes the round on his phone and sends him Home', v);
       ok(/deleted by the host/i.test(v.toast), w + 'and he is told the round was deleted', v.toast);

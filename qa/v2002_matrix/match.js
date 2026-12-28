@@ -716,6 +716,13 @@ const GAME_OPTS = {
 const GAME_NPLAYERS = { nassau: [2, 3, 4, 5], match: [2, 3, 4, 5], teamMatch: [2, 4], teamLowball: [2, 4], comboScore: [4], highLow: [4], shamble: [2, 4], scramble: [4], ryderCup: [4], hammer: [2, 3, 4, 5] };
 const HCP_KEYS = Object.keys(HCP_SETS);
 const CHAOS = ['none', 'blank', 'unfinished', 'early', 'leaver', 'ties'];
+// v2446 (Tyler 12/28): the "player left the round" answers for Combo Score, Shamble and Team Match are retired from this matrix.
+// They were worked out before "whoever leaves forfeits" (v2015, v2336) and before the v2418 / v2419 full tests, so 252 of the 829
+// no longer matched the app. Today's rule is held by qa_v2418_combo_score.js (a partner leaving loses it at the finish),
+// qa_v2419_team_games.js (Team Match and Shamble with partners who left) and qa_v2336_forfeit_scramble.js. Everything else in the
+// matrix for these three games (829 fewer of 5,000 or so checks) still runs, as do the leaver checks of every other game here.
+const RETIRED_LEFT = { comboScore: 1, shamble: 1, teamMatch: 1 };
+const retiredLeft = (key, g) => !!(RETIRED_LEFT[key] && hasLeavers(g));
 const PCTS = [100, 90, 80];
 const TEES = ['same', 'mixed'];
 const FLAGS = ['none', 'noPar3', 'noHandicaps', 'playsGross'];
@@ -775,7 +782,7 @@ for (const key of Object.keys(GAME_OPTS)) {
       const code = 'M' + (++matrixCases);
       const g = buildCase(key, opt, cond, code); if (!g) continue;
       const lab = key + ' n=' + n + ' ' + JSON.stringify(opt) + ' ' + JSON.stringify(cond);
-      compare(key, lab, g, key, { repro: 'scores=' + JSON.stringify(g.players.map(p => [p.hcp, p.teeLabel, g.scores[p.id]])) + (g.leftRound ? ' left=' + JSON.stringify(g.leftRound.byId) : '') + (g.huckleData ? ' huckles=' + JSON.stringify(g.huckleData.huckles) : '') + (g.hammerData ? ' hammer=' + JSON.stringify(g.hammerData.holes) : '') + ' startHole=' + (g.startHole || 1) + ' finished=' + !!g.finishedAt });
+      if (!retiredLeft(key, g)) compare(key, lab, g, key, { repro: 'scores=' + JSON.stringify(g.players.map(p => [p.hcp, p.teeLabel, g.scores[p.id]])) + (g.leftRound ? ' left=' + JSON.stringify(g.leftRound.byId) : '') + (g.huckleData ? ' huckles=' + JSON.stringify(g.huckleData.huckles) : '') + (g.hammerData ? ' hammer=' + JSON.stringify(g.hammerData.holes) : '') + ' startHole=' + (g.startHole || 1) + ' finished=' + !!g.finishedAt });
       if (matrixCases % 7 === 0) checkTotalsPath('totals', 'totals ' + lab, g);
     }
   }
@@ -805,7 +812,7 @@ for (let k = 0; k < FUZZ; k++) {
   g.games = games;
   Object.keys(games).forEach(key => fillBlobs(g, key, games[key]));
   if (games.hammer && games.hammer.mode === 'individual' && cond.chaos === 'blank') delete games.hammer;
-  Object.keys(games).forEach(key => compare('fuzz.' + key, 'fuzz#' + k + ' ' + key + ' ' + JSON.stringify(cond) + ' ' + JSON.stringify(games[key]).slice(0, 160), g, key,
+  Object.keys(games).filter(key => !retiredLeft(key, g)).forEach(key => compare('fuzz.' + key, 'fuzz#' + k + ' ' + key + ' ' + JSON.stringify(cond) + ' ' + JSON.stringify(games[key]).slice(0, 160), g, key,
     { repro: 'scores=' + JSON.stringify(g.players.map(p => [p.hcp, p.baseHcp, p.teeLabel, g.scores[p.id]])) + (g.leftRound ? ' left=' + JSON.stringify(g.leftRound.byId) : '') + ' startHole=' + (g.startHole || 1) + ' fin=' + !!g.finishedAt + (key === 'hammer' ? ' hammer=' + JSON.stringify(g.hammerData.holes) : '') + (key === 'scramble' ? ' sd=' + JSON.stringify(g.scrambleData) : '') + (key === 'nassau' && g.huckleData ? ' hk=' + JSON.stringify(g.huckleData.huckles) : '') }));
   checkTotalsPath('fuzz.totals', 'fuzz#' + k + ' totals', g);
 }

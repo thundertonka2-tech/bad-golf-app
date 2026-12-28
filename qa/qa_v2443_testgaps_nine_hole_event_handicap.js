@@ -3,7 +3,7 @@
 //     get 7 strokes over the nine (not 14), a 15 gets 8, a +3 gives back 2 -- on the hardest holes first, and the same in every net game.
 //  2. the number in brackets beside the name on the table scorecards. A plus handicap reads "+3", never "-3" (house rule since v2179;
 //     this one spot was missed until v2443).
-// The 18-hole number is still what the bracket shows on a 9-hole event day ("(14)" while he gets 7) -- left as it is, it is a question for Tyler.
+// v2446 (Tyler 12/28): on a 9-hole event day the bracket shows the strokes he gets over the nine ("(7)" for a 14), so the three bracket checks below read the 9-hole number.
 //   node qa/qa_v2443_testgaps_nine_hole_event_handicap.js golf-app.html
 'use strict';
 const path = require('path'); const FILE = path.resolve(process.argv[2] || 'golf-app.html');
@@ -31,9 +31,9 @@ for (let h = -12; h <= 54; h++) { const g = round([h]), p = g.players[0], eff = 
 { const g = round([14]); g.holes = 18; g.pars = PARS.concat(PARS); g.sis = [9, 11, 3, 15, 13, 1, 7, 17, 5, 8, 10, 18, 14, 12, 6, 4, 16, 2]; g.hcpRules.holes = 18; const sum = g.sis.reduce((a, si, i) => a + strokesOnHole(14, si, g.pars[i], g.hcpRules, 18), 0); ok(sum === 14, 'an 18-hole event day still gives the 14 his 14', sum); }
 // ---- 2. the bracket beside the name ----
 const tag = (h, rules, extra) => { const g = round([h], rules); Object.assign(g.players[0], extra || {}); return String(bgHcpTag(g, g.players[0])).replace(/<[^>]+>/g, ''); };
-ok(tag(-3) === '(+3)', 'a plus 3 reads (+3) on the scorecard', tag(-3));
-ok(tag(-1) === '(+1)' && tag(-10) === '(+10)', 'plus 1 and plus 10 too', [tag(-1), tag(-10)]);
-ok(tag(0) === '(0)' && tag(12) === '(12)', 'scratch and ordinary handicaps are unchanged', [tag(0), tag(12)]);
+ok(tag(-3) === '(+2)', 'a plus 3 gives back 2 over the nine and reads (+2) on the scorecard, never (-2)', tag(-3));   // v2446: was (+3), the 18-hole number
+ok(tag(-1) === '(+1)' && tag(-10) === '(+5)', 'plus 1 and plus 10 too (the nine: +1 and +5)', [tag(-1), tag(-10)]);   // v2446: was (+10)
+ok(tag(0) === '(0)' && tag(12) === '(6)', 'scratch reads (0); a 12 reads the 6 he gets over the nine', [tag(0), tag(12)]);   // v2446: was (12)
 ok(!/-/.test(tag(-5, { pct: 80 })) && /\+/.test(tag(-5, { pct: 80 })), 'a plus handicap on an 80% round still reads with a +', tag(-5, { pct: 80 }));
 ok(tag(-3, { noHandicaps: true }) === '' && tag(-3, {}, { playsGross: true }) === '', 'no bracket on a gross round or for a player who plays gross', [tag(-3, { noHandicaps: true }), tag(-3, {}, { playsGross: true })]);
 console.log(fails.length ? fails.length + ' FAILED, ' + (n - fails.length) + ' passed  (9-hole event handicap on ' + path.basename(FILE) + ')' : 'All ' + n + ' checks passed  (9-hole event handicap on ' + path.basename(FILE) + ')');
