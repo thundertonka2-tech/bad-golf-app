@@ -4,7 +4,7 @@
 // On a phone (390x844 and 320x568), fake Supabase, made-up trips:
 //   S1  a tourney ("Make a logo"): exactly one picture is marked, it is Bad Golf blue, and the round preview shows that picture
 //   S2  trips with no logo, whatever the name suggests (desert / beach / mountain / casino / plain): the maker starts on Bad Golf blue;
-//       the words and the colour it starts with are what they were (from the trip's name)
+//       the words it starts with are what they were (from the trip's name); since v2447 the ring starts navy (qa_v2447_look_logo_ring_navy)
 //   S3  Save without touching anything saves a Bad Golf blue logo ({ m: { s: 'b:sunburst' } }) the app accepts
 //   S4  a logo that was MADE and saved still opens as saved: an old drawn scene ('desert'), another background ('b:volcano'), a bundled picture ('g:trip')
 //   S5  a ready-made logo and his own picture still open showing that picture, with no background marked; the first tap on a colour then makes a Bad Golf blue badge
@@ -32,12 +32,12 @@ const run = vpName => async ({ page, ev, ok, tag, shot }) => {
   for (const [name, place, scene, col] of TRIPS) { const auto = await ev(async a => { window.__t = { id: 'T1', name: a[0], place: a[1], start_date: '2027-04-01', end_date: '2027-04-04', logo: null }; const o = _bgTlAuto(__t); bgTripLogoSheet('T1'); await W(700); return o; }, [name, place]);
     A = await ON(); ok(auto.s === scene && auto.c === col, tag + ': S6 "' + name + '": the badge a trip shows before a logo is made is still drawn from the name (' + scene + ')', auto);
     ok(!!A && A.title === 'Trip logo' && A.s.join() === 'b:sunburst' && !A.a, tag + ': S2 "' + name + '": the maker starts on Bad Golf blue, marked', A && [A.s, A.a]);
-    ok(!!A && A.c === col && A.top === auto.t && A.bot === auto.b, tag + ': S2 "' + name + '": the words and colour it starts with are unchanged', A && [A.c, A.top, A.bot]); }
+    ok(!!A && A.c === 'navy' /* v2447 (Tyler 12/28): the ring starts navy; v2446 took it from the name */ && A.top === auto.t && A.bot === auto.b, tag + ': S2 "' + name + '": the words it starts with are unchanged, the ring starts navy', A && [A.c, A.top, A.bot]); }
   P = await SAME(); ok(P.blue < 3 && P.oldScene > 8, tag + ': S2 trip maker: the preview shows the Bad Golf blue picture', P);
   await page.evaluate(() => document.querySelector('#bg-tl-ov .bg-tl').scrollTo(0, 0)); await page.waitForTimeout(250); await shot('look06_logo_maker_trip_' + vpName + '.jpg');
   await page.evaluate(() => document.querySelector('#bg-tl-ov .bg-tl-go').scrollIntoView({ block: 'center' })); await page.tap('#bg-tl-ov .bg-tl-go'); await page.waitForTimeout(900);
   const Z = await ev(async () => { const l = (__up[__up.length - 1] || {}).logo || {}; return { s: l.m && l.m.s, c: l.m && l.m.c, safe: _bgTlSafe(l.img), len: (l.img || '').length, open: !!document.getElementById('bg-tl-ov') }; });
-  ok(Z.s === 'b:sunburst' && Z.c === 'green' && Z.safe && Z.len < 62000 && !Z.open, tag + ': S3 Save without touching anything saves a Bad Golf blue logo', Z);
+  ok(Z.s === 'b:sunburst' && Z.c === 'navy' /* v2447: was 'green', from the name */ && Z.safe && Z.len < 62000 && !Z.open, tag + ': S3 Save without touching anything saves a Bad Golf blue logo', Z);
   // ---------- S4: logos that were made and saved open as saved ----------
   const img = await ev(async () => { const c = document.createElement('canvas'); _bgTlDraw(c, { s: 'desert', c: 'red', t: 'Old trip', b: '2026' }, null); return c.toDataURL('image/jpeg', 0.7); });
   for (const [s, want] of [['desert', ''], ['b:volcano', 'b:volcano'], ['g:trip', 'g:trip'], ['b:sunburst', 'b:sunburst']]) { await ev(async a => { __t.logo = { img: a[1], m: { s: a[0], c: 'black', t: 'Old trip', b: '2026' } }; bgTripLogoSheet('T1'); await W(800); }, [s, img]); A = await ON();
@@ -46,8 +46,8 @@ const run = vpName => async ({ page, ev, ok, tag, shot }) => {
   // ---------- S5: a ready-made logo / his own picture ----------
   await ev(async () => { __t.logo = { a: 'orlando' }; bgTripLogoSheet('T1'); await W(800); }); A = await ON(); ok(!!A && A.a === 'orlando' && !A.s.length && !A.c, tag + ': S5 a ready-made logo opens showing that logo, no background marked', A && [A.a, A.s, A.c]);
   await ev(async a => { __t.logo = { img: a }; bgTripLogoSheet('T1'); await W(800); }, img); A = await ON(); ok(!!A && !A.a && !A.s.length && !A.c, tag + ': S5 his own picture opens showing that picture, no background marked', A && [A.a, A.s, A.c]);
-  await page.evaluate(() => document.querySelector('#bg-tl-ov .bg-tl-c[data-c="navy"]').scrollIntoView({ block: 'center' })); await page.tap('#bg-tl-ov .bg-tl-c[data-c="navy"]'); await page.waitForTimeout(600); A = await ON();
-  ok(!!A && A.s.join() === 'b:sunburst' && A.c === 'navy', tag + ': S5 the first tap on a colour starts a Bad Golf blue badge in that colour', A && [A.s, A.c]);
+  await page.evaluate(() => document.querySelector('#bg-tl-ov .bg-tl-c[data-c="teal"]').scrollIntoView({ block: 'center' })); await page.tap('#bg-tl-ov .bg-tl-c[data-c="teal"]'); await page.waitForTimeout(600); A = await ON();
+  ok(!!A && A.s.join() === 'b:sunburst' && A.c === 'teal' /* v2447: teal, so this does not pass just because navy is now the start */, tag + ': S5 the first tap on a colour starts a Bad Golf blue badge in that colour', A && [A.s, A.c]);
   await page.evaluate(() => { const o = document.getElementById('bg-tl-ov'); if (o) o.remove(); });
 };
 require('./_t.js')('qa_v2446_look_logo_maker_starts_blue', [{ vp: 'main', run: run('390') }, { vp: 'small', run: run('320') }]);
