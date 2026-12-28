@@ -413,20 +413,29 @@ function oHammer(g) {
     return { money };
   }
   if (parts.length < 2) return { money };
-  let carry = 0;
+  /* v2407 + v2408 (Tyler 12/25, the Hammer full test; "he should be done once he has paid"): every-player Hammer with carry-overs.
+     - a fold costs what the hole was worth when he folded (foldAt, else the hole's stake) -- paid to the players still in;
+     - each halved hole that carries is its OWN pot, owned by the players who halved it. Folding also pays every pot he is in (to the
+       players of that pot still in the hole) and takes him out of it for good; a pot with one man left has been paid;
+     - the winner of a hole collects, from each other player still in, the stake plus the pots BOTH of them are in, and those pots close.
+     The oracle used one running carry for everybody (the pre-v2407 rule). Rewritten in the v2442 full run (2026-12-27). */
+  let pots = [];
   seq.forEach(h => {
     const d = hd(h), stake = (d && d.stake) || 1;
-    const folded = new Set(((d && d.folded) || []).filter(id => parts.some(p => p.id === id)));
-    const act = parts.filter(p => active(g, p.id, h) && !folded.has(p.id));
-    const amt = base * (stake + carry);
-    if (folded.size && act.length) { folded.forEach(id => money[id] -= amt); act.forEach(p => money[p.id] += amt * folded.size / act.length); }
+    const folded = [...new Set(((d && d.folded) || []).filter(id => parts.some(p => p.id === id)))];
+    const act = parts.filter(p => active(g, p.id, h) && folded.indexOf(p.id) < 0);
     if (!act.length) return;
-    if (act.length === 1) { carry = 0; return; }
+    folded.forEach(id => { const v = base * ((d.foldAt && Number(d.foldAt[id])) || stake); money[id] -= v; act.forEach(p => money[p.id] += v / act.length); });
+    if (folded.length) pots = pots.filter(q => { const out = folded.filter(id => q.who.has(id)), stay = act.filter(p => q.who.has(p.id)); if (!out.length) return true;
+      if (stay.length) out.forEach(id => { const v = base * q.u; money[id] -= v; stay.forEach(p => money[p.id] += v / stay.length); });
+      out.forEach(id => q.who.delete(id)); return stay.length > 1; });
+    if (act.length === 1) { pots = pots.filter(q => !q.who.has(act[0].id)); return; }
     const nets = act.map(p => ({ id: p.id, n: netI(g, p.id, h - 1, useNet) }));
     if (nets.some(x => x.n == null)) return;          // a hole is decided only when every player still in it has a score
     const lo = Math.min(...nets.map(x => x.n)); const w = nets.filter(x => x.n === lo);
-    if (w.length > 1) { if (cfg.carry) carry += stake; return; }
-    carry = 0; act.forEach(p => { if (p.id !== w[0].id) { money[p.id] -= amt; money[w[0].id] += amt; } });
+    if (w.length > 1) { if (cfg.carry) pots.push({ u: stake, who: new Set(act.map(p => p.id)) }); return; }
+    const W = w[0].id; act.forEach(p => { if (p.id === W) return; const v = base * (stake + pots.reduce((t, q) => t + (q.who.has(W) && q.who.has(p.id) ? q.u : 0), 0)); money[p.id] -= v; money[W] += v; });
+    pots = pots.filter(q => !q.who.has(W));
   });
   return { money };
 }

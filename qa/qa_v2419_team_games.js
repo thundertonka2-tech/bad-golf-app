@@ -2,7 +2,7 @@
 // High & Low, Umbrella. Every option, nines, starts on any hole, short rounds, forgotten scores, partners who left, a cart's own game in an event, same first names -- held against the settle,
 // the tile, the GPS chip and the result line.   node qa/qa_v2419_team_games.js golf-app.html [rounds per game] [only this game]
 const L = require('./qa_v2403_mi_lib.js'), FILE = process.argv[2] || 'golf-app.html', N = +process.argv[3] || 3000, ONLY = process.argv[4], SZ = +process.env.TEAM || 2;   // TEAM=3: 3 v 3 (Tyler 12/27, v2438) -- low ball, shamble, scramble, quota, team match
-let sd = 419; const rnd = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; let z = sd; z = Math.imul(z ^ (z >>> 15), 0x2c1b3c6d); return ((z ^ (z >>> 13)) >>> 0) / 4294967296; }, pick = a => a[Math.floor(rnd() * a.length)], yes = q => rnd() < q;
+let sd = +process.env.QA_SEED || 419; const rnd = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; let z = sd; z = Math.imul(z ^ (z >>> 15), 0x2c1b3c6d); return ((z ^ (z >>> 13)) >>> 0) / 4294967296; }, pick = a => a[Math.floor(rnd() * a.length)], yes = q => rnd() < q;
 const P18 = [4, 4, 5, 3, 4, 4, 5, 4, 3, 4, 4, 5, 3, 4, 4, 3, 5, 4], S18 = [9, 5, 3, 17, 1, 11, 7, 13, 15, 10, 4, 2, 18, 8, 12, 16, 6, 14], S9 = [5, 3, 2, 9, 1, 6, 4, 7, 8], U5 = x => Math.floor(x + .5 + 1e-9);
 function ST(H, si, n, par, R) { if (R.noPar3Strokes && par === 3) return 0; const s = H >= 0 ? Math.floor(H / n) + (si <= H % n ? 1 : 0) : -(Math.floor(-H / n) + (n + 1 - si <= -H % n ? 1 : 0)); return R.maxOneStroke ? Math.max(-1, Math.min(1, s)) : s; }
 const GAMES = ['teamMatch', 'teamLowball', 'shamble', 'teamQuota', 'teamElevens', 'scramble', 'ryderCup', 'vegas', 'dvegas', 'highLow', 'umbrella'], VEG = { vegas: 1, dvegas: 1 };

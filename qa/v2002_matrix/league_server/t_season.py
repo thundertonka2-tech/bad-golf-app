@@ -178,24 +178,24 @@ def check_scenario(tag, shape, sys_, L, st, sn, hc, WEEKS, D, pp, axis):
     exp = {m: 0 for m in mid}
     fee = st['money'].get('buyin', 0); n = len(mid)
     for m in mid: exp[m] -= fee * 100
+    slack = 0
     for wk, (w, mus, cards) in enumerate(WEEKS, 1):
         nets = oracle_week_nets(L, st, sn, hc, cards)
         parts = sorted(mid[i] for i in nets if nets[i] is not None)
         if not parts: continue
         sk = st['money']['weekly'].get('skins')
         if sk:
-            won = {}
+            # v2443: league decisions D8 / D9 (11/3/2026): a tied hole carries to the next hole; a carry left after the last hole is split
+            # evenly among everyone in the pot. Share = pot * (won * N + carry) / (skins * N); the server rounds to whole cents (so +-1c a week).
+            won = {}; carry = 0; skins_n = 0
             for h in range(sn['holes']):
                 vals = {mid[i]: nets[i][h] for i in nets if nets[i] is not None}
-                lo = min(vals.values()); w_ = [m for m, v in vals.items() if v == lo]
-                if len(w_) == 1: won[w_[0]] = won.get(w_[0], 0) + 1
-            T = sum(won.values())
-            if T:
-                pot = sk['amount'] * 100 * len(parts); per = pot // T; rem = pot - per * T
-                for m in parts: exp[m] -= sk['amount'] * 100
-                ws = sorted(won); k = len(ws)
-                for r, m in enumerate(ws, 1):
-                    exp[m] += per * won[m] + rem // k + (1 if r <= rem % k else 0)
+                lo = min(vals.values()); w_ = [m for m, v in vals.items() if v == lo]; skins_n += 1
+                if len(w_) == 1: won[w_[0]] = won.get(w_[0], 0) + 1 + carry; carry = 0
+                else: carry += 1
+            if skins_n:
+                pot = sk['amount'] * 100 * len(parts); N = len(parts); slack += 1
+                for m in parts: exp[m] += pot * (won.get(m, 0) * N + carry) / float(skins_n * N) - sk['amount'] * 100
         ln = st['money']['weekly'].get('lowest_net')
         if ln:
             key2 = {mid[i]: (sum(nets[i]),) + O.cb(nets[i]) for i in nets if nets[i] is not None}
@@ -213,7 +213,8 @@ def check_scenario(tag, shape, sys_, L, st, sn, hc, WEEKS, D, pp, axis):
     if potc > 0:
         ranks = {mid[i]: rk[i] for i in rk}
         for m, c in O.season_payout(potc, ranks, st['money'].get('payout'), None).items(): exp[m] += c
-    bad = {m: (bal.get(m, 0), exp[m]) for m in mid if bal.get(m, 0) != exp[m]}
+    bad = {m: (bal.get(m, 0), exp[m]) for m in mid if abs(bal.get(m, 0) - exp[m]) > slack + 1e-6}
+    if not bad and abs(sum(bal.get(m, 0) for m in mid) - sum(exp[m] for m in mid)) > 1e-6: bad = {'sum': (sum(bal.get(m, 0) for m in mid), sum(exp[m] for m in mid))}
     check('server money', axis, tag + ' every member\'s season balance = oracle (fee, pots, season payout)', not bad, 'member: (app cents, oracle cents) %s' % bad)
     return whole
 

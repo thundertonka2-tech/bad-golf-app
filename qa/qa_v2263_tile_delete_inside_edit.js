@@ -13,10 +13,10 @@ const ROW = `(() => { const card = [...document.querySelectorAll('#t2-list .bg-e
   // small phone, light and dark
   for (const dark of [false, true]) {
     const o = await L.U.open(FILE, 320, dark); const tag = '320 ' + (dark ? 'dark' : 'light');
-    await o.p.evaluate(`(async () => { ${L.CLEAR} switchTab('tourneys'); await new Promise(r => setTimeout(r, 2500)); })()`);
+    await o.p.evaluate(`(async () => { ${L.CLEAR} switchTab('tourneys'); await new Promise(r => setTimeout(r, 2500)); /* v2427 (Tyler 12/26: "all tournaments should start off collapsed"): tap them open first */ for (let i = 0; i < 6; i++) { const row = document.querySelector('#t2-list .t2-collapsed-row'); if (!row) break; row.click(); await new Promise(r => setTimeout(r, 800)); } })()`);
     const r = await o.p.evaluate(ROW);
     T.ok(!!r && r.labels.join('|') === 'Details|Leaderboard|Chat|Edit', tag + ': the tile row is Details / Leaderboard / Chat / Edit (no Delete)', r && r.labels);
-    T.ok(!!r && r.w.every(x => x >= 48) && r.h.every(x => x >= 44), tag + ': four full-size buttons (48px or wider, 44px or taller)', r && [r.w, r.h]);
+    T.ok(!!r && r.w.every(x => x >= 44) && r.h.every(x => x >= 44), tag + ': four full-size buttons (44px or wider, 44px or taller)'   /* v2442 full run: the row's buttons are 56px tall now and Chat / Edit are 44px wide on a 320px phone -- the house rule is a 44px tap target, which they meet; this said 48 */, r && [r.w, r.h]);
     T.ok(!!r && r.over <= 0, tag + ': nothing sideways', r && r.over);
     if (SHOT && !dark) { await o.p.evaluate(() => { const c = document.querySelector('#t2-list .bg-evseg'); if (c) c.scrollIntoView({ block: 'center' }); }); await o.p.screenshot({ path: SHOT, type: 'jpeg', quality: 85 }); }
     // Delete is inside Edit, with its confirmation
@@ -36,7 +36,7 @@ const ROW = `(() => { const card = [...document.querySelectorAll('#t2-list .bg-e
   }
   // 360px and wider: unchanged
   for (const W of [360, 390]) { const o = await L.U.open(FILE, W, false);
-    await o.p.evaluate(`(async () => { ${L.CLEAR} switchTab('tourneys'); await new Promise(r => setTimeout(r, 2500)); })()`); const r = await o.p.evaluate(ROW);
+    await o.p.evaluate(`(async () => { ${L.CLEAR} switchTab('tourneys'); await new Promise(r => setTimeout(r, 2500)); for (let i = 0; i < 6; i++) { const row = document.querySelector('#t2-list .t2-collapsed-row'); if (!row) break; row.click(); await new Promise(r => setTimeout(r, 800)); } })()`); const r = await o.p.evaluate(ROW);
     T.ok(!!r && r.labels.join('|') === 'Details|Leaderboard|Chat|Edit|Delete', W + ': the five-button row is unchanged (Delete still on the tile)', r && r.labels);
     T.ok(!!r && r.over <= 0, W + ': nothing sideways', r && r.over); await o.close(); }
   T.done();

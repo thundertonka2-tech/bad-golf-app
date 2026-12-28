@@ -111,10 +111,10 @@ function mkRound(o) {
     const lbls = r.cards.map(c => (c.match(/class="lbl">([^<]*(?:<span class="bg-grp-tag">[^<]*<\/span>)?)/) || [])[1] || '');
     check('D4 group-only skins: exactly one Skins card, tagged (your group)', lbls.filter(l => /Skins/.test(l)).length === 1 && /\(your group\)/.test(lbls.find(l => /Skins/.test(l)) || ''), JSON.stringify(lbls));
     check('D4 group pass: Putts tracking card painted exactly once', r.cards.filter(c => /game-results-puttsgir/.test(c)).length === 1);
-    const both = renderWith(NEW, mkRound({ games: { skins: skinsCfg(), junk: { value: 1, types: ['birdie'], participants: ids.slice() } }, groupGames: { skins: skinsCfg() }, t2: null }));
+    const both = renderWith(NEW, mkRound({ games: { skins: skinsCfg(), junk: { sandy: 1, participants: ids.slice() } }, groupGames: { skins: skinsCfg() }, t2: null }));   // v2422: the Junk tile only paints for a junk game with a real, priced junk type (bgHasRealJunk) -- the old { types: ['birdie'] } shape paints nothing
     const lb2 = both.cards.map(c => (c.match(/class="lbl">([^<]*(?:<span class="bg-grp-tag">[^<]*<\/span>)?)/) || [])[1] || '');
     check('D4 both buckets: two Skins cards, second tagged, first not', lb2.filter(l => /Skins/.test(l)).length === 2 && lb2.filter(l => /Skins/.test(l) && /\(your group\)/.test(l)).length === 1, JSON.stringify(lb2));
-    check('D4 both buckets: Junk card painted once (not duplicated by the group pass)', lb2.filter(l => /Junk/.test(l)).length === 1, JSON.stringify(lb2));
+    check('D4 both buckets: Junk card painted once (not duplicated by the group pass)', lb2.filter(l => /Junk/.test(l)).length === 1, JSON.stringify(lb2));   // v2422: one tile builder for the junk games; same label check as before
     check('D4 both buckets: Putts card painted once', both.cards.filter(c => /game-results-puttsgir/.test(c)).length === 1);
     // settle-up is computed once from combined money: the group pass must not change it
     const money = both.E.computeAllGameMoney(mkRound({ games: { skins: skinsCfg(), junk: { value: 1, types: ['birdie'], participants: ids.slice() } }, groupGames: { skins: skinsCfg() }, t2: null })).combined;
@@ -204,8 +204,10 @@ function mkRound(o) {
     let unhandled = 0; const onUR = () => { unhandled++; }; process.on('unhandledRejection', onUR);
     E.t2OpenCoursePicker = async () => { throw new Error('library down'); };
     const r1 = await Promise.race([E.t2StartDay('d1', 1).then(() => 'resolved', () => 'rejected'), new Promise(r => setTimeout(() => r('pending'), 300))]);
-    if (/review R1/.test(String(E.t2StartDay))) check('R1 picker rejects -> t2StartDay rejects (no dead Start button)', r1 === 'rejected' && G.ctx === null, r1);
-    else { check('R1 (unpatched) picker rejects -> the Promise stays pending forever + unhandled rejection: finding confirmed', r1 === 'pending' && unhandled === 1, r1 + ' unhandled=' + unhandled); }
+    // The fix for review finding R1 is in the app (the "review R1" marker comment has since been edited out of t2StartDay, which made
+    // this test fall back to asserting the OLD broken behaviour). Pin the fixed behaviour itself: a failing course picker must settle
+    // the promise (reject), never leave Start hanging, and never leak an unhandled rejection. Corrected in the v2442 full run (2026-12-27).
+    check('R1 picker rejects -> t2StartDay rejects (no dead Start button, no unhandled rejection)', r1 === 'rejected' && unhandled === 0, r1 + ' unhandled=' + unhandled);
     process.off('unhandledRejection', onUR);
   }
 

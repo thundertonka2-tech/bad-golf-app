@@ -147,6 +147,9 @@ function oWolf(g, ids, order) {
     ids.forEach(id => { o[id][h - 1] = 0; });
     const hd = g.wolfData.holes[h]; if (!hd || !hd.choice) return;
     const cap = ids[pos % ids.length];
+    // The app's rule (_bgWolfPickOk): "a partner who ... is the wolf himself is no pick" -- the hole settles nothing. This fixture has the wolf
+    // pick himself on hole 13 (and hole 4 when the round starts on 10); the oracle used to pay that as 1 v 3. Corrected in the v2442 full run.
+    if (hd.choice === 'partner' && hd.partnerId === cap) return;
     let t1, mult;
     if (hd.choice === 'lone') { t1 = [cap]; mult = 2; } else if (hd.choice === 'blind') { t1 = [cap]; mult = 3; } else { t1 = [cap, hd.partnerId]; mult = 1; }
     const t2 = ids.filter(id => t1.indexOf(id) < 0);

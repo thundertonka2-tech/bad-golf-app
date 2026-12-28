@@ -100,7 +100,8 @@ ok('builder buttons carry no inline style (commit guard)', [...ov.querySelectorA
   ok('my card: the banners no longer list the games (v2105)', !/\(cross-group\)/.test(txt), txt.slice(0, 300));
   ok('my card: Stroke play tile, per stroke, gross, with the live status', /Stroke play: Tyler vs Britt/.test(ttxt) && /5 per stroke/.test(ttxt) && /gross/.test(ttxt) && /Tyler leads \(by 12\) thru 12/.test(ttxt), ttxt.slice(0, 500));
   ok('my card: Quota tile, flat', /Quota: Tyler vs Britt/.test(ttxt) && /20 flat/.test(ttxt), ttxt.slice(0, 700));
-  ok('my card: the per-stroke tile carries running units (12 strokes x 5 = 60)', /\+60/.test(ttxt) && /-60/.test(ttxt) && /if it ended now/.test(ttxt), ttxt.slice(0, 700));
+  // tile look: units are printed with a real minus sign (\u2212, bgBkSigned) rather than a hyphen -- accept either. Corrected in the v2442 full run.
+  ok('my card: the per-stroke tile carries running units (12 strokes x 5 = 60)', /\+60/.test(ttxt) && /[-\u2212]60/.test(ttxt) && /if it ended now/.test(ttxt), ttxt.slice(0, 700));
   ok('my card: the game against the not-started player says it is waiting', /waiting for Chris/.test(txt), txt.slice(-500));
   ok('my card: each of my games has a Remove button in its tile', tl.querySelectorAll('[data-gt-xrm]').length >= 2, String(tl.querySelectorAll('[data-gt-xrm]').length));
   { w.__setGame(B); const d = tiles(B);

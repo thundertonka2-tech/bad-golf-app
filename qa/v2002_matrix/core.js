@@ -232,7 +232,7 @@ const parOf = (g, pid, i) => { const p = g.players.find(x => x.id === pid); cons
     const f = ab([7, 12, 20], 'full', 90, false); check(B, 'full basis unchanged: round(CH x %)', f[0].hcp === 6 && f[1].hcp === 11 && f[2].hcp === 18 && f[2].base === 20, JSON.stringify(f));
     const z = ab([7, 12], 'lowest', 90, true); check(B, 'no handicaps -> everyone 0', z.every(x => x.hcp === 0), JSON.stringify(z));
     const src = mainScript(HTML);
-    const sites = ['bgApplyHcpBasis(players.map(p => p.hcp), hcpBasis, hcpPct, false)', 'bgApplyHcpBasis(gp.map(p => p.hcp), _dayRules.basis, _pct', 'bgApplyHcpBasis(ms.map(p => p.raw), rules.basis, pct', 'p.hcp = _lowB ? Math.max(0, _play - _minPlay) : _play', 'Math.max(0, bgHcpPct(raw9, _pct9) - _minPlay9)'];
+    const sites = ['bgApplyHcpBasis(players.map(p => p.hcp), hcpBasis, hcpPct, false, _fieldLowG)' /* v2253: the setup call gained the event's field-low argument */, 'bgApplyHcpBasis(gp.map(p => p.hcp), _dayRules.basis, _pct', 'bgApplyHcpBasis(ms.map(p => p.raw), rules.basis, pct', 'p.hcp = _lowB ? Math.max(0, _play - _minPlay) : _play', 'Math.max(0, bgHcpPct(raw9, _pct9) - _minPlay9)'];
     sites.forEach(t => check(B, 'lowest basis WHS order at: ' + t.slice(0, 48), src.indexOf(t) > 0));
     check(B, 'no "subtract the lowest, then %" left (base - min ... * pct)', !/Math\.max\(0, (p\.hcp - minHcp|p\.hcp - _min|p\.raw - min)\)/.test(src)); }
   B_HALF = halfCases;
@@ -572,7 +572,7 @@ const STROKE_MISS = [], LOWNET_MISS = [];
     check(BF, 'finish is blocked while the blank is unresolved', bgFinishCanComplete(g) === false);
     // a source check that the Finish flow and the force-finish both route through the gate
     const src = mainScript(HTML);
-    check(BF, 'bgFinishRoundFlow returns before finishedAt while a blank is unresolved', /if \(!_resolved \|\| !bgFinishCanComplete\(g\)\) return;/.test(src) && src.indexOf('if (!_resolved || !bgFinishCanComplete(g)) return;') < src.indexOf("if (!g.finishedAt) g.finishedAt = Date.now();\n        try { if (typeof liveActivity"));
+    check(BF, 'bgFinishRoundFlow returns before finishedAt while a blank is unresolved', /if \(!_resolved \|\| !bgFinishCanComplete\(g\)\) return;/.test(src) && (() => { const gate = src.indexOf('if (!_resolved || !bgFinishCanComplete(g)) return;'), stamp = src.indexOf('if (!g.finishedAt) g.finishedAt = Date.now();', gate); return gate > 0 && stamp > gate && stamp - gate < 20000; })());   // v2442 full run: anchored on the stamp line itself (the line that used to follow it has changed); the gate must still come first, in the same function
     check(BF, 'commissioner force-finish auto-picks-up blanks', /bgAutoPickupBlanks\(g, g\.forceFinishedBy\)/.test(src));
     // the picked-up value: net double bogey = par + 2 + strokes on the hole (Steve 18 -> 1 stroke on SI 7) = 7
     const want = parOf(g, 'p2BF', 6) + 2 + oStrokes(18, siOf(g, 'p2BF', 6), parOf(g, 'p2BF', 6), g.hcpRules, 18);

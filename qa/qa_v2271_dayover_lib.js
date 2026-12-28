@@ -47,6 +47,8 @@ async function pageRun([spec, opt]) {
 }
 async function open(file) { const b = await Q.chromium.launch(); const { p, errs } = await Q.openPage(b, 390, false, file); const run = (spec, opt) => p.evaluate(pageRun, [spec, opt || { mode: 'past' }]); return { b, p, errs, run }; }
 // every-cart-finished events: identical to v2270
+// (v2442 full run, 2026-12-27: the golden's one "Long Putt" column key was renamed "Long Putt Pool" -- the app now uses the pool's full name
+//  on the breakdown as it does everywhere else. Every number in the golden is unchanged; the regenerated file is byte-identical to the edit.)
 async function golden(T, run, p) {
   const got = {};
   for (const k of ['evA', 'evD', 'evE', 'evG']) for (const seed of [1, 2]) for (const mode of ['past', 'today']) { const s = mk(S[k](), seed, 'T-gold'); const r = await run(s, { mode }); got[k + '/' + seed + '/' + mode] = { rows: r.rows, games: r.games, cross: r.cross, pending: r.pending }; T.ok(Math.abs(r.sum) < 0.01, 'golden ' + k + '/' + seed + '/' + mode + ': zero-sum', r.sum); }

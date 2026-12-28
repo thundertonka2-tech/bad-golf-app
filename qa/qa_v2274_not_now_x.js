@@ -13,7 +13,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     const R = await p.evaluate(async () => {
       const out = {}; let removed = 0, accepted = 0; removeFriendship = () => { removed++; }; declineFriend = async () => { removed++; return true; }; acceptFriend = async () => { accepted++; }; renderCrewFriends = () => {}; checkPendingInvites = () => {};
       const geo = id => { const m = document.getElementById(id), x = m.querySelector('.bg-shx'), box = m.querySelector('.modal').getBoundingClientRect(), r = x.getBoundingClientRect(), h = m.querySelector('h2').getBoundingClientRect();
-        return { shown: m.classList.contains('show'), w: Math.round(r.width), h: Math.round(r.height), topRight: r.right <= box.right && r.right > box.right - 30 && r.top >= box.top && r.top < box.top + 30, titleClear: h.right - parseFloat(getComputedStyle(m.querySelector('h2')).paddingRight) <= r.left + 1, glyph: getComputedStyle(x, '::before').content, label: x.getAttribute('aria-label') }; };
+        return { shown: m.classList.contains('show'), w: Math.round(r.width), h: Math.round(r.height), topRight: r.right <= box.right && r.right > box.right - 30 && r.top >= box.top && r.top < box.top + 30, titleClear: h.right - parseFloat(getComputedStyle(m.querySelector('h2')).paddingRight) <= r.left + 1, glyph: getComputedStyle(x, '::before').content + ' ' + getComputedStyle(x).backgroundImage.slice(0, 40),   /* v2376 (Tyler 12/24): every close button is a soft circle with a DRAWN X (an svg background), no longer a \2715 glyph */ label: x.getAttribute('aria-label') }; };
       out.f1 = showIncomingFriendRequest({ id: 7 }, 'Kevin Wells'); await new Promise(r => setTimeout(r, 400)); out.fGeo = geo('friend-request-modal');
       document.querySelector('#friend-request-modal .bg-shx').click(); await new Promise(r => setTimeout(r, 100));
       out.fClosed = !document.getElementById('friend-request-modal').classList.contains('show'); out.fRemoved = removed; out.fAccepted = accepted;
@@ -29,7 +29,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
       try { _bgRetireStaleInvite = async () => false; again = await Promise.race([showIncomingInvite({ id: 41, game_code: 'ABC123', from_name: 'Kevin' }), new Promise(r => setTimeout(() => r('timeout'), 3000))]); } catch (e) { again = 'err ' + e; }
       return { closed, pend: _pendingInvite, again, shown: document.getElementById('incoming-invite-modal').classList.contains('show') }; });
     ok(R.f1 === true && R.fGeo.shown, W + ' friend request opens', R);
-    for (const [k, g] of [['friend request', R.fGeo], ['game invite', R.iGeo]]) ok(g.w >= 44 && g.h >= 44 && g.topRight && g.titleClear && /2715|✕/.test(g.glyph) && g.label === 'Not now', W + ' ' + k + ': a 44px X top-right, clear of the title', g);
+    for (const [k, g] of [['friend request', R.fGeo], ['game invite', R.iGeo]]) ok(g.w >= 44 && g.h >= 44 && g.topRight && g.titleClear && /2715|✕|svg/.test(g.glyph) && g.label === 'Not now', W + ' ' + k + ': a 44px X top-right, clear of the title', g);
     ok(R.fClosed && R.fRemoved === 0 && R.fAccepted === 0, W + ' friend X closes it without declining or accepting', R);
     ok(R.f2 === false, W + ' the same friend request does not pop up again', R); ok(R.f3 === true && R.f3shown, W + ' a different friend request still pops up', R);
     ok(R.declineStillWorks, W + ' Decline still declines', R);

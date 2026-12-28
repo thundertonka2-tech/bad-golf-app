@@ -108,7 +108,9 @@ section('Handicap basis lowest / pct (gatherSetup block, extracted verbatim)');
   const _i0 = src.findIndex(l => /const _basisOut = bgApplyHcpBasis\(players\.map/.test(l));
   const block = src.slice(_i0, _i0 + 9).join('\n');   // the basis/pct block, anchored by content
   check('extracted block starts at bgApplyHcpBasis', /const _basisOut = bgApplyHcpBasis/.test(block.split('\n')[0]), true);
-  const fn = new Function('players', 'hcpBasis', 'hcpPct', 'bgApplyHcpBasis', block + '\nreturn players;');
+  // v2253: the block passes a 5th argument (_fieldLowG = the event's field-low when a live tournament round is edited; null in plain setup,
+  // which is what this extraction models). Declared here so the verbatim block still runs. Found red in the v2442 full run.
+  const fn = new Function('players', 'hcpBasis', 'hcpPct', 'bgApplyHcpBasis', 'const _fieldLowG = null;\n' + block + '\nreturn players;');
   const _ab = E.bgApplyHcpBasis;
   const ps = fn([{ hcp: 12, index: 12.4 }, { hcp: 4, index: 3.9 }, { hcp: 20, index: 21.1 }], 'lowest', 100, _ab);
   check('basis lowest: low man plays off 0', ps[1].hcp, 0);
@@ -390,10 +392,11 @@ section('Banker');
   const sA = withHoles(fill(null), { 1: 4, 2: 4, 3: 3, 4: 4, 5: 5 });
   const sB = withHoles(fill(null), { 1: 5, 2: 4, 3: 4, 4: 4, 5: 6 });
   const g13 = mkRound({ players: pl(ids2), scores: { p1: sA, p2: sB }, hcpRules: { noHandicaps: true }, finished: false, games: { banker: Object.assign({}, bk({ autoPress: true, autoPressDown: 2 }).banker, { participants: ids2 }) } });
+  // v2017 (owner decision 4, 11/5): Banker is 3+ players -- two is a straight 1v1, so calcBanker drops the game and returns null.
+  // This 2-player auto-press scenario therefore no longer settles; it now pins the drop. Banker auto-press with 3+ players is
+  // hand-computed in qa/qa_v2016_banker_full.js and qa/qa_v2405_banker_math.js. Found red in the v2442 full run (2026-12-27).
   const r13 = E.calcBanker(g13);
-  check('auto-press after 2 losses: A +20 B -20', money(r13, ids2), { p1: 20, p2: -20 });
-  check('hole 5 autoPressed flag', r13.holeResults.find(x => x.hole === 5).autoPressed, true);
-  check('computeBankerAutoPress marks hole 5 for B (and not before)', [E.computeBankerAutoPress(g13)[5], E.computeBankerAutoPress(g13)[3], E.computeBankerAutoPress(g13)[4]], [{ p2: true }, undefined, undefined]);
+  check('v2017: a 2-player Banker is not a game (dropped, nothing settles)', r13, null);
   // (h) loser-pick from hole 16: pick C on hole 16 -> C is banker. Pick a non-participant on 17 -> null (refuse, hole settles nothing).
   const g14 = mkRound({ players: pl(ids3), scores: scoresAll(ids3, 4), hcpRules: { noHandicaps: true }, games: bk(), bankerData: { holes: {}, picks: { 16: 'p3', 17: 'nobody' } } });
   check('pick on 16 honoured', E.getBankerForHole(g14, 16).id, 'p3');
@@ -611,7 +614,9 @@ section('Stableford');
   const g = mkRound({ players: pl(ids2), scores: { p1: sA, p2: sB }, hcpRules: { noHandicaps: true }, games: { stableford: { mode: 'perpoint', net: false, value: 2, participants: ids2 } } });
   const r = E.calcStableford(g);
   check('stableford points 37/18', r.points, { p1: 37, p2: 18 });
-  check('stableford perpoint A +19 B -19', money(r, ids2), { p1: 19, p2: -19 });
+  // v2025 (Tyler 11/6 "pay it out by the book"): per-point Stableford -- every other player pays the WINNER his whole gap x value
+  // (it used to be the gap to the field average, which halves it for two players). Same hands, by-the-book number. See qa/qa_v2025_stableford_perpoint_by_the_book.js.
+  check('stableford perpoint (by the book, v2025) A +38 B -38', money(r, ids2), { p1: 38, p2: -38 });
   // net: B hcp 18 -> one stroke everywhere -> net par -> 36 pts
   const gn = mkRound({ players: pl(ids2, [0, 18]), scores: { p1: sA, p2: sB }, games: { stableford: { mode: 'perpoint', net: true, value: 2, participants: ids2 } } });
   check('stableford net: 18 hcp bogey golfer = 36 pts', E.calcStableford(gn).points.p2, 36);
@@ -634,7 +639,8 @@ section('Quota');
   const g = mkRound({ players: pl(ids2, [10, 0]), scores: { p1: parRow(PARS), p2: parRow(PARS) }, games: { quota: { mode: 'perpoint', basis: 'auto', value: 1, participants: ids2 } } });
   const r = E.calcQuota(g);
   check('quota targets 26/36', r.quotas, { p1: 26, p2: 36 });
-  check('quota perpoint A +5 B -5', money(r, ids2), { p1: 5, p2: -5 });
+  // v2024 (Tyler 11/6 "pay it out by the book"): per-point Quota pays the winner the whole gap x value. See qa/qa_v2024_quota_perpoint_by_the_book.js.
+  check('quota perpoint (by the book, v2024) A +10 B -10', money(r, ids2), { p1: 10, p2: -10 });
   check('quota points: birdie 4 eagle 6 albatross 8 bogey 1 dbl 0', [E.quotaPointsForHole(3, 4), E.quotaPointsForHole(3, 5), E.quotaPointsForHole(2, 5), E.quotaPointsForHole(5, 4), E.quotaPointsForHole(6, 4)], [4, 6, 8, 1, 0]);
   // manual quota
   const gm = mkRound({ players: pl(ids2, [10, 0]), scores: { p1: parRow(PARS), p2: parRow(PARS) }, games: { quota: { mode: 'perpoint', basis: 'manual', quotas: { p1: 30, p2: 30 }, value: 1, participants: ids2 } } });

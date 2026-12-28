@@ -36,7 +36,7 @@ E.showToast = noop;   // top-level function declarations are global-object prope
   check('its const tables came with it (ALL_GAME_KEYS)', Array.isArray(K.keys) && K.keys.length > 30, true);
   check('INDIVIDUAL_STROKE_GAMES / SHARED_TEAM_SCORE / TEAM_COMPATIBLE are Sets', [K.ind instanceof Set, K.sh instanceof Set, K.tc instanceof Set], [true, true, true]);
   // give every game-* checkbox the <label> parent the real page has, then call it the way applySavedConfig does
-  const mkEl = () => ({ checked: false, style: {}, classList: { add: noop, remove: noop, toggle: noop, contains: () => false }, parentElement: { classList: { toggle: noop, add: noop, remove: noop, contains: () => false }, dataset: {} }, dataset: {}, closest: () => null });
+  const mkEl = () => ({ checked: false, style: {}, classList: { add: noop, remove: noop, toggle: noop, contains: () => false }, parentElement: { style: {}, classList: { toggle: noop, add: noop, remove: noop, contains: () => false }, dataset: {} }, dataset: {}, closest: () => null });   // v2442 full run: the function now also reads the label's style.display (a hidden tile is skipped), so the stand-in label needs a style
   const _orig$ = E.$; E.$ = () => mkEl();
   let threw = null; try { E.enforceTeamGameExclusivity(); } catch (e) { threw = String(e); }
   E.$ = _orig$;

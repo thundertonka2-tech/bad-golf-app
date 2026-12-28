@@ -38,7 +38,8 @@ const strip = h => String(h).replace(/<[^>]+>/g, ' ').replace(/&#39;|&apos;/g, "
   check('event totals', ['Ann Able','Bob Baker','Cal Cole','Dan Dunn','Eve Ellis','Fay Ford','Gus Gray'].map(n => tot[n]), [154, -24, -50, -17, -21, -21, -21]);
   check('nets to zero', Object.values(tot).reduce((a, b) => a + b, 0), 0);
   // v2002 (matrix TOURNEY-3/4): a group's OWN game is its own "(your group)" column so it never merges into an event column.
-  const sg = (pay.byGame || []).find(b => b.key === "Splix 6's (your group)");
+  // v2260 QA (Tyler decision 4): on the whole-tournament breakdown the column is "(group game)" -- it is not always the viewer's group.
+  const sg = (pay.byGame || []).find(b => b.key === "Splix 6's (group game)");
   check('Splix 6’s column', sg && [sg.money['ann able'], sg.money['bob baker'], sg.money['cal cole']], [34, -4, -30]);
   check('breakdown table shows it', /Splix 6's/.test(strip(E._t2BreakdownTableHtml(pay.byGame, pay.rows))), true);
 
@@ -50,12 +51,21 @@ const strip = h => String(h).replace(/<[^>]+>/g, ' ').replace(/&#39;|&apos;/g, "
   // sheet + page), so assert it there and assert the text keeps the totals + award list.
   check('text carries every player\u2019s net', txt.indexOf('RESULTS') >= 0 && txt.indexOf('Ann Able') >= 0 && /FINAL STANDINGS/.test(txt), true);
   const raw = await E.loadTourneyRawRounds(D.t);
-  const bl = E.bgEventBreakdownLines(pay, raw).join('\n');
-  check('breakdown names the group game', bl.indexOf("Group 1 (Splix 6's): Ann Able +34 · Bob Baker -4 · Cal Cole -30") >= 0, true);
-  check('breakdown names the other group game', bl.indexOf("Group 2 (6's):") >= 0, true);
+  // v2111 (Tyler, the tile look): the text version of the breakdown (bgEventBreakdownLines) is gone -- the Games sheet / event page
+  // draw bgGroupBetRows through bgEventBreakdownHtml. Same facts asserted at their new source: each group names its own game and
+  // carries the same three nets. Corrected in the v2442 full run (2026-12-27); before that this file crashed on the missing function.
+  const gb = E.bgGroupBetRows(raw);
+  const gbOne = gb.find(x => (x.games || []).indexOf("Splix 6's") >= 0) || { rows: [], games: [] };
+  const gbNets = {}; gbOne.rows.forEach(r => { gbNets[r.name] = (typeof r.whole === 'number') ? r.whole : r.net; });
+  check('breakdown names the group game', [gbOne.label, gbOne.games.join(', '), gbNets['Ann Able'], gbNets['Bob Baker'], gbNets['Cal Cole']], ['Group 1', "Splix 6's", 34, -4, -30]);
+  check('breakdown names the other group game', gb.some(x => x.label === 'Group 2' && (x.games || []).join(', ') === "6's"), true);
+  const bh = E.bgEventBreakdownHtml(pay, raw);
+  check('the sheet draws both group headings with their game', /Group 1 \u2014 Splix 6(?:'|&#39;|&#x27;)s/.test(bh) && /Group 2 \u2014 6(?:'|&#39;|&#x27;)s/.test(bh), true);
   const ev = E.bgPotRowsForEvent(D.t, raw);
-  check('image has the field Quota row', ev.map(x => [x.pot, x.winner, x.wins]), [['Quota — whole field', 'Ann Able', 120]]);
-  check('Quota detail', ev[0].detail, 'Ann Able 32 pts (+4 vs quota) · prize pool 140');
+  // v2055 (Tyler 11/20: "it only showed Steve winning quota but did not show ... how that was broken down"): the row names the place
+  // ("1st Ann Able") and the detail carries the how-it-paid lines under the original first line.
+  check('image has the field Quota row', ev.map(x => [x.pot, x.winner, x.wins]), [['Quota — whole field', '1st Ann Able', 120]]);
+  check('Quota detail', ev[0].detail.split('\n').slice(0, 3), ['Ann Able 32 pts (+4 vs quota) · prize pool 140', 'Pool 140 = 7 × 20 entry · winner takes all', '1st = 140 → Ann Able (+4 vs quota)']);
   const g1 = E.bgPotRowsForRound(raw[0].data);
   check('image Splix row with points', g1.map(x => [x.pot, x.winner, x.detail, x.wins]), [["Splix 6's (your group)", 'Ann Able', 'Ann 53 pts', 34]]);
 
@@ -63,7 +73,7 @@ const strip = h => String(h).replace(/<[^>]+>/g, ' ').replace(/&#39;|&apos;/g, "
   const E2 = boot(SR);
   const raw2 = await E2.loadTourneyRawRounds(SR.t);
   const q = E2.bgPotRowsForEvent(SR.t, raw2).find(x => /^Quota/.test(x.pot));
-  check('Steve wins Quota +100', q && [q.winner, q.wins], ['Steve Miller', 100]);
+  check('Steve wins Quota +100', q && [q.winner, q.wins], ['1st Steve Miller', 100]);   // v2055: the place is named
 
   let pass = 0, fail = 0;
   results.forEach(x => { if (x.ok) pass++; else { fail++; console.log('FAIL [' + x.section + '] ' + x.name + '\n   got ' + JSON.stringify(x.got) + '\n   exp ' + JSON.stringify(x.exp)); } });

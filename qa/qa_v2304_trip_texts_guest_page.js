@@ -86,11 +86,12 @@ const { chromium } = require('playwright'), path = require('path');
   const W = await p.evaluate(() => Array.from(document.querySelectorAll('.bgtx-wt')).map(x => x.innerText.replace(/\s+/g, ' ')));
   ok(W.some(x => /Kevin/.test(x) && /Deposit paid · Balance \$1,000 left/.test(x) && /Reminded 2× · last Dec 18/.test(x)), 'Who\u2019s paid: Kevin deposit paid, balance left, reminded 2x', W);
   ok(W.some(x => /Hoon/.test(x) && /Deposit \$200 due Mar 1 · Balance \$1,000 left/.test(x)), 'Who\u2019s paid: Hoon deposit due Mar 1', W);
-  ok(await p.$('.bgtx-wtext') !== null, 'Who\u2019s paid has Text who owes too', 0);
+  // v2383 (Tyler 12/24): Who's paid carries the one "Deadbeats Text" button; the one-by-one texts stay under Expenses > Text who owes
+  ok(await p.$('.bgtx-dbt') !== null && await p.$('.bgtx-wtext') === null, 'Who\u2019s paid has the Deadbeats Text button (v2383)', 0);
   await p.screenshot({ path: SHOT + '/v2304_who.png' });
 
   // ---------- 4) Text who owes: default picks, fields, preview, one each, guest link, reminded ----------
-  await p.click('.bgtx-wtext'); await p.waitForTimeout(300);
+  await p.evaluate(() => bgTxText('T1')); await p.waitForTimeout(500);   // v2383: reached from the Expenses hub button (.bgtx-text), which calls exactly this
   // v2352: no checkmarks -- a Text button per player, and one Group text
   await p.evaluate(() => { _bgTxCanSms = () => false; navigator.clipboard.writeText = async (x) => { window.__sms.push(x); }; });
   const T = await p.evaluate(() => { const o = document.querySelector('.bgtrip-sheet'); return { ids: [...o.querySelectorAll('.bgtx-t1')].map(b => b.dataset.m), chk: o.querySelectorAll('[aria-pressed],.bgtx-check,textarea').length, grp: !!o.querySelector('.bgtx-tgrp'), txt: o.innerText, wide: o.scrollWidth > o.clientWidth + 1, h: Math.min(...[...o.querySelectorAll('.bgtx-t1')].map(b => b.getBoundingClientRect().height)) }; });
@@ -117,6 +118,7 @@ const { chromium } = require('playwright'), path = require('path');
   // ---------- 6) Guest page: only his numbers, deposit/balance, no How to pay, claim ----------
   await p.evaluate(() => { bgTxClose(); _authUser = null; }); await p.evaluate(() => bgTxGuestOpen('good_token_good_token_good')); await p.waitForTimeout(600);
   const GP = await p.evaluate(() => { const g = document.getElementById('bgtxg'); return { txt: g.innerText, w: g.scrollWidth, cw: g.clientWidth, btn: Array.from(g.querySelectorAll('button')).map(b => b.textContent) }; });
+  GP.txt = String(GP.txt).replace(/[\u00a0\u202f\u2009]/g, ' ');   // v2442 full run: the page keeps some pairs of words together with no-break spaces now; the words are the same
   ok(/You still owe\s*\$1,150/.test(GP.txt) && /Deposit \$200\s*\$150 left · Mar 1/.test(GP.txt) && /Balance \$1,000\s*Due · Apr 1/.test(GP.txt), 'guest page: owes + deposit / balance', GP.txt.slice(0, 400));
   ok(/Housing\s*\$800/.test(GP.txt) && /Course fee\s*\$400/.test(GP.txt) && /Your payments/i.test(GP.txt), 'guest page: his share by category + payments', 0);
   ok(!/How to pay|OLD HOW TO PAY|Kevin|Gregory/.test(GP.txt), 'guest page: no How to pay, no other members', 0);

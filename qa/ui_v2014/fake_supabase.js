@@ -10,6 +10,8 @@
   var UH = '33333333-3333-4333-8333-333333333333';
   var UB = '44444444-4444-4444-8444-444444444444';
   var NOW = Date.now();
+  // v2443: play dates are the PHONE's day, as the app reads them. The UTC day made "today's" tourney tomorrow's in any run after 6 PM Central, and tests that need today's card failed only in the evening.
+  var LD = function (t) { var d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   var iso = function (ms) { return new Date(ms).toISOString(); };
   var USER = { id: U1, email: 'idrive@test.dev', aud: 'authenticated', role: 'authenticated',
     user_metadata: { full_name: 'IDrive Bombs', name: 'IDrive Bombs' }, app_metadata: { provider: 'email' }, created_at: iso(NOW - 400 * 864e5) };
@@ -91,9 +93,9 @@
       { id: TID2, name: 'QA One Day', commissioner_id: UK, num_days: 1, team_a_name: 'Team A', team_b_name: 'Team B', status: 'active', join_code: 'QAONE1', created_at: iso(NOW - 2 * 864e5), updated_at: iso(NOW), settings: { type: 'oneday', dayCourses: { '1': 'buffalo-creek' } } }
     ],
     tournament_days: [
-      { id: DAY1, tournament_id: TID, day_number: 1, play_date: new Date(NOW).toISOString().slice(0, 10), format: 'stroke', settings: {}, status: 'live', created_at: iso(NOW - 5 * 864e5) },
-      { id: DAY2, tournament_id: TID, day_number: 2, play_date: new Date(NOW + 864e5).toISOString().slice(0, 10), format: 'stroke', settings: {}, status: 'scheduled', created_at: iso(NOW - 5 * 864e5) },
-      { id: 'dddddddd-0000-4000-8000-000000000003', tournament_id: TID2, day_number: 1, play_date: new Date(NOW + 2 * 864e5).toISOString().slice(0, 10), format: 'stroke', settings: {}, status: 'scheduled', created_at: iso(NOW) }
+      { id: DAY1, tournament_id: TID, day_number: 1, play_date: LD(NOW), format: 'stroke', settings: {}, status: 'live', created_at: iso(NOW - 5 * 864e5) },
+      { id: DAY2, tournament_id: TID, day_number: 2, play_date: LD(NOW + 864e5), format: 'stroke', settings: {}, status: 'scheduled', created_at: iso(NOW - 5 * 864e5) },
+      { id: 'dddddddd-0000-4000-8000-000000000003', tournament_id: TID2, day_number: 1, play_date: LD(NOW + 2 * 864e5), format: 'stroke', settings: {}, status: 'scheduled', created_at: iso(NOW) }
     ],
     tournament_groups: [
       { id: G1, day_id: DAY1, group_number: 1, game_code: 'EVT1QA', size: 4, tee_time: '08:10', captain: null, created_at: iso(NOW) },
@@ -108,8 +110,8 @@
     league_seasons: [{ id: 'ls1', league_id: 'lg1', name: 'Fall 2026', status: 'active', settings: { format: 'match', points: { win: 2, tie: 1 } }, schedule_mode: 'fixed', start_date: '2026-09-01', round_target: 10, created_by: U1, created_at: iso(NOW - 30 * 864e5), public_standings: false }],
     league_weeks: [
       { id: 'lw1', season_id: 'ls1', week_number: 1, date: '2026-10-27', tee_time: '17:30', course_id: 'buffalo-creek', nine: 'front', status: 'final', is_playoff: false, format_config: {}, settings_snapshot: {}, created_at: iso(NOW) },
-      { id: 'lw2', season_id: 'ls1', week_number: 2, date: new Date(NOW).toISOString().slice(0, 10), tee_time: '17:30', course_id: 'buffalo-creek', nine: 'front', status: 'open', is_playoff: false, format_config: {}, settings_snapshot: {}, created_at: iso(NOW) },
-      { id: 'lw3', season_id: 'ls1', week_number: 3, date: new Date(NOW + 7 * 864e5).toISOString().slice(0, 10), tee_time: '17:30', course_id: 'buffalo-creek', nine: 'back', status: 'scheduled', is_playoff: false, format_config: {}, settings_snapshot: {}, created_at: iso(NOW) }
+      { id: 'lw2', season_id: 'ls1', week_number: 2, date: LD(NOW), tee_time: '17:30', course_id: 'buffalo-creek', nine: 'front', status: 'open', is_playoff: false, format_config: {}, settings_snapshot: {}, created_at: iso(NOW) },
+      { id: 'lw3', season_id: 'ls1', week_number: 3, date: LD(NOW + 7 * 864e5), tee_time: '17:30', course_id: 'buffalo-creek', nine: 'back', status: 'scheduled', is_playoff: false, format_config: {}, settings_snapshot: {}, created_at: iso(NOW) }
     ],
     league_members: NAMES.map(function (n, i) { return { id: 'lm' + i, season_id: 'ls1', user_id: UIDS[i], display_name: n, display_name_norm: n.toLowerCase(), team_id: null, role: i === 0 ? 'commissioner' : 'player', is_sub_pool: false, status: 'active', flight: null, created_at: iso(NOW) }; }),
     league_matchups: [{ id: 'mu1', week_id: 'lw2', kind: 'match', a_entrant_id: 'lm0', b_entrant_id: 'lm1' }, { id: 'mu2', week_id: 'lw2', kind: 'match', a_entrant_id: 'lm2', b_entrant_id: 'lm3' }],

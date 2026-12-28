@@ -268,7 +268,10 @@ function oP3(g) {
     }
     W.forEach(w => {
       if (ov) return;
-      if (tp.indexOf(w) >= 0 && !cfg.ignore3Putt) { if (cfg.bfEnabled !== false && cfg.bfValue > 0) hp.forEach(o => { if (o.id !== w) { m[w] -= cfg.bfValue; m[o.id] += cfg.bfValue; } }); return; }
+      // v2422 (Tyler 12/26, the junk games full test): three putts RECORDED ON THE CARD count as a 3-putt without the tap (bgP3ThreePutts);
+      // the oracle only knew the tap. Updated in the v2442 full run (2026-12-27).
+      const cardTp = !!(g.trackPutts && g.puttsData && Array.isArray(g.puttsData[w]) && g.puttsData[w][h - 1] != null && Number(g.puttsData[w][h - 1]) >= 3);
+      if ((tp.indexOf(w) >= 0 || cardTp) && !cfg.ignore3Putt) { if (cfg.bfEnabled !== false && cfg.bfValue > 0) hp.forEach(o => { if (o.id !== w) { m[w] -= cfg.bfValue; m[o.id] += cfg.bfValue; } }); return; }
       const s = oSc(g, w, h - 1); if (!(s != null && s <= oPar(g, w, h - 1)) && !cfg.ignore3Putt) return;   // DECISIONS: own tee par
       pay(w, hp, cfg.value);
     });
@@ -374,7 +377,9 @@ function oMarks(g) {
     on.forEach(p => { const raw = oSc(g, p.id, i), par = oPar(g, p.id, i); if (raw == null || par == null) return;
       const d = (net ? oNet(g, p, i, oHcp(g, p)) : raw) - par; pts[p.id] += d <= -3 ? 10 : d === -2 ? 5 : d === -1 ? 2 : 0; });
     const hd = (g.marksData || {})[h] || {}; Object.keys(MARK_PTS).forEach(k => { let e = hd[k]; if (typeof e === 'string') e = [e]; if (!Array.isArray(e)) return; e.filter(id => pid.has(id) && pts[id] != null).forEach(id => pts[id] += MARK_PTS[k]); });
-    if (on.length < 2) continue; const avg = on.reduce((s, p) => s + pts[p.id], 0) / on.length; on.forEach(p => m[p.id] += (pts[p.id] - avg) * (cfg.value || 0)); }
+    // v2426 ("Marks head to head"): each mark is paid by EVERY other player on that hole -- (my marks - his) x value against each of them,
+    // i.e. n x (mine - the hole's average). Before v2426 it was (mine - average) once. Oracle updated in the v2442 full run (2026-12-27).
+    if (on.length < 2) continue; const tot = on.reduce((s, p) => s + pts[p.id], 0); on.forEach(p => m[p.id] += (pts[p.id] * on.length - tot) * (cfg.value || 0)); }
   return m;
 }
 const GAMES = {

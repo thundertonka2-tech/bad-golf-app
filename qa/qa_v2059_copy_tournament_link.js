@@ -245,7 +245,9 @@ function seedEvent(opts) {
     tourneySidePots: { girs: { on: true, value: 1 }, putts: { on: true, value: 1 }, lowNet: { on: true, value: 1 } } });
   const DATA = { players: ROSTER, groupNames: {}, groupNum: {}, groupDay: {} };
   const G = qa.fn('bgT2InviteGamesText')(K, DATA);
-  const WANT = ['Everyone:', 'CTP 1 (hole 17)', 'Skins 5', 'Long Putt 1', 'Low Net 1', 'Most GIRs 1', 'Fewest Putts 1', '',
+  // The pool is called "Long Putt Pool" on every surface (BG_GAME_LABELS, tiles, flight pools); the invite text now uses the same name
+  // (it said "Long Putt" when this was written at v2059). Corrected in the v2442 full run (2026-12-27).
+  const WANT = ['Everyone:', 'CTP 1 (hole 17)', 'Skins 5', 'Long Putt Pool 1', 'Low Net 1', 'Most GIRs 1', 'Fewest Putts 1', '',
     'Side games:', 'Match 40 - Tyler v Britt', 'Nassau 10 net - Tyler v Tommy', 'Wolf 5 - Tommy, Britt, Jeremy, Kylan', 'Nassau 10 - Tyler, Gregory, Steve'].join('\n');
   check('the games block is exactly the Kerbo list', G === WANT, JSON.stringify(G));
   qa.fn('bgT2InviteGamesSeed')(K, ROSTER.map(n => ({ display_name: n })));

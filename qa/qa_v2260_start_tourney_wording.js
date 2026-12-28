@@ -14,6 +14,7 @@ const U = require('./qa_v2260_ui.js'); const path = require('path'), fs = requir
     document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show'));
     out.setup = N((document.getElementById('btn-t2-start-tourney') || {}).textContent);
     switchTab('tourneys'); await wait(2500);
+    /* v2427 (Tyler 12/26: "all tournaments should start off collapsed"): tap the rows open first, as a player would */ for (let i = 0; i < 6; i++) { const row = document.querySelector('#t2-list .t2-collapsed-row'); if (!row) break; row.click(); await new Promise(r => setTimeout(r, 700)); } 
     const card = document.querySelector('#t2-list .t2-row-start'); out.card = card ? N(card.textContent) : null; out.cardH = card ? Math.round(card.getBoundingClientRect().height) : 0;
     const t = await t2Get(TID); await renderT2SettingsHub(t); await wait(1500);
     const hub = document.getElementById('t2sh-start'); out.hub = hub ? N(hub.textContent) : null;
@@ -46,7 +47,7 @@ const U = require('./qa_v2260_ui.js'); const path = require('path'), fs = requir
     ok(!!d && d.n === Object.keys(d.x).length + d.p.length, L + '.json count is in step', d && d.n); }
   // 3. Spanish, 320 dark: the three buttons are translated on screen
   { const o = await U.open(FILE, 320, true, { ls: { bg_lang: 'es' } }); await o.p.waitForTimeout(1500); const r = await grab(o.p); await o.p.waitForTimeout(600);
-    const r2 = await o.p.evaluate(() => { const N = s => String(s || '').replace(/\s+/g, ' ').trim(); return { setup: N((document.getElementById('btn-t2-start-tourney') || {}).textContent), card: N((document.querySelector('#t2-list .t2-row-start') || {}).textContent), hub: N((document.getElementById('t2sh-start') || {}).textContent) }; });
+    const r2 = await o.p.evaluate(async () => { /* v2427 (Tyler 12/26: "all tournaments should start off collapsed"): tap the rows open first, as a player would */ for (let i = 0; i < 6; i++) { const row = document.querySelector('#t2-list .t2-collapsed-row'); if (!row) break; row.click(); await new Promise(r => setTimeout(r, 700)); } const N = s => String(s || '').replace(/\s+/g, ' ').trim(); return { setup: N((document.getElementById('btn-t2-start-tourney') || {}).textContent), card: N((document.querySelector('#t2-list .t2-row-start') || {}).textContent), hub: N((document.getElementById('t2sh-start') || {}).textContent) }; });
     ok(r2.setup === want.es && r2.card === want.es && r2.hub === want.es, 'Spanish: all three buttons read "Empezar torneo"', r2);
     ok(r.over <= 0, '320 dark: no sideways overflow', r.over); ok(!o.errs.length, '320 dark: no page errors', o.errs); await o.close(); }
   console.log((fails.length ? 'FAIL' : 'PASS') + '  qa_v2260_start_tourney_wording ' + (n - fails.length) + '/' + n); fails.forEach(f => console.log('  ✗ ' + f));

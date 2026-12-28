@@ -31,7 +31,7 @@ const d = doc.createElement('div'); d.innerHTML = html;
 const rowsTxt = [...d.querySelectorAll('div > div')].map(x => x.textContent.replace(/\s+/g, ' '));
 ok('standings: the cart that went ahead on the next ball says so, the other does not', /Tyler, Kevin next ball/.test(rowsTxt.join('|')) && !/Rolo, Steve next ball/.test(rowsTxt.join('|')), rowsTxt.join('|').slice(0, 300));
 const src = fs.readFileSync(FILE, 'utf8');
-ok('standings sort uses the next-ball key and marks the leader of a tied pair', /bgNextBallCmp\(a\.nb, b\.nb\)/.test(src) && /tm\.tb = true/.test(src) && /nb: \(g\.games\.teamLowball\.nextBall \? bgNextBallKey/.test(src));
+ok('standings sort uses the next-ball key and marks the leader of a tied pair', /bgNextBallCmp\(a\.nb, b\.nb\)/.test(src) && /tm\.tb = true/.test(src) && /if \(k === 'teamLowball' && cfg\.nextBall\) T\.nb = bgNextBallKey\(/.test(src));   // v2438: the standings rows come from the one team model (bgOneTeam -> T.nb, sorted by bgOneTeamSort); the key is attached there now, not in the day loop
 // translations
 const ROOT = path.resolve(__dirname, '..');
 const KEYS = ['Tied hole', 'Next lowest score wins the hole', 'Tied totals', 'Tie', 'Next lowest scores break the tie', 'Tied for the low total', 'Split the pool', 'next ball'];
@@ -40,7 +40,7 @@ const BAD = /apuesta|apostar|dinero|베팅|내기|도박|賭け|ギャンブル|
   const a = fs.readFileSync(path.join(ROOT, 'i18n', L + '.json'), 'utf8'), b = fs.readFileSync(path.join(ROOT, 'www', 'i18n', L + '.json'), 'utf8');
   const D = JSON.parse(a);
   ok(L + ': every new label is translated', KEYS.every(k => D.x[k] && D.x[k] !== k), KEYS.filter(k => !D.x[k]).join(', '));
-  ok(L + ': the three longer help texts are translated', Object.keys(D.x).filter(k => /better second ball\.$|lower second-ball total\.$/.test(k)).length === 3);
+  ok(L + ': the three longer help texts are translated', Object.keys(D.x).filter(k => /better second ball\.$|lower second-ball total\.$/.test(k)).length >= 3);   // the help texts were reworded since ("wins the units, from each player on the other team"); the dictionary keeps old + new keys, so at least three
   const pk = D.p.filter(x => /to the next ball\)$/.test(x[0]));
   ok(L + ': both Board headings have a pattern with their placeholders kept', pk.length === 2 && pk.every(x => /\{0\}/.test(x[1]) && /\{1\}/.test(x[1])), JSON.stringify(pk));
   ok(L + ': no betting words in the new text', !KEYS.concat(pk.map(x => x[0])).some(k => BAD.test(D.x[k] || '')) && !pk.some(x => BAD.test(x[1])));

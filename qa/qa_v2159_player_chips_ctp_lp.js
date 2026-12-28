@@ -33,7 +33,7 @@ const { chromium } = require('playwright'), path = require('path');
       const card = name => [...document.querySelectorAll('#game-tiles-list .bg-gt-card')].find(x => x.querySelector('.bg-gt-name') && x.querySelector('.bg-gt-name').textContent.trim() === name);
       let cc = card('Closest to Pin'); if (cc && !cc.classList.contains('bg-gt-open')) { cc.querySelector('[data-gt-toggle]').click(); await new Promise(r => setTimeout(r, 300)); cc = card('Closest to Pin'); }
       const ctpRows = cc ? [...cc.querySelectorAll('.bg-gt-ctp')].map(x => ({ t: N(x.innerText), av: !!x.querySelector('.bg-ss-av') })) : null;
-      const lp = card('Long Putt');
+      const lp = card('Long Putt Pool') || card('Long Putt');   /* v2442 full run: the tile carries the pool's full name now ("Long Putt Pool", as on every other screen) */
       const mid = lp ? N((lp.querySelector('.bg-gt-mid') || {}).textContent) : null;
       let centered = false; try { const r = lp.querySelector('.bg-gt-row').getBoundingClientRect(), m = lp.querySelector('.bg-gt-mid').getBoundingClientRect(), nm = lp.querySelector('.bg-gt-nm').getBoundingClientRect(); centered = m.left > nm.right && m.right < r.right - 20; } catch (e) {}
       let ln = card('Low Net Pool'); if (ln && !ln.classList.contains('bg-gt-open')) { ln.querySelector('[data-gt-toggle]').click(); await new Promise(r => setTimeout(r, 300)); ln = card('Low Net Pool'); }

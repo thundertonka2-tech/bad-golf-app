@@ -31,7 +31,11 @@ const grab = (a, b) => {
   if (j < 0) throw new Error('end not found for: ' + a);
   return js.slice(i, j + b.length);
 };
-const src = grab('async function _bgRead(mk, label, feedFn) {', '\n}\n')   // v1998: _bgRead gained a feedFn parameter
+// v2371 (Tyler 12/23 "open it all up ... don't hide anything"): t2GetX now falls back to the friend's-event cache
+// (bgFriendEv) when the row read comes back empty, so the slice needs that cache + its reader. With nothing cached
+// (the case every assertion below is about) the behaviour is unchanged. Found red in the v2442 full run (2026-12-27).
+const src = 'const _bgFrEv = {};\n' + grab('function bgFriendEv(tid) {', '}\n')
+  + '\n' + grab('async function _bgRead(mk, label, feedFn) {', '\n}\n')   // v1998: _bgRead gained a feedFn parameter
   + '\n' + grab('async function t2GetX(id) {', '\n}\n')
   + '\n' + grab('async function t2Get(id) {', '\n}\n');
 
@@ -47,7 +51,7 @@ const supa = { from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async (
   if (mode === 'throw')   throw new Error('boom');
 } }) }) }) };
 
-const mk = (s) => new Function('supa', 'console', src + '\nreturn { t2GetX, t2Get };')(s, { warn: () => {}, log: () => {}, error: () => {} });
+const mk = (s) => new Function('supa', 'console', src + '\nreturn { t2GetX, t2Get, _bgFrEv };')(s, { warn: () => {}, log: () => {}, error: () => {} });
 const M = mk(supa);
 
 // ---- the three states -------------------------------------------------------
@@ -55,6 +59,9 @@ mode = 'row';
 { const r = await M.t2GetX('T1'); ok('t2GetX[row] ok + data', r.ok === true && !!r.data, JSON.stringify(r)); }
 mode = 'empty';
 { const r = await M.t2GetX('T1'); ok('t2GetX[deleted] ok:true data:null -> safe to mark', r.ok === true && r.data === null, JSON.stringify(r)); }
+// v2371: an event a FRIEND opened (cached by bgFriendEventLoad) is handed back instead of "gone" -- and only while the cache is fresh
+{ M._bgFrEv['T9'] = { t: { id: 'T9', name: 'Friend event' }, used: Date.now() }; const r = await M.t2GetX('T9'); ok('t2GetX[empty row, friend event cached] -> the cached event (v2371)', r.ok === true && r.data && r.data.id === 'T9', JSON.stringify(r));
+  M._bgFrEv['T9'].used = Date.now() - 700000; const r2 = await M.t2GetX('T9'); ok('t2GetX[empty row, friend cache older than 10 min] -> data:null again', r2.ok === true && r2.data === null, JSON.stringify(r2)); delete M._bgFrEv['T9']; }
 mode = 'rls';
 { const r = await M.t2GetX('T1'); ok('t2GetX[RLS refused] ok:TRUE — the documented limit, not a bug', r.ok === true && r.data === null, JSON.stringify(r)); }
 for (const m of ['pgrst', 'network', 'throw']) {

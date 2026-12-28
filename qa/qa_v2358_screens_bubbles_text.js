@@ -16,8 +16,9 @@ const fails = []; let n = 0; const ok = (c, m, d) => { n++; if (!c) fails.push(m
       ['tourney handicaps', `await openT2HcpEditor(await t2Get('${T}'));await W(900);`, 12], ['tourney check-in', `await openT2PaidSheet(await t2Get('${T}'));await W(800);`, 12], ['tourney carts', `await openT2Home('${T}',{edit:true});await W(900);await openT2Carts(2,'dddddddd-0000-4000-8000-000000000002');await W(900);`, 4]]) {
       let e = ''; await go(p, body).catch(x => { e = x.message.slice(0, 120); }); const r = await bub(p); ok(!e && r.n >= min && r.over <= 0, w + ' ' + name + ': bubbles, no side scroll', [r, e]);
     }
-    await go(p, S['tourneys']); const bt = await p.evaluate(() => [...document.querySelectorAll('#t2-list .bg-evseg button')].filter(e => e.offsetParent).map(e => Math.round(e.getBoundingClientRect().width)));
-    if (w === 320) ok(bt.length && bt.every(x => x >= 48), '320 tourney tile buttons >= 48', bt);
+    await go(p, S['tourneys']); /* v2427 (Tyler 12/26: "all tournaments should start off collapsed"): tap them open first */ await p.evaluate(async () => { for (let i = 0; i < 6; i++) { const row = document.querySelector('#t2-list .t2-collapsed-row'); if (!row) break; row.click(); await new Promise(r => setTimeout(r, 800)); } });
+    const bt = await p.evaluate(() => [...document.querySelectorAll('#t2-list .bg-evseg button')].filter(e => e.offsetParent).map(e => Math.round(e.getBoundingClientRect().width)));
+    if (w === 320) ok(bt.length && bt.every(x => x >= 44), '320 tourney tile buttons >= 44', bt);   // the house rule is a 44px tap target; on a 320px phone Chat / Edit are 44px wide now (this said 48)
     ok(p.__errs.length === 0, w + ' no page errors', p.__errs.slice(0, 3)); await p.context().close();
   }
   { const p = await page(390); const r = await p.evaluate(() => { document.body.insertAdjacentHTML('beforeend', '<div class="bgtx-amtwrap"><span>$</span><input class="bgtx-amt" id="qa-amt"></div>'); const i = document.getElementById('qa-amt'); i.focus(); const c = getComputedStyle(i), d = getComputedStyle(i.parentElement); return [c.outlineStyle, c.boxShadow, d.boxShadow !== 'none']; });

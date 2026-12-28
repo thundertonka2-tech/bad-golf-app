@@ -2,7 +2,7 @@
 // Tourney days of 2-6 groups of three, every option, nines, any starting hole, blanks, players who leave, groups still out, days cut short. The answers are worked out here and held against
 // the payouts, the team standings, the tile, the GPS chip and the group's own total.   node qa/qa_v2438_teams_of_3_games.js golf-app.html [days per game] [only this game]
 const L = require('./qa_v2403_mi_lib.js'), FILE = process.argv[2] || 'golf-app.html', N = +process.argv[3] || 600, ONLY = process.argv[4];
-let sd = 2438; const rnd = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; let z = sd; z = Math.imul(z ^ (z >>> 15), 0x2c1b3c6d); return ((z ^ (z >>> 13)) >>> 0) / 4294967296; }, pick = a => a[Math.floor(rnd() * a.length)], yes = p => rnd() < p;
+let sd = +process.env.QA_SEED || 2438; const rnd = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; let z = sd; z = Math.imul(z ^ (z >>> 15), 0x2c1b3c6d); return ((z ^ (z >>> 13)) >>> 0) / 4294967296; }, pick = a => a[Math.floor(rnd() * a.length)], yes = p => rnd() < p;
 const P18 = [4, 4, 5, 3, 4, 4, 5, 4, 3, 4, 4, 5, 3, 4, 4, 3, 5, 4], S18 = [9, 5, 3, 17, 1, 11, 7, 13, 15, 10, 4, 2, 18, 8, 12, 16, 6, 14], S9 = [5, 3, 2, 9, 1, 6, 4, 7, 8], U5 = x => Math.floor(x + .5 + 1e-9), sum = a => a.reduce((x, y) => x + y, 0);
 function ST(H, si, n, par, R) { if (R.noHandicaps || (R.noPar3Strokes && par === 3)) return 0; const s = H >= 0 ? Math.floor(H / n) + (si <= H % n ? 1 : 0) : -(Math.floor(-H / n) + (n + 1 - si <= -H % n ? 1 : 0)); return R.maxOneStroke ? Math.max(-1, Math.min(1, s)) : s; }
 const Q = d => d <= -3 ? 8 : d === -2 ? 6 : d === -1 ? 4 : d === 0 ? 2 : d === 1 ? 1 : 0, GAMES = ['teamLowball', 'shamble', 'scramble', 'teamQuota'];

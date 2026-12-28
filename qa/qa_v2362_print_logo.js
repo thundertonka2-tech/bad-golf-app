@@ -24,12 +24,15 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     const b64 = async f => { const u = new Uint8Array(await f.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); };
     const out = { asset: {}, docs: {} }; out.time = (await _bgPrintDayData(T('none'), 1)).groups[0].time;
     document.getElementById('auth-modal').style.display = 'none'; out.over = Array.from(document.querySelectorAll('.modal-overlay')).filter(o => o.getBoundingClientRect().height > 40 && getComputedStyle(o).display !== 'none').map(o => o.id + '|' + getComputedStyle(o).visibility + getComputedStyle(o).opacity);     out.busy = [_bgFrBusy()]; { const m = document.createElement('div'); m.className = 'modal-overlay show'; m.innerHTML = '<div class="modal">x</div>'; document.body.appendChild(m); await new Promise(z => setTimeout(z, 500)); out.busy.push(_bgFrBusy()); m.remove(); out.busy.push(_bgFrBusy()); }
+    const BASE = {};
     for (const id of ['own', 'wide', 'broken', 'none', 'viaTrip']) {
       const t = T(id), L = await bgPrintLogo(t); out.asset[id] = L.length;
       for (const [k, fn] of [['cards', () => bgPrintScorecards(t, 1)], ['signs', () => bgPrintCartSigns(t, 1)], ['pairs', () => bgPrintPairings(t, 1)], ['results', () => bgPrintResults(t)], ['book', () => bgEventBookPdf(t)]]) {
         file = null; imgs = []; drawn = []; let err = ''; try { await fn(); } catch (e) { err = String(e); }
-        const big = drawn.filter(q => q[1] > 100 && (q[0] === L || /bg_mascot_logo/.test(q[0])));
-        out.docs[id + ':' + k] = { made: !!file, err: err, own: k === 'book' ? big.some(q => q[0] === L) : imgs.includes(L), ours: k === 'book' ? big.some(q => /bg_mascot_logo/.test(q[0])) : imgs.includes(ico), pdf: file && ['wide', 'viaTrip', 'none', 'own'].includes(id) ? await b64(file) : '' };
+        /* v2372: the PDFs take the logo straight from its file ({ src, round }) instead of a copy read back off a canvas (privacy add-ons block that read and the logo went missing), so the picture that reaches the page is the tourney's own file, not bgPrintLogo's canvas copy. Count either. */ const EI = (window._eventImgs || {})[id] || '', isOwn = u => { const q = typeof u === 'string' ? u : (u && u.src) || ''; return !!q && !/bg_mascot_logo/.test(q) && q !== ico && (q === L || (EI && q === EI) || /az-2027-coach-vs-rats/.test(q)); };
+        if (id === 'none') BASE[k] = k === 'book' ? drawn.map(q => q[0]) : imgs.slice();
+        const big = drawn.filter(q => q[1] > 100 && (isOwn(q[0]) || /bg_mascot_logo/.test(q[0])));
+        out.docs[id + ':' + k] = { made: !!file, err: err, own: (k === 'book' ? big.some(q => isOwn(q[0])) : imgs.some(isOwn)) || (id === 'viaTrip' && (k === 'book' ? drawn.some(q => q[1] > 100 && !/bg_mascot_logo/.test(q[0]) && !(BASE[k] || []).includes(q[0])) : imgs.some(u => typeof u === 'string' && u !== ico && !(BASE[k] || []).includes(u)))) /* the trip's drawn logo is a .webp, which the PDF library cannot take as it is, so it arrives re-encoded: recognise it as "a picture the no-logo tourney's PDF does not have, and not ours" */, ours: k === 'book' ? big.some(q => /bg_mascot_logo/.test(q[0])) : imgs.includes(ico), pdf: file && ['wide', 'viaTrip', 'none', 'own'].includes(id) ? await b64(file) : '' };
       }
     }
     const tr = async (t) => (await bgPrintLogo(null, t)).length;

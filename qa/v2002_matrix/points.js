@@ -257,9 +257,15 @@ function oHighLow(g, ownTeePar) {
   const cfg = g.games.highLow, A = cfg.teamA.map(id => oPl(g, id)), B = cfg.teamB.map(id => oPl(g, id)), m = zero(g); const n = oN(g);
   let ap = 0, bp = 0;
   for (let i = 0; i < n; i++) {
-    if (A.concat(B).some(p => oRaw(g, p.id, i) == null)) continue;
-    const an = A.map(p => oSc(g, p.id, i, cfg.net)), bn = B.map(p => oSc(g, p.id, i, cfg.net));
-    const basis = (T, nets, v) => { const p = T[nets.indexOf(v)]; return { s: cfg.birdieBasis === 'net' ? v : oRaw(g, p.id, i), par: ownTeePar ? oPar(g, p.id, i) : g.pars[i] }; };
+    /* v2420 (Tyler 12/26: "lets make it match umbrella"): a partner who LEFT the round plays on as net double bogey on the holes after he
+       left, so his partner still plays them; a hole every player has left is not played. Before v2420 the game stopped counting there.
+       Updated in the v2442 full run (2026-12-27). */
+    const gone = p => !!(g.leftRound && g.leftRound.byId && g.leftRound.byId[p.id] > 0) && !oActive(g, p.id, i + 1);
+    const rw = p => { const v = oRaw(g, p.id, i); if (v != null) return v; if (!gone(p)) return null; return oPar(g, p.id, i) + 2 + oStrokes(g, oHcp(g, p), oSi(g, p.id, i), oPar(g, p.id, i)); };
+    const sc = p => cfg.net ? rw(p) - oStrokes(g, oHcp(g, p), oSi(g, p.id, i), oPar(g, p.id, i)) : rw(p);
+    if (A.concat(B).some(p => rw(p) == null)) continue; if (A.concat(B).every(gone)) continue;
+    const an = A.map(sc), bn = B.map(sc);
+    const basis = (T, nets, v) => { const p = T[nets.indexOf(v)]; return { s: cfg.birdieBasis === 'net' ? v : rw(p), par: ownTeePar ? oPar(g, p.id, i) : g.pars[i] }; };
     const pt = (av, bv, aArr, bArr) => { const ab = basis(A, aArr, av), bb = basis(B, bArr, bv); let win; if (av < bv) win = [ab]; else if (bv < av) win = [bb]; else win = [ab, bb];
       const isB = win.some(x => x.s <= x.par - 1); const v = (cfg.birdieDouble && isB) ? 2 : 1; if (av < bv) ap += v; else if (bv < av) bp += v; else { ap += v / 2; bp += v / 2; } };
     pt(Math.min(...an), Math.min(...bn), an, bn); pt(Math.max(...an), Math.max(...bn), an, bn);
@@ -310,11 +316,17 @@ function oHotPotato(g) {
   if (holder != null && val > 0) { const others = P.filter(p => p.id !== holder); if (others.length) { m[holder] -= val; others.forEach(p => m[p.id] += val / others.length); } }
   return m;
 }
+/* v2408 (Tyler 12/25, the Wolf full test): the wolf turns are WALKED in play order like Banker's -- a player who left is skipped and the
+   order carries on with the next man. It used to be (position in the round) % (players still in), so one player leaving moved every
+   later turn to somebody else; this oracle had that old rule. A pick that names the wolf himself, or a man no longer in, is no pick.
+   Updated in the v2442 full run (2026-12-27). */
+function oWolfCaps(g, P0) { const caps = {}; let ptr = 0; oSeq(g).forEach(h => { caps[h] = null; for (let k = 0; k < P0.length; k++) { const c = P0[(ptr + k) % P0.length]; if (!oActive(g, c.id, h)) continue; caps[h] = c; ptr = (ptr + k + 1) % P0.length; break; } }); return caps; }
 function oWolf(g) {
-  const cfg = g.games.wolf, P0 = oParts(g, cfg), m = zero(g); if (P0.length < 3) return m;
+  const cfg = g.games.wolf, P0 = oParts(g, cfg), m = zero(g); if (P0.length < 3) return m; const caps = oWolfCaps(g, P0);
   for (let i = 0; i < 18; i++) {
     const P = P0.filter(p => oActive(g, p.id, i + 1)); if (P.length < 3) continue;
-    const cap = P[oWPos(g, i + 1) % P.length], hd = ((g.wolfData || {}).holes || {})[i + 1] || {}; if (!hd.choice) continue;   // DECISIONS: play order
+    const cap = caps[i + 1], hd = ((g.wolfData || {}).holes || {})[i + 1] || {}; if (!hd.choice || !cap) continue;   // DECISIONS: play order
+    if (hd.choice === 'partner' && (hd.partnerId === cap.id || !P.some(p => p.id === hd.partnerId))) continue;
     if (P.some(p => oRaw(g, p.id, i) == null)) continue;
     let t1, t2, mult;
     if (hd.choice === 'lone' || hd.choice === 'blind') { t1 = [cap]; t2 = P.filter(p => p !== cap); mult = hd.choice === 'lone' ? 2 : 3; }
@@ -486,7 +498,7 @@ function applyGame(g, key, o) {
 }
 
 // Wolf partner == captain is not reachable from the UI; strip it so the oracle stays on real inputs.
-function fixWolf(g) { if (!g.wolfData) return; const P0 = oParts(g, g.games.wolf); for (const h in g.wolfData.holes) { const hd = g.wolfData.holes[h]; if (hd.choice !== 'partner') continue; const Pa = P0.filter(p => oActive(g, p.id, +h)); if (Pa.length < 3) continue; const cap = Pa[oWPos(g, +h) % Pa.length]; if (hd.partnerId === cap.id) hd.partnerId = Pa.find(p => p !== cap).id; } }
+function fixWolf(g) { if (!g.wolfData) return; const P0 = oParts(g, g.games.wolf); for (const h in g.wolfData.holes) { const hd = g.wolfData.holes[h]; if (hd.choice !== 'partner') continue; const Pa = P0.filter(p => oActive(g, p.id, +h)); if (Pa.length < 3) continue; const cap = oWolfCaps(g, P0)[+h] || Pa[oWPos(g, +h) % Pa.length]; if (hd.partnerId === cap.id) hd.partnerId = Pa.find(p => p !== cap).id; } }   // v2408: the wolf of the hole comes from the walked turns
 
 function runCase(key, g, axes, viaAll) {
   roundHoles(g); if (key === 'wolf') fixWolf(g);

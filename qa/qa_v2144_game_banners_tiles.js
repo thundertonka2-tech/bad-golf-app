@@ -24,7 +24,7 @@ const { chromium } = require('playwright'), path = require('path');
       const box = document.getElementById('game-banners'); let el = box; while (el && el !== document.body) { if (getComputedStyle(el).display === 'none') el.style.display = 'block'; el = el.parentElement; }
     }, dark);
     const read = () => p.evaluate(() => { const N = s => String(s || '').replace(/\s+/g, ' ').trim(); const w = document.querySelector('#game-banners .turn-banner.bg-wolf'); if (!w) return null; const br = w.getBoundingClientRect();
-      return { radius: parseFloat(getComputedStyle(w).borderTopLeftRadius), bg: getComputedStyle(w).backgroundColor, av: !!w.querySelector('.bg-wolf-hd .bg-ss-av'), nm: N(w.querySelector('.bg-wolf-hm strong').textContent), tag: N((w.querySelector('.bg-wolf-tag') || {}).textContent), st: N(w.querySelector('.bg-wolf-st').textContent),
+      return { radius: parseFloat(getComputedStyle(w).borderTopLeftRadius), bg: getComputedStyle(w).backgroundColor, av: !!w.querySelector('.bg-wolf-hd .bg-ss-av, .bg-wolf-hd .bg-scr-avs .bg-av'),   /* v2408 (Wolf full test): the captain header draws the shared player bubbles (_bgScrBubbles: the wolf, and his partner once picked) instead of the one .bg-ss-av circle */ nm: N(w.querySelector('.bg-wolf-hm strong').textContent), tag: N((w.querySelector('.bg-wolf-tag') || {}).textContent), st: N(w.querySelector('.bg-wolf-st').textContent),
         btns: [...w.querySelectorAll('.controls .bg-btn')].map(x => ({ t: N(x.textContent), on: x.classList.contains('wolf-sel'), bg: getComputedStyle(x).backgroundColor, h: Math.round(x.getBoundingClientRect().height) })),
         pend: w.classList.contains('bg-wolf-pend'), warn: N((w.querySelector('.bg-wolf-warn') || {}).textContent), emoji: /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(w.innerText),
         clip: [...w.querySelectorAll('*')].filter(e => { const q = e.getBoundingClientRect(); return q.width && (q.right > br.right + 1 || q.left < br.left - 1); }).length }; });
@@ -34,7 +34,7 @@ const { chromium } = require('playwright'), path = require('path');
     await p.evaluate(() => document.querySelector('#game-banners [data-wolf-action="lone"]').click()); await p.waitForTimeout(700);
     R = await read();
     const lone = R && R.btns.find(x => x.t === 'Lone Wolf 2x'), pick = R && R.btns.find(x => x.t === 'Pick partner');
-    ok(R && lone.on && lone.bg !== pick.bg && /Lone Wolf · 2x/.test(R.st) && R.btns.some(x => x.t === 'Clear'), 'B1 ' + tag + ' Lone Wolf still works: filled, status says it, Clear appears', R);
+    ok(R && lone.on && lone.bg !== pick.bg && /^Lone Wolf( · 2x)?$/.test(R.st) /* v2408: the status line reads "Lone Wolf"; the 2x is on the button ("Lone Wolf 2x") */ && R.btns.some(x => x.t === 'Clear'), 'B1 ' + tag + ' Lone Wolf still works: filled, status says it, Clear appears', R);
     await p.evaluate(() => document.querySelector('#game-banners [data-wolf-action="clear"]').click()); await p.waitForTimeout(600);
     await p.evaluate(() => document.querySelector('#game-banners [data-wolf-action="pick"]').click()); await p.waitForTimeout(600);
     const M = await p.evaluate(() => { const g = document.querySelector('#wolf-pick-options .wolf-pick-grid'); if (!g) return null; const bs = [...g.querySelectorAll('button')]; return { n: bs.length, av: bs.filter(x => x.querySelector('.bg-ss-av')).length, txt: bs.map(x => x.innerText.trim()), emoji: /✅/.test(g.innerText) }; });

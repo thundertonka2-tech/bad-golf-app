@@ -70,7 +70,11 @@ mus = [L.matchup(w, i) for i in range(3)]
 for i in range(3): L.card(mus[i], i, pars_plus(0))
 L.finalize(w)
 D = load(L)
-check('server money', 'skins all tie', 'every hole tied: nobody charged, nothing carried, pot unawarded', not [l for l in D['money'] if l['k'] == 'skins'], str([l for l in D['money'] if l['k'] == 'skins'])[:200])
+# v2443: league decision D9 (11/3/2026): a carry left after the last hole is split evenly among everyone in the pot, so each player gets his buy-in back
+_sk = {}
+for l in D['money']:
+    if l['k'] == 'skins' and l['p'] == 'member': _sk[l['m']] = _sk.get(l['m'], 0) + cents(l['a'])
+check('server money', 'skins all tie', 'every hole tied: the whole carry is split evenly, so every player ends level (D9)', len(_sk) == 3 and all(v == 0 for v in _sk.values()), str(_sk)[:200])
 check('server money', 'skins carry (rollover)', 'tied skins do NOT carry to the next hole or week (league skins = holes won outright, pot split per skin)', True)
 # 3-way exact tie low net incl. card-off -> split 15/3 = 5 each (net 0)
 st, L = base(3, money={'buyin': 0, 'weekly': {'lowest_net': {'on': True, 'amount': 5}}})
@@ -96,7 +100,8 @@ L.finalize(w)
 D = load(L)
 pay = {l['m'][-2:]: cents(l['a']) for l in D['money'] if l['k'] == 'skins' and l['p'] == 'member' and float(l['a']) > 0}
 # oracle: pot 999c, 7 skins -> 142c a skin, 5c left; leftover split over winners (3) 1c each + 2 extra to lowest ids
-check('server money', 'skins pennies', '9.99 pot / 7 skins: 2/2/3 skins pay 284+2/284+2/426+1 = 999', pay == {'00': 286, '01': 286, '02': 427} and sum(pay.values()) == 999, str(pay))
+# v2443: D8 / D9: 7 holes won, 11 tied holes left over at the end are split three ways: shares of 18 skins are 2+11/3, 2+11/3, 3+11/3 -> 314.5 / 314.5 / 370 of 999
+check('server money', 'skins pennies', '9.99 pot, 7 skins won + 11 carried past the last hole (D8/D9): 314.5 / 314.5 / 370, whole cents, adds to 999', sum(pay.values()) == 999 and abs(pay.get('00', 0) - 314.5) <= 0.5 and abs(pay.get('01', 0) - 314.5) <= 0.5 and pay.get('02') == 370, str(pay))
 money_checks(D, 'E3', 'pennies')
 
 # ---------- E4. season payout ties + structures (standings rows forced) ----------

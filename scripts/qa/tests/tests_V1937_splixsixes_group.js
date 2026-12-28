@@ -13,9 +13,14 @@ function check(name, got, exp) { results.push({ section: cur, name, ok: JSON.str
   section('Which groups may pick it');
   check('on the tournament game list', vm.runInContext("T2_TOURNEY_GAMES.has('splix-sixes')", E), true);
   check('fits a group of 3', E.t2GameFits('splix-sixes', 3, 'group'), true);
-  check('greyed for a group of 4', E.t2GameFits('splix-sixes', 4, 'group'), false);
-  check('says why', E.bgWhyNoFit('splix-sixes', 4, 'group'), 'Needs exactly 3 players in the group — this group has 4.');
-  check('a day with it flags a 4-cart', /Splix 6's/.test(E.t2DayGamesMisfit({ settings: { dayGames: { 1: { splixSixes: { mode: 'pool' } } } } }, 1, 4)), true);
+  // v2095: a 3-player game in a cart of 4 or 5 PICKS ITS THREE (it is no longer greyed for a bigger cart); only a cart smaller
+  // than 3 cannot play it. The old lines asserted the pre-v2095 "exactly 3" rule. Corrected in the v2442 full run (2026-12-27).
+  check('v2095: offered to a group of 4 (they pick the three)', E.t2GameFits('splix-sixes', 4, 'group'), true);
+  check('v2095: no "why not" for a group of 4', E.bgWhyNoFit('splix-sixes', 4, 'group'), '');
+  check('greyed for a group of 2', E.t2GameFits('splix-sixes', 2, 'group'), false);
+  check('says why', E.bgWhyNoFit('splix-sixes', 2, 'group'), 'Needs 3 players in the group — this group has 2.');
+  check('a day with it flags a 2-cart', /Splix 6's/.test(E.t2DayGamesMisfit({ settings: { dayGames: { 1: { splixSixes: { mode: 'pool' } } } } }, 1, 2)), true);
+  check('...and no longer flags a 4-cart', E.t2DayGamesMisfit({ settings: { dayGames: { 1: { splixSixes: { mode: 'pool' } } } } }, 1, 4), '');
   check('...and passes a 3-cart', E.t2DayGamesMisfit({ settings: { dayGames: { 1: { splixSixes: { mode: 'pool' } } } } }, 1, 3), '');
 
   section('Settles in the event payout (group of 3)');

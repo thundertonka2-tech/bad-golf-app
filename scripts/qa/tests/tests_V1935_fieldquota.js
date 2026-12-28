@@ -24,10 +24,12 @@ function check(name, got, exp) { results.push({ section: cur, name, ok: JSON.str
   const h = E._t2FieldQuotaHtml(fq);
   check('block present', h.indexOf('id="ev-field-quota"') >= 0, true);
   check('every player listed', D.players.every(p => h.indexOf(p.display_name) >= 0), true);
-  check('Kevin (other group) shown with +1', /Kevin Wells[\s\S]*?\+1</.test(h), true);
+  // tile look (11/29 on): the row now reads "26 pts · quota 25" with "+1 vs quota" under the units, so the +1 is followed by " vs quota"
+  check('Kevin (other group) shown with +1', /Kevin Wells[\s\S]*?\+1 vs quota</.test(h), true);
   check('empty input draws nothing', E._t2FieldQuotaHtml(null), '');
   const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'main.js'), 'utf8');
-  check('results screen calls it', src.indexOf("html += _t2FieldQuotaHtml(_fieldQuota)") >= 0, true);
+  // multi-day events draw the per-day quota block first and fall back to this one (html += _t2QuotaDaysHtml(...) || _t2FieldQuotaHtml(_fieldQuota))
+  check('results screen calls it', /html \+= [^;\n]*_t2FieldQuotaHtml\(_fieldQuota\)/.test(src), true);
   let pass = 0, fail = 0;
   results.forEach(x => { if (x.ok) pass++; else { fail++; console.log('FAIL [' + x.section + '] ' + x.name + '\n   got ' + JSON.stringify(x.got) + '\n   exp ' + JSON.stringify(x.exp)); } });
   console.log('v1935 field quota: ' + pass + ' passed, ' + fail + ' failed');

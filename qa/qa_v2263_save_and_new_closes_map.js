@@ -27,6 +27,9 @@ const st = () => { const vis = e => !!e && e.getBoundingClientRect().height > 0 
       const C = await p.evaluate(() => { const m = document.getElementById('new-round-confirm-modal'), bn = document.getElementById('nrc-save-and-new'); const r = bn.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { shown: m.classList.contains('show'), tappable: !!(top && (top === bn || bn.contains(top))), map: document.getElementById('gps-overlay').classList.contains('open') }; });
       ok(C.shown && C.tappable && C.map === withMap, tag + ' the "Active round in progress" chooser is up and its Save button can be tapped' + (withMap ? ' (over the map)' : ''), C);
       await p.evaluate(() => { document.getElementById('nrc-save-and-new').click(); }); await H.sleep(2500);
+      // The shared fixture has the wolf picking HIMSELF on hole 6, which the app counts as no pick (v2408, _bgWolfPickOk), so Finish first asks
+      // for that pick (v2062). Answer it the way a player would, then the Blank holes question follows. Added in the v2442 full run.
+      for (let i = 0; i < 6; i++) { const had = await p.evaluate(() => { const b = document.querySelector('#wolf-finish-modal.show [data-wfp="lone"]'); if (!b) return false; b.click(); return true; }); if (!had) break; await H.sleep(1200); }
       const B = await p.evaluate(st);
       ok(B.dlg.indexOf('Blank holes') >= 0 && B.panel === 'panel-score', tag + ' the "Blank holes" question comes up on the Score screen', B);
       ok(!B.map, tag + ' and the GPS map is NOT open behind it', B);
