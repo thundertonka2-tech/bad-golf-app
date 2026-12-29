@@ -1,7 +1,7 @@
 'use strict';
 // qa/qa_v2055_split_pool_math.js -- v2055 (Tyler 11/20): a split Quota / Stableford pool spells out its math.
 // Replays the shape of Bad golf wed 2.0 (11/18): 11 players, Quota pool 20 each = 220, 80/20; Steve 0 first, three
-// tied at -1 for second -> 176 to Steve, 44 split three ways (15 each).
+// tied at -1 for second -> 176 to Steve, 44 split three ways (14.67 each).
 //   node qa/qa_v2055_split_pool_math.js golf-app.html && node qa/qa_v2055_split_pool_math.js www/index.html
 const L = require('./v1998_lib.js');
 const { F, check, money } = L;
@@ -34,7 +34,7 @@ console.log('\n== 1. the engine records the places ==');
 const fq = POOL(rows, T, null);
 check('pool computed, complete, 220', fq && fq.complete && fq.pool === 220, JSON.stringify(fq && { pool: fq.pool, complete: fq.complete }));
 const d = fq.perDay[0];
-check('places: 1st 80% = 176 Steve; 2nd 20% = 44 split 3 (tied at -1) = 15 each', Array.isArray(d.places) && d.places.length === 2 && d.places[0].pct === 80 && d.places[0].share === 176 && d.places[0].names.join() === 'Steve Miller' && d.places[1].pct === 20 && d.places[1].share === 44 && d.places[1].tied && d.places[1].names.length === 3 && money(d.places[1].each) === 15, JSON.stringify(d.places));
+check('places: 1st 80% = 176 Steve; 2nd 20% = 44 split 3 (tied at -1) = 14.67 each', Array.isArray(d.places) && d.places.length === 2 && d.places[0].pct === 80 && d.places[0].share === 176 && d.places[0].names.join() === 'Steve Miller' && d.places[1].pct === 20 && d.places[1].share === 44 && d.places[1].tied && d.places[1].names.length === 3 && money(d.places[1].each) === 14.67, JSON.stringify(d.places));
 check('money unchanged: Steve +156 net, the three +(-5.33) net, others -20, zero-sum', money(fq.money['steve miller']) === 156 && money(fq.money['kevin wells']) === -5.33 && money(fq.money['tyler oconnor']) === -20 && Math.abs(money(Object.values(fq.money).reduce((a, b) => a + b, 0))) < 0.02, JSON.stringify(fq.money));
 
 console.log('\n== 2. the plain-English lines ==');
