@@ -36,8 +36,8 @@ const tiles = (G) => { const d = doc.createElement('div'); doc.body.appendChild(
 // 1. the entry button
 let bn = banners();
 const addBtn = bn.querySelector('.bg-xbet-add');
-ok('event card shows the cross-bet button', !!addBtn && /Cross game with other groups/.test(addBtn.textContent) && /Stroke play · Quota/.test(addBtn.textContent));
-ok('the button is not a <button> with inline style (commit guard)', addBtn && addBtn.tagName === 'SPAN' && addBtn.getAttribute('role') === 'button');
+ok('event card shows the cross-bet button', !!addBtn && addBtn.textContent === 'Add a Cross Game');
+ok('a real button with no inline style (commit guard)', addBtn && addBtn.tagName === 'BUTTON' && !addBtn.getAttribute('style'));
 { const plain = Object.assign({}, A, { t2: null }); const d = doc.createElement('div'); fn('bgXbetButton')(plain, d); ok('a regular (non-event) round has no cross-bet button', !d.querySelector('.bg-xbet-add')); }
 { const finished = Object.assign({}, A, { finishedAt: 1 }); const d = doc.createElement('div'); fn('bgXbetButton')(finished, d); ok('a finished card has no cross-bet button', !d.querySelector('.bg-xbet-add')); }
 
@@ -107,7 +107,7 @@ ok('builder buttons carry no inline style (commit guard)', [...ov.querySelectorA
   { w.__setGame(B); const d = tiles(B);
     ok('the OTHER card draws the same two games with the same status', /Stroke play: Tyler vs Britt/.test(d.textContent) && /Quota: /.test(d.textContent) && /Tyler leads \(by 12\) thru 12/.test(d.textContent), d.textContent.slice(0, 500));
     ok('the OTHER card cannot remove a game it did not set', d.querySelectorAll('[data-gt-xrm]').length === 0);
-    ok('the OTHER card does not see games it is not in', !/Kevin/.test(d.textContent.replace(/Cross game with other groups.*/, '')), d.textContent.slice(0, 400));
+    ok('the OTHER card does not see games it is not in', !/Kevin/.test(d.textContent.replace(/Add a Cross Game.*/, '')), d.textContent.slice(0, 400));
     w.__setGame(A); }
 
   // 5. remove
