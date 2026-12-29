@@ -35,7 +35,7 @@ const LIB = require('./qa_v2179_games_lib.js');
       out.cap = await board(round(30));
       out.capFin = await board(round(30, { finished: true }));
       out.capBig = await board(round(250));
-      { const g = round(null); g.groupGames = { skins: g.games.skins }; g.games = {}; g.unitCap = 25; g.t2 = { day: 1, tournamentId: 'ev', groupId: 'g', group: 2, format: 'stroke' }; g.tourneyId = 'ev'; out.ev = await board(g); }
+      { const g = round(null); g.groupGames = { skins: g.games.skins }; g.games = {}; g.unitCap = 25; g.t2 = { day: 1, tournamentId: 'ev', groupId: 'g', group: 2, format: 'stroke' }; g.tourneyId = 'ev'; _t2BoardFilterScope[g.code] = 'group'; out.ev = await board(g); }
       { const g = round(null); g.games = {}; g.unitCap = 25; g.t2 = { day: 1, tournamentId: 'ev', groupId: 'g', group: 2, format: 'stroke' }; g.tourneyId = 'ev'; out.evNoBets = await board(g); }
       await board(round(30));
       const el = document.getElementById('settle-up-card'); if (el) el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -70);
