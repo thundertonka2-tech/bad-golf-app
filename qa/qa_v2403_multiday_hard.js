@@ -4,7 +4,7 @@ const L = require('./qa_v2403_mi_lib.js'); const FILE = process.argv[2] || 'golf
 const sum = a => a.reduce((x, y) => x + y, 0); const W = (hs, w) => { const s = hs.slice().sort((a, b) => a - b); return Math.floor(sum(s.map((h, i) => h * w[i])) / 100 + .5 + 1e-9); };
 const ST = (H, si, nH) => H >= 0 ? Math.floor(H / nH) + (si <= H % nH ? 1 : 0) : -(Math.floor(-H / nH) + ((nH + 1 - si) <= (-H) % nH ? 1 : 0));
 const SP = d => d >= 2 ? 0 : d === 1 ? 1 : d === 0 ? 2 : d === -1 ? 3 : d === -2 ? 4 : 5;
-const TYPES = ['singles', 'bestball', 'altshot', 'rydercup', 'scramble', 'teamquota', 'vegas2', 'elevens2', 'teamstableford'];
+const TYPES = ['singles', 'bestball', 'altshot', 'rydercup', 'scramble', 'teamquota', 'vegas2', 'elevens2', 'teamstableford', 'shamble', 'stroke'];   // v2471: + Shamble and Stroke play
 (async () => { let n = 0; const fails = []; const ok = (c, k, d) => { n++; if (!c) fails.push(k + '   ' + JSON.stringify(d).slice(0, 520)); };
   for (let sd = 1; sd <= N; sd++) { const rnd = L.rng(sd * 104729 + KS), pick = a => a[Math.floor(rnd() * a.length)], x = await L.U.open(FILE, pick([320, 375, 393, 430]), sd % 2 === 1, { H: 852 }), p = x.p; const nine = sd % 3 === 0, nH = nine ? 9 : 18;
     const BOOK = JSON.parse(JSON.stringify(L.BOOK)); const types = TYPES.slice().sort(() => rnd() - .5).slice(0, 5); BOOK.days.forEach((d, i) => { d.fmt = types[i]; });
@@ -13,7 +13,7 @@ const TYPES = ['singles', 'bestball', 'altshot', 'rydercup', 'scramble', 'teamqu
     await p.evaluate(L.pageSeed, { BOOK, TID: L.TID, settings: { dayMatchHcp: strokesOn } });
     const TR = await p.evaluate(a => { const o = []; __fakeDB.games.filter(r => /^scorecard:mi-/.test(r.code)).forEach(r => { const D = r.data; if (a.nine) { D.pars = D.pars.slice(0, 9); const s = D.sis.slice(0, 9), z = s.slice().sort((q, w) => q - w); D.sis = s.map(v => z.indexOf(v) + 1); D.holes = 9; } const par = D.pars.reduce((q, w) => q + w, 0); D.tees = [{ label: 'Blue', slope: a.tee.slope, rating: Math.round((par + (a.nine ? a.tee.diff / 2 : a.tee.diff)) * 10) / 10, yards: 6400 }]; o.push([r.code, par]); }); return o; }, { nine, tee });
     let RA = 0, RB = 0, PA = 0, PB = 0; const rec = {}; const names = Object.keys(BOOK.rats), foes = Object.keys(BOOK.coach);
-    for (let d = 1; d <= 5; d++) { const fmt = types[d - 1], one = fmt === 'singles', tag = 's' + sd + ' D' + d + ' ' + fmt + (nine ? ' 9h' : '') + ' '; const A = names.slice().sort(() => rnd() - .5), B = foes.slice().sort(() => rnd() - .5); const M = one ? A.map((a, i) => [[a], [B[i]]]) : [0, 1, 2, 3, 4, 5].map(i => [[A[2 * i], A[2 * i + 1]], [B[2 * i], B[2 * i + 1]]]);
+    for (let d = 1; d <= 5; d++) { const fmt = types[d - 1], one = fmt === 'singles' || fmt === 'stroke', tag = 's' + sd + ' D' + d + ' ' + fmt + (nine ? ' 9h' : '') + ' '; const A = names.slice().sort(() => rnd() - .5), B = foes.slice().sort(() => rnd() - .5); const M = one ? A.map((a, i) => [[a], [B[i]]]) : [0, 1, 2, 3, 4, 5].map(i => [[A[2 * i], A[2 * i + 1]], [B[2 * i], B[2 * i + 1]]]);
       await p.evaluate(() => { window.__asked = []; }); const lau = await p.evaluate(L.pageLaunch, { TID: L.TID, d, m: M }); ok(lau.r === true && lau.n === 6 && lau.sizes.every(z => z === 4), tag + 'starts', lau); const cards = await p.evaluate(L.pageCard, { d }); if (cards.length !== 6) continue;
       const want = [];
       for (const c of cards) { const ms = M.filter(m => m[0].concat(m[1]).every(z => c.names.includes(z)));
@@ -34,6 +34,8 @@ const TYPES = ['singles', 'bestball', 'altshot', 'rydercup', 'scramble', 'teamqu
           else if (fmt === 'teamquota') { const t = s => sum(m[s].map(z => sum(played.map(h => L.Q(S[z][h - 1] - par(h)))) - ((nine ? 18 : 36) - c.hcp[z]))); a = t(0); b = t(1); }
           else if (fmt === 'vegas2') { let mult = 0; played.forEach(h => { const v = s => { const q = m[s].map(z => net(z, h)).sort((q, w) => q - w); return q[1] >= 10 ? (q[0] >= 10 ? q[0] * 100 + q[1] : q[1] * 10 + q[0]) : q[0] * 10 + q[1]; }; const q = v(1) - v(0); if (q > 0) a += q; else b -= q; }); }
           else if (fmt === 'elevens2') { const need = nine ? null : 11; const t = s => sum(played.slice(0, need == null ? 6 : need).map(h => lo(s, h) - par(h))); a = -t(0); b = -t(1); }
+          else if (fmt === 'shamble') { const nt = (z, h) => S[z][h - 1] - ST(Math.round(c.hcp[z] / 2), si(h), nH), t = s => sum(played.map(h => Math.min(...m[s].map(z => nt(z, h))))); a = -t(0); b = -t(1); }
+          else if (fmt === 'stroke') { const t = s => sum(played.map(h => net(m[s][0], h))); a = -t(0); b = -t(1); }
           else { const t = s => sum(m[s].map(z => sum(played.map(h => SP(net(z, h) - par(h)))))); a = t(0); b = t(1); }
           want.push({ m, a: a > b ? 1 : a < b ? 0 : .5, dec, upto, closed, state, up, code: c.code, v: [a, b] }); }); }
       const R = await p.evaluate(L.pageRead, { TID: L.TID }); let da = 0, db = 0; want.forEach(w => { if (!w.upto) return; const g = R.page.res.find(r => r.d === d && r.who.length === w.m[0].concat(w.m[1]).length && w.m[0].concat(w.m[1]).every(q => r.who.includes(q))) || {}; const live = fmt === 'elevens2' && !(w.state === 'fin'); const lab = tag + w.m[0] + ' v ' + w.m[1] + ' ' + w.state + ' thru ' + w.upto;
