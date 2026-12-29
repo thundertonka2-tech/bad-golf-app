@@ -1,0 +1,3 @@
+-- v2464 (applied live 12/29 as bg_event_page_group_team_names_v2464): the tourney's page also gets settings.groupTeam and settings.teamSize, and each group's id, so it can show team names and logos. Nothing else changes.
+do $x$ declare d text; a1 text := $q$'eventPools','canceledDays','canceled']) k$q$; b1 text := $q$'eventPools','canceledDays','canceled','groupTeam','teamSize']) k$q$; a2 text := $q$'n', g.group_number, 'time', g.tee_time,$q$; b2 text := $q$'n', g.group_number, 'id', g.id, 'time', g.tee_time,$q$;
+begin d := pg_get_functiondef('public.bg_event_page(uuid,text)'::regprocedure); if position('''groupTeam''' in d) > 0 then return; end if; execute replace(replace(d,a1,b1),a2,b2); end $x$;
