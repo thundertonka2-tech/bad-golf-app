@@ -1,5 +1,5 @@
 # Bad Golf App — Complete User Documentation
-**Build Version:** v2026.11.2364
+**Build Version:** v2026.11.2464
 **Documentation Date:** December 2026
 **Audience:** Non-technical users, Kevin, and support staff
 
@@ -125,7 +125,7 @@ The Account card lists **Edit profile → Sign out → Delete account**.
 
 
 **What you can edit:**
-- **Profile photo** — tap **"📷 Add / change photo"** to upload an image from your device, or **"🙂 Pick a Bad Golf avatar"** to choose one of **20 built-in avatars** (men and women, a range of ages, all wearing the Bad Golf logo on the hat or polo). Either one shows as your avatar on the roster, in Friends and on every leaderboard
+- **Profile photo** — tap **"📷 Add / change photo"** to upload an image from your device, or **"🙂 Pick a Bad Golf avatar"** to choose from **more than 150 built-in avatars**, sorted into **Men, Women, Animals, Golf balls, Jobs, Characters** and **On the course** with filter buttons. Either one shows as your avatar on the roster, in Friends and on every leaderboard
   - **The change shows the moment you tap.** The preview, your Home photo and your circle on every tile update straight away and the picker closes; the save to your account runs behind it. With no signal you'll see **"Saved on this device — it will sync when you are back online"** and it is sent the next time the app opens. Your newest choice is the one that sticks — on this device and on your other devices.
   - **A picture is only saved if it opens.** Some browser privacy / anti-tracking extensions scramble pictures a web page creates. The app checks the picture first and works around it; if the browser blocks it completely you'll see **"This browser is blocking the picture from being saved"** and nothing is changed — turn the extension off for the site, or use the phone app.
 - **Display name** — first and last name (32-character limit)
@@ -418,12 +418,12 @@ One list for everything you're in — live invites, scheduled rounds, open round
 
 **Tap a scheduled round on Home or the Rounds tab** and a details card slides up instead of the setup screen:
 
-- **Date, tee time, course and city**, then **Players** — each with his photo, **tee** and **course handicap** under the name — then the **bets** with their stakes
+- **Date, tee time, course and city**, then **Players** — each with his photo, **tee** and **course handicap** under the name — then the **games** with their stakes
 - **Start round** sits above the players (**Join round now** once it is live; hidden when it is finished)
 - **Edit round** (the person who set it up) opens the setup editor straight away; **Round options** opens the older screen
 - **Save** on an edited scheduled round no longer waits on the cloud — it lands you on Rounds right away
 
-**Tap a tournament on Home or Rounds** and you get the same kind of card: date, tee time, course, **your group** and the bets.
+**Tap a tournament on Home or Rounds** and you get the same kind of card: date, tee time, course, **your group** and the games.
 
 - **Start tourney** — the organizer only. It starts the day and drops him into his own scoring group's round
 - **Start group** — your own group, once the tournament has started
@@ -442,9 +442,8 @@ Tap **View** on any completed round (on Home, **Rounds**, **Crew** or the Tourne
 - **Final standings — this group** — the exact who-trails-who lines
 - **The full scorecard** — with birdie/eagle circles, strokes-given dots, skin circles, and **gross and net on every nine**. **Blue** = your group's own skins; **gold** = a tournament-wide field skin; a hole that wins both gets a combined blue+gold ring
 - **🏆 <Event name>** *(tournament rounds only — the whole block is left out on a casual round)* — Team Quota standings, **Final standings — whole event**, **Tourney games — who won what**, **Other groups' games — who won what** (one row per prize pool, each tagged `— Group N`, your own group left out), the whole-field scorecard, and **Tournament results**
-  - **Who won what, for every kind of game.** After the event's own prize pools the sheet lists **Cross bets** (each bet, who won, and what each side made or lost — a 0-unit bet still names the winner), then **this group's own games** (11's, greenies, Nassau, Wolf …), then **the other groups' games**. One row per game, all already in the totals above.
+  - **Who won what, for every kind of game.** After the event's own prize pools the sheet lists **Cross games** (each game, who won, and what each side made or lost — a 0-unit game still names the winner), then **this group's own games** (11's, greenies, Nassau, Wolf …), then **the other groups' games**. One row per game, all already in the totals above.
   - **Prize-pool tiles.** Every "who won what" list (Tournament summary included) is a tile per prize pool: the game's name across the top with what it paid on the right, then a row for each winner with their circle and how many they won ("×10"), then the detail line (which holes, the distance, the score).
-  - **No separate standings table.** While the scorecard is showing as tiles, the old **Standings — whole field** table is left out — the tiles already carry place, net and gross. Tap **Standard** to see the old card and that table.
 - **📋 Every game — who won what** and **📲 Text final standings**
 - **🔓 Reopen round** on a finished round
 
@@ -620,10 +619,12 @@ Every place you pick games — a normal round, a tournament's Configure games, a
 
 | Group | Games |
 |-------|-------|
-| **Single games** | Banker, Match play, Nassau, Pot of Gold, Quota, Skins, Stableford, Stroke play |
-| **Team games** | Sixes, Split Sixes, Combo Score, Hammer, High & Low, Ryder Cup, Scramble, Shamble, Team low ball, Team match play, Team Quota, Umbrella, Vegas, Wolf |
+| **Single games** | 11's, Banker, Bingo Bango Bongo, Hammer, Match play, Nassau, Niners, Pot of Gold, Quota, Skins, Splix 6's, Stableford, Stroke play |
+| **Team games** | 6's, Combo Score, High & Low, Ryder Cup, Scramble, Shamble, Team 11's, Team low ball, Team match play, Team Quota, Umbrella, Vegas, Wolf |
 | **Junk** | Animals, Birdie Bump, Hot Potato, Junk, Marks, Par 3 Greenie, Snake |
-| **Extras** | Bingo Bango Bongo, CTP, Fewest Putts Pool, GIR Pool, Long Drive, Long Putt, Low Net Pool, Niners |
+| **Extras** | Closest to the Pin, Fewest Putts Pool, GIR Pool, Long Drive Pool, Long Putt Pool, Low Net Pool |
+
+**A game you can't play is grey and says why** *(new)* — for example *"Needs 4+ players — there are 2."*
 
 Every group starts collapsed; a group opens itself only if something in it is already ticked. **In a normal round you can stack formats** — Skins, Match play and Stroke play can all be on together. **Inside a tournament it's one format at a time** (Stroke / Match / Stableford / Quota / Team Match / Team Quota / Team low ball / Shamble / Combo Score / High & Low): ticking one greys the others with *"Already playing ‹X› — one format at a time."*
 
@@ -634,6 +635,10 @@ Every group starts collapsed; a group opens itself only if something in it is al
 **Send the invites?** The moment a round, tournament or league is created, the app asks once: *"Your round is set. Send the invites now? Players with the app get a notification; everyone else gets the link by text."* → **📨 Send invites** / Later. Each person gets one in-app invite per round — **"✓ Invited — tap to resend"** forces another. The text invite says what you're playing: *"Today we're playing Birdie Bump and Low Net Pool."*
 
 **Somebody on the card isn't on Bad Golf yet?** When you start a round (or a league or tournament) with a guest you added by name, the app asks once more — only for those people, and only once per round: *"Deez Nuts isn't on Bad Golf yet. Send them the link by text? They tap it, sign in, and pick their name — handicap and games are already set."* → **📨 Send invite** / Later. Send invite opens your own Messages app with any saved numbers filled in and the text ready: *"Tyler added you to a golf round at Buffalo Creek on Bad Golf!"*, the join link, *"Open it, sign in, and tap your name — your handicap and games are already set up,"* and the App Store / Google Play links. If everyone on the card already has an account, this prompt never appears — the normal in-app invites cover them.
+
+### Play Without the Course Adjustment *(new)*
+
+Turn on **Don't adjust handicaps for the course** in the round's handicap settings (or a tourney's **Handicap rules**) and everyone plays his plain handicap: 12.4 plays as 12 from any tee. Your percentage and *off the lowest* settings still apply. A round played this way never counts toward your handicap.
 
 ### Your Setup Is Saved While You Poke Around
 
@@ -724,33 +729,29 @@ Under the score buttons, the scorecard now opens as **one big row per player**, 
 - **Skins:** a hole that won a skin gets a **bold blue circle**, and the row shows *"2 skins"*. In a tournament with whole-field skins, an **event skin** is circled in **gold** (a hole that won both gets both rings). Works the same in casual rounds, league rounds and tournament carts.
 - **A profile photo that is blank** (or fails to load) is replaced by the initials circle, so nobody shows up as an empty dot.
 - **Tap any score — played or not, yours or anyone's — to fix it.** It opens the same + / − editor described below.
-- **Game tabs:** when the round has them, a row of tabs sits above the cards — **Strokes**, **Match**, **Units**, **Quota**, **11's** (and any other points game). Pick one and:
-  - the players re-order by **that game's standing** and the big number becomes **that game's result** (*"4↑ thru 14"*, *"+17"* units, quota points, 11's to par);
-  - the line under the name reads the game's own summary (*"T1st · 25 pts · quota 28 · −3"*, *"−5 to par · 10/11 kept"*);
-  - each open card keeps its **Hole / Par / HCP / Score** lines and adds **one game line** underneath: *1↑ / AS / 2↓* on Match, *+2 / −1* on Units, points on Quota, to-par on 11's with **tossed holes crossed out**;
-  - a player in **two matches** gets one line per match, each named for the opponent (*"Match v Kevin W."*);
-  - a player who is not in that game sits at the bottom and says **"Not in this game"**.
-  The tab you pick is remembered for the round and is the same tab the Standard scorecard opens on.
+- **Game tabs** *(updated)* — a row of tabs sits above the cards: **Scores** first, then **one tab for each game being played** (Quota, Stableford, 11's, Banker, Pot of Gold, Split 6's, Bingo Bango Bongo, Hammer, Team Quota, Vegas), then **Match** and **Units**. Slide the row sideways when there are more than fit. Each game's tab is a full scorecard for that game:
+  - the same **Hole / Par / HCP** rows, circles and squares as the Scores card, with **that game's figure** big on every hole and your score small under it;
+  - color tells you how the hole went: **green** is good, **solid green** is the best on the hole, **orange or red** is behind or lost, and a **gold tint** marks the hole a player was the banker or threw the hammer;
+  - everyone in the group is on it, best first. A player who is not in that game says so;
+  - a player in **two matches** gets one line per match, each named for the opponent (*"Match v Kevin W."*).
 - **Team rounds — Scramble and Ryder Cup:** one card **per team**, with every partner's circle side by side, the team's score to par as the big number, and the team's hole-by-hole card inside (Hole, HCP, Par, Score — plus the Format line on Ryder Cup and the Match line on a match-play scramble). Your own team's card starts open. Team scores are entered with the score buttons, not by tapping the card.
 - **Team best ball (tournament carts):** below the player cards, a dashed **team card** shows all partners' circles, the team's best ball on every hole and its total to par.
-- **Standard / Tiles:** the full-width button at the top of the section switches to the **Standard** scorecard (the full table with yardages). Tap **Tiles** to return. The app remembers your choice on that phone.
-- **Game tabs live in the Standard scorecard.** The tiles show strokes only (gross to par, net under it). Tap **Standard** and the Strokes / Units / game tabs are there on one line; with many games the line slides sideways and the tab you are on stays in view.
 - **Games — a tile for every game.** Under the scorecard, a **Games** section has one tile per game being played (Skins, Quota, Stableford, 11's, Nassau, Closest to the Pin…). Each shows the game, its terms and who is leading; tap a tile to open it: a row per player with his circle and his number, or a row per hole for games like Skins. Buttons such as **Show all 18 holes** are inside the tile.
 - **Every game has a tile.** Games that only ever showed as units — Hammer, Niners, High & Low, Marks, Hot Potato, Birdie Bump, Long Drive, Long Putt and the Low Net / GIR / Fewest Putts pools — have a tile too: a row per player with the units that game has given or cost him so far (or **No units yet** before it settles).
-- **Cross bets have tiles.** In a tournament, every cross bet a player on your card is in gets its own tile after your group's games — `Match: Tyler vs Kevin`, `Stroke play: Tyler vs Britt`, `Quota: Tyler, Larry, Britt` — showing **cross bet**, the stake, and where it stands right now (`Tyler 3 up thru 13`). A Nassau opens to its Front / Back / Total lines. They settle on the Event leaderboard. Open a cross-bet tile to see its **running units**: each player with what he would win or lose **if it ended now** (a side still being played counts for whoever leads it), and the settled figure, marked **final**, once the rounds are finished. A bet you set from your own card has a **Remove this bet** button inside its tile. The Score screen no longer shows a separate banner for each cross bet — only the **➕ Cross bet** button and any warning about a bet that will not count.
+- **Cross games have tiles.** In a tournament, every cross game a player on your card is in gets its own tile after your group's games — `Match: Tyler vs Kevin`, `Stroke play: Tyler vs Britt`, `Quota: Tyler, Larry, Britt` — showing **cross game**, the stake, and where it stands right now (`Tyler 3 up thru 13`). A Nassau opens to its Front / Back / Total lines. They settle on the Event leaderboard. Open a cross-game tile to see its **running units**: each player with what he would win or lose **if it ended now** (a side still being played counts for whoever leads it), and the settled figure, marked **final**, once the rounds are finished. A game you set from your own card has a **Remove this game** button inside its tile. The Score screen no longer shows a separate banner for each cross game — only the **Add a Cross Game** button and any warning about a game that will not count.
 - **No hole recap box.** The box under the score buttons that recapped each game for the hole just played is gone as well; the game tiles carry it.
-- **No status boxes at the top of the Score screen.** The boxes that repeated each game's standing above the score buttons (Nassau, Match play, Quota, Stableford, Split 6's, Bingo Bango Bongo, Team Quota, Team match / low ball, Scramble, Ryder Cup) are gone — the game tiles below carry it. What stays up top is what you act on: **Huckle**, **Banker**, the **Wolf / Captain** pick, 11's keep or toss, and **➕ Cross bet**.
+- **No status boxes at the top of the Score screen.** The boxes that repeated each game's standing above the score buttons (Nassau, Match play, Quota, Stableford, Split 6's, Bingo Bango Bongo, Team Quota, Team match / low ball, Scramble, Ryder Cup) are gone — the game tiles below carry it. What stays up top is what you act on: **Huckle**, **Banker**, the **Wolf / Captain** pick, 11's keep or toss, and **Add a Cross Game**.
 - **This hole's teams are on the tile.** For the games whose teams move — **6's**, **Vegas** and **Dynamic Vegas** — the tile's header says who is with whom on the hole you are on, for example `Hole 13: Gregory & Larry vs Steve & Tyler`, and it shows whether the tile is open or closed. It follows you as you move from hole to hole, and adds `🔥 2x` when a tie streak has the hole doubled. (Their boxes at the top of the Score screen are gone as well.)
 - **One game starts open.** Game tiles start closed; when the round has just one game, its tile starts open.
-- **On the GPS Card sheet too.** The **Card** button's tiles now carry the same **Games** section under the player tiles, so you can check any game or cross bet without leaving the map. Each time you tap **Card**, your own scorecard tile is open and so is every game or cross bet **you are in**; a game between other players on your card starts closed. Tap any tile to close or open it.
-- **A GPS bubble takes you to its game.** Tap the Quota, 11's, Stableford, Bingo Bango Bongo, Split Sixes, Niners, Nassau or Pot of Gold bubble on the GPS screen and you land on the Score screen with **that game's tile open and on screen** and the other game tiles closed. The chips on the **left** of the map do the same — each Nassau side, a match, your Quota place, Skins, Birdie Bump, a cross bet: tap one and you land on that game's tile (a cross-bet chip lands on its cross-bet tile). The net-units bubble still opens the leaderboard. The **Long Putt** and **Long Drive** bubbles take you to where you enter one until one has been recorded; after that they land on that game's tile.
+- **On the GPS Card sheet too.** The **Card** button's tiles now carry the same **Games** section under the player tiles, so you can check any game or cross game without leaving the map. Each time you tap **Card**, your own scorecard tile is open and so is every game or cross game **you are in**; a game between other players on your card starts closed. Tap any tile to close or open it.
+- **A GPS bubble takes you to its game.** Tap the Quota, 11's, Stableford, Bingo Bango Bongo, Split Sixes, Niners, Nassau or Pot of Gold bubble on the GPS screen and you land on the Score screen with **that game's tile open and on screen** and the other game tiles closed. The chips on the **left** of the map do the same — each Nassau side, a match, your Quota place, Skins, Birdie Bump, a cross game: tap one and you land on that game's tile (a cross-game chip lands on its cross-game tile). The net-units bubble still opens the leaderboard. The **Long Putt** and **Long Drive** bubbles take you to where you enter one until one has been recorded; after that they land on that game's tile.
 - **Round time** (for example `⏱ 14m · live`) sits beside the Scorecard title on the Score screen as well as on the leaderboard.
-- **On the GPS screen too.** The **Card** button on the GPS screen opens these same tiles for your group (strokes: gross to par with net under it; your own tile open). **Standard** at the top right switches to the full scorecard — in a tournament that is where **Full field / My group** lives — and **Tiles** switches back. The phone remembers which one you chose. A team-only round (a scramble) keeps the standard scorecard there.
+- **On the GPS screen too.** The **Card** button on the GPS screen opens these same tiles for your group (strokes: gross to par with net under it; your own tile open). In a tournament, **Full field / My group** at the top switches between everybody and your cart.
 - **Auto-advance** (GPS / Scorecard / Off) is now the last thing at the bottom of the Score screen.
 
-### Every Scorecard Opens in Tiles *(updated)*
+### One Scorecard Look Everywhere *(updated)*
 
-Every scorecard and game view now **opens in Tiles**. Choosing **Standard** lasts only until you close the app, and an old saved Standard choice was cleared, so everyone starts from the same view.
+Every scorecard in the app is player tiles with a tab for each game. The old **Standard / Tiles** button and the **Classic score buttons** setting are gone.
 
 **Score screen extras:**
 - **You score first.** Your own row is first on the score buttons.
@@ -759,13 +760,17 @@ Every scorecard and game view now **opens in Tiles**. Choosing **Standard** last
 - **Every game panel is a tile** — Banker, Wolf / Captain, Hammer (with the hole history at the bottom, newest first), Closest to the Pin and the rest.
 - **Each game's rows show the player's own figure** beside his units — his 11's score, GIRs, putts, Low Net net score, skins, greenies, CTP and Par 3 Greenie **hole numbers**, long putt, quota points. Players with equal units are sorted by the better figure, and a player who isn't in a game shows no figure for it.
 
+### The Course Logo on the Scorecard *(new)*
+
+When a course has a logo, it sits at the top of the scorecard and the Games sheet. A course without one shows **Add logo** to the players in that round: pick a picture and it goes to Bad Golf for approval. Until then only you see it, marked *Waiting for approval*. Once approved it shows on every round at that course, past ones too.
+
 ### Team Scorecards *(new)*
 
 Team games now have a **team scorecard** — the team's score on every hole and its total — on the Score screen's game tiles, the **Board**, the GPS **Card** sheet, the **Games** sheet and the round summary. It covers **Team match play, Team low ball, Combo Score, Shamble, Team Quota and Team 11's**. Each team's tile shows every partner's bubble and which ball counted on each hole.
 
 ### Fix the Card — Wrong Par or Hole Handicap *(new)*
 
-Sometimes the app's card doesn't match the one on the cart, and a wrong hole handicap moves strokes — and bets. You can fix it for **your round** right from the Score screen.
+Sometimes the app's card doesn't match the one on the cart, and a wrong hole handicap moves strokes — and games. You can fix it for **your round** right from the Score screen.
 
 **How:**
 1. The hole line reads **"Par 4 ✎ · SI 13 ✎"**. Tap **Par** or **SI**.
@@ -954,18 +959,19 @@ Every player's row carries **"· left the round?"** on its HCP line. Tap it, con
 
 Match play, Team match play and Scramble-as-match rounds show a **Match | Strokes** tab pair on every card — Games screen, Score tab, the GPS mini-card, results and the share image. Cells read `1↑ / AS / 2↓`, totals read `W 3&2`, `L 1 up`, `Halved`, `2↑ thru 11`. Match opens first; a round that also has a stroke format opens on Strokes.
 
-### Scorecard Tabs — Strokes · Match · Units · Quota · 11's *(updated)*
+### Scorecard Tabs — Scores · One per Game · Match · Units *(updated)*
 
 Every scorecard in the app — Games screen, Score tab, the GPS mini-card, the round summary, the event leaderboard and the shared page — carries a row of tabs for the games on that round. Only tabs with something behind them show.
 
-- **Strokes** — the plain card.
+- **Scores** — the plain card.
+- **A tab for each game being played** — a full scorecard with that game's own figures (see above).
 - **Match** — hole-by-hole match status (see above).
 - **💵 Units** — what each hole moved.
   - **What these units are from.** Under the Units grid one short line per game names the game and what each player made or lost on it — *11's (your group) (paid at the end, not hole by hole) — Rolo +15 · Tyler −5 · Kevin −5 · Larry −5*. A game that pays once at the end (a pool like 11's) says so, which is why its holes read 0 and only **Tot** moves. Same line on the new scorecard's Units tab and on the results sheet.
 - **🎯 Quota** — points per hole, then a line under each player: *"27 pts · quota 24 · +3"*. **Players are listed 1st to last**, with the place in front of each line.
 - **Points games** (Stableford, 6's, Niners and the rest) — one tab each, with *"34 pts · 1st"* under each player.
 - **🔢 11's / Team 11's** *(new)* — each **kept** hole shows its score to par (−1, E, +1), each **tossed** hole is **crossed out**, and a hole still waiting on a choice shows a **?**. **Players are listed 1st to last**, with the place in front of each line: *"1st · −3 to par · 11/11 kept"*. On a tournament's whole-field card the places are across every group.
-- **A cross-group Quota bet** lives on the **Quota tab** *(updated)*, not the Match tab: your row shows your **points per hole**, then *"27 pts · quota 24 · +3"*, then one line per bet — *"v Rolo · +3 v −2 · won · 20"*. A bet for **0 units** is listed the same way, without the units. On the event's **Matches** card the row ends *"27 pts · quota 24 · +3"*.
+- **A cross-group Quota game** lives on the **Quota tab** *(updated)*, not the Match tab: your row shows your **points per hole**, then *"27 pts · quota 24 · +3"*, then one line per game — *"v Rolo · +3 v −2 · won · 20"*. A game for **0 units** is listed the same way, without the units. On the event's **Matches** card the row ends *"27 pts · quota 24 · +3"*.
 - **A round that starts on the back nine** shows holes 10–18 first, then the front nine.
 
 ### Editing Scores
@@ -1012,7 +1018,11 @@ It still appears only when the round actually has games on it, and every old way
 
 ### Whole Numbers Everywhere
 
-Every printed units figure is a **whole number**: fractions of .50 and under round down, over .50 round up (2.33 → 2, 8.75 → 9, 2.5 → 2, 2.51 → 3). That is display only — the settle math underneath stays exact. It applies to the boards, Unit Totals, share images, leaderboards, league units, lifetime games and Stats.
+Every printed units figure is a **whole number**: an exact half and anything over it rounds up, less than a half rounds down (2.33 → 2, 8.75 → 9, 2.5 → 3) *(updated)*. That is display only — the settle math underneath stays exact. It applies to the boards, Unit Totals, share images, leaderboards, league units, lifetime games and Stats.
+
+### Old Rounds Keep Their Result *(new)*
+
+When a game's rule changes in an update, rounds you already finished keep the units they were settled with. Only reopening a round and finishing it again settles it under today's rules.
 
 ### What's On It, Top to Bottom
 
@@ -1022,14 +1032,14 @@ Every printed units figure is a **whole number**: fractions of .50 and under rou
 4. **Event prize pools** *(tournament rounds under Tournament total only)*
 5. **Units standings** — a rounded tile per player: place, his circle, name and handicap, strokes so far underneath, and his units as the big number on the right (green ahead, red behind)
 6. **Per-game breakdown** (its own card) — a tile per player: circle, name, his total, and a small box for each game with what it gave or cost him. Nothing to swipe sideways
-7. **Scorecard** — opens on the same **player tiles** as the Score screen (place, circle, gross to par with net under it; your own tile open, tap any player for his hole-by-hole card). **Standard** on the title switches to the full table (yardages, Strokes / Units / game tabs); **Tiles** switches back. In a tournament under **Tournament total** the tiles are the **whole field** for the day — every cart's players ranked together by gross to par, tap anyone for his card — and under **Group total** they are your cart. The phone remembers. A team-only round (a scramble) keeps the standard table
-8. **Game results** — a tile per game, all open (the same tiles as the Score screen's Games section). **Standard** on the title switches to the older text list and **Tiles** switches back; the phone remembers. The per-hole detail (`H16: Marcus Reed +15.00 units`, carries, **"Show all 18 holes"**)
+7. **Scorecard** — opens on the same **player tiles** as the Score screen (place, circle, gross to par with net under it; your own tile open, tap any player for his hole-by-hole card). A row of tabs has **Scores** and one tab per game. In a tournament under **Tournament total** the tiles are the **whole field** for the day — every cart's players ranked together by gross to par, tap anyone for his card — and under **Group total** they are your cart.
+8. **Game results** — a tile per game, all open (the same tiles as the Score screen's Games section). Open a tile for the per-hole detail (`H16: Marcus Reed +15.00 units`, carries, **"Show all 18 holes"**)
 9. **Unit Totals — who gives whom**, as a tile per transfer (both players' circles, the giver over the receiver, the units as the big number), with **📋 Unit totals** and **📲 Text final standings** underneath
 10. **Actions** — Back · Home · Finish round · Invite friends · Edit round settings · Edit scorecard
 
-**The 🏅 Games sheet has the same tiles.** Its scorecard — the whole field on the **Tournament** tab, your cart on the **Group** tab, the round's players on a casual round — opens as player tiles **sorted by best net score** (the big number is gross to par, net is on the line under it; tap a player for his card). **Standard** on the heading brings back the old wide card, and on the Tournament tab the **Standings — whole field** table with it; **Tiles** switches back. **Final standings** (who gives whom) and **Tournament summary** / who-won-what are tiles too: a rounded tile per transfer with both players' circles, and a rounded tile per prize pool with the winner and the amount. **Tournament total — every game, every group** is a rounded tile per player (place, circle, name, his units as the big number, best first), and **Each group's own games** is a tile per group with its players inside. **Putts & greens** is a tile per player too: circle, name, and a box each for Putts and GIR.
+**The 🏅 Games sheet has the same tiles.** Its scorecard — the whole field on the **Tournament** tab, your cart on the **Group** tab, the round's players on a casual round — opens as player tiles **sorted by best net score** (the big number is gross to par, net is on the line under it; tap a player for his card). **Final standings** (who gives whom) and **Tournament summary** / who-won-what are tiles too: a rounded tile per transfer with both players' circles, and a rounded tile per prize pool with the winner and the amount. **Tournament total — every game, every group** is a rounded tile per player (place, circle, name, his units as the big number, best first), and **Each group's own games** is a tile per group with its players inside. **Putts & greens** is a tile per player too: circle, name, and a box each for Putts and GIR.
 
-**Round complete screen (since v2114).** The screen you land on at Finish reads, top to bottom: **Final standings** (a rounded tile per player: place, circle, name, gross and net underneath, units as the big number — green ahead, red behind), **💸 Who pays who** (a tile per payment), then the **📋 Scorecard** as player tiles — best net first, all closed, tap a player for his card — with a **Standard** button for the full scorecard table — and then **Games**: a tile per game with **every player's total** for it (circle, name, signed units) and the game's result line. Quota is one of those tiles (its separate standings block and the one-winner "Unit totals" list are gone). Stats follow. The old **Final award** list is gone: it repeated Final standings. On a tournament round the second block is **Tournament total** — the whole event's combined figure and its who pays who. The **🏅 Games sheet** follows the same order: **Final standings**, the **Scorecard** tiles, then **Games** — a tile per game (icon, name, result line, a row per player with his circle and units). On these two results screens every player tile starts **closed**; tap one to open it.
+**Round complete screen (since v2114).** The screen you land on at Finish reads, top to bottom: **Final standings** (a rounded tile per player: place, circle, name, gross and net underneath, units as the big number — green ahead, red behind), **💸 Who pays who** (a tile per payment), then the **📋 Scorecard** as player tiles — best net first, all closed, tap a player for his card — and then **Games**: a tile per game with **every player's total** for it (circle, name, signed units) and the game's result line. Quota is one of those tiles (its separate standings block and the one-winner "Unit totals" list are gone). Stats follow. The old **Final award** list is gone: it repeated Final standings. On a tournament round the second block is **Tournament total** — the whole event's combined figure and its who pays who. The **🏅 Games sheet** follows the same order: **Final standings**, the **Scorecard** tiles, then **Games** — a tile per game (icon, name, result line, a row per player with his circle and units). On these two results screens every player tile starts **closed**; tap one to open it.
 
 **Unit Totals is at the bottom** (since v2109), right under the game tiles: standings, scorecard and games first, then who gives whom. The invite and edit buttons sit below it.
 
@@ -1053,6 +1063,10 @@ On a tournament round the Games sheet opens on the scope you came from — open 
 - **👥 Group total** — just your own group's games
 
 Your choice is remembered per round. **The chips now govern everything below them** — final standings, the prize pool lists, the scorecard and the greenie card, not just the units rows. Under **Tournament total**, the **Putts & GIR** block and the **Scorecard** show **every player in the event**, once each.
+
+**When your group has no games of its own**, Group total shows the whole tourney's unit totals instead of a page of zeros, with a note saying so *(new)*.
+
+**Every group and every player** *(new)*. Under Tournament total, a card for **Quota** and one for **Strokes** lists each group's score with its players' scores inside, best first. Team games show a tile per team: its name and logo (or its players' bubbles), where it stands, and for Team Quota a **progress bar** of points against the team's total quota. Tap a team for its players and scorecard.
 
 Previously the standings table and the Unit Totals card underneath could show two different answers on one screen. They're built from the same numbers now, with a header line saying what the scope covers and a note when groups are still out.
 
@@ -1212,7 +1226,7 @@ Small heads-up bubbles ride down the right side of the GPS screen. Tap one to ju
 - **Match play status chips** — e.g. **"vs SJ 3 UP"**, including day-level, group-level and cross-group matches inside a tournament. Status only — no units on these chips
 - **NET bubble** and game chips — tap either to jump to the Games screen
 
-**Every game shows on the GPS screen** *(new)*. Games for the whole group or the whole tournament sit on the **right** as a bubble or chip; **1-v-1s, cross bets and part-group bets** (a second Quota bet between two players, say) sit on the **left** with CTP, Greenies and your money. Each extra Quota bet shows your margin (**+2 vs Kevin**), or who is up when you're not in it (**Kevin up 1**), with the quota scaled to holes played so it starts all square. Chips are slim: a units chip shows one number, and a place chip reads **"Tied 5th"** without "of N". Games with nothing to show mid-hole (Stroke, 6's, High & Low, Animals, Marks, Hot Potato, Shamble, Junk, Snake, Ryder Cup, Scramble, Umbrella) don't add a chip.
+**Every game shows on the GPS screen** *(new)*. Games for the whole group or the whole tournament sit on the **right** as a bubble or chip; **1-v-1s, cross games and part-group games** (a second Quota game between two players, say) sit on the **left** with CTP, Greenies and your money. Each extra Quota game shows your margin (**+2 vs Kevin**), or who is up when you're not in it (**Kevin up 1**), with the quota scaled to holes played so it starts all square. Chips are slim: a units chip shows one number, and a place chip reads **"Tied 5th"** without "of N". Games with nothing to show mid-hole (Stroke, 6's, High & Low, Animals, Marks, Hot Potato, Shamble, Junk, Snake, Ryder Cup, Scramble, Umbrella) don't add a chip.
 
 The board bubble recognises you on every device — it's resolved from your account rather than a name saved on that phone. **Back from a units bubble returns you to the same hole of the map.**
 
@@ -1446,7 +1460,7 @@ This section details every game with rules, setup, and award logic. Four games a
 
 > **A general rule that changed:** several games used to hand the current leader the whole prize pool from hole 1, or award nothing at all if you stopped early. Both are fixed. Pool-style games show points (or a "still live" marker) during play and settle at the end, and games that used to require a full 18 settle correctly on a nine or an early finish.
 
-> **⚠️ Ten games are unavailable in tournament mode:** Banker, Splix 6's, Bingo Bango Bongo, Wolf, Hammer, Umbrella, Pot of Gold, Animals, Marks and Hot Potato. That applies to both the director's Configure Day list and a foursome's own group games. **Normal rounds are unaffected.**
+> **In a tourney,** Bingo Bango Bongo, Hammer, Umbrella, Pot of Gold, Marks and Hot Potato are not offered. Banker, Wolf, Niners and Splix 6's can be one group's own game. **Normal rounds have them all.**
 
 ### Main Games
 
@@ -1466,12 +1480,12 @@ This section details every game with rules, setup, and award logic. Four games a
 - **In tournaments:** the tie setting is exactly **"No carry overs" / "Carry overs"**. With only one group on the course, Skins settle **live on the leaderboard** as you play — a hole settles as soon as every player in the field has posted a score for it, so a late-entered score can't take a skin back.
 
 #### **⛳ Nassau (with Huckle)** *(free)*
-- **Carry overs:** every Nassau has a **Carry overs** choice and starts on **Off — a tied side is a wash**: nobody wins that side and nothing rides on the next one. Switch it to **On — a tied side carries to the next** and a tied front rides on the back, a tied back rides on the overall — for two players as well as three or more. A tie on the last side never pays. The same choice is on a cross-bet Nassau.
+- **Carry overs:** every Nassau has a **Carry overs** choice and starts on **Off — a tied side is a wash**: nobody wins that side and nothing rides on the next one. Switch it to **On — a tied side carries to the next** and a tied front rides on the back, a tied back rides on the overall — for two players as well as three or more. A tie on the last side never pays. The same choice is on a cross-game Nassau.
 - **Example (three players, 10 a side, carry overs off):** Tyler wins the front (+20), Gregory and Steve tie the back (a wash), Steve wins the overall (+20) → Tyler +10, Steve +10, Gregory −20. With carry overs **on** the overall would be worth double: Tyler 0, Steve +30, Gregory −30.
 - **Players:** 2–5 per Nassau. With 2 it's head-to-head; with 3+ it's group stroke. Add as many Nassaus as you want, each with its own pair/group and game value. There's a **Select all** on the Nassau card, like every other picker.
 - **Three separate games in one:** front 9, back 9, and overall 18 — each worth the same unit value.
 - **Two scoring formats:** **Stroke play** (lowest total wins each segment) or **Match play** (holes won, e.g. "3&2").
-- **⚠️ Ties CARRY, in every format.** There is one Nassau rule: lowest net wins each segment, and if a segment ties, nothing settles and the units **rolls onto the next segment**. Any carry left over after the Overall is forfeited. *Exception: in a field of more than 10 players where the prize pool awards 2–3 places, ties still split.*
+- **Ties follow the Carry overs choice above.** Any carry left over after the Overall is forfeited. *In a field of more than 10 players where the prize pool pays 2–3 places, ties split.*
 - **Special-score bonuses:** every **birdie, eagle, and hole-in-one** earns a bonus from each other player (Albatross counts at the eagle rate).
 - **📣 Huckle (the press):** if you're **down 2+** in any segment — strokes in stroke play, holes in match play — you can call a **Huckle**: a fresh side game for the same amount, between you and the current leader, from that hole to the end of the segment. The original segment game plays out separately.
   - **How you call one:** nothing pops up on its own. When someone is eligible, the Score screen shows a highlighted **"📣 Huckle available"** banner (*"N player(s) down 2+ — tap to see the options"*) with a **"📣 Call Huckle"** button that opens the options. No Huckle is offered on a finished round, or on the last hole once its scores are in.
@@ -1493,7 +1507,7 @@ This section details every game with rules, setup, and award logic. Four games a
 - **Setup options:** Units per match, net or gross.
 
 #### **🏦 Banker**
-- **Players:** 3+ (one banker vs. everyone). **Not available in tournaments.**
+- **Players:** 3+ (one banker vs. everyone). In a tourney it is one group's own game.
 - **How it works:** one player is the **banker** each hole; every other player plays a **1-on-1 match against the banker**, each picking their own game. Low score wins each match.
 - **"How is the banker chosen?"** — two modes:
   - **Rotation** *(default)* — rotates through the order on holes 1–15 (configurable cutoff); on the last few holes the **biggest loser picks** who's banker next
@@ -1507,7 +1521,7 @@ This section details every game with rules, setup, and award logic. Four games a
 - **More Banker options** *(new)* — each is a short choice with a note under the box that explains it:
   - **Par 3 rules:** **Normal** · **Mid-air triple press** (on a par 3 a player's press triples; the banker's press-back always doubles — ×2 on an unpressed game, 3 → 6 on a pressed one) · **Automatic triple** (every par 3 plays at 3×)
   - **When can players press?** **Any hole** or **Par 3s only** (no press buttons on the other holes)
-  - **Closest to the pin takes the bank** — on a par 3 the CTP winner is the banker for the next hole, then the rotation picks up again
+  - **Closest to the pin takes the bank** — on a par 3 the CTP winner is the banker for the next hole, even on a loser-picks hole, then the rotation picks up again
   - **Banker pays double** — **Off**, **On par 3s** or **Every hole**
   - Everything multiplies together: a double-pay par 3 with a press is worth the full product
 - **Banker in tournaments:** Banker can be a group game on a tournament cart; its **Default value per player** box stays on Configure Day.
@@ -1531,11 +1545,12 @@ This section details every game with rules, setup, and award logic. Four games a
 
 #### **6️⃣ 6's / Round Robin (4 players)**
 - **Players:** exactly 4 (2v2 teams)
+- **The tile** shows who's up, segments won and the teams for the segment being played.
 - **How it works:** partnerships **rotate by segment** so everyone partners with everyone. **Best ball per team** wins or loses each hole's game.
 - **Segments follow the round length** — three 6-hole segments on an 18, three 3-hole segments on a nine.
 
 #### **🔢 Splix 6's / Split Sixes (3 players)**
-- **Players:** exactly 3. **Not available in tournaments.**
+- **Players:** exactly 3. In a tourney it is one group's own game.
 - **How it works:** **6 points per hole** — **4 best, 2 middle, 0 worst**. Ties split evenly (two tie for best = 3-3-0; two tie for second = 4-1-1; all tie = 2-2-2).
 - **Game mode 1 — Per-point value:** settled per hole against the field; the average is always 2 points.
 - **Game mode 2 — Entry pool:** everyone puts in the entry; most points after 18 wins. **Winner takes all** (split on tie) or **80/20**. **The pool doesn't settle mid-round** — it shows points while you play and settles when the round ends.
@@ -1561,21 +1576,25 @@ Three points per hole: **Bingo** (first on the green), **Bango** (closest once a
 - **Net or gross:** every Wolf game has a **Net or gross** choice and starts on **Net** — each player’s full handicap strokes count on the stroke holes. Pick **Gross** to play it straight up.
 - **A 2 v 2 hole pays the units per man:** at 5, each loser pays 5 and each winner gets 5. A **Lone Wolf** still doubles against each of the other three, and **Blind** triples.
 - **Example:** 5 units Wolf game. You and your partner win the hole → +5 each, the other two −5 each. Go Lone Wolf and win → each of the three gives you 10 (30 for the hole). Lose → you give 10 to each.
+- **If a player leaves,** his turn is skipped and the order carries on for everyone else *(new)*.
 - **Every scored hole needs a pick before the round can finish.** If one is missing — hole 18 is the usual one — tapping **Finish** opens a **Wolf pick** sheet that names the wolf and asks who he picked (a partner, **Went alone (2x)** or **Blind (3x)**). Whoever is finishing enters it for him; **Go back** cancels the finish. The last hole also shows a reminder as soon as it is scored.
 - **Commissioners** get the same sheet when they force-finish a group or end the event early, with a **Skip** choice that leaves that hole out of Wolf.
 - *Wolf games finished before v2061 stay as they were paid (gross, each loser paying each winner).*
 - *The captain rotation order has been reviewed and is deliberately as written.*
 
 #### **🔨 Hammer**
-- **Players:** 2+ (any number in Individual; exactly 4 for Team). **Not available in tournaments.**
+- **Where:** under **Single games**. **Not available in tournaments.**
+- **Players:** 2+ (any number in Individual; exactly 4 for Team).
 - **How it works:** match play with a **doubling cube.** At any time a player can **throw the hammer** to double the hole's value; the opponent **accepts** (game doubles, they get the hammer next) or **declines** and concedes the hole at the current game. Low score wins the hole and the prize pool; halved holes can carry (optional).
 - **Format:** **Team (2v2)** *(default)* — two fixed sides, best ball, winners split the prize pool, declining concedes for both partners — or **Individual**, where every player declines for themselves and gives the current hole value, split among whoever is still in.
+- **Folding costs the value before that hammer** *(new)* — not the doubled one. In Individual with carry overs, a player who folds pays what he is in for and is done: he can't pay or win those carried units again.
+- **Pick the 2v2 teams** in setup *(new)*.
 - **Team 2v2 is worth the same as 1v1 at the same setting.** It used to be worth half.
 - **Watch how it works:** the Info tab's Hammer card leads with a **"▶ Watch how it works"** button that plays a short vertical how-to video in the app.
 - **⚠️ Setup gotcha:** the **net-match checkbox defaults to checked (net scoring ON).** Tapping it turns net **off**.
 
 #### **⚖️ High & Low (2v2)**
-An **even** number of players, **4+**. **Two points per hole:** one to the team with the better **LOW** ball, one to the team with the better **HIGH** ball. A tied ball halves that point. Optional birdie-double with a **"Counts on: Gross only (a natural birdie/eagle) / Net"** setting, default gross. Settle on the point difference × Units per point. *With the 8-player cap, this game blocks at 7 players — it needs an even field.*
+An **even** number of players, **4+**. **Two points per hole:** one to the team with the better **LOW** ball, one to the team with the better **HIGH** ball. A tied ball halves that point. Optional birdie-double with a **"Counts on: Gross only (a natural birdie/eagle) / Net"** setting, default gross. Settle on the point difference × Units per point. If a partner leaves, he plays on as a net double bogey. *With the 8-player cap, this game blocks at 7 players — it needs an even field.*
 
 #### **👥 Team Match Play**
 Any even-sized teams. Each hole the **better ball** on each team competes; the match closes when a team can't catch up. **If your partner picks up, your ball still counts** — a single missing partner score used to void the whole hole.
@@ -1611,7 +1630,7 @@ A scramble off the tee, then real golf. **Everyone on the team tees off, the tea
 - **On a nine, both halves scale** — it used to use the 18-hole target of 36 while still subtracting your full 18-hole handicap.
 - **Game value:** entry pool (winner takes all / 80/20) or per-point.
 - **In a tournament:** a group's own Quota game settles when **your** round finishes.
-- **More than one Quota bet on a card** *(new)*. In setup, **"Add another Quota bet"** adds a second (third…) Quota between any players on the card — each with its own players (photo bubbles + **Select all**), stake and settle. Each gets its own Board card and tile, e.g. **"Quota: Kevin vs Roland"** with the stakes and who won; the main Quota is labelled the same way when it's head-to-head. The main Quota's players are listed above the extra bets.
+- **More than one Quota game on a card** *(new)*. In setup, **"Add another Quota game"** adds a second (third…) Quota between any players on the card — each with its own players (photo bubbles + **Select all**), stake and settle. Each gets its own Board card and tile, e.g. **"Quota: Kevin vs Roland"** with the stakes and who won; the main Quota is labelled the same way when it's head-to-head. The main Quota's players are listed above the extra games.
 - **Quota is shown in points** everywhere during the round (not units).
 
 #### **🎯 Team Quota**
@@ -1625,8 +1644,10 @@ Even teams; **team total = sum of each member's (points − quota)**. Higher tot
 - **There's no Net/Gross dropdown either** — quota is always scored gross, because the handicap is already inside the 36 − handicap target. The old control had one option and the engine ignored it
 - **Blank manual quotas are named out loud:** *"Team Quota: no manual quota set for Tyler, Chris, Frank +5 more — they default to 36."*
 - Rounds already set up per-point keep settling on their original terms; reopening one shows an amber note plus the per-point field so it can still be edited
-- **A withdrawal is expensive** — unplayed holes score 0 against that player's full quota
+- **If a player leaves,** he is held to his quota for the holes he played *(updated)*
 - **Individual Quota is untouched** and still offers both pool and per-point
+
+**Following along** *(new)*. While you play, the team's **total quota** and points so far show at the top with a **progress bar**; the line on the bar is where the team should be for the holes played. On the tournament leaderboard every team has the same tile. Tap one for its players and scorecard.
 
 **In a tournament**, Team Quota is a **field-wide prize pool** with three award shapes — **winner takes all**, **top 2 at 70/30**, or **top 3 at 50/30/20** — and the maths shows live. *16 players at 20 units = a 320 units prize pool; winner-takes-all gives the winning pair 160 units each; 50/30/20 gives 160 units / 96 units / 64 units.* See [Tourney Tab](#tourney-tab-events--tournaments).
 
@@ -1652,8 +1673,9 @@ Even teams; **team total = sum of each member's (points − quota)**. Higher tot
 - **Game value:** match play (most holes won) or stroke play (lowest total). **Match-play scrambles closed out early settle** — a match won 6&5 used to settle 0 units — and **9-hole scrambles settle too.**
 - **⚠️ Picking Scramble switches off the games that can't work.** A scramble team plays one ball, so there's no individual score for Skins, Low Net, Most GIRs, Fewest Putts, Nassau, Stroke, Banker and the rest to settle on. Ticking **Scramble** disables and dims **30** game toggles, unchecks them, shows a tooltip explaining why, and toasts once saying how many were switched off.
   - **Survivors that still work with a scramble:** Scramble, Closest to the Pin, Long Putt, Long Drive and Greenies (a team birdie still counts for the birdie pool).
-- **Team handicap allowance:** a checkbox (plus an optional custom percentage) on both the Scramble and Ryder Cup option panels, off by default. Defaults are the USGA standards — **2-man scramble 35% of the lower handicap + 15% of the higher; alternate shot 50/50.** "No handicaps" still overrides it.
-  - *The 4-man (one-team) scramble allowance is **not implemented** — the checkbox is hidden in 4-man mode and that format plays straight gross.*
+- **Team handicap allowance:** a checkbox (plus an optional custom percentage) on both the Scramble and Ryder Cup option panels, off by default. In a tourney it is **Handicap strokes: No strokes / USGA strokes** on the day's Match type, for Scramble, Foursomes and Ryder Cup mix *(new)*. Defaults are the USGA standards — **2-man scramble 35% of the lower handicap + 15% of the higher; alternate shot 50/50.** "No handicaps" still overrides it.
+  - **Three- and four-man teams use the USGA table too** *(updated)*: 30 / 20 / 10 percent for three, 25 / 20 / 15 / 10 for four, low handicap first.
+- **3 v 3** works in a regular round with six players *(new)*.
 - **Field scramble (tournament):** see **Scramble Prize Pool** under Tourney → Event Prize Pools. In a multi-team event a scramble day settles per cart, same as Ryder Cup.
 - **Best Ball Pool (tournament, any number of teams):** under Tourney → Event Prize Pools → **Best Ball Pool**. Use it when you have three or more teams, or teams split across groups. The teams are the event's own teams from the **Teams** step, and partners do not have to ride together. On every hole each team counts its better ball (**Net** gives each player his strokes; **Gross** gives none). The lowest team total for the round takes the whole pool; a tie splits it. Every player on a team puts in the **Buy-in per player**. A player who is not on a team is not in the pool and pays nothing, so one extra player can still play the day's other games. A team that did not finish every hole pays but cannot win. It pays on the Event leaderboard once every group has finished, and the standings (team, total, to par, thru) show beside the payout while the day is live.
   - Example: three two-man teams at 50 a player is a pool of 300. Team totals 65, 67, 67: the two players on 65 collect 100 each, and the other four pay 50 each.
@@ -1669,6 +1691,7 @@ Five points a hole, **each worth the hole number** — 1 apiece on hole 1, 18 ap
 - **A separate prize pool rides on every hole**, and the low score wins that hole's prize pool. You set one **base value** before the round. Each hole is worth the base × its difficulty: **18×** on the hardest hole (stroke index 1), down to **1×** on the easiest.
 - **One prize pool per hole.** Each hole's value is one prize pool that everyone chips into equally — an **8-unit hole in a four-ball is 2 from each of the other three, so the winner nets +6**. Want a bigger game? Raise the base value. *(The old "per player" option was removed; rounds saved before v1605 still settle the old way.)*
 - **🐦 Birdie bonus (optional):** winning a hole with a **gross** birdie is worth **2×** that hole's prize pool (carry included); an eagle or better is worth **3×**. A net birdie doesn't count. The GPS bubble shows "· 🐦×2 🦅×3" when it's on.
+- **The tile** says who is up, each player's total, every hole won and what the **next hole** is worth with the carry.
 - **Carryover (optional):** a tied hole's prize pool rolls onto the next hole until someone wins it outright. Off, a tie splits that hole's prize pool. A carry left at the end settles on low total, and voids if the total is still tied.
 - Play it gross or net, any number of players (2+). Pot of Gold sits under **Single games**.
 
@@ -1676,7 +1699,7 @@ Five points a hole, **each worth the hole number** — 1 apiece on hole 1, 18 ap
 A running side game of penalty **animals**: **Gorilla** (OB) · **Snake** (3-putt) · **Shark** (water) · **Camel** (bunker) · **Jackal** (shank) · **Dolphin** (two waters) · **Crab** (two bunkers). Each animal **passes to the last player who did it**, so only the **final holder** gives units. Birdies, eagles and albatrosses cancel penalties out. *Animals and Long Putt can't run at the same time.* **Not available in tournaments.**
 
 #### **⭐ Marks**
-A **highlight-reel game — most marks wins, not lowest score.** Earn a mark for GIRs · sandies · chip-ins · **fishies** (par after a penalty) · **darts** (closest on a par 3) · **muscles** (longest drive) — plus birdies, eagles and albatrosses off the card. **Not available in tournaments.**
+A **highlight-reel game — most marks wins, not lowest score.** Each mark earns its units **from every other player** on that hole *(updated)*: at 1 a mark with four players, a two-mark hole is +6 for you and −2 for each of the others. Earn a mark for GIRs · sandies · chip-ins · **fishies** (par after a penalty) · **darts** (closest on a par 3) · **muscles** (longest drive) — plus birdies, eagles and albatrosses off the card. **Not available in tournaments.**
 
 #### **🥔 Hot Potato**
 **One token nobody wants.** Pick a **trigger** at setup — 3-putt, double bogey, OB, or water — and tap who just did it; the potato moves to them **and doubles every time it changes hands.** Whoever holds it after the 18th **gives the current value**, split among everyone else. **Not available in tournaments.**
@@ -1766,12 +1789,12 @@ The same game for two even teams, on the **team's low ball**.
 - **With one group on the course, CTP settles live** as you play, recomputing if someone logs a closer shot later.
 - **Tournament rounds:** entries combine across groups. A CTP added *after* a day has launched reaches the groups — each group's round heals itself when opened.
 
-#### **📏 Long Putt**
+#### **📏 Long Putt Pool**
 Everyone puts in the entry; the **longest putt of the round** wins the prize pool. Tap who holds it and log the distance; update any time someone drains a longer one. The **📏 bubble** on GPS jumps you straight there. **With one group on the course it settles live.** In tournaments, the longest putt across the **entire field** wins one prize pool — and **every group is included**.
 
 *Switching Long Putt on mid-round now reaches every phone.* The repair check used to run once per session and treat a failed read as "the prize pool is off", so a device that looked at the wrong moment never looked again; it re-checks every couple of minutes now.
 
-#### **💥 Long Drive**
+#### **💥 Long Drive Pool**
 Everyone puts in the entry; the **longest drive on the designated hole** wins the prize pool. The organizer marks the winner and an optional yardage — **there's no auto-measure.** Available in normal rounds, not just tournaments.
 
 #### **🐦 Birdie Bump**
@@ -1830,7 +1853,7 @@ Just-for-fun sip trackers that ride along with any round — **no units change h
 
 - **Max units a player can lose** — Off (no limit) or a number
 - Once a player hits the limit he stops paying. What he would have owed past it comes off what the winners collect, shared by how much each is up
-- **Cross bets and tournament prize pools are never capped.** In a tournament, a cart can set its own limit under **Group bets**
+- **Cross games and tournament prize pools are never capped.** In a tournament, a cart can set its own limit under **Group games**
 - It can be changed later from **Edit settings**
 
 > **Example:** max loss 50. Larry finishes −80. He pays 50; the 30 he didn't pay comes off the winners — Kevin (+60) gives up 20 and Steve (+30) gives up 10.
@@ -2302,9 +2325,13 @@ Delete lives on the round's Games sheet.
 
 ### Trip Logo, Countdown and Video *(new)*
 
-- **Logo** — every trip starts with a round badge made from its name, place and year. The commissioner or a co-admin opens the trip and taps **Make a logo** (later **Edit logo**) to change the words, picture and colors, or use their own photo. It shows on Home, in Trips, on all three trip tabs and on the itinerary picture
+- **Logo** — every trip starts with a round badge made from its name, place and year. The commissioner or a co-admin opens the trip and taps **Make a logo** (later **Edit logo**) to change the words, picture and colors, use their own photo, or pick a **ready-made** one (Scottsdale, Myrtle Beach, Pinehurst, Las Vegas, Palm Springs, Orlando, Monterey, Bandon, Hilton Head, St. Andrews). The logo maker has **20 picture backgrounds** *(new)*. It shows on Home, in Trips, on all three trip tabs and on the itinerary picture
 - **Countdown** — the days until the trip starts. While it's on, it shows which day you're on
 - **Trip video** — the commissioner or a co-admin taps **+ Add a trip video** and picks a file (up to 100 MB) or pastes a link. Only the people on the trip can watch a video you upload. Everyone gets **Watch the trip video** in the trip and a small **Video** button on Home
+
+### Trip Photos and Videos *(new)*
+
+**Trip photos** sits beside **Itinerary** on every trip page. Everyone on the trip can add pictures and clips up to a minute long, and only people on the trip can open the album. It's sorted by day, with **All / Photos / Videos** and **Select** for picking several. Open one to swipe, zoom, **Share** or **Delete** (yours, or any if you're the commissioner). A tourney that belongs to a trip shares the same album. Limits: 500 photos and 60 clips a trip.
 
 ### New Trip
 
@@ -2341,6 +2368,7 @@ Open a trip to see:
 - **Delete expense** — added one by mistake? Open it and tap **Delete expense** (red, at the bottom). In the New trip / Edit trip form, each saved expense in **Trip cost** has an **✕**. A stay's cost can't be deleted on its own: tapping it opens the stay
 - Anyone on the trip can add expenses; whoever added one and the commissioner can edit or delete it
 - **Tourney entry** — on a tourney's trip, the tourney's **Tournament entry** shows up by itself as a *Tourney entry* expense (entry × the tourney's players, split among the players — trip-only extras don't pay it), tagged **From the tourney**. Change the entry on the tourney and the expense follows; turn the entry off and it goes away. It is added on top of the cost-per-player estimate
+- **Trip total counts everything** *(new)* — when some costs are paid by each player himself, two lines under the total split it into **Split with the group** and **Paid on your own**. Only the group's part shows as collected or due
 - Money is whole cents; a leftover penny lands on the commissioner, never lost. Real dollars here are kept completely separate from units
 
 ### Player view and Commissioner view
@@ -2354,6 +2382,7 @@ Open a trip to see:
 - A guest's **Log a payment** screen shows his **Guest link** (and when he last opened it) with **Turn off** — the old link stops working and the next text carries a new one
 - **Tap any player in Who's going** *(new)* to see every cost he has a part of, his payments and what he still owes. The commissioner and co-admins can log a payment from there
 - **Co-admins can log payments too** *(new)*, including money paid to the commissioner. If the amount is less than he owes, the button says **Mark as partly paid**
+- **Log who paid who** *(new)* — for the commissioner and co-admins. Pick **who got the money**, tick everyone who paid him, choose **Same amount each** or **All they owe**, and save it in one go. Everything already paid to that person is listed below with an **✕**. **Log a payment** on one player has a **Paid to** box too
 - **Pay back whoever paid** trips show a **Settle up** list — the fewest payments that square everybody
 - The commissioner taps a tile to **Log a payment** (Full / $100 / Other, Cash · Check · Pay app · Other, date, note — the button reads **"Save · Name is paid in full"** when it covers the rest), confirm or reject **waiting** payments, log a **refund**, or tap **He's out** when a player drops
 - **Someone drops out** — Who's paid → tap the player → **He's out**, or **Replace** beside his name in **Edit trip**, or the **×** on the tourney's player list. Three choices:
@@ -2366,10 +2395,9 @@ Open a trip to see:
 
 ### Text Who Owes *(updated)*
 
-- From the hub or Who's paid (commissioner and trip admins): a list of everyone who still owes, with his picture, the amount, and when you last texted him
-- **Text** beside a name opens your phone's Messages with his amount, what's due and links to pay already written. Edit it before you send
-- **Group text** makes one message with who owes what, the most first
-- If you saved a player's number it's filled in; otherwise pick him in Messages. On a computer the text is copied instead
+- **Deadbeats Text** — on Who's paid (tap **Not paid**), one tap makes a single message for the group with everyone who owes and how much. On a phone it opens the share menu so you can send it to your group chat; on a computer it is copied
+- **Text who owes** on the Expenses tab goes one by one: his picture, the amount, and when you last texted him. **Text** beside a name opens your phone's Messages with his amount, what's due and links to pay already written. Edit it before you send
+- If you saved a player's number it's filled in; otherwise pick him in Messages
 - Players with the app are pointed to **Trips**; a **guest** gets his own private link
 - An open spot is never on the list
 - No automatic reminders — only the texts you send
@@ -2394,7 +2422,8 @@ A trip opens on three tabs — **Expenses · Trip plan · Summary**. Once a trip
 - **Rides** — a board per day: **Auto-fill by tee time** (groups stay together when they fit), a seats-used pill on every vehicle, the time it **leaves for the course** (first tee − 1 h to start) and one **Ride back** time. Tap a vehicle to edit it: pick the vehicle from the **dropdown of the trip's vehicles**, one highlighted **driver** with a **Change driver** button, **Groups in this van** shows only the groups riding in it (**+ Add a group** for more — picking a group fills in exactly those riders), and **Deselect all** clears the riders
 - **Changing a driver** — admins tap a van's driver line (**Change**) and pick anyone on the trip, or **No driver**. It changes that van's driver for the whole trip; if the new driver was riding, he leaves the rider lists and the old driver takes his seat. A driver is never counted as a rider too
 - **Rides for every outing** — tabs for **Golf / Breakfast / Dinner / Night out / Airport / Other**. Breakfast, Dinner and Other have a **Where** box (venue) and start from that day's golf riders; Night out starts empty; Airport builds **Pickups** (landings within an hour share a pickup 20 minutes after the last one lands) and **Drop-offs** (2 hours before the first flight) from the flights. A ride back defaults to 6 hours after it leaves until you change it
-- **Flights** — Arriving / Leaving, airline, flight number and everyone on it as bubbles; the plan reads *"Arriving · American 1234 · Lands 3:10 PM"* with a **Track flight** button. Your own ride is highlighted on the day card; tee times list in tee-time order with player bubbles
+- **Flights** *(new)* — every player on one list with his **arriving** and **leaving** flight. Open it from **Flights** on the Trip plan, or **Add flights** when you set up or edit the trip. Tap a player and fill in **airline, flight number, day and time** both ways, then **Save flights**. The commissioner can fill in anybody's; a player fills in his own. Players who type the same flight share it, so they get one airport pickup. **Several players on one flight** adds a whole carload at once. The plan reads *"Arriving · American 1234 · Lands 3:10 PM"* with a **Track flight** button
+- **Show rides on the itinerary** *(new)* — turn it off and rides stay under Rides but leave the day list and the itinerary picture. For trips where everyone just hops in whichever car is free
 - Player bubbles everywhere on a trip are in **A to Z** order
 - The old tourney **Trip** sheet (where you're staying, rooms, itinerary, notes) moves into the plan by itself the first time
 
@@ -2409,7 +2438,7 @@ Commissioner and trip admins: **+ Add a stay**. A trip can have **any mix of sta
 - **Hotel rooms** — **How many rooms?** (− / +), a **Standard rate a night** that fills every room (change any one room's rate), and **who is in each room** as bubbles. Each room's rate is split by its own roommates for the nights they're there; the total comes from the rooms. No door or gate code
 - **Rooms** — one card per room with its name, how many are in it and an **+ Add** button (opens everyone on the trip; tap to put him in or take him out). **Not in a room yet** lists anyone without a room. **Tap a person** to move him: a sheet slides up with **Move to** every room (and how many are in it), **A new room** or **Take out of the room**. One room per person, so moving him takes him out of the old one
 - **Book your own** — just the recommendation: name, address, link, dates and a **Note** (group rate, booking code, who to call). Nothing is added to the trip cost
-- The stay's cost becomes a **Housing** expense split by nights stayed (tagged **Lodging**; tapping it opens the stay). The **Lodging** screen shows every stay and a **Housing per player** table (nights and dollars). Who paid is tracked on **Who's paid**, not on the stay
+- The stay's cost becomes a **Housing** expense split by nights stayed (tagged **Lodging**; tapping it opens the stay). The **Lodging** screen shows every stay and a **Housing per player** table (nights and dollars). **Paid by you · Change** under the cost picks who paid for it *(new)*; everyone then owes that person
 
 ### Canceling a Trip and Money Back
 
@@ -2434,9 +2463,7 @@ Players with the app get a notification that the trip is off *(new)*, and see **
 
 - **Total** in its own tile, **Collected / Open** side by side, a bar per category, and a tile per player: his picture, **Paid $200 of $525**, a bar and his status. A player who fronted more than his share shows *"gets back $X"*
 - **Tap a player or a category** for the costs behind it. The commissioner can edit a cost, add one for that player or log a payment, then **Back** returns to the summary
-- **Itinerary** *(new)* makes one picture of the whole trip: the trip's logo, where you're staying, each day's tee times, rides and plans, and who's in. On a phone, **Text it or save it** opens the share menu; on a computer, **Save picture** or **Copy picture**. Door and gate codes, flights and money are left off, so it's safe to pass around
-- **Event book (PDF)** is there too on a tourney trip
-- **Copy this trip for next year** (commissioner / admins) — the people, stays, categories and plan come along **52 weeks later on the same weekdays** as a plain trip; nothing paid, no stay prices and no door codes are copied
+- **Itinerary** — a button at the top of every trip page and on the trip's Home card. It makes one picture of the whole trip: the logo, where you're staying with **who is in each room** and the floor plan, each day's tee times, rides and plans, and who's in. It fills the screen; **pinch, double-tap or − / +** to zoom, and turn the phone sideways for the wide version. **Text it or save it** opens the share menu; on a computer, **Save picture** or **Copy picture**. Door and gate codes, flights and money are left off, so it's safe to pass around
 
 
 ---
@@ -2445,13 +2472,12 @@ Players with the app get a notification that the trip is off *(new)*, and see **
 
 **More → 🏆 Tourney.** A tournament is a group event for more than one cart — one field, several groups, one leaderboard — over one or several days. Everything about it lives here: building it, starting each day, the Event leaderboard, awards and standings. Its cart rounds also show under **Completed tournament rounds** on the Rounds tab, and its days appear on the **Times** calendar with your group's tee time.
 
-### Event Book, Course Logos, Vans by Group & Rooms
+### Course Logos, Vans by Group & Rooms
 
 - **2v2 Quota** and **2v2 Vegas** match types on a Two-teams day. 2v2 Vegas plays fixed partners for 18; the side ahead on Vegas points wins the match point, a tie is ½ each. A group's own Vegas side game never counts as the cup match
-- **Course logo** row under each day's Course in setup: upload once and it shows on the event page Schedule and in the event book. The logo is kept for that course, so the next event there starts with it
-- **Vans pick their groups**: on a trip tied to a tourney, the van editor shows that day's groups (tee time + players); tap a group and its players fill the riders. **Driver nickname** (D-Tile, Boo) shows instead of the name. The plan, event page and book say "Groups 1–3"
+- **Course logo** row under each day's Course in setup: upload one and it shows in your tourney right away. It also goes to Bad Golf for approval; once approved it shows for everyone at that course
+- **Vans pick their groups**: on a trip tied to a tourney, the van editor shows that day's groups (tee time + players); tap a group and its players fill the riders. **Driver nickname** (D-Tile, Boo) shows instead of the name. The plan and event page say "Groups 1–3"
 - **Room tiles** on a stay: name each room and tap who sleeps there (one room per player), plus an optional **floor-plan picture** (private to the trip)
-- **Event book (PDF)** — from the Days list (under the team score), the commissioner's Printables and the trip Summary. Cover: event + team logos, dates, cup score (live + projected), each day with its course logo, format and points, both rosters with HCPs, room grid and floor plan. One page per day: course logo, course / format / tee times / CTPs, van bands with riders, every match in team colours with its result (blank box until played), day points + overall. Last page: standings by day and every player's W-L-H and points. Prints any time and fills in as the matches finish
 - Match results read from the winner's side ("Team Rats wins · 8–1 holes")
 
 ### Team Cup — Score, Results & Schedule
@@ -2468,7 +2494,7 @@ Players with the app get a notification that the trip is off *(new)*, and see **
 - **Player tiles in every group**: picture, full name, net to par, Net · Gross · HCP. Tap one to open that player's full scorecard in its own sheet (every player in the group is in the sheet; tap any of them to open theirs). Scramble and Ryder Cup groups show one tile per team with the team score and holes won
 - **Day games** tile at the bottom of each day: who won every game that day — closest to the pin on each hole with the distance, skins, long putt, side pools and each group's own games — in the same prize-pool tiles as the rest of the app
 - **Roster cards** use the team logo, or the Bad Golf circle when there isn't one
-- **Team logo** — tap a team's logo to pick one: **Team avatars** (22 illustrated team badges — Team Coach, Team Rats, Putt Pirates, Par Bandits, Eagles, Sharks and more, men and women of every background; the one matching your team's name is first), an **emoji badge**, or **From my photos**. The logo shows everywhere the team does, and in the event book
+- **Team logo** — tap a team's logo to pick one of **ten team logos** (Gator Haters, The Shankfathers, Skunked Again, Gnome Sayin', Tanked, When Pigs Fly, Royal Flushers, Moose Knuckleballs, Yellow Jackasses, Cock & Load) or **From my photos**. **Picking one of ours fills in its name** *(new)* unless you've typed your own. The logo shows everywhere the team does
 - **Event page**: the Leaderboard tab opens with the cup card (team totals, points by day, every match result by day, player records W-L-H). The Tee times tab becomes **Schedule**: course, format, tee-time range and CTP holes for each day, the vans (time, to the course / ride back, van driver, seats, riders) and every group with players in team colors and results
 - **Rides** *(new look)*: on the Schedule and on the trip plan, each outing (golf, dinner, night out, airport) has its picture, and each van is one tile with the time it leaves, the time it returns and a bubble for everyone in it, driver first. Your own van has a blue edge. If different people ride back, they show under **Riding back**. On the trip plan, tap a time to change that ride
 
@@ -2476,8 +2502,8 @@ Players with the app get a notification that the trip is off *(new)*, and see **
 
 Tap **"+ New tourney"**. Setup is five simple questions, one per screen, with a progress bar and **‹ Back** on every step:
 
-1. **What kind of tournament?** — **Everyone for themselves** (one leaderboard for the whole field), **Two teams** (Ryder Cup style), **2-man teams** or **Teams of 4** (scramble by default). *Bracket or another format? Use the full setup* opens the full create screen (see below).
-2. **What's it called?** — the name players see on the leaderboard and their invite. Add a logo later. Tapping into the name puts the cursor where you tapped (it is not highlighted), and **Next** works with the keyboard still up.
+1. **What kind of tournament?** — **Everyone for themselves** (one leaderboard for the whole field), **Two teams** (Ryder Cup style), **2-man teams**, **Teams of 3** *(new)* or **Teams of 4**. *Bracket or another format? Use the full setup* opens the full create screen (see below).
+2. **What's it called?** — the name players see on the leaderboard and their invite. Add a logo later: **Name & logo** has ready-made group and golf-destination pictures, ones you and your friends saved, **Make a logo**, and **Request a logo** to ask us for one. Tapping into the name puts the cursor where you tapped (it is not highlighted), and **Next** works with the keyboard still up.
 3. **How many days?** — tap 1 to 5, then the date. On a multi-day event the other days follow on, one a day.
 4. **Where are you playing?** — search the course list; **Same course every day** on a multi-day event. You can skip this and pick it later.
 5. **How will players get in?** — **Select the players** (pick from your friends and roster, or add guests — the picker opens as soon as you create) or **Send a join link**, and **I'm playing too** (on by default — off runs the event without you in the field).
@@ -2490,18 +2516,40 @@ After the questions you land on one list of settings — tap a row to set it, an
 
 - **A progress bar** at the top counts what's needed: *"5 of 8 needed"*.
 - **Needed** (yellow tag): the **name**, **players** (at least 2), each day's **date** and **course**, and **Day 1's groups and games**. That's all **Start tourney** needs.
-- **Everything else is optional** — flights, handicap rules, tees, tee times, shotgun, scorekeepers, who's paid, trip, admins, printables. Side games and prize pools are set on each day's **Games** row. Tees default to the course's tee until you set them.
+- **Everything else is optional** — trip, team names and logos, handicap rules, tees, tee times, shotgun, scorekeepers, who's paid, trip, admins, printables. Side games and prize pools are set on each day's **Games** row. Tees default to the course's tee until you set them.
 - **Players:** with fewer than 2 players, tapping **Players** goes straight to the picker. **Every tick saves on the spot** — tick to add, untick to take someone off. Players already in the event show ticked, a **👥 N players** count sits top right, and the only buttons are **+ Guest** and **Done**.
 - **Groups:** each group is a card with its time. Tap a player to make them the **scorekeeper** (green check and a *SCOREKEEPER* label). Fill the groups **By handicap**, **Random** or **One group**.
 - **Tee times** gets its green check once every group has a time, and the row shows when the first group goes off.
-- **Team names** only appear on team events. A one-group event doesn't ask — it plays as **"Bad Golfers"**.
-- **Flights** only appears once the field is **more than 8 players**.
+- **Team names & logos** sits right under **Groups** when each group is a team *(new)*, because it needs the groups first. Give each group its own name and logo; leave one blank and it stays *Group 3*. Once a team is named, its name takes the place of *Group 1* on every screen, the event page included.
+- **Trip** sits above **Handicap rules**: link a trip or make one. Airline flights live on the trip, not here.
+- **Group stats page** *(new)* — see below.
 - **One section per day** on a multi-day event. Later days' groups and games show **"Before Day 2"** — they don't block Start.
 - **Start tourney** stays dimmed until everything needed is done, and says exactly what's left: *"Still needed: Players, Groups (Day 1), Games (Day 1)"*.
 - **Copy tourney link** — one button at the top of the list, under the progress bar. One tap copies a ready-to-paste text: the event name, **every pool and side game** (see *Invites* below), a **To PLAY** link (open it, sign in, tap your name) and a **To FOLLOW ALONG** link to the event web page (no app needed). Paste it into your group text. Players who already have an account are in automatically; the link is for everyone else. On a brand-new event the button says **"Tap Save first"** until your first **💾 Save**; that first Save then offers **"Copy the link"**.
 - Finish a screen (course, groups, games) and you're back on the list with the checks updated.
+- **Save** takes you to the Tourneys page with your tourney's card in view *(new)*.
+- **Start** asks first when a group has no scorekeeper *(new)*.
 
 *Tournaments created before this keep the older step-by-step setup below.*
+
+### Teams of 3 *(new)*
+
+Pick **Teams of 3** when you create the tourney and every group of three is one team. **Team Quota, Scramble, Shamble, Team low ball** and **Team 11's** all play that way.
+
+- The field has to split evenly into threes. If it doesn't, the checklist says so and Start waits.
+- **Making the teams:** **Even teams by handicap** or **Shuffle**, or do it by hand. Tap a player, then tap **Move here** on the team he goes to.
+- Combo Score, Ryder Cup, Vegas, High & Low and Umbrella need two-against-two, so they aren't offered.
+
+> **Example:** 9 players, Team Quota, 5 units each. Three teams of three, a 45-unit pool. Your team finishes +10 over its quota, the others +4 and +2. Your team takes the 45: +10 for each of you, −5 for everyone else.
+
+### Group Stats Page *(new)*
+
+If the same crew plays every week, give it one web page that keeps itself up to date. **Tourney setup → Extras → Group stats page** (or **League settings → Group stats page**).
+
+- Pick or make the group, choose which games count and which tourneys are on it, and share the link. No app or account needed to open it. Next week's tourney with the same name joins the same group.
+- It shows every tourney's winners, each player's rounds and averages, units by game, and **all-time leaders** for each game, with Closest ever and Longest putt.
+- A league's page has the season table, matches, weekly games and leaders.
+- Only the organizer can make it, change the link or turn it off.
 
 ### The Full Setup (Brackets and Older Events)
 
@@ -2536,7 +2584,7 @@ Setup runs one step at a time and **saves as it goes** — a green *"✓ Everyth
 
 Two clearly separate ideas:
 
-- **Tournament games** are set by the commissioner on **Configure games** and settle across the **whole field**. The main format — **Stroke play, Stableford, Quota, Match play, Team match play (2v2), Team Quota, Team low ball, Shamble, Scramble** or **Ryder Cup** — is **one at a time**: ticking one greys the others with *"Already playing ‹X› — one format at a time."* Team formats offer **2-man teams (2 v 2 in each cart)** or **4-man teams (each cart is a team)**. Individual and Bracket events hide the team formats. **A bracket sets the format for you:** whatever you picked for *Matches are* (Match play or Stroke play) is ticked on Configure games, and the other formats are greyed out with *"Set by the bracket — Match play."*
+- **Tournament games** are set by the commissioner on **Configure games** and settle across the **whole field**. The main format — **Stroke play, Stableford, Quota, Match play, Team match play (2v2), Team Quota, Team low ball, Shamble, Scramble** or **Ryder Cup** — is **one at a time**: ticking one greys the others with *"Already playing ‹X› — one format at a time."* Team formats offer **2-man teams (2 v 2 in each cart)**, **3-man teams** *(new)* or **4-man teams (each cart is a team)**. Individual and Bracket events hide the team formats. **A bracket sets the format for you:** whatever you picked for *Matches are* (Match play or Stroke play) is ticked on Configure games, and the other formats are greyed out with *"Set by the bracket — Match play."*
 - **The field prize pools** — **Tournament Skins, Low Net, Most GIRs, Fewest Putts, Long Putt, Closest to the Pin, Long Drive** — sit under **Extras**. With Ryder Cup or Scramble on, the individual pools grey out: a shared ball leaves no individual scores or stats to settle them on. Stroke play and the Low Net pool grey each other out — *"Stroke play already runs the Low Net prize pool."*
 - **Main formats carry no units of their own** — they're settled from the tournament entry; the pools and extras keep units.
 - **Group games** are each cart's own action — Nassau, Banker, Wolf, junk and the rest — set on the cart's round exactly like an ordinary round and settled inside that cart. A pool switched on for the whole event is what settles; the same game inside a cart is suppressed so nothing settles twice. A cart's group games never pre-tick Long Putt when the event runs the Long Putt pool.
@@ -2559,21 +2607,22 @@ Pick **11's** or **Team 11's** on **Configure games** and a row appears: **"Who 
 - **A cart can still add its own 11's** as a group game on top of the field pool. One Keep / Toss answer per hole serves both, and the GPS bubble shows the tournament pool.
 - **Flights:** individual 11's follows your flights setting. Team 11's is always whole field, because a cart team can have a player in each flight.
 
-### Cross Bets — Between Players in Different Groups *(new)*
+### Cross Games — Between Players in Different Groups *(new)*
 
-A **Cross bets** step in tournament setup takes **Match play, Nassau, Stroke play** and **Quota** between players who are not in the same group, all in one place.
+A **Cross games** step in tournament setup takes **Match play, Nassau, Stroke play** and **Quota** between players who are not in the same group, all in one place.
 
-The screen goes in the order you set a bet: **Game** first, then **Players**, then **Units**, then the game's other details. **Match play is a two-player game** — with three or more players ticked it is greyed out (*two players only*) and the screen will not turn it into a set of pair matches; pick Nassau, Stroke play or Quota for three or more, or untick down to two. Removing a bet takes it off the list at once. The bottom-left button is **Done**.
+The screen goes in the order you set a game: **Game** first, then **Players**, then **Units**, then the game's other details. **Match play is a two-player game** — with three or more players ticked it is greyed out (*two players only*) and the screen will not turn it into a set of pair matches; pick Nassau, Stroke play or Quota for three or more, or untick down to two. Removing a game takes it off the list at once. The bottom-left button is **Done**.
 
-**Stroke play or Quota with three or more players is one game.** Tick three to eight players and it is a single game: the low total (Stroke play) or the most points over quota (Quota) wins the units from **every other player** in it. Players who tie for first split what the others pay; if everyone ties, nobody pays. It is always a flat amount (the *Pays* choice only applies to a two-player bet). It is scored on the holes every player has finished and shows as in progress until those are all in. The same applies to the **Cross bet with other groups** sheet inside a round. *Everyone in the game needs build 2098 or later for their totals to include it.*
+**Stroke play or Quota with three or more players is one game.** Tick three to eight players and it is a single game: the low total (Stroke play) or the most points over quota (Quota) wins the units from **every other player** in it. Players who tie for first split what the others pay; if everyone ties, nobody pays. It is always a flat amount (the *Pays* choice only applies to a two-player game). It is scored on the holes every player has finished and shows as in progress until those are all in. The same applies to the **Cross game with other groups** sheet inside a round. *Everyone in the game needs build 2098 or later for their totals to include it.*
 
 - Tick two players for a head-to-head. Tick three or more for everyone against everyone, or one 3-way Nassau.
 - **Net or gross**, any units — including **0 units**, just for bragging rights.
-- **You do not need the commissioner.** Set a bet you are in from inside your own group, or from your card during the round, and remove it until your round is finished.
-- Two players who end up in the **same** group: the bet simply becomes that group's own game at the start.
-- **The screen.** Every player is a tile with his photo or initials — tap to tick him, tap again to untick. The game is four tiles (**Match play, Nassau, Stroke play, Quota**) and each option under it (sides, carry overs, net / gross, how it pays) is a pair of tap tiles — no dropdowns. Units have a **− / +** stepper. Bets already set show as cards with who is in, the game and the terms, and an **✕** to remove. A line above the buttons always says what you are about to add — *3 bets: Tyler v Britt, Tyler v Kevin, Britt v Kevin* — and the button reads **Add 3 bets**. The full rules sit behind **How it works**.
+- **You do not need the commissioner.** Set a game you are in from inside your own group, or from your card during the round, and remove it until your round is finished.
+- **Change who's in it** *(new)*: tap the pencil on a game that's already set to add or take out players.
+- Two players who end up in the **same** group: the game simply becomes that group's own game at the start.
+- **The screen.** Every player is a tile with his photo or initials — tap to tick him, tap again to untick. The game is four tiles (**Match play, Nassau, Stroke play, Quota**) and each option under it (sides, carry overs, net / gross, how it pays) is a pair of tap tiles — no dropdowns. Units have a **− / +** stepper. Games already set show as cards with who is in, the game and the terms, and an **✕** to remove. A line above the buttons always says what you are about to add — *3 games: Tyler v Britt, Tyler v Kevin, Britt v Kevin* — and the button reads **Add 3 games**. The full rules sit behind **How it works**.
 - **Players & handicaps** (tournament setup): the list moves up and down only — it no longer slides sideways under your thumb — and when the controls are too wide for the row the stepper drops under the name instead of cutting the name off.
-- The event page's **Matches** tab lists every cross bet with the game and the units, plus each group's own games, before and after the start. **Cross-group Quota bets have their own Quota tab** — on the event page and on the event's whole-field scorecard (**Strokes | ⚔️ Matches (N) | 🎯 Quota (N)**); a tab only shows when the event has that kind of bet. Payouts list each cross bet on its own line, by opponent and result.
+- The event page's **Matches** tab lists every cross game with the game and the units, plus each group's own games, before and after the start. **Cross-group Quota games have their own Quota tab** — on the event page and on the event's whole-field scorecard as **Cross quota (N)**, in the same row as Scores and the other games; a tab only shows when the event has that kind of game. Payouts list each cross game on its own line, by opponent and result.
 
 ### Joining a Round Already Under Way
 
@@ -2591,9 +2640,9 @@ Players get an alert when someone **takes or takes over closest to the pin**, an
 
 The event leaderboard, each group's card and the shared round page show **Net and Gross** together, with each group's **tee time** and, on the shared page, the **total round time**.
 
-### Cross Bets in the Payouts *(updated)*
+### Cross Games in the Payouts *(updated)*
 
-Each cross bet is its own line and its own column in the per-game breakdown, named for the game it is: **Quota: Kevin v Rolo**, **Stroke play: …**, **Match: …** or **Nassau: …**. A bet played for **0 units** is listed too and shows **W**, **L** or **AS** instead of an amount.
+Each cross game is its own line and its own column in the per-game breakdown, named for the game it is: **Quota: Kevin v Rolo**, **Stroke play: …**, **Match: …** or **Nassau: …**. A game played for **0 units** is listed too and shows **W**, **L** or **AS** instead of an amount.
 
 ### Split Pools Show the Math *(new)*
 
@@ -2601,20 +2650,20 @@ A Quota, Stableford or 11's pool that is split spells it out — the pool, the s
 
 ### Tournament Updates — December 2026 *(new)*
 
-- **Group bets on the setup screen.** The tournament setup checklist has a **Group bets** step, so each cart's own bets can be set before the day.
+- **Group games on the setup screen.** The tournament setup checklist has a **Group games** step, so each cart's own games can be set before the day.
 - **Change groups after the start**, add a **+ New group**, and ties read in plain words.
 - **Round complete** on a tournament runs **Pools → Scorecard (whole field) → Games → Unit totals → Who pays who → Per-game breakdown**.
 - **Leaderboard tiles.** The tournament leaderboard, Event leaderboard (with the **Quota board** and group tabs) and Game history are tiles; the leaderboard's scorecard tiles have a **Day 1 / Day 2** switch.
-- **Pools first.** The leaderboard and Games sheet lead with the event pools for the whole field, your own quota always shows, and Games sit above the Scorecard. Group games appear on both tabs of the Games sheet, above cross bets.
+- **Pools first.** The leaderboard and Games sheet lead with the event pools for the whole field, your own quota always shows, and Games sit above the Scorecard. Group games appear on both tabs of the Games sheet, above cross games.
 - **TV board** shows the event pools and the Quota standings beside the scores.
-- **Head-to-head group Quota** reads **"Quota: Tyler vs Kevin"** (with "vs Kevin −6" on the GPS); a group bet with no stakes says so, and still names who won.
+- **Head-to-head group Quota** reads **"Quota: Tyler vs Kevin"** (with "vs Kevin −6" on the GPS); a group game with no stakes says so, and still names who won.
 - **$0 games** (Banker, Nassau, Stableford, group Quota) play for 0 and reopen as 0.
 - **Start tourney / Start group** from the tournament's details card — see [Round and Tournament Details Cards](#round-and-tournament-details-cards-new).
 - **Profile photos and the event logo** show on scheduled tournament tiles.
 
-### Flights
+### Splitting the Field by Handicap
 
-**Settings → 🏳️ Flights** splits the field by handicap so each flight plays for its own prizes. **One flight (everyone together) is the default**, and the row only appears once the field is **more than 8 players**. It gets a green check once flights are saved.
+Flights by handicap (the low handicaps play each other, the high ones play each other) are **no longer on the setup list** *(updated)*. An event that already had them keeps its **Flights** row, and **Ask the commissioner** can still set them (*"2 flights"*). Looking for **airline flights**? They're on the trip.
 
 - Pick how many flights, then **⚖️ Split by handicap (even groups)** — Flight 1 is the lowest handicaps. Tap a number beside anyone to move them.
 - **One switch for every prize pool:** **Per flight** or **Whole field**. It covers Skins, Low Net, Most GIRs, Fewest Putts, Long Putt, Closest to the Pin, the Birdie pool, Nassau and the points pools.
@@ -2648,7 +2697,7 @@ On a multi-day event, **Whole-event pools** in setup run across every day: **Eve
 
 ### Tee Time Confirmation Numbers
 
-On a multi-day event the commissioner can type the course's **Confirmation #** on each tee time (optional). The first one you type fills every tee time at that course; change one and it's just for that tee time, or tap **Use for all tee times**. Players see it in Groups, the round details, the trip plan and the event book. It never shows on the public event page or the TV.
+On a multi-day event the commissioner can type the course's **Confirmation #** on each tee time (optional). The first one you type fills every tee time at that course; change one and it's just for that tee time, or tap **Use for all tee times**. Players see it in Groups, the round details and the trip plan. It never shows on the public event page or the TV.
 
 ### Canceling a Day or the Whole Tourney
 
@@ -2667,13 +2716,13 @@ Every tournament has a shared **📸 Photos** album (leagues too — see Leagues
 
 - **Add photos** from the album (pick several at once) or tap the **camera** beside GPS on the scorecard — that photo is tagged with the hole.
 - Everyone in the event sees photos as they come in. Tap one to view it full screen, swipe between them, and **⬆︎ Share** it.
-- **Up to 100 photos per tournament.** Photos are shrunk on your phone before upload.
+- **Up to 100 photos per tournament.** Photos are shrunk on your phone before upload. If the tourney belongs to a trip, it uses the **trip's album** instead (500 photos, plus video clips).
 - **🗑️ Delete** (two taps) — the person who added it or the commissioner.
 - Multi-day events filter by **Day**.
 
 ### 📺 TV Leaderboard *(updated)*
 
-**Event leaderboard → 📺 TV board** fills the screen with a big, auto-updating leaderboard for a TV in the clubhouse: place (T for ties), name, **total net to par**, **today** on multi-day events, and **thru** (holes or F). Flights get a column each; a big field splits into two columns and long lists scroll themselves. It refreshes every 30 seconds and keeps the screen awake.
+**Event leaderboard → 📺 TV board** fills the screen with a big, auto-updating leaderboard for a TV in the clubhouse: place (T for ties), name, **total net to par**, **today** on multi-day events, and **thru** (holes or F). **A big field rolls by itself** *(new)*: the top three stay pinned at the top while everyone else moves up slowly and starts over, about a minute for 24 players. It refreshes every 30 seconds and keeps the screen awake.
 
 - On a wide screen the day's **live scorecard fills the TV**, and a side window takes turns showing **who won what each day** and then the **all-days pools** — nothing to tap
 - On a phone held upright it's scrolling tiles; turn the phone sideways for the TV view
@@ -2698,7 +2747,9 @@ Every tournament has a shared **📸 Photos** album (leagues too — see Leagues
 **Settings → 🌐 Event page** makes an **unlisted web page** for the tournament that anyone with the link can open — **no account, no app**. Great for family, sponsors and the group chat.
 
 - **Leaderboard** (net to par, today, thru — by flight when flights are on; refreshes every minute), **Tee times** for every day (or each group's starting hole on a shotgun day) and **Photos** from the album.
-- **Full names.** A player who switches off **Profile → 🌐 Show me on public event pages** doesn't appear anywhere on it — not in the tee times, not on the leaderboard, not in photos they added.
+- **Team and quota standings** *(new)*. On a team day the Leaderboard opens with a tile per team: name, logo, points against quota and a progress bar. On a Quota day every player's quota is listed under it. Tap a team or player for the scorecard.
+- **Units** has everyone's total and **Final standings** (who gives whom) with player bubbles.
+- **Full names.** A player who switches off **Profile → 🌐 Show me on public event pages** isn't named anywhere on it, and his photos stay off. Where a team or a match needs him, he shows as **Private player**, so the scores still add up *(updated)*.
 - **🔗 Share the page link**, **👀 Open the page** (preview it yourself), **🚫 Turn off the link** (two taps — the old link stops working; make a new one any time).
 - On a quick-setup event the page link opens after your first **💾 Save**, like the join link.
 - **Right on the event card:** every event card shows **Event web page · No app needed** with two buttons — **Open** (opens the page in your browser) and **Share**. A commissioner whose event has no page yet gets **Make the web link** there instead. Players only see it once a link exists.
@@ -2742,6 +2793,8 @@ When players tie for **Low Net** in a tournament, the prize goes to a **USGA car
 
 ### Invites
 
+**Add his email** *(new)*. When you add someone who isn't in the app, the **Email** box is optional and private to you. If he signs in with that address, the spot is his right away, whatever name he uses. Without an email, he's asked *"Is this you?"* and the organizer approves it, so the wrong Mike can't take Mike's spot.
+
 **Guests who were added by name** *(new)*. When a commissioner adds someone by name without knowing their number, that player can still land in the right spot:
 
 - **Any player in the event can send the invite**, not only the commissioner. The text now carries a **tap-your-name link** that opens the app on that exact spot.
@@ -2753,7 +2806,7 @@ When players tie for **Low Net** in a tournament, the prize goes to a **USGA car
 **The invite lists every pool and side game.** Both **Copy tourney link** and **📨 Invite all players** spell out what the day is playing, in two blocks:
 
 - **Everyone** — each pool the whole field is in, with the units, one per line: *Skins 5*, *CTP 1 (hole 17)*, *Long Putt 1*, *Low Net 1*, *Most GIRs 1*, *Fewest Putts 1*.
-- **Side games** — every match, Nassau, Wolf, group game and cross bet, with the players’ **first names** and the units: *Match 40 - Tyler v Britt*, *Nassau 10 net - Tyler v Tommy*, *Wolf 5 - Tommy, Britt, Jeremy, Kylan*. A net game says **net**; a gross game shows no label.
+- **Side games** — every match, Nassau, Wolf, group game and cross game, with the players’ **first names** and the units: *Match 40 - Tyler v Britt*, *Nassau 10 net - Tyler v Tommy*, *Wolf 5 - Tommy, Britt, Jeremy, Kylan*. A net game says **net**; a gross game shows no label.
 - Untick someone from a pool and that pool moves to Side games with the names of who is in. Two players who share a first name get a last initial (*Chris C. v Chris D.*).
 
 **📨 Invite all players** on the event card (commissioner) sends one message with two clear ways in:
@@ -2773,7 +2826,7 @@ Each event on the Tourney tab is one card: the name, date and tee time, then a s
 - **Each cart has to fit the day's games** — Vegas and Ryder Cup need exactly 4, a 2-man scramble needs 4. If some carts don't fit, you're asked *"Launch the others anyway?"* and those carts stay unstarted until they're re-paired. If none fit, **"Nothing launched"** tells you which to fix. Moving a player into a cart whose round has already opened is blocked — swap instead.
 - **Games a cart set up for itself** (its own Nassau, Skins, Greenie, Birdie Bump…) get their own cards on the Games screen, tagged **(your group)**, alongside the field games.
 - Starting a day lands the commissioner in their own group's round. Each group is its own round; its **scorekeeper** keeps the card the way any round is scored. The Score tab's **"· left the round?"** works here too.
-- **The Event leaderboard** — the 🏆 icon on the card — tabs by **Day N · Group M** (a sideways-scrolling pill strip on phones) with a **Strokes | ⚔️ Matches (N) | 🎯 Quota (N)** row on days with bets, cross-group matches and Quota bets included. The Long Drive prize pool row names the winner and the day.
+- **The Event leaderboard** — the 🏆 icon on the card — tabs by **Day N · Group M** (a sideways-scrolling pill strip on phones) with one row of tabs: **Scores**, a tab for each game, and **Matches**. **Quota, Stableford** and **11's** rank the **whole field**, best first; tap a player for his holes. A game each group plays on its own shows a tile per group *(updated)*. The Long Drive prize pool row names the winner and the day.
 - **Cup standings** (team events) are kept per real side; at three or more teams the cup card becomes a ranked table.
 - **💰 Awards** on the leaderboard shows what every pool awarded. **📲 Text final standings** and the summary share attach the **whole field's scorecard**, not just your cart's. All units figures print as whole numbers.
 - Closing a finished tournament round lands you on the Tourney tab (no leaderboard pop-up); **"🏆 Full standings & awards"** on the summary opens it on demand.
@@ -2783,7 +2836,7 @@ Each event on the Tourney tab is one card: the name, date and tee time, then a s
 
 **Somebody turns up late?** The commissioner can add him to a group that's already playing, even if the commissioner isn't on that card *(new)*. A player who was replaced and has no scores comes off the card by himself.
 
-Plans change on the first tee. The **commissioner and event admins** can add or remove players from the day's **side games** after the event has started — **Birdie Bump, Closest to the Pin / Par-3 Greenie, Long Putt**, and the **Low Net / Most GIRs / Fewest Putts** pools — from a **"🙋 Who's in the side games"** sheet on the event home (under *Day started*) and on the **Event leaderboard**. A change counts for **all 18 holes**, as if it had been set up that way; every group's round picks it up on its next save, finished groups included. Skins and the main games are not on this sheet, and a game can't be saved with nobody in it. Days that are already complete can't be changed.
+Plans change on the first tee. The **commissioner and event admins** can add or remove players from the day's **side games** after the event has started — **Birdie Bump, Closest to the Pin / Par-3 Greenie, Long Putt**, and the **Low Net / Most GIRs / Fewest Putts** pools — from a **"🙋 Who's in the side games"** sheet on the event home (under *Day started*). A change counts for **all 18 holes**, as if it had been set up that way; every group's round picks it up on its next save, finished groups included. Skins and the main games are not on this sheet, and a game can't be saved with nobody in it. Days that are already complete can't be changed.
 
 ### Brackets
 
@@ -2792,14 +2845,14 @@ A Bracket play event has a real **Carts** screen — rows labelled **Group N**, 
 ### Officials, Opt-Outs and Guests
 
 - **Official (not playing)** — a co-commissioner who tracks the games but isn't in the field: full manage rights, never in a pool or the standings. Everyone sees a *"📋 Officials (not playing): [name]"* line on the event home screen.
-- **Sitting a player out of one game** — per-player opt-outs, set by the commissioner under **"🎯 Who's in each prize pool"**; an opted-out player isn't charged and doesn't grow the pool. Closest to the Pin and Long Putt never charge a no-show.
+- **Sitting a player out of one game** — untick him in that game's own setup. He isn't charged and doesn't grow the pool. Closest to the Pin and Long Putt never charge a no-show.
 - **Removing a player** who already has scores clears them from every launched card and prize pool, after a warning.
 
 ### Finished Events
 
 > **The leaderboard stays where you are** *(fixed)*. The event leaderboard refreshes itself every 15 seconds. It used to jump back to the top each time, so reading the Full scorecard meant scrolling down again. It now keeps your place; only tapping a different group goes back to the top.
 
-**Every cross bet has its own line in the payout.** The per-game table gives each bet its own column (*Match: Britt v Tyler*, *Nassau: Tyler v Tommy*) instead of one *Cross-group games* figure, and on the event page’s **Units** tab, tapping a player lists each of his bets by opponent with the result: *Match v Britt (lost 4&3)*, *Nassau v Tommy (Front W, Back L, Total L)*. Each player’s lines still add up to his total.
+**Every cross game has its own line in the payout.** The per-game table gives each game its own column (*Match: Britt v Tyler*, *Nassau: Tyler v Tommy*) instead of one *Cross-group games* figure, and on the event page’s **Units** tab, tapping a player lists each of his games by opponent with the result: *Match v Britt (lost 4&3)*, *Nassau v Tommy (Front W, Back L, Total L)*. Each player’s lines still add up to his total.
 
 **Keep the group on a current build.** A phone on an older App Store build settles an event the way that build knew how, so a game added since then can be left out of the payout it publishes. The **Update required** floor (Admin tab) is what closes that gap: once Apple has the new build live, phones below the floor must update before they can play.
 
@@ -3794,11 +3847,11 @@ Home used to download every event in the app for an admin. It now downloads only
 
 ### Running a Multi-Team Event
 
-1. **Tourney tab** → **"+ New event"** → pick a type. For pairs, pick **Small Teams (2-man)** and set how many teams
+1. **Tourney tab** → **"+ New tourney"** → pick **Two teams**, **2-man teams**, **Teams of 3** or **Teams of 4**
 2. **Add players** — one flat roster; they auto-balance onto the smallest team
 3. **Team names & logos** → set **"How many teams?"** (2–12), then name them or keep the defaults
-4. **Carts & teams** — one card per team; **auto-assign** deals a serpentine draft, and the cart builder pairs teams (A,B) (C,D) so every cart is a real head-to-head
-5. **⏱️ Tee times** — set the first group and tap **Stagger**
+4. **Groups** — fill them **By handicap** or **Random**, or tap players in by hand
+5. **Tee times** — set the first group and tap **Fill times**
 6. **Configure Day → Games** — set the day's games; a greyed game tells you why it can't run
 7. **Configure Day → Team Quota** — set the entry and the award shape (winner takes all / 70-30 / 50-30-20)
 8. **Event Prize pools** for anything field-wide
@@ -3844,7 +3897,7 @@ Home used to download every event in the app for an admin. It now downloads only
 - **11's** — a pool where only your best 11 holes count and you choose Keep or Toss after every hole.
 - **Toss** — a hole you chose not to count in 11's. You get 7.
 - **Whole-field pool** — one prize pool that every group in a tournament plays for.
-- **Cross bet** — a bet between players in different groups of the same tournament.
+- **Cross game** — a game between players in different groups of the same tournament.
 
 *New since the last edition: **🟢 Green view** (green outlines, slope colours and a shared today's pin on 10,900+ courses); **👀 Course Preview** front and centre (course page, flyover, the at-the-course card on Home, signed-out preview, and a tee-time reminder); **Holes to play** for every game and every tournament day, including **Pick a starting hole**; the **Apple Watch** scoring the whole group with hole stats, units, a satellite hole map, green view, arcs and shot tracking; **🙋 Who's in the side games** on a live event; **Pending** event lines in Game history; settings that follow your account; and, for admins, the **Green mapping** and **Slope needed** queues, **🛠️ Re-map hole**, **🚩 Mapped wrong** and the three-step course request flow. Earlier: **🎯 Distance arcs & miss zone** on the GPS map (yardage arcs with plays-like labels, club arcs, the TO GREEN preview, and a miss zone that learns from your tracked shots); Track shot remembering your aim; **Auto-advance after the last score** (the next hole opens by itself once every field on the hole is in — a setting: → GPS, → Scorecard or Off); the **Mulligans** tracker (do-over counter, per-player cap, scorecard marks, "Most mulligans", Do-Over and Breakfast Ball badges — and a mulligan round doesn't post to your handicap); **"Enter a past round"** (the Stats button and form were called "Add a Round"); a friend's **Game history** showing every round they played, not just the ones you were in; spectating a group keeps every player on the same hole; the Bad Golf team can reply to your Contact us messages in the app; Vegas's "Net — only natural birdies/eagles flip or double" (the previous edition's new default); the 📣 Huckle available banner; the Skins leftover carry going to low total; blank putts counting as 0 after Finish; tournament carts of up to 5 and the launch fit check; "(your group)" game cards; Live now on Home with ▶ Join for your own round; the notifications card; and "That's you?" seat claims.*
 
@@ -3976,7 +4029,7 @@ Home used to download every event in the app for an admin. It now downloads only
 
 ### Run a Big Event
 
-- **Pick the right event type first** — Small Teams (2-man) sets up a pairs field in one step
+- **Pick the right event type first** — 2-man teams, Teams of 3 and Teams of 4 each set the groups up for you
 - **Let the app balance the teams** — auto-assign deals a serpentine draft so the sides are level, and the cart builder pairs teams so every cart is a real head-to-head
 - **Name your teams** under Team names & logos — and **if your event predates 18 August 2026, check them**, because team names used to overwrite each other
 - **A greyed-out game tells you why** — read the line underneath rather than assuming it's broken
@@ -4005,6 +4058,6 @@ Home used to download every event in the app for an admin. It now downloads only
 
 ---
 
-**End of Documentation — v2026.11.2364**
+**End of Documentation — v2026.11.2464**
 
 **For support or questions, contact support@officialbadgolf.com**
