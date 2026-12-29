@@ -1,0 +1,12 @@
+/* v2459 (Tyler 12/29: "When we go to AZ we are going to have way more than nine people, could we add some sort of scrolling here where it moved through the players giving updates on everyone without someone have to
+   scroll the whole time?"): a field too big to read on one screen rolls by itself. The top three stay put, everyone else moves up slowly under them and starts over. New scores show as they come in; the roll keeps
+   its place through each update. Reduced motion or an old TV browser = pages that turn, as before. */
+function _bgTvRoll(S, main, parts, multi, tight, H, W) {
+  const n = parts.reduce((s, P) => s + P.rows.length, 0), head = 1.1, still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches; if (n < 10 || (H - 6) / (n + head) >= H * 0.058 || still || !main.animate) { S.rollT0 = 0; return false; }
+  const rh = Math.max(tight ? 24 : 26, H * 0.084), fs = Math.min(rh * 0.5, W / (tight ? 54 : 67)), box = document.createElement('div'), one = parts.length === 1; let top = '', hd = '', list = '';
+  parts.forEach((P, pi) => { box.innerHTML = _bgTvBoard(P.rows, multi, 0, P.rows.length, P.label, tight); const k = [...box.children], h0 = k.shift(); if (!pi) hd = h0.outerHTML; if (one) { top = k.splice(0, 3).map(x => x.outerHTML).join(''); } else { if (pi) list += h0.outerHTML; } list += k.map(x => x.outerHTML).join(''); });
+  if (!one) { box.innerHTML = hd; const nm = box.querySelector('.nm'); if (nm) nm.textContent = ''; const plain = box.innerHTML; list = hd + list; hd = plain; list = list.replace(/class="bgtv-gr bgtv-gh"/g, 'class="bgtv-gr bgtv-gh bgtv-fl"'); }
+  main.style.setProperty('--rh', rh + 'px'); main.style.setProperty('--fs', fs + 'px'); main.innerHTML = '<div class="bgtv-pin">' + hd + top + '</div><div class="bgtv-win"><div class="bgtv-roll"><div>' + list + '</div><div aria-hidden="true">' + list + '</div></div></div>';
+  const roll = main.querySelector('.bgtv-roll'), lh = roll.firstChild.offsetHeight, rows = roll.firstChild.children.length, per = Math.max(1500, Math.min(2600, 90000 / rows)), dur = 5000 + rows * per; if (!S.rollT0) S.rollT0 = Date.now();
+  const a = roll.animate([{ transform: 'translateY(0)', offset: 0 }, { transform: 'translateY(0)', offset: 5000 / dur }, { transform: 'translateY(-' + lh + 'px)', offset: 1 }], { duration: dur, iterations: Infinity }); a.currentTime = (Date.now() - S.rollT0) % dur; return true;
+}
