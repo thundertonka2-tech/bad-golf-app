@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""v2466 (Tyler 12/29): a one-day Team Quota tourney no longer lists its teams twice on the results screens (the scorecard's Team Quota tab has them; a multi-day tourney, and games with no such tab, keep the list), and the tourney's logo sits at the very bottom. The Tournament summary lists the teams (v2466_summary_teams.js). Safe to run twice."""
+import os
+JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'v2466_summary_teams.js'), encoding='utf-8').read()
+R = [
+ ("function bgPotRowsForEvent(t, raw) {", JS + "function bgPotRowsForEvent(t, raw) {"),
+ ("        const pool = s.tourneyScramble; let u = 0, pays =", "        const pool = s.tourneyScramble; let u = 0, mny = null, pays ="),
+ ("_t2ComputeFieldCartTeam(G, t, k); u = Number((F && F.money || {})[", "_t2ComputeFieldCartTeam(G, t, k); mny = (F && F.money) || null; u = Number((mny || {})["),
+ ("!L.done ? 'still live' : (!pays ? 'no units on this one' : '')));\n      }));", "!L.done ? 'still live' : (!pays ? 'no units on this one' : '')));\n        try { const row = out[out.length - 1], by = k === 'teamQuota' && pays ? Number(G[0].games[k].buyin) : 0, hd = L.reduce((z, T) => z + T.team.length, 0); row.teams = bgPotTeams(t, L, pays ? mny : null); row.live = !L.done; row.entry = by ? _sTf('{0} units a player, {1} in the pool', [bgWhole(by), bgWhole(by * hd)]) : pays ? '' : bgT('no units on this one'); } catch (e) {}   // v2466\n      }));"),
+ ("    list.forEach((r, i) => {\n      let det = String(r.detail || '')", "    list.forEach((r, i) => {\n      if (r.teams && r.teams.length) { const _k = bgGameIconKeyOf('', r.pot); h += '<div class=\"bg-pot-tile\"><div class=\"bg-pot-top\">' + (bgGameIconHas(_k) ? '<span class=\"bg-pot-ic\" aria-hidden=\"true\">' + bgGameIconImg(_k, 30) + '</span>' : '') + '<span class=\"bg-pot-nm\">' + escapeHtml(String(r.pot)) + (r.entry ? '<small data-noi18n>' + escapeHtml(r.entry) + '</small>' : '') + '</span><span class=\"bg-pot-st\">' + (r.live ? 'In play' : 'Final') + '</span></div>' + bgPotTeamsHtml(r.teams) + '</div>'; return; }   // v2466\n      let det = String(r.detail || '')"),
+ (".bg-pot-sub{font-size:12px;", ".bg-pot-tile .bg-pot-nm small{display:block;font-size:12.5px;font-weight:500;color:var(--bg-text-muted)}.bg-pot-st{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--bg-text-muted)}.bg-pot-tms{margin-top:8px}.bg-pot-tm{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid var(--bg-border)}.bg-pot-tm:last-child{padding-bottom:0}.bg-pot-tm .bg-tst-av .bg-gt-av{width:27px;height:27px;font-size:10.5px;box-shadow:0 0 0 2px var(--bg-surface)}.bg-pot-tmm{flex:1 1 auto;min-width:0}.bg-pot-tmm b{display:block;font-size:15px;overflow-wrap:anywhere}.bg-pot-tmm small{display:block;font-size:12.5px;line-height:1.4;color:var(--bg-text-muted)}.bg-pot-tmm small.bg-pot-tmu{font-weight:700}.bg-pot-tmu.positive{color:var(--bg-success,#1a7f4b)}.bg-pot-tmu.negative{color:var(--bg-danger,#b23b3b)}.bg-pot-tms-n{flex:0 0 auto;text-align:right;font-variant-numeric:tabular-nums}.bg-pot-tms-n b{display:block;font-size:20px;line-height:1.1}.bg-pot-tms-n small{font-size:12px;color:var(--bg-text-muted)}\n.bg-pot-sub{font-size:12px;"),
+ ("function _t2TeamDayStandingsHtml(teamStand) {", "function _t2TeamDayStandingsHtml(teamStand, t) {   // v2466: with the tourney passed, a one-day Team Quota is left out: the scorecard's Team Quota tab on the same screen has every team"),
+ ("      const ds = teamStand.byDay[d];\n      html += '<h3 style=\"margin:14px 0 4px\" class=\"evp-ghd\">Team standings", "      const ds = teamStand.byDay[d]; if (t && ds.points && !((Number(t.num_days) || 1) > 1)) return;\n      html += '<h3 style=\"margin:14px 0 4px\" class=\"evp-ghd\">Team standings"),
+ ("_t2TeamDayStandingsHtml(_teamStand);", "_t2TeamDayStandingsHtml(_teamStand, t);"),
+ ("html += _t2TeamDayStandingsHtml(teamStand) || '';", "html += _t2TeamDayStandingsHtml(teamStand, t) || '';"),
+ # the round's results sheet: the logo is the last thing on the Tournament tab
+ ("    if (_evPotHtml) evHtml += bgEvHeroHtml(t, _evProv ? 'So far' : 'Final') + '<div style", "    if (_evPotHtml) _evHero = bgEvHeroHtml(t, _evProv ? 'So far' : 'Final');   // v2466: at the very bottom\n    if (_evPotHtml) evHtml += '<div style"),
+ ("  const _rbFillEvent = async function () {\n    let evHtml = '';", "  const _rbFillEvent = async function () {\n    let evHtml = '', _evHero = '';"),
+ ("        _eHost.innerHTML = evHtml;\n        _rbEventState = 'ready';", "        _eHost.innerHTML = evHtml; try { const _hr = body.querySelector('#rb-evhero'); if (_hr) { _hr.innerHTML = _evHero; _hr.hidden = _eHost.hidden; } } catch (e) {}\n        _rbEventState = 'ready';"),
+ ("Delete round</button>';\n  }\n  body.innerHTML = html;", "Delete round</button>';\n  }\n  if (_isT2Round) html += '<div id=\"rb-evhero\" style=\"margin-top:16px\" hidden></div>';   // v2466\n  body.innerHTML = html;"),
+ ("        _gEl.hidden = _ev; _eEl.hidden = !_ev;\n", "        _gEl.hidden = _ev; _eEl.hidden = !_ev; { const _hr = body.querySelector('#rb-evhero'); if (_hr) _hr.hidden = !_ev; }\n"),
+ # the leaderboard
+ ("      if (_fieldRows.length) html += bgEvHeroHtml(t) + (_bgPotTableHtml(_fieldRows, 'Tournament summary') || '');", "      if (_fieldRows.length) html += (_bgPotTableHtml(_fieldRows, 'Tournament summary') || '') + bgEvHeroHtml(t);   // v2466: the logo last"),
+ ("<!--BGVER=v2026.11.2465-->", "<!--BGVER=v2026.11.2466-->"), ("const BG_BUILD = 'v2026.11.2465';", "const BG_BUILD = 'v2026.11.2466';")]
+for f in ['golf-app.html', 'www/index.html']:
+    s = open(f, encoding='utf-8').read()
+    if 'rb-evhero' in s: print('already applied:', f); continue
+    for o, n in R: assert s.count(o) == 1, (f, o[:100], s.count(o)); s = s.replace(o, n)
+    open(f, 'w', encoding='utf-8').write(s); print('patched', f)
