@@ -64,7 +64,7 @@ function bgGcHtml(g, X) {
 }
 function bgGcWrap(g, scores) {   // scores = the player tiles as they are; a round with no games on it stays exactly that
   try {
-    if (!scores) return scores; const L = bgGcList(g); if (!L.length) return scores; const s = bgGcSel(g, L), X = L.find(x => x.key === s); _bgGc.reg[String(g.code || '')] = g; let pane = ''; if (X) { try { pane = bgGcHtml(g, X); } catch (e) { console.warn('game card', e); } }
+    if (!scores || bgOldStd()) return scores; const L = bgGcList(g); if (!L.length) return scores; const s = bgGcSel(g, L), X = L.find(x => x.key === s); _bgGc.reg[String(g.code || '')] = g; let pane = ''; if (X) { try { pane = bgGcHtml(g, X); } catch (e) { console.warn('game card', e); } }
     const tb = (key, lab) => '<button type="button" role="tab" class="bg-btn bg-btn--chip bg-gc-tab' + ((pane ? s : '') === key ? ' is-on' : '') + '" aria-selected="' + ((pane ? s : '') === key) + '" data-gc="' + escapeHtml(key) + '">' + escapeHtml(lab) + '</button>';
     return '<div class="bg-gc" data-gc-code="' + escapeHtml(String(g.code || '')) + '"><div class="bg-gc-tabs" role="tablist">' + tb('', bgT('Scores')) + L.map(x => tb(x.key, bgT(x.label))).join('') + '</div><div class="bg-gc-scores"' + (pane ? ' hidden' : '') + '>' + scores + '</div><div class="bg-gc-pane"' + (pane ? '' : ' hidden') + '>' + pane + '</div></div>';
   } catch (e) { return scores; }

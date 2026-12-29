@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // qa/qa_v2247_lb_page_tiles.js -- Tyler 12/06: "I texted Kevin Wright my summary ... everything looks good except the scorecard
 // and the top. Lets make these the tiles like everything else." The public round page (?lb=) -> player tiles with the card's
 // tabs and a Standard switch, the Awards as the app's Final standings cards, the units rows with each player's circle.

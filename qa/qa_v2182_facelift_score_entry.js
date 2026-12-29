@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // qa/qa_v2182_facelift_score_entry.js -- v2182 score facelift A ("Tile card"), real Chromium, real buttons.
 // Tyler: "this is a super sensitive area and the functionality is perfect right now, more just looking for a facelift."
 // (1) Taps three whole rounds through the REAL score-card buttons (8-cell grid incl. OTHER via the real number pad,

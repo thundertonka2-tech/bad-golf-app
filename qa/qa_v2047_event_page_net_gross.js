@@ -3,6 +3,7 @@
 //   node qa/qa_v2047_event_page_net_gross.js [golf-app.html|www/index.html]      (needs jsdom)
 const path = require('path');
 const { w, doc, bootErr, FILE } = require('./dom.js');
+w.__bgOldStandard = true;   // v2453: the Standard button is gone from the app; this suite reads the table behind the tiles through it
 let fails = 0, checks = 0;
 const ok = (n, c, d) => { checks++; if (!c) { fails++; console.log('  FAIL  ' + n + (d ? '   ' + String(d).slice(0, 600) : '')); } };
 console.log('== ' + path.basename(FILE) + '   boot: ' + (bootErr ? bootErr.message : 'clean'));

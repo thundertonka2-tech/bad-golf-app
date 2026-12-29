@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 'use strict';
 // v2352: Classic score buttons and the tournament in-app alert switches ride the account like every other Settings switch.
 // node qa/qa_v2352_screens_settings_sync.js golf-app.html

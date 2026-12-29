@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // v2252: the wide card and the phone (one row per hole) card are both built; counts are taken per layout.
 // qa/qa_v2247_gps_field_tiles_team_cards.js -- Tyler 12/06:
 //  A. "clicked the score card from the GPS screen I could only see my group. I should be able to see the entire tourney

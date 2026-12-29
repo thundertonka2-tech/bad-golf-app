@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // qa/qa_v2104_tiles_every_game_cross_bets_gps_card.js -- real Chromium, phone widths, light and dark.
 // Tyler 11/29: "we need to show those tiles below the players tiles here when they are active for any game. Also make
 // sure include game tiles for active cross bets ... Check that crossbets tiles show on the scoring screen too ...

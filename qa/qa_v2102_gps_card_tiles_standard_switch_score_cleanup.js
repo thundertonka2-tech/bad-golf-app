@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // qa/qa_v2102_gps_card_tiles_standard_switch_score_cleanup.js -- real Chromium, phone widths, real taps.
 // Tyler 11/29: (1) the switch reads "Standard" / "Tiles"; (2) the GPS Card sheet opens on the tiles with a button for
 // today's scorecard; (3) Score screen clean-up: no "Hole recap" title or arrows, no small text under Scorecard, the

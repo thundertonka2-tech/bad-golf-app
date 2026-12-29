@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // qa/qa_v2179_speed_smoke.js -- v2179 overnight QA (speed): a permanent performance smoke test.
 // Phone-speed CPU (4x throttle via CDP), file://, network to Supabase aborted. Thresholds are GENEROUS on purpose
 // (a busy CI box is slow) -- this catches regressions of the "10x slower" / "never stops repainting" kind, not 10%.

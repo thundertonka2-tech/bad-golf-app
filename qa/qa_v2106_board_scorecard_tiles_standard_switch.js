@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // qa/qa_v2106_board_scorecard_tiles_standard_switch.js -- real Chromium, phone widths, light and dark, real taps.
 // Tyler 11/29 13:44 (leaderboard screenshot): "Can you fix the score card here as well to be tiles? with the option to go to standard."
 //   node qa/qa_v2106_board_scorecard_tiles_standard_switch.js golf-app.html

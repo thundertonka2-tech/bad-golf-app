@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // qa_v2261_event_page_scorecard_tiles.js -- v2261 (Tyler 12/12): the event page's Scorecard tab (the page the texted link
 // opens) shows the tiled scorecards, with a Standard switch back to the table.
 //   node qa_v2261_event_page_scorecard_tiles.js golf-app.html [shot.jpg]

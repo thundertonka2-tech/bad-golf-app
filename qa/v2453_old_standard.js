@@ -1,0 +1,4 @@
+'use strict';
+// v2453 (Tyler 12/28): the Standard / Tiles buttons are gone from the app. The older suites that go through them still guard the table the tiles are built from:
+// require this first and every page they open gets the old buttons back (window.__bgOldStandard, never set outside qa).
+const pw = require('playwright'); ['chromium', 'webkit'].forEach(k => { const T = pw[k]; if (!T || T.__old) return; T.__old = 1; const L = T.launch.bind(T); T.launch = async o => { const b = await L(o), C = b.newContext.bind(b); b.newContext = async a => { const c = await C(a); await c.addInitScript(() => { window.__bgOldStandard = true; }); return c; }; const P = b.newPage.bind(b); b.newPage = async a => { const p = await P(a); await p.addInitScript(() => { window.__bgOldStandard = true; }); return p; }; return b; }; });

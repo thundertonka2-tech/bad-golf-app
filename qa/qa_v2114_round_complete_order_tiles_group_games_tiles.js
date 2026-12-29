@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // qa/qa_v2114_round_complete_order_tiles_group_games_tiles.js -- real Chromium, phone widths, light and dark.
 // Tyler 11/30 04:38: "the final awards section here can be removed ... It should go final standing, who pays who then the
 // scorecard tiles with the option to see the full scorecard on this screen as well."

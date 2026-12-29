@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // qa/qa_v2103_game_tiles_both_screens_bubble_jump.js -- real Chromium, phone widths, light and dark, real taps.
 // Tyler 11/29: a tile for every game (sample B) on the Score screen and in Game results, a Standard / Tiles button on
 // Game results, a GPS bubble lands on its game's tile (open, the others closed), game tabs only in the Standard

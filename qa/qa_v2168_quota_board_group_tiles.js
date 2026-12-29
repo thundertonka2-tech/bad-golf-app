@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // qa/qa_v2168_quota_board_group_tiles.js -- Tyler 12/2 after Bad Golf Wednesday:
 //  (1) the Event Leaderboard's field Quota block as tiles; (2) a group tab's scorecard with Standard / Tiles and
 //  the card's own tabs (Strokes / Units / Quota / any game tab) inside the tiles.   node qa/... golf-app.html

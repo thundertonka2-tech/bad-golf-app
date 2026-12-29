@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // qa/qa_v2091_longputt_units_source_all_controls.js -- real Chromium, phone size, real taps, on a tournament round built like
 // Tyler's Saturday test event (field CTP / Birdie Bump / long putt + 11's in the group, hole 18 left to score).
 //  A. long putt name chips: a tap marks the player (live round, round object swapped by a sync, distance box focused,

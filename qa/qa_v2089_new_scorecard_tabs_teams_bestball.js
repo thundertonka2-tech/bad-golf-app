@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // qa/qa_v2089_new_scorecard_tabs_teams_bestball.js -- real Chromium, phone sizes, real taps.
 // The new Score-screen scorecard: Match / Units / Quota / 11's tabs (scores plus a game line, ordered by that game's
 // standing), one card per team for Scramble and Ryder Cup, and the cart's best-ball team card below the players.

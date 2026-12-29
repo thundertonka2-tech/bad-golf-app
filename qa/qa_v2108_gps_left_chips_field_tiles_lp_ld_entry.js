@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // qa/qa_v2108_gps_left_chips_field_tiles_lp_ld_entry.js -- real Chromium, phone widths, light and dark.
 // Tyler 11/29 16:17: "the ones on the left including Nassau still work the old way ... Make all the bubbles work the
 // way you did Quota here on the right, you click it and it takes you to that game's card on the scoring screen."

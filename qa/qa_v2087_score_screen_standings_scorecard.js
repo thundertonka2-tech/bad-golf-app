@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // qa/qa_v2087_score_screen_standings_scorecard.js -- real Chromium, phone sizes, real taps.
 // The Score screen's scorecard, standings first (Tyler picked mockup D, 11/27):
 //  big rows (photo / initials, name, HCP, to par, gross / net), YOUR card open and everyone else collapsed,

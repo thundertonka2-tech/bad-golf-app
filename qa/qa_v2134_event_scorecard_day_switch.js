@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // qa/qa_v2134_event_scorecard_day_switch.js -- Tyler 12/01: "yeah lets add this" (a Day 1 / Day 2 switch
 // on the tournament leaderboard's Full scorecard tiles). Real Chromium, 390 light / 320 dark.
 //   node qa/qa_v2134_event_scorecard_day_switch.js golf-app.html

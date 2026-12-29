@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // qa_v2263_public_event_leaderboard_tiles.js -- v2263 (tourney) 07, Tyler decision 29: the public event page's
 // Leaderboard tab opens in the tile look (one tile per player) with a Standard switch that brings the table back --
 // same players, same order, same ties, same numbers. The choice survives the page refreshing itself.

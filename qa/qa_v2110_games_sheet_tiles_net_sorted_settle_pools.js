@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // qa/qa_v2110_games_sheet_tiles_net_sorted_settle_pools.js -- real Chromium, phone widths, light and dark.
 // Tyler 11/29 17:45 (Games sheet, Tournament tab): "With the new tiles we don't need the standings, just sort the tiles
 // by the best Net score. Make sure to have a button for the old card like the other screens. The final standings here

@@ -1,3 +1,4 @@
+require('./v2453_old_standard.js');   // v2453: this suite checks the table behind the tiles through the old Standard button
 // qa/qa_v2133_sched_history_leaderboard_tiles.js -- real Chromium, phone widths, light and dark.
 // Tyler 12/01: "we need to make this a tile as well [Scheduled Rounds] and we need to make these same
 // updates to the tournament leaderboard and the Game History screen."
