@@ -33,10 +33,10 @@ const L = require('./qa_v2179_tourney_lib.js'); const S = require('./qa_v2179_to
     // 04 + 05 + 07 -- Event Leaderboard: Birdie Bump tie names both; Quota pool places each get their own bubble; Who pays who
     { const { r } = await run('evA', W, dark, `state.game = raw[0].data; await openEventLeaderboard(T); await wait(2600); const ov = [...document.querySelectorAll('.modal-overlay.show')].pop();
         const tiles = [...ov.querySelectorAll('.bg-pot-tile')]; const bb = tiles.find(x => /Birdie Bump/.test(x.textContent)), q = tiles.find(x => /^Quota/.test(N(x.querySelector('.bg-pot-nm').textContent)));
-        return { bb: bb ? [...bb.querySelectorAll('.bg-pot-wn')].map(x => N(x.textContent)) : null, q: q ? [...q.querySelectorAll('.bg-pot-wn')].map(x => N(x.textContent)) : null, qi: q ? [...q.querySelectorAll('.bg-pot-w [data-av-ini]')].map(x => x.getAttribute('data-av-ini')) : null,
+        return { bb: bb ? [...bb.querySelectorAll('.bg-pot-wn')].map(x => N(x.textContent)) : null, q: q ? [...q.querySelectorAll('.bg-pot-win .bg-pot-cw')].map(x => N(x.querySelector('.bg-pot-hole').textContent) + ' ' + N(x.querySelector('.bg-pot-wn > span').textContent)) : null, qi: q ? [...q.querySelectorAll('.bg-pot-win .bg-pot-w [data-av-ini]')].map(x => x.getAttribute('data-av-ini')) : null,
           heads: [...ov.querySelectorAll('h3')].map(h => N(h.textContent)) };`);
       ok(r.bb && r.bb.includes('MC Donk') && r.bb.includes('Tim Payne'), '04 ' + tag + ' Tournament Summary: the Birdie Bump tie names MC Donk & Tim Payne', r.bb);
-      ok(r.q && r.q.length === 2 && r.q[0] === "1st MC Donk" && r.q[1] === "2nd Tim Payne" && JSON.stringify(r.qi) === '["MD","TP"]', '05 ' + tag + ' Quota pool row: one bubble per place (MD, TP), not one "1P" bubble', [r.q, r.qi]);
+      ok(r.q && r.q.length === 2 && r.q[0] === "1 MC Donk" && r.q[1] === "2 Tim Payne" && JSON.stringify(r.qi) === '["MD","TP"]', '05 ' + tag + ' Quota pool row: one bubble per place (MD, TP), not one "1P" bubble', [r.q, r.qi]);
       ok(r.heads.includes('Final units') && !r.heads.includes('Unit Totals'), '07 ' + tag + ' Event Leaderboard: the transfer cards are headed Final units', r.heads); }
     // 06 -- a $0 cross bet tile reads "no stakes"
     { const { r } = await run('evA', W, dark, `state.game = raw[0].data; switchTab('score'); renderScoreEntry(); await wait(900);

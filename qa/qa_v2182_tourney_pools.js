@@ -33,10 +33,10 @@ const L = require('./qa_v2179_tourney_lib.js'); const S = require('./qa_v2179_to
         const sk = (await t2ComputeFieldSkins(raw, T.settings.tourneySkins)).perDay[0];
         return { t, perSkin: sk.skinValue, topPay: Math.max.apply(null, sk.rows.map(x => x.payout)), topNet: Math.max.apply(null, sk.rows.map(x => x.net)), clip: [...host.querySelectorAll('*')].filter(e => { const q = e.getBoundingClientRect(); return q.width && q.right > br.right + 1; }).length };`, W === 390 ? ['#qa-sum', SHOT + '/v2182_summary_' + W + '.png'] : null);
       const f = rx => r.t.find(x => rx.test(x.nm)) || {};
-      const sk = f(/^Skins/), q = f(/^Quota/), ln = f(/^Low Net/), c4 = f(/#4/), bb = f(/^Birdie Bump/);
-      ok(sk.amt === String(Math.round(r.topPay)) && sk.amt !== String(Math.round(r.perSkin)) && sk.net === '+' + Math.round(r.topNet) + ' net', 'Q10 ' + tag + ' Skins: big = the top winner\'s total won (not one skin), "+N net" under it', { sk, perSkin: r.perSkin, topPay: r.topPay });
-      ok(q.amt === '128' && q.net === '+108 net', 'Q10 ' + tag + ' Quota pool: 1st place gross 128 (80% of 160) big, +108 net under it', q);
-      ok(ln.amt === '80' && ln.net === '+70 net' && c4.amt === '40' && c4.net === '+35 net', 'Q10 ' + tag + ' Low Net 80 / +70 net, CTP #4 40 / +35 net', { ln, c4 });
+      const sk = f(/^Skins/), q = f(/^Quota/), ln = f(/^Low Net/), c4 = f(/^Closest to the pin/), bb = f(/^Birdie Bump/);
+      ok(sk.amt === String(Math.round(r.topPay)) && sk.amt !== String(Math.round(r.perSkin)) && !sk.net, 'Q10 ' + tag + ' Skins: big = the top winner\'s total won (not one skin); v2467: no small print under it', { sk, perSkin: r.perSkin, topPay: r.topPay });
+      ok(q.amt === '128' && !q.net, 'Q10 ' + tag + ' Quota pool: 1st place gross 128 (80% of 160) big', q);
+      ok(ln.amt === '80' && !ln.net && c4.amt === '40' && !c4.net, 'Q10 ' + tag + ' Low Net 80, CTP #4 40', { ln, c4 });
       ok(bb.amt === '26' && !bb.net, 'Q10 ' + tag + ' Birdie Bump (no pot) keeps its single number', bb);
       ok(r.clip === 0 && r.t.every(x => x.right <= 14), 'Q10 ' + tag + ' amounts pinned right, nothing runs off', r);
       ok(!errs.length, 'Q10 ' + tag + ' no page errors', errs); }

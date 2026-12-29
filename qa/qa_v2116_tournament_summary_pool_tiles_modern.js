@@ -16,7 +16,7 @@ const { chromium } = require('playwright'), path = require('path');
       const rows = [
         { pot: 'Skins — whole field', winner: 'Britt Hogland ×10, Tommy Hall ×2, Tyler OConnor ×2, Steve Miller ×2', wins: 2, note: '16 skins · prize pool 40', detail: '#5 Britt Hogland · #6 Britt Hogland · #8 Tyler OConnor · #11 Britt Hogland · #12 Britt Hogland · #13 Steve Miller · #14 Steve Miller · #16 Tommy Hall' },
         { pot: 'Long Putt — whole field', winner: 'Kevin Wells', wins: 8, detail: '31\' 0"' },
-        { pot: 'Closest to the pin, #17 — whole field', winner: 'Gregory Jackson', wins: 0, note: 'counts toward the CTP pool', detail: '23\' 8"' },
+        { pot: 'Closest to the pin — one pool — whole field', winner: 'Gregory Jackson', wins: 0, note: 'counts toward the CTP pool', detail: '23\' 8"' },
         { pot: 'Most greens in regulation — whole field', winner: 'Britt Hogland & Tommy Hall & Gregory Jackson', wins: 3, detail: '7 GIRs' },
         { pot: 'Fewest putts — whole field', winner: '', wins: 0 },
         { pot: 'Low Net — whole field', winner: 'Bartholomew Featherstonehaugh-Montgomery', wins: -8, detail: '62 net' } ];
