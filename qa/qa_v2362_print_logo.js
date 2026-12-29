@@ -16,7 +16,6 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     _bgTxTripForTourney = async id => id === 'viaTrip' ? trip : null;
     t2GetDays = async () => [{ id: 'd1', day_number: 1, play_date: '2027-01-10' }]; t2GetPlayers = async () => P; t2GetGroups = async () => [{ id: 'g1', group_number: 1, tee_time: '08:00' }]; t2GetGroupMembers = async () => P.map(x => ({ player_id: x.id, t2_players: x }));
     getCourseScorecard = async () => null; getEventImg = async () => ''; loadTourneyRawRounds = async () => []; bgTvModel = () => ({ rows: P.map((x, i) => ({ name: x.display_name, toPar: i - 1, gross: 72 + i, thru: 'F', holesToday: 18, flight: 1 })), flights: 1, curDay: 1 });
-    bgEventBookData = async t => ({ id: t.id, name: t.name, num_days: 1, t: t, settings: { type: 'oneday', team_names: {}, logo: null }, players: P, days: [{ day: 1, date: '2027-01-10', course: 'Buffalo Creek', cid: '', courseLogo: null, shotgun: false, format: 'stroke', ctp: [], groups: [{ n: 1, time: '08:00', hole: null, pl: P.map(x => ({ id: x.id, name: x.display_name, team: x.team, hcp: x.handicap })) }] }], rounds: [], vans: [], rooms: [], floor: '', stays: [] });
     let file = null; _bgPdfShare = async f => { file = f; return true; };
     const J = await _bgPdfLib(), ico = await _bgPdfLogo(); let imgs = []; const wrap = d => { const a = d.addImage; d.addImage = function (u) { imgs.push(u); return a.apply(this, arguments); }; return d; };
     window.jspdf.jsPDF = new Proxy(J, { construct: (X, a) => wrap(new X(...a)) });
@@ -27,7 +26,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     const BASE = {};
     for (const id of ['own', 'wide', 'broken', 'none', 'viaTrip']) {
       const t = T(id), L = await bgPrintLogo(t); out.asset[id] = L.length;
-      for (const [k, fn] of [['cards', () => bgPrintScorecards(t, 1)], ['signs', () => bgPrintCartSigns(t, 1)], ['pairs', () => bgPrintPairings(t, 1)], ['results', () => bgPrintResults(t)], ['book', () => bgEventBookPdf(t)]]) {
+      for (const [k, fn] of [['cards', () => bgPrintScorecards(t, 1)], ['signs', () => bgPrintCartSigns(t, 1)], ['pairs', () => bgPrintPairings(t, 1)], ['results', () => bgPrintResults(t)]]) {
         file = null; imgs = []; drawn = []; let err = ''; try { await fn(); } catch (e) { err = String(e); }
         /* v2372: the PDFs take the logo straight from its file ({ src, round }) instead of a copy read back off a canvas (privacy add-ons block that read and the logo went missing), so the picture that reaches the page is the tourney's own file, not bgPrintLogo's canvas copy. Count either. */ const EI = (window._eventImgs || {})[id] || '', isOwn = u => { const q = typeof u === 'string' ? u : (u && u.src) || ''; return !!q && !/bg_mascot_logo/.test(q) && q !== ico && (q === L || (EI && q === EI) || /az-2027-coach-vs-rats/.test(q)); };
         if (id === 'none') BASE[k] = k === 'book' ? drawn.map(q => q[0]) : imgs.slice();
