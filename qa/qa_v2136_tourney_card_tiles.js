@@ -51,6 +51,7 @@ const { chromium } = require('playwright'), path = require('path');
           emoji: (() => { const RX = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{23F1}]/u; const hits = [...c.querySelectorAll('*')].filter(e => e.offsetParent && [...e.childNodes].some(t => t.nodeType === 3 && RX.test(t.textContent))).map(e => N(e.textContent).slice(0, 40)); return hits.length ? hits.join(' | ') : false; })(),
           strip: [...c.querySelectorAll('.bg-evseg button')].map(x => ({ t: N(x.textContent), svg: !!x.querySelector('svg.bg-t2x-ico'), h: Math.round(x.getBoundingClientRect().height) })),
           invite: (() => { const x = c.querySelector('.t2-row-invite'); return x ? { tile: x.classList.contains('bg-t2x-row'), t: N(x.textContent), svg: x.querySelectorAll('svg').length, h: Math.round(x.getBoundingClientRect().height) } : null; })(),
+          tv: (() => { const x = c.querySelector('.t2tv-row'), w = c.querySelector('.t2wl-row'); if (!x || !w) return null; const st = e => { const q = getComputedStyle(e), r = e.getBoundingClientRect(); return [q.backgroundColor, q.borderTopColor, q.borderTopWidth, q.borderTopLeftRadius, q.fontSize, q.fontWeight, q.color, q.paddingLeft, Math.round(r.height), Math.round(r.width), Math.round(r.left)].join('|'); }; return { under: w.nextElementSibling === x, same: st(x) === st(w), a: st(x), b: st(w), t: N(x.textContent), svg: x.querySelectorAll('svg').length }; })(),   // v2473
           wl: (() => { const x = c.querySelector('.t2wl-row'); return x ? { n: c.querySelectorAll('[class*=t2wl]').length, tile: x.classList.contains('bg-t2x-row'), t: N(x.textContent), open: x.classList.contains('t2wl-open'), make: x.classList.contains('t2wl-make'), w: Math.round(x.getBoundingClientRect().width), svg: x.querySelectorAll('svg').length, h: Math.round(x.getBoundingClientRect().height) } : null; })(),
           lbl: N((c.querySelector('.bg-t2x-lbl') || {}).textContent),
           groups: [...c.querySelectorAll('details.bg-t2x-g')].map(g => ({ t: N(g.querySelector('.bg-t2x-gt').textContent), mine: g.classList.contains('is-mine'), av: g.querySelectorAll('.bg-t2x-gav .bg-ss-av').length, names: N((g.querySelector('.bg-t2x-gn') || {}).textContent), big: big(g), open: g.open, radius: parseFloat(getComputedStyle(g).borderTopLeftRadius) })),
@@ -66,6 +67,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(A.invite && A.invite.tile && A.invite.t === 'Invite all players' && A.invite.svg === 2 && A.invite.h >= 50, 'A3 ' + tag + ' Invite all players is a tile row', A.invite);
     ok(A.wl && A.wl.n === 1 && A.wl.tile && A.wl.t === 'Event page' && A.wl.open && A.wl.svg === 2 && A.wl.h >= 44 && A.wl.h < 60, 'A4 ' + tag + ' v2470: Event page is one row button', A.wl);
     ok(B.wl && B.wl.n === 1 && B.wl.tile && B.wl.t === 'Event page' && B.wl.make && B.wl.h >= 44 && B.wl.h < 60, 'A4b ' + tag + ' no link yet: the same button', B.wl);
+    ok([A, B].every(c => c.tv && c.tv.under && c.tv.same && c.tv.t === 'TV board' && c.tv.svg === 2), 'A4c ' + tag + ' v2473: TV board right under Event page, same tile', [A.tv, B.tv]);
     ok(!A.emoji && !B.emoji, 'A5 ' + tag + ' no emoji left on the card', [A.emoji, B.emoji]);
     ok(A.lbl === 'Groups' && A.groups.length === 2 && A.groups[0].mine && !A.groups[1].mine && A.groups.every(g => g.radius >= 12), 'B1 ' + tag + ' a tile per group, your group ringed', A.groups);
     ok(A.groups[0].big === '7:00 AM' && A.groups[1].big === '7:10 AM', 'B2 ' + tag + ' tee time big on each group', A.groups.map(g => g.big));
@@ -79,6 +81,8 @@ const { chromium } = require('playwright'), path = require('path');
     const F = await p.evaluate(async () => { const d = document.querySelector('#t2-list details.bg-t2x-g:not(.is-mine)'); const fk = d.dataset.fk; d.querySelector('summary').click(); await new Promise(r => setTimeout(r, 200)); return { fk, open: d.open, saved: window._t2GrpOpen[fk] }; });
     ok(F.open && F.saved, 'D2 ' + tag + ' tapping a group opens it and the card remembers', F);
     if (W === 390) { await p.locator('#t2-list .bg-t2x').first().screenshot({ path: '/tmp/v2136_card1.png' }).catch(() => {}); await p.locator('#t2-list .bg-t2x').nth(1).screenshot({ path: '/tmp/v2136_card2.png' }).catch(() => {}); }
+    { const tv = await p.evaluate(async () => { let r = []; const k = bgTvOpen, l = bgT2LinksLocked; bgTvOpen = o => { r.push(o && o.t && o.t.id); }; document.querySelectorAll('#t2-list .t2tv-row').forEach(q => q.click()); bgTvOpen = k; const locked = bgT2TvRowHtml({ id: 'q', status: 'scheduled', settings: { quickSetup: true } }); return { r, locked }; });
+      ok(tv.r.length === 2 && tv.r[0] !== tv.r[1] && tv.r.every(Boolean) && tv.locked === '', 'D3 ' + tag + ' TV board opens for that tourney; hidden while links are locked', tv); }
     ok(errs.length === 0, 'Z ' + tag + ' no page errors', errs);
     await ctx.close();
   }
