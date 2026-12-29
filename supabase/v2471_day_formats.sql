@@ -1,0 +1,2 @@
+-- v2471: every day format the app can save (T2_FORMATS) must be on this list, or picking that match type fails with "Could not save the match type". Applied live 12/29/2026.
+alter table public.tournament_days drop constraint tournament_days_format_check, add constraint tournament_days_format_check check (format = any (array['singles','bestball','scramble','altshot','rydercup','quota','teamquota','stroke','shamble','vegas2','elevens2','stableford','teamstableford']));

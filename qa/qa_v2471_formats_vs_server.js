@@ -1,0 +1,5 @@
+// qa_v2471_formats_vs_server.js -- every tourney day format and match type the app offers is one the database accepts (supabase/v2471_day_formats.sql). 2v2 Vegas, Team 11's and Stableford were offered but refused.   node qa/qa_v2471_formats_vs_server.js golf-app.html
+const fs = require('fs'), path = require('path'), s = fs.readFileSync(process.argv[2] || 'golf-app.html', 'utf8'), sql = fs.readFileSync(path.join(__dirname, '../supabase/v2471_day_formats.sql'), 'utf8');
+const ok = new Set(sql.slice(sql.indexOf('array[')).match(/'([a-z0-9]+)'/g).map(x => x.slice(1, -1))), keys = t => (t.match(/\[\s*'([a-z0-9]+)'\s*,/g) || []).map(x => x.match(/'([a-z0-9]+)'/)[1]);
+const f = keys(s.match(/const T2_FORMATS = (\[.*\]);/)[1]), m = keys(s.slice(s.indexOf('const BG_MATCH_TYPES = ['), s.indexOf('const BG_MT_KEYS'))), bad = f.concat(m).filter(k => !ok.has(k)), nofmt = m.filter(k => f.indexOf(k) < 0);
+console.log(bad.length || nofmt.length || m.length < 11 ? 'FAIL ' + JSON.stringify({ bad, nofmt, n: m.length }) : 'PASS qa_v2471_formats_vs_server: ' + f.length + ' formats, ' + m.length + ' match types'); process.exit(bad.length || nofmt.length || m.length < 11 ? 1 : 0);
