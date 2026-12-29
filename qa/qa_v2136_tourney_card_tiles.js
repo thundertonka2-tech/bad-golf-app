@@ -71,7 +71,7 @@ const { chromium } = require('playwright'), path = require('path');
     ok(A.groups[0].big === '7:00 AM' && A.groups[1].big === '7:10 AM', 'B2 ' + tag + ' tee time big on each group', A.groups.map(g => g.big));
     ok(A.groups[0].av === 3 && A.groups[0].names === 'Tyler OConnor · Josh Varnado · Steve Miller' && /Your group/.test(A.groups[0].t), 'B3 ' + tag + ' picture circles plus full names', A.groups[0]);
     ok(A.start && A.collapse, 'B4 ' + tag + ' Start tournament and Collapse still there', A);
-    ok(B.lbl === 'Days' && B.days.length === 2 && B.days[0].t === 'Day 1' && B.days[0].date === _day(D.d21) && /Live/.test(B.days[0].pill) && B.days[1].date === _day(D.d22) && /Scheduled/.test(B.days[1].pill) && B.days[1].big === '9:00 AM', 'C1 ' + tag + ' multi-day: day tiles with date, status, first tee', B.days);
+    ok(B.lbl === 'Days' && B.days.length === 2 && /^\w{3}, \w{3} \d+$/.test(B.days[0].t) && B.days[0].date === _day(D.d21) && /Live/.test(B.days[0].pill) && B.days[1].date === _day(D.d22) && /Scheduled/.test(B.days[1].pill) && B.days[1].big === '9:00 AM', 'C1 ' + tag + ' multi-day: day tiles with date, status, first tee', B.days);
     const g = B.groups; const fin = g.find(x => /Group 1/.test(x.t) && /Finished/.test(x.t)), live = g.find(x => /Group 2/.test(x.t));
     ok(fin && fin.big === '84 Gross' && live && live.big === '12 Hole', 'C2 ' + tag + ' finished group shows my gross; a group out there shows the hole it is on', g.map(x => [x.t, x.big]));
     ok(A.clip === 0 && B.clip === 0 && !R.over, 'D1 ' + tag + ' nothing runs off the screen', { a: A.clip, b: B.clip, over: R.over });
