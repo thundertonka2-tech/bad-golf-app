@@ -82,9 +82,9 @@ const { chromium } = require('playwright'), path = require('path');
       // ---- the Games sheet of the finished round ----
       await p.evaluate(async () => { const g = window.__g; for (const id of ['B', 'C', 'K', 'X']) for (let h = 13; h < 18; h++) g.scores[id][h] = 4; g.finishedAt = Date.now(); loadGame = async () => JSON.parse(JSON.stringify(g)); _authUser = { id: 'me' }; try { getMeName = async () => 'Brewer Money'; } catch (e) {} await openRoundBetsSheet(g.code, 'QA'); await new Promise(r => setTimeout(r, 1500)); });
       const T3 = await truth(p);
-      const sb = p.locator('#rb-body .bg-tc-tog').first();
-      ok(await sb.count() === 1, tag + ': the Games sheet\'s game tile has the Team scorecard button');
-      if (await sb.count()) { await sb.scrollIntoViewIfNeeded(); await sb.tap(); await p.waitForTimeout(250); R = await read(p, '#rb-body .bg-tc');
+      const sb = p.locator('#rb-body .bg-tc-tog').first(), seen = await sb.count() === 1 && await sb.isVisible();
+      ok(seen === (kind !== 'match'), tag + ': v2474: the Games sheet\'s tile has the Team scorecard only when the card above has no tab for the game', seen);
+      if (seen) { await sb.scrollIntoViewIfNeeded(); await sb.tap(); await p.waitForTimeout(250); R = await read(p, '#rb-body .bg-tc');
         ok(R.open && same(R.team[0], T3.A) && same(R.team[1], T3.B) && R.clip.length === 0, tag + ': in the Games sheet it opens with the same numbers', { open: R.open, clip: R.clip.slice(0, 3) });
         await p.screenshot({ path: '/tmp/v2246_' + W + '_' + kind + '_sheet.png' }); }
       ok(!errs.length, tag + ': no page errors', errs);
