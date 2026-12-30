@@ -160,7 +160,7 @@ export async function sendPushCore(opts: {
         data: data,
       };
       // Also flatten the data keys to the root for clients that read them there.
-      for (const k of Object.keys(data)) payloadObj[k] = (data as any)[k];
+      for (const k of Object.keys(data)) if (k !== "aps" && k !== "data") payloadObj[k] = (data as any)[k];   // v2478: never over the message itself
       return JSON.stringify(payloadObj);
     };
 

@@ -47,6 +47,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
         for (const k of keys) { const opts = per[k].filter(b => /^\d/.test(b.textContent.trim())); const pick = opts[(h + i++) % Math.min(4, opts.length)] || opts[0]; if (pick) pick.click(); await new Promise(r => setTimeout(r, 80)); document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show')); }
         // the per-hole side data the games read (wolf pick, bbb, putts) -- state.game may be a fresh copy now (the live poll)
         { const g = state.game;
+        if (g.games.ryderCup && !document.querySelector('#score-entries .score-entry')) g.players.forEach((q, k) => { g.scores[q.id][h - 1] = g.pars[h - 1] + (h + k) % 3; });   // v2478: a Ryder Cup team hole has team pads only; the other games' maths below still gets a number per player
         const ids = g.players.map(x => x.id); g.wolfData.holes[h] = (h % 4 === 0) ? { choice: 'lone' } : { choice: 'partner', partnerId: ids[(h) % 4] === ids[(h - 1) % 4] ? ids[0] : ids[h % 4] };
         g.bbbData[h] = { bingo: ids[h % 4], bango: ids[(h + 1) % 4], bongo: ids[(h + 2) % 4] }; ids.forEach((id, k) => { g.puttsData[id][h - 1] = 1 + ((h + k) % 3); g.girData[id][h - 1] = (h + k) % 2; });
         if (g.pars[h - 1] === 3) g.p3greenieData[h] = { winners: [ids[h % 4]], threePutts: [] };

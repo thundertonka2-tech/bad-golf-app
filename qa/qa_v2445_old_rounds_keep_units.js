@@ -69,7 +69,7 @@ ok('0 the golden rounds are the ones where a rule matters', matters >= 100, matt
 // ---- h. v2446 (a half unit rounds up): the WHOLE units of the golden rounds. Settled before v2446 -> rounded as before; settled by v2446+ -> a half rounds up ----
 if (AT[2446]) { const SN = F('bgSettleNets'), NW = F('bgNetsWhole'); let halves = 0;
   GOLD.cases.filter(c => c.g.finishedAt && !(c.g.t2 && c.g.t2.tournamentId)).forEach(c => { [[2341, false], [2445, false], [2446, true], [2460, true]].forEach(([b, up]) => { const h = stamped(c.g, b), r = ALL(h), sum = h.players.reduce((a, p) => a + (r.combined[p.id] || 0), 0); if (Math.abs(sum) > 0.02) return;
-      const got = JSON.stringify(NW(r.combined, h.players)), want = JSON.stringify(SN(cl(r.combined), cl(h.players), up)); if (JSON.stringify(SN(cl(r.combined), cl(h.players), true)) !== JSON.stringify(SN(cl(r.combined), cl(h.players), false))) halves++;
+      const got = JSON.stringify(NW(r.combined, h.players)), want = JSON.stringify(SN(cl(r.combined), cl(h.players), up ? { bgHalfUp: true, bgOddBal: false } /* v2478: the half rule on its own */ : false)); if (JSON.stringify(SN(cl(r.combined), cl(h.players), true)) !== JSON.stringify(SN(cl(r.combined), cl(h.players), false))) halves++;
       ok('h whole units of a round settled by v' + b + ': ' + (up ? 'a half rounds up' : 'rounded as before v2446'), got === want, () => c.id + ' ' + got + ' want ' + want); }); });
   log('h. golden round x build readings where the half-unit rule changes a whole figure: ' + halves); }
 // ---- f. the scorecard's hole-by-hole Units on an old round: one rule on every hole ----

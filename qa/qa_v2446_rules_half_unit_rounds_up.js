@@ -48,10 +48,10 @@ const pl = ids => ids.map(id => ({ id }));
   for (let t = 0; t < 6000; t++) { const k = 2 + Math.floor(rnd() * 5), ids = [], m = {}; let sum = 0; const step = [0.5, 0.25, 0.01, 1, 0.5, 0.5][t % 6];
     for (let i = 0; i < k; i++) { ids.push((t % 2 ? 'p' : '') + String(Math.floor(rnd() * 900) + i * 1000)); }
     ids.slice(0, -1).forEach(id => { const v = Math.round((rnd() * 40 - 20) / step) * step; m[id] = Math.round(v * 100) / 100; sum += m[id]; }); m[ids[k - 1]] = Math.round(-sum * 100) / 100;
-    const N = SETTLE(m, pl(ids), true), O = SETTLE(m, pl(ids), false), lab = 'a fuzz ' + J(m);
+    const N = SETTLE(m, pl(ids), { bgHalfUp: true, bgOddBal: false } /* v2478: the half rule on its own */), O = SETTLE(m, pl(ids), false), lab = 'a fuzz ' + J(m);
     ok(ids.reduce((a, id) => a + N[id], 0) === 0, lab + ': adds to zero', N);
     ok(ids.every(id => Math.abs(N[id] - m[id]) < 1 + 1e-9), lab + ': nobody is moved a whole unit', N);
-    const sh = ids.slice().reverse(); ok(J(ids.map(id => SETTLE(m, pl(sh), true)[id])) === J(ids.map(id => N[id])), lab + ': the same in any player order');
+    const sh = ids.slice().reverse(); ok(J(ids.map(id => SETTLE(m, pl(sh), { bgHalfUp: true, bgOddBal: false })[id])) === J(ids.map(id => N[id])), lab + ': the same in any player order');
     const half = id => Math.abs(Math.abs(m[id]) % 1 - 0.5) < 1e-9, upH = ids.filter(id => half(id) && m[id] > 0), dnH = ids.filter(id => half(id) && m[id] < 0);
     // a half rounds up: never a winner's half rounded down while a loser's half was let off
     ok(!(upH.some(id => N[id] < m[id]) && dnH.some(id => N[id] > m[id])), lab + ': a winner\'s half was rounded down while a loser\'s half was let off', N);
