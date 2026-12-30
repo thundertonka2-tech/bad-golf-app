@@ -37,10 +37,10 @@ for (const [label,file] of _pairs) {
   if (!r) continue;
   const cards=r.cards.join('\n');
   const has=(s)=>cards.indexOf(s)>=0;
-  console.log('   '+label+': cards='+r.cards.length+' nassau='+has('Nassau')+' greenie='+has('Par 3 Greenie')+' birdiePool='+/Birdie (Pool|Bump)/.test(cards)+' grpTag='+has('your group')+' huckle='+has('Huckle'));
+  console.log('   '+label+': cards='+r.cards.length+' nassau='+has('Nassau')+' greenie='+has('Par 3 Greenie')+' birdiePool='+/Birdie (Pool|Bump)/.test(cards)+' grpTag='+has('group game')+' huckle='+has('Huckle'));
   if (label==='v1811') {
     check('v1811 Nassau card present for the cart', has('Nassau'));
-    check('v1811 group cards tagged (your group)', has('your group'));
+    check('v1811 group cards tagged (group game)', has('group game'));
     check('v1811 greenie card uses the -grp id', has('game-results-p3greenie-grp'));
     check('v1811 no field greenie id (nothing for the field repaint to clobber)', !/id="game-results-p3greenie"/.test(cards));
     const money = r.E.computeAllGameMoney(JSON.parse(JSON.stringify(g)));

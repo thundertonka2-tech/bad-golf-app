@@ -1,0 +1,13 @@
+'use strict';
+// qa_v2477_z_checker_cross_quota_tab.js -- a cross game in Quota on a tourney day: the round's own whole-field card keeps its Quota tab (points hole by hole); the leaderboard shows it once, under "Cross quota";
+// the event page does not call it the day's Quota. Made-up names.   node qa/qa_v2477_z_checker_cross_quota_tab.js golf-app.html      (needs jsdom)
+const { w } = require('./dom.js'); const log = console.log.bind(console); console.warn = console.error = () => {}; let n = 0; const bad = [], ok = (c, m, d) => { n++; if (!c) bad.push(m + '  ' + JSON.stringify(d === undefined ? '' : d).slice(0, 300)); };
+const PARS = [4, 4, 5, 3, 4, 4, 5, 4, 3, 4, 4, 5, 3, 4, 4, 3, 5, 4], NM = ['Al Able', 'Bo Baker', 'Cy Cole', 'Di Dunn'];
+const mk = grp => { const ps = NM.slice(grp * 2 - 2, grp * 2).map((m, i) => ({ id: 'g' + grp + i, name: m, firstName: m.split(' ')[0], lastName: m.split(' ')[1], hcp: 0, rawHcp: 0, baseHcp: 0 })), g = { code: 'XQ' + grp, players: ps, pars: PARS.slice(), sis: PARS.map((_, i) => i + 1), holes: 18, startHole: 1, hcpRules: { pct: 100, basis: 'full', holes: 18 }, scores: {}, puttsData: {}, games: {}, createdAt: 1900000000000, updatedAt: 1900000000000, t2: { tournamentId: 'T', day: 1, group: grp, dayGameKeys: [] } }; ps.forEach(p => { g.scores[p.id] = PARS.slice(); }); return g; };
+w.bgQuotaCrossModel = g => { const p = g.players[0], c = Array(18).fill(2); return { rows: { [p.id]: { cells: c, outN: 18, innN: 18, outAny: true, inAny: true, pts: 36, quota: 36, diff: 0, any: true, left: null, cross: true } }, bets: { [p.id]: [{ opp: 'X', my: 0, his: 0, value: 0 }] } }; };
+const g = mk(1), F = [g, mk(2)].map(d => ({ data: d })), keys = L => L.map(x => x.key).join();
+ok(/quota/.test(keys(w.bgGcTabs(g, null))), 'the group card has it', keys(w.bgGcTabs(g, null)));
+ok(/quota/.test(keys(w.bgGcTabs(g, F))), 'the whole-field card of the round has it too', keys(w.bgGcTabs(g, F)));
+const lb = keys(w.bgGcTabs(g, F, [{ key: 'x:matches', label: 'Matches', html: '' }, { key: 'x:quota', label: 'Cross quota', html: '' }])).split(','); ok(!lb.includes('quota') && lb.includes('x:quota'), 'the leaderboard has it once, as Cross quota', lb);
+const page = w.bgEvpGamesHtml({ num_days: 1, settings: { type: 'oneday' }, game_settings: {}, days: [], rounds: [g, mk(2)] }); ok(!/Quota/.test(page || ''), 'the event page does not call it the day\u2019s Quota', String(page).slice(0, 200));
+bad.forEach(b => log('  x ' + b)); log((bad.length ? 'FAIL ' : 'PASS ') + (n - bad.length) + '/' + n + '  qa_v2477_z_checker_cross_quota_tab'); process.exit(bad.length ? 1 : 0);

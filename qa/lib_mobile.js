@@ -121,7 +121,8 @@ function startServer(htmlPath) {
   });
 }
 
-const launch = () => chromium.launch({ executablePath: fs.existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined, args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] });
+// BG_BROWSER=webkit: the iPhone's own engine (v2477); otherwise Chromium as before
+const launch = () => process.env.BG_BROWSER === 'webkit' ? require('playwright').webkit.launch() : chromium.launch({ executablePath: fs.existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined, args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] });
 
 const IOS_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 const VIEWPORTS = { small: { width: 320, height: 568, dpr: 2 }, se: { width: 375, height: 667, dpr: 2 }, main: { width: 390, height: 844, dpr: 3 }, large: { width: 430, height: 932, dpr: 3 }, land: { width: 844, height: 390, dpr: 3 }, ipad: { width: 768, height: 1024, dpr: 2 } };

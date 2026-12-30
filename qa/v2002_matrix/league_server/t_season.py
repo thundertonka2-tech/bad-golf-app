@@ -59,7 +59,7 @@ def money_checks(D, tag, axis):
 
 # ---------- scenario generator: individual field (position) or h2h (match_per_hole/net_stroke/stableford) ----------
 def scenario(seed, shape, sys_, n, weeks=2, holes=18, rules=None, payout='winner_take_all', reserve=None,
-             skins=5, lownet=5, absent_pct=0.0, fee=50, flights=None, finalized_at='2026-10-15 12:00+00'):
+             skins=5, lownet=5, absent_pct=0.0, fee=50, flights=None, finalized_at='2026-10-15 12:00+00', more=None):
     rnd = random.Random(seed)
     st = {'type': 'individual', 'competition_mode': 'field' if shape == 'field' else 'head_to_head', 'format': 'stroke_net',
           'points': {'system': sys_}, 'money': {'buyin': fee, 'payout': payout, 'weekly': {}}}
@@ -68,6 +68,7 @@ def scenario(seed, shape, sys_, n, weeks=2, holes=18, rules=None, payout='winner
     if skins: st['money']['weekly']['skins'] = {'on': True, 'amount': skins}
     if lownet: st['money']['weekly']['lowest_net'] = {'on': True, 'amount': lownet}
     if rules: st['hcp_rules_set'] = True; st['hcp_rules'] = rules
+    for k, v in (more or {}).items(): st[k] = dict(st.get(k, {}), **v) if isinstance(v, dict) else v
     mem = [{'name': 'P%02d Q' % i} for i in range(n)]
     hc = [rnd.choice([rnd.randint(0, 30), rnd.randint(0, 12), -rnd.randint(0, 3)]) + rnd.choice([0, .4, .5, .6]) for _ in range(n)]
     L = League(st, mem, sid=seed % 997 + 1)
@@ -152,7 +153,9 @@ def check_scenario(tag, shape, sys_, L, st, sn, hc, WEEKS, D, pp, axis):
     # standings (full segment)
     stf = [s for s in D['st'] if s['seg'] == 'full']
     pct = {i: (round(100.0 * pts[i] / poss[i], 4) if poss[i] > 0 else 0) for i in pts}
-    def cbk(i): return O.cb(lastnet[i]) if i in lastnet else (10**9,) * 4
+    def cbk(i):   # v2477: a Stableford league's card-off reads the Stableford points of the last 9 / 6 / 3 / 1 holes, most first (decision D14); every other league the net scores
+        if i not in lastnet: return (10**9,) * 4
+        return O.cb([-O.stableford([x], {'pars': [p]}) for x, p in zip(lastnet[i], sn['pars'])]) if sys_ == 'stableford' else O.cb(lastnet[i])
     key = lambda i: (-pct[i], -round(pts[i], 4), -played[i], lownet.get(i, 10**9), -wins[i]) + cbk(i) + (mid[i],)
     order = sorted(pts, key=key)
     # dense-with-gaps ranks, 'unbroken' ties share

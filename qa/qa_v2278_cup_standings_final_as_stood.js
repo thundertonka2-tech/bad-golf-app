@@ -16,7 +16,7 @@ const D = require('./qa_v2271_dayover_lib.js'); const path = require('path');
   // 1. cart 2's match never finished, day past: decided B 1 - A 0, as it stood B 1.5 - A 0.5 -> shown as the score
   const r1 = await view(D.mk(D.FX.cupD('thru9'), 1, 'T-cs1'));
   T.ok(r1.asStood && !r1.potPending && r1.potNote === 'Unfinished matches counted as they stood', 'day past, cart 2 thru 9: the prize pool has paid as it stood', [r1.asStood, r1.potPending, r1.potNote]);
-  T.ok(r1.tiles.length === 2 && r1.tiles[0].team === 'B' && r1.tiles[0].big === '1.5' && r1.tiles[1].team === 'A' && r1.tiles[1].big === '0.5', 'Cup standings shows the standing as the score: B 1.5, A 0.5 (B first)', r1.tiles);
+  T.ok(r1.tiles.length === 2 && r1.tiles[0].team === 'B' && r1.tiles[0].big === '1½' && r1.tiles[1].team === 'A' && r1.tiles[1].big === '½', 'Cup standings shows the standing as the score: B 1.5, A 0.5 (B first)', r1.tiles);
   T.ok(r1.tiles.every(t => t.small === 'Total' && !/\(/.test(t.days)) && !/\(live\)/.test(r1.text) && !/Numbers in \( \)/.test(r1.text), 'no brackets, no "(live)", no "still on the course" note', r1.tiles.map(t => [t.days, t.small]));
   T.ok(/Unfinished matches counted as they stood/.test(r1.text), 'the note says "Unfinished matches counted as they stood"', r1.text.slice(-120));
   T.ok(r1.points.A.final === 0 && r1.points.B.final === 1 && r1.points.A.proj === 0.5 && r1.points.B.proj === 1.5, 'the engine\'s own decided / standing numbers are untouched (display only)', r1.points);
@@ -26,7 +26,7 @@ const D = require('./qa_v2271_dayover_lib.js'); const path = require('path');
     T.ok(r.asStood && r.points.A.final === 0 && r.points.B.final === 0 && r.tiles.every(t => t.big === String(Math.round(r.points[t.team].proj * 2) / 2)) && !/No points decided yet/.test(r.head || ''), 'both carts thru 9, day past: each tile shows that team\'s standing', [r.tiles, r.points]); }
   // 3. still today: unchanged -- decided points, the standing in brackets
   const r3 = await view(D.mk(D.FX.cupD('thru9'), 1, 'T-cs3'), { mode: 'today' });
-  T.ok(!r3.asStood && r3.potPending && r3.tiles.find(t => t.team === 'B').big === '1' && r3.tiles.find(t => t.team === 'B').small === '(1.5) Total' && /Numbers in \( \) include matches still on the course/.test(r3.text) && !/counted as they stood/.test(r3.text), 'still today: decided points with the standing in brackets, pool pending (unchanged)', r3.tiles);
+  T.ok(!r3.asStood && r3.potPending && r3.tiles.find(t => t.team === 'B').big === '1' && r3.tiles.find(t => t.team === 'B').small === '(1½) Total' && /Numbers in \( \) include matches still on the course/.test(r3.text) && !/counted as they stood/.test(r3.text), 'still today: decided points with the standing in brackets, pool pending (unchanged)', r3.tiles);
   // 4. 12:10 am today -> still live
   { const m = D.midnight(); const r = await view(D.mk(D.FX.cupD('thru9'), 1, 'T-cs4'), { mode: 'past', stamps: { 1: { fin: m - 30 * 3600e3 }, 2: { upd: m + 10 * 60000 } } }); T.ok(!r.asStood && r.potPending, 'a cart touched at 12:10 am today: not final yet', [r.asStood, r.potPending]); }
   // 5. every cart finished: unchanged

@@ -102,7 +102,9 @@ E.showToast = noop;   // top-level function declarations are global-object prope
   S.state.game = null; S.state._afterActiveResolve = null;
   // picker path: t2OpenCoursePicker installs the cancel callback synchronously; fire it like the modal's Cancel would
   E.getCourseSaves = async () => ({});
-  const p2 = E.t2StartDay('day1', 1);
+  const tick = () => new Promise(r => setTimeout(r, 20));   // v2452: Start asks about scorekeepers first, so the picker opens a moment later
+  E.bgStartKeepersOk = async () => true;
+  const p2 = E.t2StartDay('day1', 1); await tick();
   check('picker path sets _t2StartCtx while the picker is up', S.startCtx && S.startCtx.dayId, 'day1');
   check('picker path registers an onCancel (used to have none)', typeof S.cancelCb, 'function');
   S.cancelCb();
@@ -112,7 +114,7 @@ E.showToast = noop;   // top-level function declarations are global-object prope
   const nineId = Object.keys(E.THREE_NINE_COURSES || {})[0];
   if (nineId) {
     E.t2PickNineCombo = async () => null;
-    const p3 = E.t2StartDay('day1', 1);
+    const p3 = E.t2StartDay('day1', 1); await tick();
     const pick = S.pickCb;
     check('three-nine: pick callback installed', typeof pick, 'function');
     const p3r = pick(nineId);

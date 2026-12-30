@@ -1,0 +1,10 @@
+'use strict';
+// qa_v2477_flows_rt_lib.js -- several phones on one fake cloud (qa_v2263_netguard_lib.js) that ALSO get live updates: each stored save is handed to every phone the way the server's live feed does.
+// const X = await rt(file, phones, prep(round, cloud)); X.ph = the phones, X.end() closes. phone.rt = false: no live updates. phone.lag = ms: a slow signal.
+const L=require('./qa_v2263_netguard_lib.js');
+module.exports=async function(file,n,prep,opt){opt=opt||{};const s=await L.startServer(require('path').resolve(file)),b=await L.launch(),cloud=L.makeCloud(),C='NG1QA',ph=[];const g=cloud.game(C);
+[L.UH,L.UB].forEach(u=>['recent:','roster:'].forEach(k=>cloud.DB.games.push({code:k+u,data:L.clone(cloud.row(k+L.U1).data),updated_at:new Date().toISOString()})));
+if(prep)prep(g,cloud);
+const orig=cloud.handle;cloud.handle=async(r,p)=>{if(p.lag)await L.sleep(p.lag);const x=(cloud.row(C)||{}).updated_at,z=await orig(r,p),row=cloud.row(C);if(row&&row.updated_at!==x){const pl={new:{code:C,data:L.clone(row.data),updated_at:row.updated_at}};ph.forEach(q=>{if(q.rt!==false&&q.net.reads==='ok')setTimeout(()=>q.ev(pl=>{(window.__rtH||[]).forEach(h=>h(pl))},pl).catch(()=>{}),120)});}return z;};
+for(let i=0;i<n;i++){const p=await L.newPhone(b,s.base,cloud,i,'P'+i);ph.push(p);await p.ev(()=>{const o=supa.channel.bind(supa);supa.channel=function(n){if(!/^game/.test(n))return o.apply(null,arguments);const ch={state:'joined',topic:n,on(t,f,cb){if(t==='postgres_changes')window.__rtH=[cb];return ch},subscribe(cb){cb&&cb('SUBSCRIBED');return ch},unsubscribe(){return Promise.resolve('ok')},send(){return Promise.resolve('ok')}};return ch;};uiConfirm=window.uiConfirm=async()=>true;});await p.openRound(C);await p.ev(()=>{const st=document.createElement('style');st.textContent='#edit-name-modal,#auth-modal,#friend-request-modal,#getstarted-modal,#incoming-invite-modal{display:none!important}';document.head.appendChild(st);state._scoreResumeAsked=true;state.currentHole=4;renderScoreEntry();});}
+return {L,s,b,cloud,C,ph,ids:g.players.map(p=>p.id),end:async()=>{await b.close();s.srv.close();}};};

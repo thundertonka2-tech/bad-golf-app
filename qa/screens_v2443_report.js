@@ -32,6 +32,8 @@ for (const f of files) {
         const x = r.x || {};
         if (PHONE[sz]) { (x.full || []).forEach(z => { if (!SMALL_OK.test(o.sig || '')) add(x.mfull ? 'pop-up marked full-screen is not' : 'pop-up not full screen', norm((o.sig || '').split(' | ')[0]), ex(z)); });
           (x.closeX || []).forEach(z => { if (!SMALL_OK.test(o.sig || '')) add('pop-up without a top-right X', norm((o.sig || '').split(' | ')[0]), ex(z)); }); }
+        if (sz === 'main') (x.btnEmoji || []).forEach(z => add('button text starts with an emoji', (z.label || '').slice(0, 30), ex(z)));
+        (x.blankX || []).forEach(z => add('button that shows nothing', norm(z.where), ex(z))); if (PHONE[sz]) (x.escape || []).forEach(z => add('text runs out of its tile', norm(z.where), ex(z)));
         if (sz === 'main') { (x.emoji || []).forEach(z => add('emoji leads a title / emoji-only button', (z.label || '').slice(0, 30), ex(z)));
           (x.bet || []).forEach(z => add('betting word', (z.detail || '') + ' :: ' + (z.label || '').slice(0, 50), ex(z)));
           (x.nest || []).forEach(z => add('button inside a button', norm(z.where), ex(z)));

@@ -163,7 +163,7 @@ const { chromium } = require('playwright'), path = require('path');
   X = await p.evaluate(async () => { const S = _bgQs; S.fmt = 'team'; S.play = true; const t = await _bgQsCreate(S); return { t: t && t.id, made: __made, added: __added, link: __ops.filter(o => o[0] === 'rpc' && o[1] === 'trip_link_tourney').map(o => o[2]) }; });
   ok(X.t === 'TN' && X.made.name === 'Myrtle Beach 2027' && X.made.numDays === 4, 'tourney made with the trip name and length', X);
   ok(X.added.indexOf('Kevin Wells@K') >= 0 && X.added.indexOf('Uncle Bob') >= 0 && X.added.filter(x => /^Tyler/.test(x)).length === 1, 'trip people added to the tourney (me once, by my seat)', X.added);
-  ok(X.link.length === 1 && X.link[0].p_tourney === 'TN' && /^N/.test(X.link[0].p_trip), 'new tourney linked to the new trip', X.link);
+  ok(X.link.length === 1 && X.link[0].p_tourney === 'TN' && /^(N\d|[0-9a-f-]{36}$)/.test(X.link[0].p_trip) && await p.evaluate(id => __ops.some(o => o[0] === 'insert' && o[1] === 'trips' && (!o[2].id || o[2].id === id)), X.link[0].p_trip), 'new tourney linked to the new trip', X.link);   // v2477: a new trip brings its own id
   await p.evaluate(() => { try { _bgQsClose(); } catch (e) {} });
   ok(!errs.length, 'no page errors', errs);
   await b.close();

@@ -14,7 +14,7 @@ const js = [...raw.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)
 
 const grab = (a,b) => { const i=js.indexOf(a); if(i<0) throw new Error('missing '+a); const j=js.indexOf(b,i); return js.slice(i,j+b.length); };
 const potRow = grab('function _bgPotRow(pot, winner, detail, wins, note) {', '\n}\n');
-const tbl    = grab('function _bgPotTableHtml(rows, heading) {', '\n}\n');
+const tbl    = grab('function _bgPotTableHtml(rows, heading, opts) {', '\n}\n');
 
 const R=[]; const ok=(n,c,d='')=>R.push({n,pass:!!c,d});
 
@@ -65,7 +65,8 @@ ok('filter keeps Skins + Nassau + Low Net', keep.length === 6, 'kept ' + keep.le
 // v2238: the table now draws winner avatars (_bgPotWinnersHtml) and game icons; grab the winners helper and stub
 // the icon/avatar helpers so the rows still render here
 const winners = grab('function _bgPotWinnersHtml(', '\n}\n');
-const mk = new Function('escapeHtml','_bgPotMoneyFmt', 'var bgGameIconHas = () => false, bgGameIconImg = () => \'\', bgGameIconKeyOf = () => \'\', bgAvCircleHtml = () => \'\', bgScStandColors = () => ({}), _bgGtPlayer = () => null, state = { game: null };\n' + winners + '\n' + potRow + '\n' + tbl + '\nreturn {_bgPotRow,_bgPotTableHtml};');
+const extra = ['function bgPotCtpMerge(','function bgPotTitle(','function _bgPotHeadHtml(','function _bgPotAvs(','function _bgPotAmt(','function bgPotCtpHtml('].map(f => grab(f, '\n}\n')).join('\n') + '\n' + js.match(/function _bgPotTitleHtml\(r\).*/)[0];   // v2467: CTP holes share one tile
+const mk = new Function('escapeHtml','_bgPotMoneyFmt', 'var bgGameIconHas = () => false, bgGameIconImg = () => \'\', bgGameIconKeyOf = () => \'\', bgAvCircleHtml = () => \'\', bgScStandColors = () => ({}), _bgGtPlayer = () => null, state = { game: null }, bgT = s => s, _sTf = s => s;\n' + winners + '\n' + extra + '\n' + potRow + '\n' + tbl + '\nreturn {_bgPotRow,_bgPotTableHtml};');
 const M = mk(s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])), v => '$' + Number(v||0).toFixed(2));
 const rows = [
   M._bgPotRow('Closest to the pin, #12 — whole field','Ovalcollier Golfapp',"5' 0\"",80,''),
@@ -76,7 +77,7 @@ const rows = [
 const filtered = rows.filter(r => r && r.pot && String(r.pot).indexOf('Long Putt') !== 0);
 const html = M._bgPotTableHtml(filtered, 'Field pots — who won what');
 ok('heading rendered', html.includes('Field pots — who won what'));
-ok('CTP row rendered', html.includes('Closest to the pin, #12'));
+ok('CTP row rendered', html.includes('Closest to the pin') && html.includes('>#12<'));   // v2467: the hole is a chip in the CTP tile
 ok('GIR row rendered', html.includes('Most greens in regulation'));
 ok('Fewest putts row rendered', html.includes('Fewest putts'));
 ok('Long Putt NOT duplicated', !html.includes('Long Putt'));

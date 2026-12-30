@@ -6,8 +6,8 @@ for shape, sys_ in [('field', 'position'), ('h2h', 'match_per_hole'), ('h2h', 'n
     for n in ([3, 4, 5, 8] if shape == 'field' else [2, 4, 5, 6]):
         for holes in [18, 9]:
             combos.append((shape, sys_, n, holes))
-k = 0
-for s in range(seeds):
+k = 0; OFF = int(sys.argv[2]) if len(sys.argv) > 2 else 0   # v2477: a second number starts from other seeds, with 2 to 6 weeks
+for s in range(OFF, OFF + seeds):
     shape, sys_, n, holes = combos[s % len(combos)]
     rnd = random.Random(s)
     rules = rnd.choice([None, {'pct': 100, 'basis': 'full'}, {'pct': 80, 'basis': 'full'}, {'pct': 90, 'basis': 'lowest'}, {'noHandicaps': True},
@@ -18,7 +18,7 @@ for s in range(seeds):
     tag = 's%d %s/%s n%d h%d pay=%s' % (s, shape, sys_, n, holes, payout)
     axis = '%s x %s' % (shape, sys_)
     try:
-        L, st, sn, hc, WEEKS, D, pp = scenario(1000 + s, shape, sys_, n, weeks=2, holes=holes, rules=rules, payout=payout, reserve=reserve, absent_pct=absent)
+        L, st, sn, hc, WEEKS, D, pp = scenario(1000 + s, shape, sys_, n, weeks=2 if not OFF else 2 + s % 5, holes=holes, rules=rules, payout=payout, reserve=reserve, absent_pct=absent)
         check_scenario(tag, shape, sys_, L, st, sn, hc, WEEKS, D, pp, axis)
     except Exception as e:
         check('server harness', axis, tag + ' ran', False, str(e)[:400])

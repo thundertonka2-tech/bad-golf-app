@@ -4,7 +4,7 @@ HOST = os.environ.get('LGPG_HOST', '/tmp/lgpg_league'); PORT = os.environ.get('L
 U0 = '00000000-0000-4000-8000-000000000000'   # the commissioner's auth uid
 
 def psql(sql, rollback=True):
-    body = "BEGIN;\nSET LOCAL client_min_messages = error;\nSELECT set_config('qa.uid', '%s', true);\n%s\n%s;\n" % (U0, sql, 'ROLLBACK' if rollback else 'COMMIT')
+    body = "BEGIN;\nSET LOCAL client_min_messages = error;\nSELECT set_config('qa.uid', '%s', true), set_config('request.jwt.claim.sub', '%s', true);\n%s\n%s;\n" % (U0, U0, sql, 'ROLLBACK' if rollback else 'COMMIT')
     p = subprocess.run(['psql', '-h', HOST, '-p', PORT, '-U', 'postgres', '-d', DB, '-AtqX', '-v', 'ON_ERROR_STOP=1'],
                        input=body, capture_output=True, text=True)
     if p.returncode != 0:

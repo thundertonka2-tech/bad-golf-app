@@ -36,7 +36,7 @@ const L = require('./qa_v2179_tourney_lib.js'); const S = require('./qa_v2179_to
         return { bb: bb ? [...bb.querySelectorAll('.bg-pot-wn')].map(x => N(x.textContent)) : null, q: q ? [...q.querySelectorAll('.bg-pot-win .bg-pot-cw')].map(x => N(x.querySelector('.bg-pot-hole').textContent) + ' ' + N(x.querySelector('.bg-pot-wn > span').textContent)) : null, qi: q ? [...q.querySelectorAll('.bg-pot-win .bg-pot-w [data-av-ini]')].map(x => x.getAttribute('data-av-ini')) : null,
           heads: [...ov.querySelectorAll('h3')].map(h => N(h.textContent)) };`);
       ok(r.bb && r.bb.includes('MC Donk') && r.bb.includes('Tim Payne'), '04 ' + tag + ' Tournament Summary: the Birdie Bump tie names MC Donk & Tim Payne', r.bb);
-      ok(r.q && r.q.length === 2 && r.q[0] === "1 MC Donk" && r.q[1] === "2 Tim Payne" && JSON.stringify(r.qi) === '["MD","TP"]', '05 ' + tag + ' Quota pool row: one bubble per place (MD, TP), not one "1P" bubble', [r.q, r.qi]);
+      ok(r.q && r.q.length >= 2 && r.q[0] === "1 MC Donk" && r.q[1] === "2 Tim Payne" && r.qi.length === r.q.length && r.qi.slice(0, 2).join() === 'MD,TP' && !r.qi.some(x => /^\d/.test(x)) /* v2467: the opened tile lists the whole field, the paid places first */, '05 ' + tag + ' Quota pool row: one bubble per place (MD, TP), not one "1P" bubble', [r.q, r.qi]);
       ok(r.heads.includes('Final units') && !r.heads.includes('Unit Totals'), '07 ' + tag + ' Event Leaderboard: the transfer cards are headed Final units', r.heads); }
     // 06 -- a $0 cross bet tile reads "no stakes"
     { const { r } = await run('evA', W, dark, `state.game = raw[0].data; switchTab('score'); renderScoreEntry(); await wait(900);

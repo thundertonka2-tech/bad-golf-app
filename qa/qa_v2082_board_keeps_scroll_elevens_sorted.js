@@ -8,6 +8,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
   const FILE = path.resolve(process.argv[2] || 'golf-app.html'), SRC = fs.readFileSync(FILE, 'utf8');
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1013, height: 866 } });
   const errs = []; p.on('pageerror', e => errs.push(String(e)));
+  await p.route(/supabase\.co/, r => r.abort());   // never the live server
   await p.goto('file://' + FILE); await p.waitForTimeout(2500);
   const r = await p.evaluate(async () => {
     const out = {};

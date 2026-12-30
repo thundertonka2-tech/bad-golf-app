@@ -132,8 +132,8 @@ function renderCards(g) {
   const nassauCards = cards.filter(c => /class="lbl">[^<]*Nassau \(/.test(c.innerHTML));
   check('Board paints ONE Skins card for the group-only skins', skinsCards.length === 1, 'cards: ' + cards.map(c => c.innerHTML.slice(0, 60)).join(' || '));
   check('Board paints ONE Nassau card for the group-only nassau', nassauCards.length === 1);
-  check('the Skins card is tagged "(your group)" (matches the breakdown label)', skinsCards.length === 1 && /\(your group\)/.test(skinsCards[0]._tag || ''));
-  check('the Nassau card is tagged "(your group)"', nassauCards.length === 1 && /\(your group\)/.test(nassauCards[0]._tag || ''));
+  check('the Skins card is tagged "(group game)" (matches the breakdown label)', skinsCards.length === 1 && /\(group game\)/.test(skinsCards[0]._tag || ''));
+  check('the Nassau card is tagged "(group game)"', nassauCards.length === 1 && /\(group game\)/.test(nassauCards[0]._tag || ''));
   // Card numbers == breakdown numbers: "2 won" from results['grp:skins'].
   const m = E.computeAllGameMoney(g);
   const won = m.results['grp:skins'].results.filter(r => r.winnerId).length;
@@ -149,8 +149,8 @@ function renderCards(g) {
   check('renderBoard runs headless with skins in BOTH buckets', !err, err && String(err));
   const skinsCards = gr.children.filter(c => /class="lbl">[^<]*Skins \(/.test(c.innerHTML));
   check('both buckets -> TWO Skins cards', skinsCards.length === 2, 'n=' + skinsCards.length);
-  const tagged = skinsCards.filter(c => /\(your group\)/.test(c._tag || ''));
-  check('exactly one of the two is tagged "(your group)"', tagged.length === 1);
+  const tagged = skinsCards.filter(c => /\(group game\)/.test(c._tag || ''));
+  check('exactly one of the two is tagged "(group game)"', tagged.length === 1);
   check('the untagged card is the field one (1 per skin), the tagged card the group one (2 per skin)',
     skinsCards.some(c => !c._tag && c.innerHTML.indexOf('Skins (1 per skin)') >= 0) && tagged.length === 1 && tagged[0].innerHTML.indexOf('Skins (2 per skin)') >= 0);
 }

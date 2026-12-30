@@ -55,7 +55,7 @@ async function newPage(browser, base, vp, opts) {
   opts = opts || {}; const ls = Object.assign({}, opts.ls || {});
   if (opts.role) ls.__qa_role = opts.role; if (opts.lang && opts.lang !== 'en') ls.bg_lang = opts.lang; if (opts.cb) ls.bg_colorblind = '1';
   const page = await L.newPage(browser, base, { width: vp[0], height: vp[1] }, { signedOut: !!opts.signedOut, dark: !!opts.dark, ls });
-  await page.route('**/lib/supabase.min.js', async route => { try { const r = await route.fetch(); const body = await r.text(); await route.fulfill({ status: 200, contentType: 'application/javascript', body: body + SEED_V2443 }); } catch (e) { try { await route.continue(); } catch (e2) {} } });
+  await page.route('**/lib/supabase.min.js', async route => { try { const r = await route.fetch(); const body = await r.text(); await route.fulfill({ status: 200, contentType: 'application/javascript', body: body + SEED_V2443 + (opts.seed || '') }); } catch (e) { try { await route.continue(); } catch (e2) {} } });
   page.__cons = []; page.on('console', m => { try { if (m.type() !== 'error') return; const t = m.text(); if (/Failed to load resource|net::ERR|ERR_FAILED|ERR_ABORTED|favicon|qa: |functions offline|Access to fetch|CORS|maplibre|WebGL|tile|\[qa\]/i.test(t)) return; page.__cons.push(t.slice(0, 300)); } catch (e) {} });
   await page.addInitScript((o) => {
     try { if (o.demo && !sessionStorage.getItem('__qa_demo_set')) { sessionStorage.setItem('__qa_demo_set', '1'); sessionStorage.setItem('bg-demo', '1'); } } catch (e) {}

@@ -106,12 +106,13 @@ def season_payout(pot_cents, ranks, payout, members_of=None):
 def settle_whole(bal_cents, pot_cents):
     """bgSettleNets on league members: round each balance to whole units (half away from zero), then walk the
        residue (members' units + the league's whole holding must be 0) onto the member the rounding favoured most
-       (too much handed out) or cost most (too little); ties: larger |balance|, then lower id."""
-    rows = {m: dict(c=c, u=int(math.copysign(math.floor(abs(c) / 100.0 + 0.5), c)) if c else 0) for m, c in bal_cents.items()}
+       (too much handed out) or cost most (too little); ties: larger |balance|, then lower id.
+       v2448 (Tyler 12/28): an exact half rounds up -- of two exact halves on opposite sides the member who is DOWN takes the odd unit."""
+    rows = {m: dict(c=c, u=int(math.floor(c / 100.0 + 0.5))) for m, c in bal_cents.items()}   # v2448
     for r in rows.values(): r['g'] = r['u'] * 100 - r['c']
     resid = sum(r['u'] for r in rows.values()) + (int(math.copysign(math.floor(abs(pot_cents) / 100.0 + 0.5), pot_cents)) if pot_cents else 0)
     while resid > 0:
-        m = sorted(rows, key=lambda k: (-rows[k]['g'], -abs(rows[k]['c']), k))[0]; rows[m]['u'] -= 1; rows[m]['g'] -= 100; resid -= 1
+        m = sorted(rows, key=lambda k: (-rows[k]['g'], 0 if rows[k]['g'] == 50 and rows[k]['c'] < 0 else 1, -abs(rows[k]['c']), k))[0]; rows[m]['u'] -= 1; rows[m]['g'] -= 100; resid -= 1
     while resid < 0:
         m = sorted(rows, key=lambda k: (rows[k]['g'], -abs(rows[k]['c']), k))[0]; rows[m]['u'] += 1; rows[m]['g'] += 100; resid += 1
     return {m: r['u'] for m, r in rows.items()}

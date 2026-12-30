@@ -109,11 +109,11 @@ function mkRound(o) {
     const t2 = { tournamentId: 't-1', dayNumber: 1, groupId: 'g-1', format: 'stroke' };
     const r = renderWith(NEW, mkRound({ games: {}, groupGames: { skins: skinsCfg() }, t2 }));
     const lbls = r.cards.map(c => (c.match(/class="lbl">([^<]*(?:<span class="bg-grp-tag">[^<]*<\/span>)?)/) || [])[1] || '');
-    check('D4 group-only skins: exactly one Skins card, tagged (your group)', lbls.filter(l => /Skins/.test(l)).length === 1 && /\(your group\)/.test(lbls.find(l => /Skins/.test(l)) || ''), JSON.stringify(lbls));
+    check('D4 group-only skins: exactly one Skins card, tagged (group game)', lbls.filter(l => /Skins/.test(l)).length === 1 && /\(group game\)/.test(lbls.find(l => /Skins/.test(l)) || ''), JSON.stringify(lbls));
     check('D4 group pass: Putts tracking card painted exactly once', r.cards.filter(c => /game-results-puttsgir/.test(c)).length === 1);
     const both = renderWith(NEW, mkRound({ games: { skins: skinsCfg(), junk: { sandy: 1, participants: ids.slice() } }, groupGames: { skins: skinsCfg() }, t2: null }));   // v2422: the Junk tile only paints for a junk game with a real, priced junk type (bgHasRealJunk) -- the old { types: ['birdie'] } shape paints nothing
     const lb2 = both.cards.map(c => (c.match(/class="lbl">([^<]*(?:<span class="bg-grp-tag">[^<]*<\/span>)?)/) || [])[1] || '');
-    check('D4 both buckets: two Skins cards, second tagged, first not', lb2.filter(l => /Skins/.test(l)).length === 2 && lb2.filter(l => /Skins/.test(l) && /\(your group\)/.test(l)).length === 1, JSON.stringify(lb2));
+    check('D4 both buckets: two Skins cards, second tagged, first not', lb2.filter(l => /Skins/.test(l)).length === 2 && lb2.filter(l => /Skins/.test(l) && /\(group game\)/.test(l)).length === 1, JSON.stringify(lb2));
     check('D4 both buckets: Junk card painted once (not duplicated by the group pass)', lb2.filter(l => /Junk/.test(l)).length === 1, JSON.stringify(lb2));   // v2422: one tile builder for the junk games; same label check as before
     check('D4 both buckets: Putts card painted once', both.cards.filter(c => /game-results-puttsgir/.test(c)).length === 1);
     // settle-up is computed once from combined money: the group pass must not change it

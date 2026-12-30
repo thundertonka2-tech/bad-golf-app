@@ -82,7 +82,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     ok(!left.length, 'F: no in-app callout starts with its old emoji (v2182 Q37)', left);
     const NEWC = ['Most mulligans: ${', '">Champion: \' + nm(st.champion)', '">You\\\'re the scorekeeper — Group', '">Every day is finished — see the E', '">\'+st+\' SWEEP COMPLETE'];
     ok(NEWC.every(x => SRC.indexOf(x) >= 0), 'F2: the callouts are still there, just without the emoji', NEWC.filter(x => SRC.indexOf(x) < 0));
-    ok(SRC.indexOf("title = '🏆 ' + ((t && t.name) || 'Tournament') + ' — every game'") >= 0 && SRC.indexOf("ctx.fillText('🏆 ' + (tourneyName") >= 0, 'G: the shared picture keeps its emoji titles'); }
+    ok(SRC.indexOf("title = ((t && t.name) || 'Tournament') + ' — every game'") >= 0 /* v2462: patch_v2462_01 took this one's trophy off on purpose; the pairings picture keeps its own */ && SRC.indexOf("ctx.fillText('🏆 ' + (tourneyName") >= 0, 'G: the shared picture keeps its emoji titles'); }
   fails.forEach(f => console.log('  FAIL  ' + f));
   console.log((fails.length ? 'FAILED ' : 'PASSED ') + (n - fails.length) + '/' + n); process.exit(fails.length ? 1 : 0);
 })();

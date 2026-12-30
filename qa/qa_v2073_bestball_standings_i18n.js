@@ -29,7 +29,7 @@ ok('field engine, option off: order and push unchanged', F.perDay[0].sides[0].ke
 const html = w._t2TeamDayStandingsHtml({ days: [1], byDay: { 1: { fmt: 'Best Ball', points: false, teams: [{ group: 2, name: 'Tyler, Kevin', total: 70, parTotal: 71, thru: 18, tb: true }, { group: 1, name: 'Rolo, Steve', total: 70, parTotal: 71, thru: 18 }] } } });
 const d = doc.createElement('div'); d.innerHTML = html;
 const rowsTxt = [...d.querySelectorAll('div > div')].map(x => x.textContent.replace(/\s+/g, ' '));
-ok('standings: the cart that went ahead on the next ball says so, the other does not', /Tyler, Kevin next ball/.test(rowsTxt.join('|')) && !/Rolo, Steve next ball/.test(rowsTxt.join('|')), rowsTxt.join('|').slice(0, 300));
+ok('standings: the cart that went ahead on the next ball says so, the other does not', /Tyler, Kevin ?Thru 18 · next ball/.test(rowsTxt.join('|')) && !/Rolo, Steve ?Thru 18 · next ball/.test(rowsTxt.join('|')) /* v2456: tiles, the words sit under the names */, rowsTxt.join('|').slice(0, 300));
 const src = fs.readFileSync(FILE, 'utf8');
 ok('standings sort uses the next-ball key and marks the leader of a tied pair', /bgNextBallCmp\(a\.nb, b\.nb\)/.test(src) && /tm\.tb = true/.test(src) && /if \(k === 'teamLowball' && cfg\.nextBall\) T\.nb = bgNextBallKey\(/.test(src));   // v2438: the standings rows come from the one team model (bgOneTeam -> T.nb, sorted by bgOneTeamSort); the key is attached there now, not in the day loop
 // translations
