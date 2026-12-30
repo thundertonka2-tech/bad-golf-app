@@ -25,6 +25,8 @@
 
    Also needs the App Store build for the mixed-build suites (qa_v2352_events_* / qa_v2352_games_left_as_played compare old phone + new phone):
    its golf-app.html at /home/claude/appstore/golf-app.html (git show <v2341 commit>:golf-app.html, repo folders symlinked beside it).
+   v2480: the App Store build is v2465 since 12/30. The v2341 file stays there for the old-rules suites; run the qa_v2352_events_* / _games_* ones once more by hand with the v2465 file as 2nd argument.
+   qa_v2479_real_rules_* and qa_v2480_real_rules_* need the local copy of the live rules (qa/real_rules/lib.js); OLD=<v2465 golf-app.html> for the App Store phone.
    Needs: node 18+, python3, playwright + chromium (NODE_PATH), jsdom (NODE_PATH or JSDOM_DIR), psql for the league-server suites.
    What it does NOT do: it never writes golf-app.html / www/index.html, never talks to the live database on purpose
    (suites named in NETWORK below read public pages / the live schema snapshot; they are listed, not hidden). */

@@ -19,7 +19,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   // the wizard
   await p.evaluate(() => { document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show')); (typeof openT2QuickStart === 'function' ? openT2QuickStart : openT2Create)(); }); await wait(500);
   for (const W of [390, 320]) { await p.setViewportSize({ width: W, height: 844 }); await wait(150); const w = await p.evaluate(() => { const o = [...document.querySelectorAll('#t2qs-ov [data-fmt]')]; return { f: o.map(b => b.dataset.fmt), cut: o.some(b => b.scrollWidth > b.clientWidth + 1), t: (document.querySelector('[data-fmt="group3"]') || {}).innerText }; });
-    ok(w.f.join() === 'solo,team,pairs,group3,group' && !w.cut && /Teams of 3/.test(w.t), 'wizard lists Teams of 3 at ' + W, w); if (DIR) await p.screenshot({ path: DIR + '/wiz' + W + '.png' }); }
+    ok(w.f.join() === 'solo,team,pairs,group3,group,group5' && !w.cut && /Teams of 3/.test(w.t), 'wizard lists Teams of 3 at ' + W, w); if (DIR) await p.screenshot({ path: DIR + '/wiz' + W + '.png' }); }
   await p.setViewportSize({ width: 390, height: 844 });
   const cr = await p.evaluate(async () => { const S = { fmt: 'group3', name: 'Threes', days: 1, date: '2026-12-29', course: null, same: true, join: 'names', play: true }; const t = await _bgQsCreate(S); await new Promise(r => setTimeout(r, 300)); const T = __fakeDB.tournaments.find(q => q.name === 'Threes'); document.getElementById('t2qs-ov')?.remove(); return T && T.settings; });
   ok(cr && cr.type === 'group' && cr.teamSize === 3, 'wizard makes a teams-of-3 event', cr);
