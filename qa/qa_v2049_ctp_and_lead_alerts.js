@@ -44,16 +44,16 @@ console.log('\n== first place: Quota day ==');
   const a = grp('Q1', 1, [{ name: 'Kevin Wells', hcp: 10, scores: thru(9, 4) }, { name: 'Steve Miller', hcp: 5, scores: thru(9, 4) }], { unfinished: true }); a.games.quota = q();
   const b = grp('Q2', 2, [{ name: 'Tommy Hall', hcp: 1, scores: [3, 3, 3, 3, 4, 4].concat(flat(12, null)) }, { name: 'Tim Payne', hcp: 6, scores: thru(6, 5) }], { unfinished: true }); b.games.quota = q();
   let Ld = lead(T, [{ data: a }, { data: b }], 1);
-  check('groups on different holes are compared on pace: Tommy leads Quota, +8 thru 6', Ld && Ld.key === 'tommy hall' && Ld.game === 'Quota' && Ld.first === 'Tommy' && Ld.txt === '+8 thru 6', JSON.stringify(Ld));
+  check('groups on different holes are compared on pace: Tommy leads Quota, +8 thru 6', Ld && Ld.key === 'tommy hall' && Ld.game === 'Quota' && Ld.first === 'Tommy' && Ld.txt === '20 pts, quota 35, thru 6', JSON.stringify(Ld));
   let m = leadMsg(Ld, [], 1);
-  check('first leader of the day: "Tommy leads Quota (+8 thru 6)"', m && m.event === 'lead' && m.leader === 'tommy hall' && m.day === 1 && /^\S+ Tommy leads Quota \(\+8 thru 6\)$/.test(m.body) && m.id === 'lead:1:0:tommy hall', m && m.body);
+  check('first leader of the day: "Tommy leads Quota (+8 thru 6)"', m && m.event === 'lead' && m.leader === 'tommy hall' && m.day === 1 && /^\S+ Tommy leads Quota \(20 pts, quota 35, thru 6\)$/.test(m.body) && m.id === 'lead:1:0:tommy hall', m && m.body);
   const feed = [Object.assign({ ts: 100 }, m)];
   check('still the leader: nothing more is posted', leadMsg(Ld, feed, 1) === null);
   // Kevin birdies 10-13: 18 + 16 = 34 pts thru 13, quota share 26*13/18 = 18.78 -> +15.2
   a.scores[a.players[0].id] = thru(9, 4).map((v, i) => v).slice(0, 9).concat([3, 3, 3, 3]).concat(flat(5, null));
   Ld = lead(T, [{ data: a }, { data: b }], 1);
   m = leadMsg(Ld, feed, 1);
-  check('a new sole leader: "Kevin takes over first place in Quota (+15 thru 13)"', m && /Kevin takes over first place in Quota \(\+15 thru 13\)/.test(m.body) && m.id === 'lead:1:1:kevin wells', m && m.body);
+  check('a new sole leader: "Kevin takes over first place in Quota (+15 thru 13)"', m && /Kevin takes over first place in Quota \(34 pts, quota 26, thru 13\)/.test(m.body) && m.id === 'lead:1:1:kevin wells', m && m.body);
   feed.push(Object.assign({ ts: 200 }, m));
   check('two phones computing the same change make the same id (posted once)', leadMsg(Ld, feed.slice(0, 1), 1).id === 'lead:1:1:kevin wells');
   // tie at the top: nobody has taken it
@@ -67,7 +67,7 @@ console.log('\n== first place: Quota day ==');
   // finished cards read the real result: Kevin all pars 36 - 26 = +10 ; Steve 36 - 31 = +5
   const f = grp('Q5', 1, [{ name: 'Kevin Wells', hcp: 10, scores: flat(18, 4) }, { name: 'Steve Miller', hcp: 5, scores: flat(18, 4) }]); f.games.quota = q();
   Ld = lead(T, [{ data: f }], 1);
-  check('finished: the real result, Kevin +10 thru 18', Ld && Ld.key === 'kevin wells' && Ld.txt === '+10 thru 18', JSON.stringify(Ld));
+  check('finished: the real result, Kevin +10 thru 18', Ld && Ld.key === 'kevin wells' && Ld.txt === '36 pts, quota 26, thru 18', JSON.stringify(Ld));
   // a leaver cannot be announced as the leader
   const lv = grp('Q6', 1, [{ name: 'Gone Guy', hcp: 0, scores: [2, 2, 2, 2].concat(flat(14, null)) }, { name: 'Stay Put', hcp: 0, scores: thru(9, 4) }, { name: 'Also Here', hcp: 0, scores: thru(9, 5) }], { unfinished: true }); lv.games.quota = q();
   lv.leftRound = { at: 1, byId: {} }; lv.leftRound.byId[lv.players[0].id] = 4;

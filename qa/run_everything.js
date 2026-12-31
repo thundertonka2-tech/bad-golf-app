@@ -74,7 +74,7 @@ function describe(file) {
   return { browser: /require\(\s*['"][^'"]*playwright[^'"]*['"]\s*\)|puppeteer|chromium\.launch|webkit\.launch/.test(all), jsdom: /require\(\s*['"]jsdom['"]\s*\)/.test(all),
     pg: /qa_v2352_events_league_srv|spawnSync\(\s*'psql'/.test(all), takesPath: /process\.argv\[2\]/.test(all), network: NETWORK.test(src(file)) };
 }
-const PW_WK = env.PW_WEBKIT_PATH || ['/home/claude/overnight/work/regression/pw-webkit', env.PLAYWRIGHT_BROWSERS_PATH, '/opt/pw-browsers'].find(d => d && fs.readdirSync(d, { withFileTypes: false }).some(x => /^webkit-/.test(x)) ) || '';   // PW_WEBKIT_PATH = a playwright browsers folder that holds webkit AND chromium
+const PW_WK = env.PW_WEBKIT_PATH || ['/home/claude/overnight/work/regression/pw-webkit', env.PLAYWRIGHT_BROWSERS_PATH, '/opt/pw-browsers'].find(d => d && fs.existsSync(d) && fs.readdirSync(d, { withFileTypes: false }).some(x => /^webkit-/.test(x)) ) || '';   // PW_WEBKIT_PATH = a playwright browsers folder that holds webkit AND chromium
 const runs = [];
 const add = (id, kind, target, cmd, opt = {}) => runs.push(Object.assign({ id, kind, target, cmd }, opt));
 const targets = takes => (!takes ? ['golf'] : TARGETS === 'both' ? ['golf', 'www'] : [TARGETS]);
@@ -180,9 +180,10 @@ function staticServer() { return new Promise(res => { const MT = { html: 'text/h
   await new Promise(resolve => {
     const pump = () => {
       while (active.size < JOBS) {
-        const k = todo.findIndex((r, n) => n >= 0 && !r._s && (r.kind !== 'browser' || browsers < BROWSERS)); if (k < 0) break;
+        const RR = /real_rules/, k = todo.findIndex((r, n) => n >= 0 && !r._s && (r.kind !== 'browser' || browsers < BROWSERS) && !(RR.test(r.id) && todo.some(z => z._s && !z._e && RR.test(z.id))));   // v2482: the real-rules suites share one database: one at a time
+        if (k < 0) break;
         const r = todo[k]; r._s = 1; i++; if (r.kind === 'browser') browsers++;
-        const p = runOne(r).then(() => { active.delete(p); if (r.kind === 'browser') browsers--; pump(); }); active.add(p);
+        const p = runOne(r).then(() => { r._e = 1; active.delete(p); if (r.kind === 'browser') browsers--; pump(); }); active.add(p);
       }
       if (!active.size && todo.every(r => r._s)) resolve();
     };

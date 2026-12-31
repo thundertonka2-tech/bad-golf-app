@@ -65,7 +65,7 @@ ok('filter keeps Skins + Nassau + Low Net', keep.length === 6, 'kept ' + keep.le
 // v2238: the table now draws winner avatars (_bgPotWinnersHtml) and game icons; grab the winners helper and stub
 // the icon/avatar helpers so the rows still render here
 const winners = grab('function _bgPotWinnersHtml(', '\n}\n');
-const extra = ['function bgPotCtpMerge(','function bgPotTitle(','function _bgPotHeadHtml(','function _bgPotAvs(','function _bgPotAmt(','function bgPotCtpHtml('].map(f => grab(f, '\n}\n')).join('\n') + '\n' + js.match(/function _bgPotTitleHtml\(r\).*/)[0];   // v2467: CTP holes share one tile
+const extra = ['function bgWaitHtml(','function bgPotCtpMerge(','function bgPotTitle(','function _bgPotHeadHtml(','function _bgPotAvs(','function _bgPotAmt(','function bgPotCtpHtml('].map(f => grab(f, '\n}\n')).join('\n') + '\n' + js.match(/function _bgPotTitleHtml\(r\).*/)[0];   // v2467: CTP holes share one tile
 const mk = new Function('escapeHtml','_bgPotMoneyFmt', 'var bgGameIconHas = () => false, bgGameIconImg = () => \'\', bgGameIconKeyOf = () => \'\', bgAvCircleHtml = () => \'\', bgScStandColors = () => ({}), _bgGtPlayer = () => null, state = { game: null }, bgT = s => s, _sTf = s => s;\n' + winners + '\n' + extra + '\n' + potRow + '\n' + tbl + '\nreturn {_bgPotRow,_bgPotTableHtml};');
 const M = mk(s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])), v => '$' + Number(v||0).toFixed(2));
 const rows = [

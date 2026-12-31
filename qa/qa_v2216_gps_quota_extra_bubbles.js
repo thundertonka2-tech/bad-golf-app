@@ -41,9 +41,9 @@ ok('...and Beau (not in it) sees the leader\'s lead', B3.length === 1 && (/ up$/
 {
   const qT = w.quotaTargetFor(g, g.games.quotaMore[0], players[0]), qK = w.quotaTargetFor(g, g.games.quotaMore[0], players[1]);
   const cp = w.computeQuotaPoints(Object.assign({}, g, { games: { quota: Object.assign({}, g.games.quotaMore[0]) } }), g.games.quotaMore[0], [players[0], players[1]]);
-  const oT = cp.points.p0 - Math.round(qT * 9 / 18), oK = cp.points.p1 - Math.round(qK * 9 / 18), d = oT - oK;
+  const oT = cp.points.p0 - qT, oK = cp.points.p1 - qK /* v2481: the whole quota, not the pace */, d = oT - oK;
   const want = d > 0 ? '+' + d : (d < 0 ? '\u2212' + Math.abs(d) : 'AS');
-  ok('mid-round margin is points vs quota scaled to holes played (' + want + ')', T[0].val === want, { got: T[0].val, want, oT, oK });
+  ok('mid-round margin is points against the whole quota (' + want + ')', T[0].val === want, { got: T[0].val, want, oT, oK });
   const F = JSON.parse(JSON.stringify(g)); players.forEach((p, i) => { F.scores[p.id] = PARS.map(par => par + off[i]); }); F.finishedAt = 9;
   const fT = info(F, 'p0')[0];
   const cpF = w.computeQuotaPoints(Object.assign({}, F, { games: { quota: F.games.quotaMore[0] } }), F.games.quotaMore[0], [F.players[0], F.players[1]]);

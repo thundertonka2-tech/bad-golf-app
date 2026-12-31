@@ -33,7 +33,7 @@ const flush = async () => { while (pend.some(Boolean)) { const fs = pend.splice(
   ok('CTP: touching it again does not post again', w.__posts.length === 1);
   // first place: Tommy birdies thru 6 = 24 pts - 35*6/18 = +12.3 ; Kevin pars thru 9 = 18 - 13 = +5
   fn('bgT2QueueLeadAlert')(B); await flush();
-  ok('first place: posted once a hole completes', w.__posts.length === 2 && w.__posts[1].event === 'lead' && /Tommy leads Quota \(\+12 thru 6\)/.test(w.__posts[1].body), JSON.stringify(w.__posts.map(p => p.body)));
+  ok('first place: posted once a hole completes', w.__posts.length === 2 && w.__posts[1].event === 'lead' && /Tommy leads Quota \(24 pts, quota 35, thru 6\)/.test(w.__posts[1].body), JSON.stringify(w.__posts.map(p => p.body)));
   fn('bgT2QueueLeadAlert')(B); await flush();
   ok('first place: same leader on the next hole, nothing posted', w.__posts.length === 2);
   // the other cart goes ahead and its phone announces the change
