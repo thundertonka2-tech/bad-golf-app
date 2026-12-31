@@ -29,8 +29,8 @@ const { chromium } = require('playwright'), path = require('path');
   const num = s => { const m = /^([+−-]?)(\d+) pts? vs Kevin$/.exec(s); if (/^Even vs Kevin$/.test(s)) return 0; return m ? (m[1] === '+' ? 1 : -1) * Number(m[2]) : null; };
   R.forEach(x => {
     if (x.n < 18) {
-      ok(x.t.pace != null && x.k.pace != null && num(x.chip) === x.t.pace - x.k.pace, 'thru ' + x.n + ': the bubble (' + x.chip + ') = Tyler\'s pace minus Kevin\'s pace on the card', x);
-      ok(new RegExp('pace (E|[+−]\\d+) thru ' + x.n + '$').test(x.line) && x.line.indexOf(x.t.pts + ' pts · quota ' + x.t.quota) === 0, 'thru ' + x.n + ': the line keeps "pts · quota · diff" and adds the pace', x.line);
+      ok(num(x.chip) === x.t.diff - x.k.diff, 'thru ' + x.n + ': the bubble (' + x.chip + ') = the two differences on the card (v2481)', x);
+      ok(new RegExp('· thru ' + x.n + '$').test(x.line) && x.line.indexOf(x.t.pts + ' pts · quota ' + x.t.quota) === 0, 'thru ' + x.n + ': the line reads pts · quota · diff · thru, no pace (v2481)', x.line);
     } else {
       ok(x.t.pace == null && !/pace/.test(x.line) && num(x.chip) === x.t.diff - x.k.diff, 'finished: no pace on the line, and the bubble equals the difference of the final lines', x);
     }

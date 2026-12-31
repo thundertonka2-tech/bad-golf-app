@@ -42,7 +42,7 @@ const L = require('./qa_v2263_tourney_lib.js'); const path = require('path'); co
 
   // 2. the same event while it is still today: unchanged
   const r2 = await run(evB('T-s1', true), 'today');
-  T.ok(warn(r2) === '⚠️ PROVISIONAL — 2 of 3 groups have finished. These numbers can still change.', 'still today, cart 3 on the course: the PROVISIONAL line is unchanged', warn(r2));
+  T.ok(warn(r2) === '⚠️ PROVISIONAL — 2 of 3 groups have finished. These numbers can still change. Waiting on Paul\u2019s group to finish.', 'still today, cart 3 on the course: the PROVISIONAL line is unchanged', warn(r2));
   T.ok(head(r2) === 'STANDINGS (PROVISIONAL)' && !/The day is over/.test(r2.text), 'still today: heading stays STANDINGS (PROVISIONAL)', head(r2));
 
   // 3. wording only: past vs "touched today" differ in exactly those two lines when the payouts are the same

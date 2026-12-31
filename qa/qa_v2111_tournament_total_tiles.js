@@ -27,7 +27,7 @@ const { chromium } = require('playwright'), path = require('path');
       _bgGT.openScore = {}; _bgGT.closedBoard = {}; _bgGT.openGps = {};
       state.game = g1; state.currentHole = 13; state.viewOnlyMode = false; switchTab('score'); renderScoreEntry(); await new Promise(r => setTimeout(r, 1300)); document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show'));
       // an event pool so Tournament Summary has rows, and a casual round for the plain sheet
-      settings.dayGames = { 1: { ctp: { value: 5, holes: [4] } } }; g1.ctpData = { '4': { pid: ids1[1], ft: 9, in: 3 } };
+      settings.dayGames = { 1: { ctp: { value: 5, holes: [4] } } }; settings.tourneySkins = { on: true, buyin: 5, net: false }; g1.ctpData = { '4': { pid: ids1[1], ft: 9, in: 3 } };
       const plain = JSON.parse(JSON.stringify(g1)); plain.code = 'QPLAIN'; delete plain.t2; delete plain.groupGames; plain.games = { quota: g1.groupGames.quota, skins: { mode: 'perskin', value: 5, buyin: 0, tieRule: 'carry', require: 'none', hcpPct: 100, participants: ids1, participantNames: nm1 } };
       // both carts finished, so the event has Final standings
       rounds.forEach(r => { r.players.forEach((pl, i) => { for (let h = 12; h < 18; h++) r.scores[pl.id][h] = r.pars[h] + ((i + h) % 2); }); r.finishedAt = Date.now(); });
@@ -45,6 +45,8 @@ const { chromium } = require('playwright'), path = require('path');
         grp: grp.map(g => ({ hd: N(g.querySelector('.bg-et-ghd').textContent).slice(0, 50), rows: g.querySelectorAll('.bg-et-row').length, av: g.querySelectorAll('.bg-gt-av').length, radius: parseFloat(getComputedStyle(g).borderRadius), txt: N(g.textContent).slice(0, 120) })),
         clip: rows.concat(grp).reduce((a, c) => a + [c].concat([...c.querySelectorAll('*')]).filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > br.right + 1 || r.left < br.left - 1); }).length, 0), over: document.documentElement.scrollWidth > innerWidth, sheetOver: body.scrollWidth > body.clientWidth + 1 }; });
     ok(R.vis && R.heading && R.n === Object.keys(R.want).length && R.n >= 4 && R.rows.every(r => r.av === 1 && r.radius >= 12 && r.px >= 20 && r.h >= 56 && r.pos), 'A1 ' + tag + ' Tournament total: a rounded tile per player with place, circle, name and a big units number', R.rows);
+    const ORD = await p.evaluate(() => { const b = document.getElementById('rb-scope-event'), a = b.querySelector('#rb-pot-event'), t = b.querySelector('#bg-et-total'); return { has: !!a && !!t, sum: !!a && /Tournament summary/i.test(a.textContent), before: !!a && !!t && !!(a.compareDocumentPosition(t) & 4), n: (b.textContent.match(/Tournament summary/g) || []).length }; });
+    ok(ORD.has && ORD.sum && ORD.before && ORD.n === 1, 'A3 ' + tag + ' v2481: the Tournament summary sits above the Tournament total, once', ORD);
     ok(R.rows.every(r => R.want[r.nm] === r.amt), 'A2 ' + tag + ' every figure is the event total engine\'s own', { rows: R.rows.map(r => [r.nm, r.amt]), want: R.want });
     ok(R.nums.every((v, i) => i === 0 || R.nums[i - 1] >= v) && /^T?1$/.test(R.rows[0].pos), 'A3 ' + tag + ' best first, places numbered (ties marked T)', { nums: R.nums, pos: R.rows.map(r => r.pos) });
     const pos = R.rows.find(r => /^\+/.test(r.amt)), neg = R.rows.find(r => /^[−-]/.test(r.amt));

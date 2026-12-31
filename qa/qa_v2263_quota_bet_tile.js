@@ -41,7 +41,7 @@ const { chromium } = require('playwright'), path = require('path');
         if (chip) chip.click();
         await new Promise(r => setTimeout(r, 900));
         const after = tiles();
-        const model = (() => { try { const m = bgQuotaCardModel(g); return m && m.rows ? { T: m.rows.T && m.rows.T.pace, K: m.rows.K && m.rows.K.pace } : null; } catch (e) { return null; } })();
+        const model = (() => { try { const m = bgQuotaCardModel(g); return m && m.rows ? { T: m.rows.T && m.rows.T.diff, K: m.rows.K && m.rows.K.diff } : null; } catch (e) { return null; } })();
         out[label] = { before, after, chipTexts, hadChip: !!chip, onScore: document.getElementById('panel-score').classList.contains('active'), gpsOpen: document.body.classList.contains('gps-open'), model,
           pageOver: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 };
       };
@@ -70,28 +70,28 @@ const { chromium } = require('playwright'), path = require('path');
     // A
     { const X = R.A, T = q(X, /^Quota: Tyler vs Kevin$/);
       ok(X.before.length === 2 && X.before.every(t => !t.open), tag + ' A: two games on the card, both tiles start closed', X.before.map(t => t.name + (t.open ? ' [open]' : '')));
-      ok(X.hadChip && X.chipTexts.some(t => /^🎯?\s*\+5 pts vs Kevin$/.test(t)), tag + ' A: the GPS chip reads "+5 pts vs Kevin"', X.chipTexts);
+      ok(X.hadChip && X.chipTexts.some(t => /^🎯?\s*−2 pts vs Kevin$/.test(t)), tag + ' A: the GPS chip reads "−2 pts vs Kevin"', X.chipTexts);
       ok(X.onScore && !X.gpsOpen, tag + ' A: the tap leaves the map for the Score screen', X);
       ok(!!T && T.open, tag + ' A: the tap opens the "Quota: Tyler vs Kevin" tile', X.after.map(t => t.name + (t.open ? ' [open]' : '')));
       ok(X.after.filter(t => t.open).length === 1, tag + ' A: and only that tile', X.after.map(t => t.name + (t.open ? ' [open]' : '')));
-      ok(!!T && /Tyler OConnor\s*8 pts · quota 31 · pace \+1 thru 4/.test(T.text) && /Kevin Wells\s*1 pts · quota 22 · pace −4 thru 4/.test(T.text), tag + ' A: each player reads points · quota · pace', T && T.text);
-      ok(!!T && X.model && X.model.T === 1 && X.model.K === -4, tag + ' A: the pace figures are the scorecard Quota line\'s own (+1, −4)', X.model);
-      ok(!!T && /Tyler \+5 pts/.test(T.text), tag + ' A: the leader is in the pill (Tyler +5 pts = +1 minus −4, what the chip says)', T && T.text);
+      ok(!!T && /Tyler OConnor\s*8 pts · quota 31 · thru 4/.test(T.text) && /Kevin Wells\s*1 pts · quota 22 · thru 4/.test(T.text), tag + ' A: each player reads points · quota', T && T.text);
+      ok(!!T && X.model && X.model.T === -23 && X.model.K === -21, tag + ' A: the pace figures are the scorecard Quota line\'s own (−23, −21)', X.model);
+      ok(!!T && /Kevin \+2 pts/.test(T.text), tag + ' A: the leader is in the pill (Kevin +2 pts = −21 against −23, what the chip says)', T && T.text);
       ok(!!T && /No units on this game\./.test(T.text) && /group game · no units/.test(T.text), tag + ' A: it says there are no units on this game', T && T.text);
-      ok(!!T && T.text.indexOf('Tyler OConnor') < T.text.indexOf('Kevin Wells'), tag + ' A: the player ahead of pace is listed first', T && T.text);
+      ok(!!T && T.text.indexOf('Kevin Wells') < T.text.lastIndexOf('Tyler OConnor'), tag + ' A: the better difference is listed first', T && T.text);
       ok(!!T && !T.over && !X.pageOver, tag + ' A: nothing wider than the screen', T); }
     { const X = R.A1; ok(X.before.length === 1 && X.before[0].open && /^Quota: Tyler vs Kevin$/.test(X.before[0].name), tag + ' A1: the only game on the card -> its tile starts open', X.before.map(t => t.name + (t.open ? ' [open]' : ''))); }
     { const X = R.B, T = q(X, /^Quota: Tyler vs Kevin$/);
       ok(!!T && T.open && X.after.filter(t => t.open).length === 1, tag + ' B (casual, main Quota for two): the chip opens its tile', X.after.map(t => t.name + (t.open ? ' [open]' : '')));
-      ok(!!T && /pace \+1 thru 4/.test(T.text) && /No units on this game\./.test(T.text), tag + ' B: points · quota · pace and "No units on this bet."', T && T.text); }
+      ok(!!T && /quota 31 · thru 4/.test(T.text) && /No units on this game\./.test(T.text), tag + ' B: points · quota · pace and "No units on this bet."', T && T.text); }
     { const X = R.C, T = q(X, /^Quota: Tyler vs Gregory$/), M = q(X, /^Quota$/), K = q(X, /^Quota: Tyler vs Kevin$/);
       ok(!!T && T.open && M && !M.open && K && !K.open, tag + ' C (whole-group Quota + two extra games): the "vs Gregory" chip opens the Gregory game, not the group Quota', X.after.map(t => t.name + (t.open ? ' [open]' : '')));
-      ok(!!T && /No units on this game\./.test(T.text) && /quota \d+ · pace/.test(T.text), tag + ' C: the extra game tile has the line and the no-units note', T && T.text);
+      ok(!!T && /No units on this game\./.test(T.text) && /quota \d+ · thru/.test(T.text), tag + ' C: the extra game tile has the line and the no-units note', T && T.text);
       ok(X.before.length === 4 && X.before.every(t => !t.open), tag + ' C: four games, all closed to start', X.before.map(t => t.name)); }
     { const X = R.D, T = q(X, /^Quota: Tyler vs Gregory$/), K = q(X, /^Quota: Tyler vs Kevin$/);
       ok(!!T && T.open && K && !K.open, tag + ' D (tournament cart, its own extra game): the chip opens the right one of the two games', X.after.map(t => t.name + (t.open ? ' [open]' : ''))); }
     { const X = R.E, T = q(X, /^Quota: Tyler vs Kevin$/), M = q(X, /^Quota$/);
-      ok(!!T && T.open && !/No units on this game/.test(T.text) && /pace/.test(T.text), tag + ' E (a game WITH stakes): same tile and line, no "no units" note', T && T.text);
+      ok(!!T && T.open && !/No units on this game/.test(T.text) && /thru/.test(T.text), tag + ' E (a game WITH stakes): same tile and line, no "no units" note', T && T.text);
       ok(!!M && /Pool 25 · 5 entry/.test(M.text), tag + ' E: a staked group Quota keeps its pool in the pill', M && M.text); }
     { const X = R.F0, T = q(X, /^Quota: Tyler vs Kevin$/);
       ok(!!T && T.open && /No units on this game\./.test(T.text), tag + ' first tee: the tile is there before a score is in, and the chip opens it', X.after.map(t => t.name + (t.open ? ' [open]' : '')));  }

@@ -26,7 +26,7 @@ const { chromium } = require('playwright'), path = require('path');
     const s = $('roster-search'); if (!s) return { err: 'no search box' };
     s.value = 'Bob Jones'; s.dispatchEvent(new Event('input', { bubbles: true })); await W(700);
     try { await renderRosterList(); } catch (e) {} await W(300);
-    const row = $('roster-add-from-search'); if (!row) return { err: 'no guest row', have, html: ($('roster-list') || {}).innerHTML };
+    if ($('roster-add-from-search')) return { err: 'the guest row is back' }; const row = $('roster-add-new'); /* v2481: the row is gone, the regular button does it */ if (!row) return { err: 'no guest row', have, html: ($('roster-list') || {}).innerHTML };
     row.click(); await W(200);
     const v = id => ($(id) || {}).value;
     return { have, first: v('roster-add-first'), last: v('roster-add-last'), hcp: v('roster-add-hcp'), phone: v('roster-add-phone'), shown: $('roster-add-form').style.display, shared: typeof window._bgRosterAddClear };
