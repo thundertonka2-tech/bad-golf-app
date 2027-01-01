@@ -565,6 +565,7 @@ async function main() {
     const origGet = ctx.document.getElementById;
     ctx.document.getElementById = id => els[id] || origGet(id);
     F("(window.confirm = function () { return true; }, 1)");
+    try { F("(uiConfirm = async function () { return true; }, 1)"); } catch (e) {}   // v2484: the question is the app's own box now
     F('(refreshBgUserNames = async function () {}, 1)');
     ctx.__lgIdx = idx; F('(bgSharedHcp = function (n) { var v = window.__lgIdx[n]; return v == null ? null : { index: v }; }, 1)');
     ctx._lgHcpRows = rows; ctx._lgHcpHoles = holes;

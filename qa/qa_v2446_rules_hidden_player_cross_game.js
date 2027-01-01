@@ -98,13 +98,14 @@ async function page(S) {   // the page's own sums: Units rows (whole, as printed
   const asPage = o => { const b = JSON.parse(o[1]); return { b, S: { rounds: b.rounds, settings: Object.assign({}, b.game_settings || {}, b.settings || {}) } }; };
   const B0 = skipped ? null : run(false, false, true);
   if (B0 && !skipped) {
-    const P0 = run(false, true, true), V1 = run(true, false, true), N1 = run(true, true, true), V2 = run(true, false, false), N2 = run(true, true, false);
+    const V1 = run(true, false, true), LIVE = /privatePlayers/.test(V1[1]);   // v2484: a server copy that already has it (or newer, v2464) is tested as it stands; the before / after lines only make sense on the older one
+    const P0 = LIVE ? B0 : run(false, true, true), N1 = LIVE ? V1 : run(true, true, true), V2 = run(true, false, false), N2 = LIVE ? V2 : run(true, true, false);
     const same = x => String(x).replace(/"created_at": "[^"]*"/g, '');   // the test rows are stamped when they are made
     ok(same(P0[1]) === same(B0[1]), 'B nobody hidden: the proposed function sends exactly what v2443 sends');
     ok(same(N2[1]) === same(V2[1]) && !/privatePlayers|Private player/.test(N2[1]), 'B a hidden player who is in NO cross game: sent exactly as v2443 sends it (no private list, nothing new)');
     ok(N1[2] === 'null', 'B a wrong key still gets nothing', N1[2].slice(0, 30));
     const v = asPage(V1), w = asPage(N1), txt = N1[1];
-    ok(!v.b.game_settings.crossBets[1].xb1, 'B (v2443 today: the cross game is not sent)');
+    if (!LIVE) ok(!v.b.game_settings.crossBets[1].xb1, 'B (v2443 today: the cross game is not sent)');
     ok(!new RegExp(HIDE, 'i').test(txt) && txt.indexOf(UID[HIDE]) < 0 && !/bo@example/.test(txt), 'B proposed: his name, account id and email are nowhere in what the page is sent', (txt.match(new RegExp('.{40}' + HIDE + '.{20}', 'i')) || [])[0]);
     const xb = w.b.game_settings.crossBets[1].xb1; ok(xb && J(xb.names) === J(['Alan Able', ALIAS]) && xb.private === true && xb.value === 5 && !('by' in xb) && !('byUid' in xb), 'B proposed: the cross game is sent with "Private player" in his place; who saved it is not', xb);
     ok(J(w.b.game_settings.crossBets[1].xb2) === J(JSON.parse(B0[1]).game_settings.crossBets[1].xb2), 'B proposed: the other cross game is untouched');
@@ -114,7 +115,7 @@ async function page(S) {   // the page's own sums: Units rows (whole, as printed
     ok(r1 && !('privatePlayers' in r1), 'B proposed: a round he is not in carries no private list', r1 && Object.keys(r1).filter(k => /priv/.test(k)));
     const truth = await page(asPage(B0).S), got = await page(w.S), was = await page(v.S);
     ok(!got.err && got.raw[kA] === truth.raw[kA] && got.raw[kA] === 5 && got.raw[kP] === -5 && got.raw[kC] === truth.raw[kC] && got.raw[kD] === truth.raw[kD], 'B end to end: the app settles the proposed server\'s answer to the same Units as when nobody is hidden (Alan +5, Private player -5)', [truth.raw, got.raw]);
-    ok(!was.err && !was.raw[kA], 'B end to end (v2443 today): Alan\'s public total is short by the game', was.raw);
+    if (!LIVE) ok(!was.err && !was.raw[kA], 'B end to end (v2443 today): Alan\'s public total is short by the game', was.raw);
     ok(got.text.indexOf(HIDE) < 0, 'B end to end: nothing the page draws names him');
   }
   console.log((fails.length ? fails.length + ' FAILED, ' + (n - fails.length) + ' passed' : 'All ' + n + ' checks passed') + '  (qa_v2446_rules_hidden_player_cross_game on ' + path.basename(HTML) + ')' + (skipped ? '   [server half SKIPPED: ' + skipped + ']' : '   [server half run on the local copy, rolled back]'));

@@ -145,7 +145,7 @@ async function crawl(cfg) {
     put(res);
   };
 
-  const doClicks = async (pl, queue) => {
+  const doClicks = async (pl, queue) => {   // cfg.retry: only the taps an earlier run skipped, each on a freshly opened screen
     let listing; try { listing = await page.evaluate(() => window.__mx.list()); } catch (e) { return; }
     // which to tap: every distinct control; long lists of the same kind of row get their first three and last one
     const by = {}; listing.forEach(x => { if (x.cov) return;   /* something else is painted over it: a finger cannot reach it here */ (by[x.key] = by[x.key] || []).push(x); });
@@ -157,7 +157,7 @@ async function crawl(cfg) {
     put({ t: 'buttons', place: pl.name, total: listing.length, picked: todo.length, kinds: Object.keys(by).length });
     const here = await snap(); let writes0 = here.writes; let last = here;
     for (const b of todo) {
-      const gk = (here.top || here.panel) + '||' + b.key + '||' + b.label + '||' + b.nth; if (clicked.has(gk)) continue; clicked.add(gk);
+      const gk = (here.top || here.panel) + '||' + b.key + '||' + b.label + '||' + b.nth; if (clicked.has(gk)) continue; if (cfg.retry && !pl.only.has(b.key + '||' + b.label)) continue; clicked.add(gk); if (cfg.retry && last === null) { dirty = dirty || pl.wrote; await reach(pl); }
       if (/sign\s*out|log\s*out|delete (my )?account|cerrar sesi|로그아웃/i.test(b.label) && !cfg.clickSignOut) { put({ t: 'click', place: pl.name, label: b.label, key: b.key, where: b.where, skipped: 'sign out / delete account: tested by hand' }); continue; }
       if (b.kind === 'extlink') { put({ t: 'click', place: pl.name, label: b.label, key: b.key, where: b.where, link: true }); continue; }
       // make sure we are still at the place
@@ -198,7 +198,7 @@ async function crawl(cfg) {
       }
       put(rec);
       if (after.writes !== writes0) { writes0 = after.writes; pl.wrote = true; }
-      if (after.top === here.top && after.panel === here.panel && after.gps === here.gps && rec.back === undefined) { after.rej = 0; last = after; }
+      if (!cfg.retry && after.top === here.top && after.panel === here.panel && after.gps === here.gps && rec.back === undefined) { after.rej = 0; last = after; }
     }
     if (pl.wrote && pl.path.length) dirty = true;
   };
@@ -207,6 +207,20 @@ async function crawl(cfg) {
   if (cfg.part) { const [i, n] = cfg.part.split('/').map(Number); const fam = {}; let k = 0; const famOf = r => r.name.replace(/^x /, '').split(':')[0].trim(); roots.forEach(r => { const f = famOf(r); if (fam[f] === undefined) fam[f] = k++; }); roots = roots.filter(r => fam[famOf(r)] % n === i - 1); }
   if (cfg.breadth) { const seen = {}; const famOf = r => r.name.replace(/^x /, '').split(':')[0].trim(); roots = roots.map((r, i) => { const f = famOf(r); seen[f] = (seen[f] || 0) + 1; return { r, k: seen[f], i }; }).sort((a, b) => a.k - b.k || a.i - b.i).map(x => x.r); }   // one screen of every family first, then the second of each ...
   let done = new Set(); if (cfg.resume && fs.existsSync(jl)) { fs.readFileSync(jl, 'utf8').split('\n').forEach(l => { try { const o = JSON.parse(l); if (o.t === 'rootdone') done.add(o.name); if (o.t === 'place' && o.sig) seenSig.add(o.sig); if (o.t === 'click' && o.gk) clicked.add(o.gk); } catch (e) {} }); }
+  if (cfg.retry) {   // v2484: read the earlier run, go straight to every place that still has an untapped button
+    const recs = fs.readFileSync(cfg.retry, 'utf8').split('\n').map(l => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean); recs.forEach(o => { if (o.t === 'click' && o.gk) clicked.add(o.gk); });
+    const opens = {}; recs.forEach(o => { if (o.t === 'click' && o.gk && o.to) opens[o.place + ' > ' + o.label.slice(0, 40)] = o; }); const want = {}; recs.forEach(o => { if (o.t === 'click' && o.skipped && !/by hand/.test(o.skipped)) (want[o.place] = want[o.place] || new Set()).add(o.key + '||' + o.label); });
+    const sigs = {}; recs.forEach(o => { if (o.t === 'place' && o.sig != null) sigs[o.name] = o.sig; }); const byRoot = roots.slice().sort((a, b) => b.name.length - a.name.length); let places = Object.keys(want); if (cfg.part) { const [i, n] = cfg.part.split('/').map(Number); places = places.filter((_, k) => k % n === i - 1); }
+    put({ t: 'start', retry: true, places: places.length }); let left = 0;
+    for (const name of places) { if (done.has('retry:' + name)) continue;
+      const root = byRoot.find(r => name === r.name || name.startsWith(r.name + ' > ')); let path2 = [], at = root && root.name, lost = !root;
+      while (!lost && at !== name) { const nx = Object.keys(opens).filter(k => k.startsWith(at + ' > ') && (name === k || name.startsWith(k + ' > '))).sort((a, b) => a.length - b.length)[0]; if (!nx) { lost = true; break; } const o = opens[nx]; path2.push({ key: o.key, label: o.label, nth: Number(o.gk.split('||').pop()) || 0 }); at = nx; }
+      if (lost) { put({ t: 'note', place: name, msg: 'retry: no way back to this place' }); left++; continue; }
+      const pl = { name, root, path: path2, sig: sigs[name], only: want[name] }; try { const rr = await reach(pl); if (rr.lost) { put({ t: 'note', place: name, msg: 'retry: ' + rr.err }); } else await doClicks(pl, []); } catch (e) { put({ t: 'note', place: name, msg: 'retry threw ' + String(e.message || e).slice(0, 200) }); dirty = true; }
+      if (pl.wrote || root.fresh) dirty = true; put({ t: 'rootdone', name: 'retry:' + name });
+    }
+    put({ t: 'end', stats }); try { if (page) await page.context().close(); } catch (e) {} await browser.close(); srv.close(); return stats;
+  }
   put({ t: 'start', tag, file: path.basename(cfg.file), roots: roots.length, page: cfg.page || {}, sizes, at: new Date().toISOString() });
   for (const root of roots) {
     if (done.has(root.name)) continue;

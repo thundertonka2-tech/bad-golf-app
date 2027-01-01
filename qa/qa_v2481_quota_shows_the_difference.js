@@ -2,7 +2,7 @@
 /* qa_v2481_quota_shows_the_difference.js -- Tyler 12/31. (1) Teams across groups at the start: every player has his name, no "?", and the team's quota is the whole team's. (2) Live Quota is points
    minus the whole quota everywhere, in that order, never "pace". (3) The who-won lists name the group everybody is waiting on. (4) Units on the way round and at the end do not move (OLD=/path/to/v2480/golf-app.html compares).
    node qa/qa_v2481_quota_shows_the_difference.js golf-app.html      (SHOT=dir saves pictures) */
-const L = require('./qa_v2403_mi_lib.js'), FILE = process.argv[2] || 'golf-app.html', OLD = process.env.OLD, SHOT = process.env.SHOT;
+const L = require('./qa_v2403_mi_lib.js'), FILE = process.argv[2] || 'golf-app.html', OLD = process.env.OLD2480 || (/2465/.test(process.env.OLD || "") ? "" : process.env.OLD), SHOT = process.env.SHOT;
 const NM = ['Kip West', 'Moe West', 'Ty Hill', 'Hank Reed', 'Greg Jay', 'Frank Lowe', 'Abe Shaw', 'Matt Irons', 'Tim Conn', 'Hal Case', 'Cal Case', 'Lane Black'], HC = [14, 31, 6, 24, 7, 11, 14, 13, 9, 35, 19, 10];
 const PARS = [4, 4, 5, 3, 4, 4, 4, 3, 4, 4, 4, 3, 4, 5, 4, 5, 3, 4], SIS = [9, 11, 3, 15, 13, 1, 7, 17, 5, 8, 10, 18, 14, 12, 6, 4, 16, 2], TEAMS = [[6, 4, 7, 9], [0, 8, 5, 1], [2, 3, 10, 11]], PT = d => d <= -3 ? 8 : d === -2 ? 6 : d === -1 ? 4 : d === 0 ? 2 : d === 1 ? 1 : 0;
 let sd = 7; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }, CARD = NM.map(() => PARS.map(p => p + Math.floor(rnd() * 4) - (rnd() < .25 ? 1 : 0)));
