@@ -2,7 +2,7 @@
 <html lang="en" data-btnsys="on">
 <head>
 <meta charset="UTF-8">
-<!--BGVER=v2026.11.2485-->
+<!--BGVER=v2026.11.2486-->
 <!-- ^ v1140: a duplicate of the version line in the app script, parked in the first
      ~200 bytes of the file on purpose. checkForNewBuild() reads it with a 2 KB Range
      request instead of re-downloading the whole 5.3 MB app just to learn whether a
@@ -16539,7 +16539,7 @@ const ROSTER_DUAL_WRITE_LEGACY = false;
 // loser→survivor alias into the shared golf:player-aliases map; stats, the roster picker
 // (round / tournament / league / tee-time), leaderboards, name→uid resolvers and
 // bgAmInRound resolve through it. No stored name is rewritten anywhere (BG_USE_ALIASES).
-const BG_BUILD = 'v2026.11.2485';
+const BG_BUILD = 'v2026.11.2486';
 try { if (window.PerformanceObserver && PerformanceObserver.supportedEntryTypes && PerformanceObserver.supportedEntryTypes.indexOf('long-animation-frame') >= 0) new PerformanceObserver(function (l) { try { l.getEntries().forEach(function (e) { if (!(e.duration >= 1000)) return; var log = []; try { log = JSON.parse(localStorage.getItem('bg_freeze_log') || '[]'); } catch (x) { log = []; } if (!Array.isArray(log)) log = []; var md = ''; try { var m = document.querySelector('.modal-overlay.show'); md = m ? (m.id || 'modal') : ''; } catch (x) {} log.push({ at: new Date().toISOString(), v: BG_BUILD, ms: Math.round(e.duration), blocked: Math.round(e.blockingDuration || 0), renderAt: Math.round((e.renderStart || e.startTime) - e.startTime), modal: md, s: (e.scripts || []).slice(0, 4).map(function (s) { return [s.invoker, s.sourceFunctionName, s.sourceCharPosition, Math.round(s.duration), Math.round(s.forcedStyleAndLayoutDuration || 0)].join('|'); }) }); localStorage.setItem('bg_freeze_log', JSON.stringify(log.slice(-40))); }); } catch (x) {} }).observe({ type: 'long-animation-frame', buffered: true }); } catch (e) {}   // v2097 freeze log
 // ============================================================
 // v1840 LANGUAGES (Tyler, 10/1): "Could we just make it multi lingual and get it
@@ -95721,6 +95721,18 @@ async function t2SetGroupCode(groupId, code, opts) {
     return !!(cur && cur.game_code === code);
   } catch (e) { console.warn('t2SetGroupCode', e); return false; }
 }
+/* v2486: mark the group started AND store its round in one call -- both or neither. 'ok' | 'taken' (another device started it) | 'failed' (nothing started) | 'old' (server without it: the two-step way). */
+async function bgT2StartGroupOnServer(groupId, code, game) {
+  for (let i = 0; i < 2; i++) {   // the same call twice is safe: the second one finds the first one's work
+    try {
+      const r = await _promiseTimeout(supa.rpc('bg_t2_start_group', { p_group: groupId, p_code: code, p_data: game }), 8000, 'startGroup');
+      if (r && r.error) { console.warn('bg_t2_start_group', r.error); if (_bgRpcMissing(r.error) || r.error.code) return 'old'; }   // no such function yet, or it was refused: the two-step way, with its own answers
+     
+      else { const d = r && r.data; if (!d || typeof d !== 'object') return 'old'; if (d.ok) { try { if (d.updated_at) _bgGameRowAt[code] = _bgIsoMs(d.updated_at); } catch (e) {} return 'ok'; } return d.taken ? 'taken' : 'failed'; }
+    } catch (e) { console.warn('bg_t2_start_group', e); }
+  }
+  return 'failed';
+}
 // Release a claim we made but could not back with a saved round, so the group
 // can be launched again instead of being stuck "started" with no scorecard.
 async function t2ReleaseGroupCode(groupId, code) {
@@ -105642,12 +105654,17 @@ async function t2LaunchDayRounds(courseId) {
   // then wrote the group code unconditionally, so a second commissioner launching
   // the same day created a whole second set of rounds and stamped their codes over
   // the first set — orphaning every round the first launch had just made.
-  let _lostGroups = 0;
+  let _lostGroups = 0, _unsent86 = 0;
   const _launchResults = await Promise.all(_toCreate.map(async ({ grp, code, game }) => {
-    const claimed = await t2SetGroupCode(grp.id, code);
-    if (!claimed) { _lostGroups++; return null; }   // another device won this group — do NOT create a duplicate round
-    const ok = await saveGame(game, { deferRecent: true });
-    if (!ok) { try { await t2ReleaseGroupCode(grp.id, code); } catch (e) {} return null; }
+    const _st86 = await bgT2StartGroupOnServer(grp.id, code, game);   // v2486
+    if (_st86 === 'taken') { _lostGroups++; return null; }
+    if (_st86 === 'failed') { _unsent86++; return null; }
+    if (_st86 === 'old') {
+      const claimed = await t2SetGroupCode(grp.id, code);
+      if (!claimed) { _lostGroups++; return null; }   // another device won this group — do NOT create a duplicate round
+    }
+    const ok = await saveGame(game, { deferRecent: true });   // v2486: after 'ok' the server already has it; this fills this phone's own copy
+    if (!ok && _st86 === 'old') { try { await t2ReleaseGroupCode(grp.id, code); } catch (e) {} return null; }
     // v837 (Tyler): "when this round started I did not get a notification to
     // join." A regular round (setup form → Save game) has ALWAYS called
     // notifyAddedRegisteredUsers here to push each registered player "X added
@@ -105671,6 +105688,10 @@ async function t2LaunchDayRounds(courseId) {
   // top of t2StartDay, where it went out before the course was even picked. Only once a round exists,
   // never for a single-cart start (as before); t2NotifyAllPlayers keeps its once-per-player guard.
   if (made > 0 && !(ctx && ctx.onlyGroupId)) { try { t2NotifyAllPlayers(t); } catch (e) {} }
+  if (_unsent86) {   // v2486: say it plainly; those groups are still waiting to be started
+    try { await uiConfirm(made ? bgT('Some groups have not started yet because the server did not answer. Check your signal, then start them again.') : bgT('The round has not started because the server did not answer. Check your signal, then start it again.'), { title: bgT('Not started yet'), okLabel: bgT('OK'), cancelLabel: bgT('Close'), danger: false }); } catch (e) {}
+    if (!made && !_lostGroups) { _t2LaunchInFlight = false; return false; }
+  }
   // v986 (T26): the in-flight guard was only ever cleared by its own 15s timer,
   // so a fast second launch of the NEXT day was refused for the rest of that
   // window. Clear it on the success path.
@@ -105714,6 +105735,25 @@ async function bgT2OpenGroupRound(code, manages) {
   const hm = document.getElementById('t2-home-modal'); if (hm) hm.classList.remove('show'); try { t2UnsubscribeHome(); } catch (e) {}
   return openT2GroupBoardReadOnly(code);
 }
+/* v2486: a group that says "started" but has no round on the server yet: the phone that started it went to sleep or lost signal first. Say so, keep looking for 10 minutes, open it when it lands. */
+let _bgWait86 = null;
+async function bgT2WaitForRound(code) {
+  let q = null; try { q = await _bgRead(() => supa.from('tournament_groups').select('id').eq('game_code', code).limit(1), 'bgT2WaitForRound'); } catch (e) { q = null; }
+  if (!q || !q.ok) { showToast(bgT('No connection right now. Try again in a moment.'), 5000); return; }
+  if (!Array.isArray(q.data) || !q.data.length) { showToast('Round not found'); return; }
+  showToast(bgT('The phone that started this round has not sent it yet. Open Bad Golf on that phone. It opens here by itself.'), 9000);
+  if (_bgWait86 && _bgWait86.code === code) return;
+  const w = _bgWait86 = { code: code, until: Date.now() + 600000 };
+  const again = async () => {
+    if (_bgWait86 !== w) return;
+    if (Date.now() > w.until || (state.game && !state.game.finishedAt)) { _bgWait86 = null; return; }   // given up, or he is on another round now
+    let g = null; if (document.visibilityState !== 'hidden') { try { g = await loadGame(code); } catch (e) { g = null; } }
+    if (_bgWait86 !== w) return;
+    if (g && !(state.game && !state.game.finishedAt)) { _bgWait86 = null; try { await openT2Round(code); } catch (e) {} return; }
+    setTimeout(again, 4000);
+  };
+  setTimeout(again, 4000);
+}
 async function openT2Round(code) {
   if (!code) return;
   /* v2076 (Tyler, 11/26): Join now ran five round trips in a row with nothing on screen. Say so at once, look the
@@ -105723,7 +105763,8 @@ async function openT2Round(code) {
   try { setTimeout(_done76, 8000); } catch (e) {}   // never leave the pill up
   let g = null;
   try { g = await loadGame(code); } catch (e) { g = null; }
-  if (!g) { _done76(); showToast('Round not found'); return; }
+  if (!g) { _done76(); return bgT2WaitForRound(code); }   // v2486
+  try { _bgWait86 = null; } catch (e) {}
   state.game = g;
   let _capP = null;
   try { if (!g.finishedAt && g.t2 && g.t2.groupId && typeof supa !== 'undefined' && supa) _capP = _bgRead(() => supa.from('tournament_groups').select('captain').eq('id', g.t2.groupId).maybeSingle(), 'openT2Round:captain'); } catch (e) { _capP = null; }
@@ -147428,6 +147469,7 @@ const gpsView = (() => {
       attributionControl: { compact: true }
     });
     map.touchZoomRotate.disableRotation();
+    _mapWatch(map);   // v2486
     map.on('load', () => {
       try {
         map.addSource('gps-ref', { type: 'raster', tiles: [GPS_ESRI_REF_TILES], tileSize: 256, maxzoom: 19 });
@@ -151104,7 +151146,7 @@ const gpsView = (() => {
   let googleTiles = null;
 
   async function resolveGoogleTiles() {
-    if (googleTiles) return googleTiles;
+    if (googleTiles) { let _x = 0; try { _x = parseFloat((JSON.parse(localStorage.getItem('gps-google-session') || 'null') || {}).expiry) || 0; } catch (e) {} if (!_x || _x > Date.now() / 1000 + 600) return googleTiles; googleTiles = null; }   // v2486: an app left open for days kept using a pass that had run out
     try {
       let sess = null;
       try { sess = JSON.parse(localStorage.getItem('gps-google-session') || 'null'); } catch (e) {}
@@ -151147,6 +151189,7 @@ const gpsView = (() => {
     tileMode = (tileMode === 'google') ? 'esri' : 'google';
     try { localStorage.setItem('gps-tile-mode', tileMode); } catch (e) {}
     if (map) { try { map.remove(); } catch (e) {} map = null; }
+    _mapCfg86 = null;   // v2486: his pick wins over a stand-in
     const cfg = await tileConfig();
     ensureMap(cfg);
     map.resize();
@@ -151173,6 +151216,79 @@ const gpsView = (() => {
       if (map.triggerRepaint) map.triggerRepaint();
       try { setLine(); } catch (e) {}
     } catch (e) {}
+  }
+
+  // ---------- v2486: the map went black ----------
+  // iOS and Android take the map's graphics memory away when they run short (often after the screen locks). MapLibre gets a new, empty picture back at best, and it stays black until the app is restarted.
+  // So: any loss, or a picture that stays blank, rebuilds the map in place. Yardages, markers, target, hole and zoom stay as they were.
+  let _mapBornAt = 0, _blankN = 0, _healStep = 0, _healAt = 0, _healBusy = false, _mapDirty = false;
+  const _mapMks = new Set();
+  const _gpsShown = () => { try { return document.visibilityState !== 'hidden' && el('gps-overlay').classList.contains('open'); } catch (e) { return false; } };
+  function _mapGl(m) { try { const c = m.getCanvas(); return c.getContext('webgl2') || c.getContext('webgl') || null; } catch (e) { return null; } }
+  function _mapWatch(m) {
+    _mapBornAt = Date.now(); _blankN = 0; _mapDirty = false;
+    try {   // remember the markers, so they can move to the rebuilt map
+      const P = maplibregl.Marker.prototype;
+      if (!P._bg86) { P._bg86 = 1; const a = P.addTo, r = P.remove; P.addTo = function (x) { const o = a.call(this, x); if (x === map) _mapMks.add(this); return o; }; P.remove = function () { _mapMks.delete(this); return r.call(this); }; }
+    } catch (e) {}
+    try { m.getCanvas().addEventListener('webglcontextlost', () => { if (map !== m) return; _mapDirty = true; setTimeout(() => { if (map === m && _gpsShown()) _mapRebuild(); }, 700); }); } catch (e) {}
+    if (!window._bgMapHealWired) {
+      window._bgMapHealWired = true;
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { setTimeout(_mapCheck, 500); setTimeout(_mapCheck, 3500); } });
+      setInterval(_mapCheck, 8000);
+    }
+  }
+  // true = every sampled pixel is empty. Read inside 'render', the one moment the picture can be read back.
+  function _mapBlank(m) {
+    return new Promise(res => {
+      let done = false; const end = v => { if (!done) { done = true; res(v); } };
+      try {
+        m.once('render', () => { try { const gl = _mapGl(m); if (!gl || gl.isContextLost()) return end(true); const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, px = new Uint8Array(4); if (!w || !h) return end(false);
+          for (let i = 1; i <= 4; i++) for (let j = 1; j <= 4; j++) { gl.readPixels(Math.floor(w * i / 5), Math.floor(h * j / 5), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); if (px[3] && (px[0] || px[1] || px[2])) return end(false); } end(true); } catch (e) { end(false); } });
+        m.triggerRepaint(); setTimeout(() => end(null), 2500);
+      } catch (e) { end(null); }
+    });
+  }
+  async function _mapCheck() {
+    const m = map; if (!m || _healBusy || !_gpsShown()) return;
+    const gl = _mapGl(m); if (_mapDirty || (gl && gl.isContextLost())) { _mapRebuild(); return; }
+    if (Date.now() - _mapBornAt < 12000 || navigator.onLine === false) return;
+    try { if (!m.areTilesLoaded() && Date.now() - _mapBornAt < 40000) return; } catch (e) {}   // slow signal, still coming in
+    const b = await _mapBlank(m); if (map !== m || b === null) return;
+    if (!b) { _blankN = 0; if (Date.now() - _healAt > 60000) _healStep = 0; return; }
+    if (++_blankN < 2) { setTimeout(_mapCheck, 1500); return; }
+    if (Date.now() - _healAt < (_healStep < 3 ? 9000 : 60000)) return;   // no signal at all: once a minute, not over and over
+    _blankN = 0; _healAt = Date.now(); _healStep++;
+    if (_healStep === 1) { await _mapFreshTiles(false); return; }
+    if (_healStep >= 3) await _mapFreshTiles(true);   // this imagery will not draw: use the other one for now (his choice is kept)
+    _mapRebuild();
+  }
+  async function _mapFreshTiles(other) {
+    try {
+      let cfg = null;
+      if (tileMode === 'google' && !other) { googleTiles = null; try { localStorage.removeItem('gps-google-session'); } catch (e) {} cfg = await tileConfig(); }
+      else if (tileMode === 'google' || !other) cfg = { tiles: [GPS_ESRI_TILES], maxzoom: 19, attr: 'Imagery © Esri' };
+      if (cfg) { _curTiles = cfg.tiles; _mapCfg86 = cfg; }
+      if (!other) reloadSatTiles();
+    } catch (e) {}
+  }
+  let _mapCfg86 = null;
+  async function _mapRebuild() {
+    const old = map; if (!old || _healBusy) return; _healBusy = true;
+    try {
+      const cfg = _mapCfg86 || await tileConfig(); if (map !== old) return;
+      let cam = null; try { const c = old.getCenter(); cam = { center: [c.lng, c.lat], zoom: old.getZoom(), bearing: old.getBearing(), pitch: old.getPitch() }; } catch (e) {}
+      const mks = [..._mapMks], radar = radarOn, marks = _landmarksOn === 'visible';
+      mks.forEach(k => { try { k.remove(); } catch (e) {} });
+      map = null; try { old.remove(); } catch (e) {}
+      try { const box = el('gps-map'); [...box.children].forEach(n => n.remove()); } catch (e) {}
+      ensureMap(cfg); if (cam) { try { map.jumpTo(cam); } catch (e) {} }
+      mks.forEach(k => { try { k.addTo(map); } catch (e) {} });
+      const m = map, late = () => { if (map !== m) return; try { _gv.imgKey = ''; gvTraceDraw(); gvRender(); } catch (e) {} try { if (marks) setGpsLandmarks(true); } catch (e) {} try { if (radar && !m.getSource('wx-radar')) { radarOn = false; toggleRadar(); } } catch (e) {} try { if (state._mapSession) renderAdmHoleMks(); } catch (e) {} try { setLine(); scheduleArcs(); } catch (e) {} };
+      m.once('load', late); try { m.resize(); positionPills(); } catch (e) {}
+      window._bgMapRebuilds = (window._bgMapRebuilds || 0) + 1;
+    } catch (e) { console.warn('map rebuild', e); }
+    finally { _healBusy = false; }
   }
 
   // ---------- wiring ----------
