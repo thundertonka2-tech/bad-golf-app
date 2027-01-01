@@ -60,7 +60,7 @@ const { chromium } = require('playwright'), path = require('path');
       return out;
     });
     ok(/^All\|(Live\|)?Upcoming\|Complete$/.test(H.chips.join('|')) && H.hdr, tag + ' home: title + four chips, help line gone', H.chips);
-    ok(H.count === '6 rounds', tag + ' home: "6 rounds" count', H.count);
+    ok(H.count === "5 rounds", tag + ' home: "5 rounds" count (finished ones, v2485)', H.count);
     if (H.chipRows > 1) console.log('chips', JSON.stringify(H.dbg));
     ok(H.chipsFit && H.chipRows === 1, tag + ' home: chips on one line inside the card', [H.chipsFit, H.chipRows]);
     ok(H.all.vis.length === 5 && H.all.vis[0] === 'live' && /Show all 6/.test(H.all.more), tag + ' home: All = live card + 4, Show all 6', H.all);
