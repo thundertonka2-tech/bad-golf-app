@@ -40,6 +40,7 @@ const L = require('./lib_mobile.js');
     renderHome(); window.__snap = () => JSON.stringify(window.__fakeDB.games.filter(r => r.data && r.data.players).map(r => [r.code, r.data.scores, r.data.games, r.data.settledMoney || null, r.data.finishedAt || null]).concat(window.__fakeDB.tournaments)); });
   await L.sleep(1500);
   const tile = id => p.evaluate(i => { const e = document.getElementById(i), r = e.getBoundingClientRect(), s = e.parentElement.getBoundingClientRect(); return { hidden: e.hidden, h: r.height, in: r.left >= s.left - 1 && r.right <= s.right + 1, prev: e.previousElementSibling && e.previousElementSibling.id, next: e.nextElementSibling && e.nextElementSibling.id, t: e.innerText }; }, id);
+  await p.evaluate(() => { bgDykShow = (o => () => o('yir'))(bgDykShow); bgDykShow(); });   // v2487: the tile shares its spot with the Did you know? videos; hold it on its turn
   const t1 = await tile('home-yir-tile'); ok(!t1.hidden && t1.h >= 44 && t1.in && t1.prev === 'home-hcp-card', 'Home tile sits right under the stats card', t1);
   const pic = await p.evaluate(async () => { const e = document.getElementById('home-yir-tile'), i = e.querySelector('img'); await i.decode().catch(() => {}); renderHome(); await new Promise(r => setTimeout(r, 800)); return { w: i.naturalWidth, src: i.getAttribute('src'), same: e.querySelector('img') === i, go: !!e.querySelector('.bg-yir-go') }; });
   ok(pic.w > 300 && /newyear/.test(pic.src) && pic.same && pic.go, "New Year's picture loads and a Home repaint does not restart it", pic);
