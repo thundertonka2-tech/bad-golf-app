@@ -1,0 +1,6 @@
+// qa_v2489_play_ring.js -- Tyler 1/1/2027 screenshot: the spinning ring round Play sat 8 px low and covered the word "Play".
+const U = require('./qa_v2403_mi_lib.js').U, FILE = process.argv[2] || 'golf-app.html'; let n = 0, f = 0; const ok = (c, m, d) => { n++; if (!c) { f++; console.log('FAIL', m, JSON.stringify(d)); } };
+(async () => { for (const [w, h, dk] of [[320, 693, true], [390, 844, false], [844, 390, false]]) { const x = await U.open(FILE, w, dk, { H: h });
+  for (const k of ['bnav-attn', 'bnav-attn-live']) { const r = await x.p.evaluate(k => { const b = document.querySelector('.bnav-logo'); b.classList.remove('bnav-attn', 'bnav-attn-live'); b.classList.add(k); const B = b.getBoundingClientRect(), C = b.querySelector('.circle').getBoundingClientRect(), L = b.querySelector('.lbl').getBoundingClientRect(), s = getComputedStyle(b, '::before'), d = parseFloat(s.width); return { cy: B.y + parseFloat(s.top) + parseFloat(s.marginTop) + d / 2, want: C.y + C.height / 2, bot: B.y + parseFloat(s.top) + parseFloat(s.marginTop) + d, lbl: L.width > 2 ? L.y : null }; }, k);
+    ok(Math.abs(r.cy - r.want) < 1, w + ' ' + k + ' ring centred on the button', r); ok(r.lbl === null || r.bot <= r.lbl + 1.5, w + ' ' + k + ' ring clears the word', r); } await x.close(); }
+  console.log((f ? 'FAIL ' : 'PASS ') + (n - f) + '/' + n); process.exit(f ? 1 : 0); })();
